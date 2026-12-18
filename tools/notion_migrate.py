@@ -5,12 +5,19 @@ State lives in work/notion_migrate_state.json: {"done": {slug: {"page": id, "emb
 A slug already recorded is skipped, so a failed or interrupted run can simply be
 started again without creating duplicates.
 
+Thumbnails are served from raw.githubusercontent.com, not GitHub Pages: Pages
+answers image requests with a 403 while it is still building (and can keep
+doing so for a Notion-side cached fetch), so the image URL in a page body points
+at the raw file, which is live as soon as the push lands. Report links and the
+<embed> block stay on GitHub Pages.
+
 Deploy gate: a page is registered only once its thumbs/<slug>.png and
-reports/<slug>.html actually answer HTTP 200 on GitHub Pages. Notion fetches the
-image once, when the page is created, and keeps the failure — a page created a
-few seconds after `git push`, while Pages was still building, shows `오류 403`
-forever even after the file goes live. Waiting (default 120s, polling) instead
-means a slow deploy costs a wait, not a broken row.
+reports/<slug>.html actually answer HTTP 200 at the exact URLs Notion fetches
+(raw for the thumbnail, Pages for the report). Notion fetches the image once,
+when the page is created, and keeps the failure — a page created a few seconds
+after `git push`, while Pages was still building, shows `오류 403` forever even
+after the file goes live. Waiting (default 120s, polling) instead means a slow
+deploy costs a wait, not a broken row.
 """
 import json
 import os
@@ -25,6 +32,9 @@ REPO = os.path.join(ROOT, "work", "gh-content-archive-clone")
 ITEMS = json.load(open(os.path.join(REPO, "tools", "items.json"), encoding="utf-8"))
 STATE_PATH = os.path.join(ROOT, "work", "notion_migrate_state.json")
 BASE = "https://jdy1004-alt.github.io/content-archive"
+# Thumbnails bypass Pages so a still-building deploy cannot bake an error image
+# into a Notion page; reports and embeds keep using Pages (BASE).
+THUMB_BASE = "https://raw.githubusercontent.com/jdy1004-alt/content-archive/main/thumbs"
 SUMMARY = "콘텐츠 아카이브 항목을 노션 DB에 등록 (사용자 요청)"
 # The target data source id is not kept in this public repo: it comes from the
 # state file (written on the first run) or from the NOTION_ARCHIVE_DS variable.
@@ -59,7 +69,7 @@ def wait_deployed(it, timeout=WAIT_TIMEOUT, interval=WAIT_INTERVAL):
     registration back instead of baking an error image into the page.
     Returns (ok, message).
     """
-    urls = [f"{BASE}/thumbs/{it['slug']}.png", f"{BASE}/reports/{it['slug']}.html"]
+    urls = [f"{THUMB_BASE}/{it['slug']}.png", f"{BASE}/reports/{it['slug']}.html"]
     started = time.time()
     pending = list(urls)
     while True:
@@ -95,7 +105,7 @@ def run(args):
 
 def body_md(it):
     report = f"{BASE}/reports/{it['slug']}.html"
-    thumb = f"{BASE}/thumbs/{it['slug']}.png"
+    thumb = f"{THUMB_BASE}/{it['slug']}.png"
     lines = [f"![]({thumb})", "", it["summary"].strip(), ""]
     for p in it["points"][:5]:
         p = p.replace("\n", " ").strip()

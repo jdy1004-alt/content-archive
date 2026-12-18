@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>AI를 쓰기 위해 문제를 만들어내는 쪽 — 맥미니 24시간 자동화에 던진 소신발언 3편 (@seantheawesome)</title>
+<meta name="description" content="@seantheawesome의 &#x27;소신발언&#x27; 3편 타래. 맥미니·에이전트·자동 사냥이 판치는 지금 정말 그렇게까지 돌릴 일이 있는가에서 출발해, AI를 잘 쓰는 사람은 원래 일을 잘하던 사람(업무 이해+사고 구조화)이라는 1/3, 없으면 &#x27;AI를 쓰기 위해 문제를 만들어낸다&#x27;. 2/3은 검증 포기를 기술 신뢰라 착각하는 것, 3/3은 &#x27;머릿속은 점점 비어가는데 세상에는 그럴듯한 말만 부쩍 많아진다&#x27;. 부업 자동화 10개→1개 등 답글 풍경과 실전 인사이트까지.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#A83824;
+    --accent-soft:#F7EAE6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EED8D2;color:#8A2C1C;}
+  .metabar li.hot span{color:#B87F6C;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .num small{font-size:.55em;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0;}
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .down{color:var(--accent);font-weight:700;}
+  .gain{color:var(--teal);font-weight:700;}
+  table.cmp{font-size:13.4px;min-width:720px;}
+  table.cmp th,table.cmp td{padding:11px 11px;}
+  table.cmp td.k{white-space:normal;}
+  table.cmp td.num{white-space:normal;}
+  table.cmp tbody tr:nth-child(even) td{background:#FDFCF9;}
+  table.cmp .tier{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:999px;background:#F1EEE7;color:#6B6152;margin-bottom:4px;}
+  table.cmp .tier.t{background:var(--teal-soft);color:#0B4A43;}
+  table.cmp .tier.a{background:var(--accent-soft);color:#8A2C1C;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+  .calc{font-family:var(--mono);font-size:13.5px;line-height:2.05;font-variant-numeric:tabular-nums;color:var(--ink-2);margin:0 0 14px;}
+  .calc b{color:var(--ink);}
+  .calc .down{color:var(--accent);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.risk{border-top:3px solid var(--accent);}
+  .col-card.spread{border-top:3px solid var(--teal);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+  .col-card .lbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase;display:block;margin:14px 0 4px;}
+
+  .steps{margin:24px 0 8px;display:grid;gap:12px;}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px 66px;box-shadow:var(--shadow);}
+  .step .n{position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#F3EFE7;font-family:var(--mono);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;}
+  .step h3{margin:0 0 4px;font-size:16px;}
+  .step p{margin:0;font-size:14.8px;line-height:1.72;color:var(--ink-2);}
+  .step .src{display:block;margin-top:6px;font-size:12.5px;color:var(--muted-2);line-height:1.6;}
+  @media(max-width:520px){ .step{padding:16px 16px 14px 58px;} .step .n{left:14px;top:16px;width:30px;height:30px;} }
+
+  .bgrid{display:grid;gap:12px;margin:20px 0 6px;}
+  @media(min-width:640px){ .bgrid{grid-template-columns:repeat(3,1fr);} }
+  .bcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;box-shadow:var(--shadow);border-top:3px solid var(--line-strong);}
+  .bcard.go{border-top-color:var(--teal);}
+  .bcard.warn{border-top-color:var(--amber);}
+  .bcard.stop{border-top-color:var(--accent);}
+  .bcard .tagl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:5px;}
+  .bcard h3{margin:0 0 6px;font-size:15.5px;}
+  .bcard ul{margin:0 0 14px;padding-left:17px;font-size:14px;line-height:1.7;}
+  .bcard li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:"0" counter(th);position:absolute;left:0;top:0;
+    font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);
+    letter-spacing:.04em;padding-top:5px;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+
+  .replies{display:grid;gap:12px;margin:22px 0 0;}
+  .reply{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px 14px;box-shadow:0 1px 2px rgba(16,23,32,.03);}
+  .reply.nested{margin-left:22px;}
+  .reply.nested-2{margin-left:22px;}
+  .reply.spam{background:#FDF8F5;border-color:#EEDCD5;border-left:3px solid var(--accent);}
+  .reply.soft{background:#FBFAF6;}
+  .reply .who{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12.5px;color:var(--muted-2);margin-bottom:7px;}
+  .reply .who b{color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:-0.01em;}
+  .reply .who .badge{background:var(--accent-soft);color:#8A2C1C;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;}
+  .reply .who .badge.hid{background:#F1EEE7;color:#6B6152;}
+  .reply .who .badge.ver{background:var(--teal-soft);color:#0B4A43;}
+  .reply .who .badge.wr{background:#F1EEE7;color:#5F6B78;}
+  .reply .who .met{font-variant-numeric:tabular-nums;}
+  .reply p{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:var(--ink);letter-spacing:-0.015em;}
+  .reply p:last-child{margin-bottom:2px;}
+  .reply .note{margin:0 0 2px;font-size:12.5px;color:var(--muted-2);line-height:1.6;}
+  .reply .linkchip{display:inline-block;font-family:var(--mono);font-size:12px;background:#F1EEE7;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:#5B4636;margin-top:2px;}
+  .reply .ans{border-left:2px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 4px;font-size:15px;color:var(--ink-2);}
+  .reply .ans span{display:block;font-size:12px;color:var(--muted-2);margin-bottom:3px;}
+  @media(max-width:520px){ .reply.nested,.reply.nested-2{margin-left:10px;} }
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@seantheawesome</b><span class="dot"></span>
+    <span>2026-12-19</span>
+  </div>
+  <h1>AI를 쓰기 위해 문제를 만들어내는 쪽
+    <span class="thin">맥미니를 사서 24시간 돌릴 만큼 일이 많은가 — ‘소신발언’으로 시작한 세 편의 타래</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck">“솔직히 일반적인 사람들의 일상이나 업무를 생각하면 그렇게까지 AI 에이전트를 돌리고… 맥미니까지 따로 구입해서 쉴 새 없이 돌려야 할 일이 대체 무엇인지 궁금하다.” <strong>@seantheawesome</strong>의 ‘소신발언’은 세 편으로 이어졌다. 1편은 도구를 먼저 사는 습관, 2편은 검증과 판단을 넘기는 습관, 3편은 생각 그 자체를 겨눈다. 세 편을 마지막까지 읽으면, 남는 문장은 “머릿속은 점점 비어가는데 세상에는 그럴듯한 말만 부쩍 많아진다”이다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 2.2천회</li>
+    <li><span>좋아요</span> 94 <span>(1/3)</span></li>
+    <li><span>답글</span> 9</li>
+    <li><span>리포스트</span> 1</li>
+    <li><span>공유</span> 3</li>
+    <li class="hot"><span>작성</span> 2026-12-19 새벽 · ‘11시간 전’ 표시</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@seantheawesome/post/DhFs9P1GOV_" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#one"><b>02</b>1/3 · 일이 그렇게 많은가</a>
+    <a href="#two"><b>03</b>2/3 · 판단을 포기한 신뢰</a>
+    <a href="#three"><b>04</b>3/3 · 머릿속은 점점 비어가는데</a>
+    <a href="#diagram"><b>05</b>도해</a>
+    <a href="#replies"><b>06</b>답글 풍경</a>
+    <a href="#apply"><b>07</b>실전 인사이트</a>
+    <a href="#text"><b>08</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>도구를 먼저 사는 사람에게, 세 편이 차례로 묻는다</h2>
+  <ol>
+    <li><b>무엇이 올라왔나.</b> @seantheawesome(프로필 소개 “Busan🇰🇷 &gt; New York🇺🇸 &gt; London🇬🇧”, 팔로워 138명)가 2026-12-19 새벽 올린 3편 타래. “소신발언. 솔직히 일반적인 사람들의 일상이나 업무를 생각하면 그렇게까지 AI 에이전트를 돌리고, 최신 모델을 연결하고, 하루 종일 자동화 시스템을 구축해야 할 만큼 일이 많은가 싶다. 맥미니까지 따로 구입해서 쉴 새 없이 돌려야 할 일이 대체 무엇인지 궁금하다.” 1/3 지표는 조회 2.2천회 · 좋아요 94 · 답글 9 · 리포스트 1 · 공유 3.</li>
+    <li><b>1/3 — 도구의 양이 아니라 ‘일의 양’.</b> “모두가 크리에이터라는 미명 아래 콘텐츠를 찍어내고, 게임에서나 하던 자동 사냥으로 돈 벌기 같은 허황된 이야기들이 너무 많이 판친다.” 회사에서 AI를 잘 쓰는 사람은 “이전부터 일을 잘하던 사람들”이다. 업무 이해와 사고 구조화가 있어야 무엇을 물어볼지, 어떤 답을 얻어야 할지, 그 답이 타당한지 판단할 수 있다. 그렇지 않으면 <em>“문제를 해결하기 위해 AI를 쓰는 것이 아니라 AI를 쓰기 위해 문제를 만들어내는 경우도 적지 않다.”</em></li>
+    <li><b>2/3 — 판단 포기를 신뢰라 착각한다 (좋아요 31).</b> 간단한 업무·일상 궁금증조차 AI가 말했다는 이유로 확인·검증하려는 노력도 하지 않는다. 의문을 제기하면 “네가 AI보다 똑똑하냐”는 말이 돌아온다. <em>“스스로 판단하기를 포기한 것을 기술에 대한 신뢰라고 착각하는 것 같다.”</em> 발품·시행착오·경험으로 자기 생각과 취향을 만드는 과정까지 외주로 넘어간다. “그 귀찮고 비효율적인 과정에서 배우는 것들이 꽤 많은데.”</li>
+    <li><b>3/3 — 생각하는 능력 (좋아요 18).</b> “기술은 발전하고 결과물은 정교해지는데 정작 그것을 사용하는 사람의 사고도 그만큼 깊어지고 있는지 모르겠다. 생각하는 능력으로 생각하지 않아도 되는 방법만 열심히 궁리하는 모양새다.” 그리고 마지막 두 문장 — <em>“머릿속은 점점 비어가는데 세상에는 그럴듯한 말만 부쩍 많아진다.”</em></li>
+    <li><b>답글.</b> @a.ibuildlog는 “부업 자동화를 10개까지 붙였다가 결국 하나만 남겼어요… 돈이 안 나가고 매일 반복되는 것만 남겼습니다”(좋아요 3). @jay_in_mel은 “본업을 잘하는 사람이 AI를 활용하면 대박인데 AI를 본업으로 하려니 되나...”(좋아요 3). 스레드가 숨김 처리한 답글 @oneul.lab.kr도 “도구부터 붙였다가 한 달 만에 다 걷어낸 적이 있어서 요즘은 손이 먼저 아픈 일부터 자동화합니다”라고 적었다.</li>
+  </ol>
+</section>
+
+<section id="one">
+  <div class="sec-head">
+    <span class="sec-num">02 — 1/3</span>
+    <h2>“맥미니까지 따로 구입해서 쉴 새 없이 돌려야 할 일이 대체 무엇인지”</h2>
+    <p class="sub">‘소신발언’으로 시작한 1편은 도구를 먼저 사는 습관에서 출발해, AI를 잘 쓰는 사람의 조건으로 넘어간다.</p>
+  </div>
+
+  <blockquote>
+    <p>소신발언. 솔직히 일반적인 사람들의 일상이나 업무를 생각하면 그렇게까지 AI 에이전트를 돌리고, 최신 모델을 연결하고, 하루 종일 자동화 시스템을 구축해야 할 만큼 일이 많은가 싶다. 맥미니까지 따로 구입해서 쉴 새 없이 돌려야 할 일이 대체 무엇인지 궁금하다. 모두가 크리에이터라는 미명 아래 콘텐츠를 찍어내고, 게임에서나 하던 자동 사냥으로 돈 벌기 같은 허황된 이야기들이 너무 많이 판친다.<br><br>
+    회사에서도 결국 AI를 잘 활용하는 사람들을 보면 이전부터 일을 잘하던 사람들이다. 기본적으로 업무에 대한 이해와 사고의 구조화가 되어 있어야 무엇을 물어볼지, 어떤 답을 얻어야 할지, 그 답이 타당한지 판단할 수 있다. 그렇지 않은 경우에는 문제를 해결하기 위해 AI를 쓰는 것이 아니라 AI를 쓰기 위해 문제를 만들어내는 경우도 적지 않다.</p>
+    <footer><b>@seantheawesome</b> · 2026-12-19 새벽(08:15 기준 ‘11시간 전’ 표시) · 1 / 3 · 조회 2.2천회 · 좋아요 94 · 답글 9 · 리포스트 1 · 공유 3</footer>
+  </blockquote>
+
+  <div class="metrics">
+    <div class="metric">
+      <span class="num">2.2천</span>
+      <span class="lab">조회 (1/3)</span>
+    </div>
+    <div class="metric hl">
+      <span class="num">94</span>
+      <span class="lab">좋아요</span>
+    </div>
+    <div class="metric">
+      <span class="num">9</span>
+      <span class="lab">답글</span>
+    </div>
+    <div class="metric">
+      <span class="num">1</span>
+      <span class="lab">리포스트</span>
+    </div>
+    <div class="metric up">
+      <span class="num">3</span>
+      <span class="lab">공유</span>
+    </div>
+  </div>
+
+  <p class="lead">@seantheawesome의 소개는 “Busan🇰🇷 &gt; New York🇺🇸 &gt; London🇬🇧”, 팔로워는 138명이다. 팔로워 수에 비해 1편의 좋아요 94와 답글 9는 큰 반응이다. 글의 출발점은 기술에 대한 찬반이 아니라 ‘일의 양’이라는 구체적인 질문이다 — 하루 종일 에이전트를 돌리고, 맥미니를 따로 사서 24시간 돌릴 만큼, 일반적인 사람의 일이 많은가.</p>
+
+  <p>첫 문단이 겨누는 것은 두 가지다. 하나는 자동화를 위해 장비와 시스템을 먼저 갖추는 습관(“맥미니까지 따로 구입해서”), 다른 하나는 “모두가 크리에이터라는 미명 아래 콘텐츠를 찍어내고, 게임에서나 하던 자동 사냥으로 돈 벌기 같은 허황된 이야기들”이다. 글쓴이는 이를 “너무 많이 판친다”고 썼다.</p>
+
+  <p>둘째 문단이 이 글의 중심이다. “회사에서도 결국 AI를 잘 활용하는 사람들을 보면 이전부터 일을 잘하던 사람들이다.” 이유로 제시된 것은 세 가지다 — 업무에 대한 이해, 사고의 구조화, 그리고 그 위에서 가능해지는 세 번의 판단.</p>
+
+  <div class="callout teal">
+    <h3>◎ 사고 구조화가 되어 있어야 할 수 있는 세 가지</h3>
+    <p><b>① 무엇을 물어볼지</b> — 문제를 정의하고 질문으로 바꾸는 일.<br>
+    <b>② 어떤 답을 얻어야 할지</b> — 원하는 결과의 모양을 미리 아는 일.<br>
+    <b>③ 그 답이 타당한지 판단</b> — 나온 답을 검사할 기준이 있는 일.</p>
+    <p>원문은 이 세 가지가 없을 때의 결과를 한 문장으로 말한다. “문제를 해결하기 위해 AI를 쓰는 것이 아니라 <b>AI를 쓰기 위해 문제를 만들어내는 경우도 적지 않다.</b>”</p>
+  </div>
+
+  <ol class="theses">
+    <li>
+      <b>도구가 아니라 일이 먼저다</b>
+      “맥미니까지 따로 구입해서 쉴 새 없이 돌려야 할 일이 대체 무엇인지 궁금하다.” 도구의 양을 묻는 것이 아니라, 그 도구가 돌릴 만한 일이 실제로 있는지부터 묻는다.
+    </li>
+    <li>
+      <b>AI를 잘 쓰는 사람 = 원래 일을 잘하던 사람</b>
+      “회사에서도 결국 AI를 잘 활용하는 사람들을 보면 이전부터 일을 잘하던 사람들이다.” AI가 일 잘하는 사람을 만드는 것이 아니라, 일을 이해하고 구조화하던 사람이 AI로 더 빨라진다는 순서다.
+    </li>
+    <li>
+      <b>“AI를 쓰기 위해 문제를 만들어낸다”</b>
+      해결해야 할 문제가 없는데 도구를 먼저 들이면, 도구에 맞는 문제를 거꾸로 만들게 된다. 이 문장을 2편·3편의 답글에서 두 사람이 자기 경험으로 다시 말한다(06절).
+    </li>
+  </ol>
+</section>
+
+<section id="two">
+  <div class="sec-head">
+    <span class="sec-num">03 — 2/3</span>
+    <h2>“스스로 판단하기를 포기한 것을 기술에 대한 신뢰라고 착각하는 것 같다”</h2>
+    <p class="sub">2편은 업무 안의 질문에서 일상의 질문으로 넓어진다. AI가 그렇게 말했다는 이유로 확인하려는 노력조차 하지 않는 순간에 대한 문단이다.</p>
+  </div>
+
+  <blockquote class="answer">
+    <span class="tag">2 / 3</span>
+    <p>더 답답한 것은 아주 간단한 업무나 일상적인 궁금증조차 AI가 그렇게 말했다는 이유로 더 이상 확인하거나 검증하려는 노력도 하지 않는다는 점이다. 의문을 제기하면 돌아오는 말은 네가 AI보다 똑똑하냐는 것이다. 애초에 지능의 우열을 따질 문제가 아닌데 말이다. 스스로 판단하기를 포기한 것을 기술에 대한 신뢰라고 착각하는 것 같다.<br><br>
+    일상에서도 직접 발품을 팔고, 시행착오를 겪고, 경험을 통해 자기만의 생각과 취향을 만들어가는 과정마저 점점 외주를 주고 있다. 사실 그 귀찮고 비효율적인 과정에서 배우는 것들이 꽤 많은데.</p>
+    <footer><b>@seantheawesome</b> · 2026-12-19 새벽 · 2 / 3 · 조회 586회 · 좋아요 31 · 답글 2 · 리포스트 1 · <a href="https://www.threads.com/@seantheawesome/post/DhFs9QMmETY" target="_blank" rel="noopener" style="color:#8A2C1C">2/3 링크</a></footer>
+  </blockquote>
+
+  <div class="metrics">
+    <div class="metric">
+      <span class="num">586</span>
+      <span class="lab">조회 (2/3)</span>
+    </div>
+    <div class="metric hl">
+      <span class="num">31</span>
+      <span class="lab">좋아요</span>
+    </div>
+    <div class="metric">
+      <span class="num">2</span>
+      <span class="lab">답글 (확인 1)</span>
+    </div>
+    <div class="metric">
+      <span class="num">1</span>
+      <span class="lab">리포스트</span>
+    </div>
+    <div class="metric">
+      <span class="num">—</span>
+      <span class="lab">공유 수<br>표시 없음</span>
+    </div>
+  </div>
+
+  <p class="lead">2편에서 가장 많이 인용될 만한 문장은 “네가 AI보다 똑똑하냐”는 반문에 대한 답이다. “애초에 지능의 우열을 따질 문제가 아닌데 말이다.” 확인하고 검증하는 일은 AI보다 내가 똑똑한지의 문제가 아니라, 결정을 내리는 사람이 사실을 확인하는 절차의 문제다. 그 절차를 건너뛰면서 “AI를 신뢰한다”고 부르는 것을, 글쓴이는 “스스로 판단하기를 포기한 것”이라고 이름 붙였다.</p>
+
+  <p>두 번째 문단은 그 범위를 넓힌다. 확인·검증을 넘어 “직접 발품을 팔고, 시행착오를 겪고, 경험을 통해 자기만의 생각과 취향을 만들어가는 과정”까지 외주로 넘어가고 있다는 것이다. 그리고 “그 귀찮고 비효율적인 과정에서 배우는 것들이 꽤 많은데”라는 문장으로 끝난다. 이 문장은 3편의 질문으로 이어진다.</p>
+
+  <div class="callout amber">
+    <h3>◇ “네가 AI보다 똑똑하냐”에 대한 답으로 읽히는 부분</h3>
+    <p>원문이 말하는 것은 AI가 틀린다는 것이 아니다. “AI가 그렇게 말했다는 이유로” 확인하려는 노력을 멈추는 순간, 판단의 기준이 AI의 말이 된다는 것이다. 원문의 표현대로 <b>지능의 우열을 따질 문제가 아닌데</b>, 반문이 “네가 AI보다 똑똑하냐”로 돌아오는 것 자체가 질문의 방향이 어긋난 사례다. <span style="color:var(--muted-2);font-size:13.5px;">(원문 문장의 해석)</span></p>
+  </div>
+</section>
+
+<section id="three">
+  <div class="sec-head">
+    <span class="sec-num">04 — 3/3</span>
+    <h2>“머릿속은 점점 비어가는데 세상에는 그럴듯한 말만 부쩍 많아진다”</h2>
+    <p class="sub">3편은 두 문장이다. 기술의 진보와 사용하는 사람의 사고를 나란히 놓는다.</p>
+  </div>
+
+  <blockquote class="follow">
+    <span class="tag">3 / 3</span>
+    <p>기술은 발전하고 결과물은 정교해지는데 정작 그것을 사용하는 사람의 사고도 그만큼 깊어지고 있는지 모르겠다. 생각하는 능력으로 생각하지 않아도 되는 방법만 열심히 궁리하는 모양새다.<br><br>
+    머릿속은 점점 비어가는데 세상에는 그럴듯한 말만 부쩍 많아진다.</p>
+    <footer><b>@seantheawesome</b> · 2026-12-19 새벽 · 3 / 3 · 좋아요 18 · <a href="https://www.threads.com/@seantheawesome/post/DhFs9ROGNz1" target="_blank" rel="noopener" style="color:#0B4A43">3/3 링크</a></footer>
+  </blockquote>
+
+  <div class="pull">
+    <p>“머릿속은 점점 비어가는데 세상에는 그럴듯한 말만 부쩍 많아진다.”</p>
+    <cite>@seantheawesome · 3/3</cite>
+  </div>
+
+  <p>1편과 2편이 “어떻게”에 대한 글이었다면 3편은 “결국 무엇이 남는가”에 대한 글입니다. “생각하는 능력으로 생각하지 않아도 되는 방법만 열심히 궁리하는 모양새다”라는 문장은, AI를 쓰는 방법을 아무리 정교하게 다듬어도 그 방법을 고르는 사람의 사고가 얇아지면 남는 것이 없을 수 있다는 뜻으로 읽힙니다. 좋아요 18은 1편(94)의 약 5분의 1이지만, 이 두 문장은 세 편 전체의 제목을 대신합니다.</p>
+
+  <div class="callout soft">
+    <h3>◆ 세 편의 문장이 놓인 순서</h3>
+    <p><b>1편</b>은 일의 양과 업무 이해 → <b>2편</b>은 확인·검증과 판단 → <b>3편</b>은 생각과 취향. 앞 편의 질문이 다음 편에서 한 겹씩 안쪽으로 들어간다. 도구를 사기 전에 할 일이 있는지(1), 도구의 답을 확인하고 판단하는지(2), 그 판단을 만드는 생각이 남아 있는지(3).</p>
+    <p class="small">이 ‘순서’의 정리는 이 리포트의 해석이다. 원문은 편별 주제를 따로 명시하지 않는다.</p>
+  </div>
+</section>
+
+<section id="diagram">
+  <div class="sec-head">
+    <span class="sec-num">05 — 도해</span>
+    <h2>같은 도구, 두 갈래 — 증폭기와 ‘문제 제조기’</h2>
+    <p class="sub">위 패널은 1/3이 그린 두 갈래를, 아래 패널은 2/3~3/3이 말하는 ‘외주’의 단계를 도식화했다. 상자와 화살표는 리포트가 그린 것이며 원문에 도식이 있는 것은 아니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 380 486" role="img" aria-label="두 패널 도해. 첫 패널은 업무에 대한 이해와 사고의 구조화가 먼저 있으면 AI를 잘 활용하는 사람이 되고, 일은 없는데 도구부터 들이면 AI를 쓰기 위해 문제를 만들어내는 쪽이 되는 두 갈래를 상자와 화살표로 보인다. 둘째 패널은 확인·검증, 자기 생각·취향, 생각하는 능력 순으로 외주가 이어지는 세 단계를 아래 방향 화살표로 보인다.">
+      <!-- panel A -->
+      <text x="14" y="16" font-size="11.5" font-weight="800" fill="#111820">① 1/3이 그린 두 갈래 — 같은 도구, 다른 결과</text>
+      <rect x="8" y="26" width="364" height="192" rx="12" fill="#FBFAF6" stroke="#E6E0D4"/>
+
+      <rect x="20" y="40" width="150" height="46" rx="9" fill="#E3F0EE" stroke="#9CC9C1"/>
+      <text x="95" y="59" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0B4A43">업무 이해 + 사고 구조화</text>
+      <text x="95" y="75" text-anchor="middle" font-size="8.3" fill="#0E645B">질문하고 판단할 수 있는 상태</text>
+
+      <line x1="174" y1="63" x2="200" y2="63" stroke="#0E645B" stroke-width="1.8"/>
+      <polygon points="200,58 209,63 200,68" fill="#0E645B"/>
+
+      <rect x="212" y="40" width="150" height="46" rx="9" fill="#0E645B"/>
+      <text x="287" y="59" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">AI를 잘 활용하는 사람</text>
+      <text x="287" y="75" text-anchor="middle" font-size="8.3" fill="#CFE5E0">AI가 증폭기가 된다</text>
+
+      <rect x="20" y="102" width="150" height="46" rx="9" fill="#F7EAE6" stroke="#EED8D2"/>
+      <text x="95" y="121" text-anchor="middle" font-size="10.2" font-weight="800" fill="#8A2C1C">일은 없는데 도구부터</text>
+      <text x="95" y="137" text-anchor="middle" font-size="8.3" fill="#A83824">맥미니 · 에이전트 · 자동화</text>
+
+      <line x1="174" y1="125" x2="200" y2="125" stroke="#A83824" stroke-width="1.8"/>
+      <polygon points="200,120 209,125 200,130" fill="#A83824"/>
+
+      <rect x="212" y="102" width="150" height="46" rx="9" fill="#A83824"/>
+      <text x="287" y="121" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">AI를 쓰기 위한 문제</text>
+      <text x="287" y="137" text-anchor="middle" font-size="8.3" fill="#F7DCD4">‘문제 제조기’가 된다</text>
+
+      <text x="22" y="172" font-size="8.7" fill="#5F6B78">“기본적으로 업무에 대한 이해와 사고의 구조화가 되어 있어야</text>
+      <text x="22" y="186" font-size="8.7" fill="#5F6B78">무엇을 물어볼지, 어떤 답을 얻어야 할지, 그 답이 타당한지 판단할 수 있다.”</text>
+      <text x="22" y="203" font-size="8.7" fill="#8A2C1C">그렇지 않으면 — “AI를 쓰기 위해 문제를 만들어내는 경우도 적지 않다.”</text>
+
+      <!-- panel B -->
+      <text x="14" y="242" font-size="11.5" font-weight="800" fill="#111820">② 2/3~3/3이 말하는 ‘외주’의 세 단계</text>
+      <rect x="8" y="252" width="364" height="224" rx="12" fill="#FBFAF6" stroke="#E6E0D4"/>
+
+      <rect x="44" y="266" width="292" height="44" rx="10" fill="#FFFFFF" stroke="#E6E0D4"/>
+      <rect x="44" y="266" width="4" height="44" rx="2" fill="#8A5A12"/>
+      <text x="60" y="284" font-size="10.4" font-weight="800" fill="#111820">① 확인 · 검증</text>
+      <text x="60" y="300" font-size="8.4" fill="#5F6B78">“AI가 그렇게 말했다는 이유로” 확인하려는 노력조차 하지 않는다</text>
+
+      <line x1="190" y1="312" x2="190" y2="330" stroke="#8A939C" stroke-width="1.6"/>
+      <polygon points="185,328 190,337 195,328" fill="#8A939C"/>
+      <text x="202" y="330" font-size="8.4" font-weight="700" fill="#8A5A12">외주</text>
+
+      <rect x="44" y="340" width="292" height="44" rx="10" fill="#FFFFFF" stroke="#E6E0D4"/>
+      <rect x="44" y="340" width="4" height="44" rx="2" fill="#8A5A12"/>
+      <text x="60" y="358" font-size="10.4" font-weight="800" fill="#111820">② 자기 생각 · 취향</text>
+      <text x="60" y="374" font-size="8.4" fill="#5F6B78">“발품·시행착오·경험”으로 만드는 과정마저 외주로 넘어간다</text>
+
+      <line x1="190" y1="386" x2="190" y2="404" stroke="#8A939C" stroke-width="1.6"/>
+      <polygon points="185,402 190,411 195,402" fill="#8A939C"/>
+      <text x="202" y="404" font-size="8.4" font-weight="700" fill="#8A5A12">외주</text>
+
+      <rect x="44" y="414" width="292" height="44" rx="10" fill="#FFF6F3" stroke="#EED8D2"/>
+      <rect x="44" y="414" width="4" height="44" rx="2" fill="#A83824"/>
+      <text x="60" y="432" font-size="10.4" font-weight="800" fill="#8A2C1C">③ 생각하는 능력</text>
+      <text x="60" y="448" font-size="8.4" fill="#8A2C1C">“생각하지 않아도 되는 방법만 열심히 궁리하는 모양새다”</text>
+    </svg>
+    <figcaption><b>읽는 법.</b> 위 패널의 두 줄은 1/3의 둘째 문단(업무 이해·사고 구조화 → AI 활용 / 그렇지 않은 경우 → AI를 쓰기 위한 문제)을 상자와 화살표로 옮긴 것이다. 아래 패널은 2/3의 “확인하거나 검증하려는 노력도 하지 않는다”, “자기만의 생각과 취향을 만들어가는 과정마저 점점 외주를 주고 있다”, 3/3의 “생각하지 않아도 되는 방법만 열심히 궁리하는 모양새다”를 단계로 나열한 것이다. ‘외주’라는 화살표와 세 단계 구분은 이 리포트의 정리다.</figcaption>
+  </figure>
+
+  <h3>세 편을 한 장으로</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="white-space:nowrap;">편</th>
+          <th style="white-space:nowrap;">좋아요</th>
+          <th>겨누는 곳</th>
+          <th>남기는 문장</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="k">1 / 3</td>
+          <td class="num">94</td>
+          <td>도구를 먼저 사는 습관</td>
+          <td>“문제를 해결하기 위해 AI를 쓰는 것이 아니라 AI를 쓰기 위해 문제를 만들어내는 경우도 적지 않다.”</td>
+        </tr>
+        <tr>
+          <td class="k">2 / 3</td>
+          <td class="num">31</td>
+          <td>검증과 판단을 넘기는 습관</td>
+          <td>“스스로 판단하기를 포기한 것을 기술에 대한 신뢰라고 착각하는 것 같다.”</td>
+        </tr>
+        <tr>
+          <td class="k">3 / 3</td>
+          <td class="num">18</td>
+          <td>생각 그 자체</td>
+          <td>“머릿속은 점점 비어가는데 세상에는 그럴듯한 말만 부쩍 많아진다.”</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:14px;font-size:13px;color:var(--muted);">‘겨누는 곳’은 이 리포트의 정리다. 좋아요 수는 2026-12-19 08:15 무렵 확인값.</p>
+</section>
+
+<section id="replies">
+  <div class="sec-head">
+    <span class="sec-num">06 — 답글 풍경</span>
+    <h2>“10개까지 붙였다가 결국 하나만” — 공감과 곁가지</h2>
+    <p class="sub">2026-12-19 08:15 무렵 확인. 1/3은 답글 9개로 표시됐고 화면에서 공개 5개와 숨김 1개를 확인했다. 2/3은 답글 2개 표시 중 1개를 확인했다.</p>
+  </div>
+
+  <blockquote class="follow">
+    <span class="tag">공감이 가장 많이 붙은 답글</span>
+    <p>공감 가는 말씀이에요. 저도 부업 자동화를 10개까지 붙였다가 결국 하나만 남겼어요. 일이 없는데 자동화부터 붙이면 말씀하신 ‘AI를 쓰기 위해 문제를 만드는’ 쪽이 되더라고요. 저는 돈이 안 나가고 매일 반복되는 것만 남겼습니다.</p>
+    <footer><b>@a.ibuildlog</b> · ‘10시간 전’ · 좋아요 3</footer>
+  </blockquote>
+
+  <div class="replies">
+    <article class="reply">
+      <div class="who"><b>@rosy.logy</b><span class="met">· ‘약 1시간 전’</span></div>
+      <p>쉿!🤫 사고싶어서 생겨나는 물건이 인류를 성장시킵니다</p>
+    </article>
+
+    <article class="reply">
+      <div class="who"><b>@jay_in_mel</b><span class="met">· ‘4시간 전’ · 좋아요 3</span></div>
+      <p>진짜 공감합니다. 그냥 AI phobia 같아요. 남들이 하니 그냥 따라하는.<br>
+      본업을 잘하는 사람이 AI를 활용하면 대박인데 AI를 본업으로 하려니 되나...</p>
+    </article>
+
+    <article class="reply">
+      <div class="who"><b>@samgakgimbap_in_us</b><span class="met">· ‘약 1시간 전’</span></div>
+      <p>저도 매우 동의합니다… 그 삽질해가는 과정을 ai로 한다고 하던데 나도 음 하는 부분이야</p>
+    </article>
+
+    <article class="reply">
+      <div class="who"><b>@essal__sr</b><span class="met">· ‘약 1시간 전’ · 좋아요 1</span></div>
+      <p>나도 같은 생각..아직까진 그렇게 모든 것을 맡길 정도로 일이 많은 것도, 내 삶이 그렇게 복잡한 것도 아니긴 하더라고. 신기술은 배워야 한다 주의지만 모든 사고를 넘기고싶지 않아.</p>
+    </article>
+
+    <article class="reply">
+      <div class="who"><b>@a.ibuildlog</b><span class="met">· ‘10시간 전’ · 좋아요 3</span></div>
+      <p>공감 가는 말씀이에요. 저도 부업 자동화를 10개까지 붙였다가 결국 하나만 남겼어요. 일이 없는데 자동화부터 붙이면 말씀하신 ‘AI를 쓰기 위해 문제를 만드는’ 쪽이 되더라고요. 저는 돈이 안 나가고 매일 반복되는 것만 남겼습니다.</p>
+      <p class="note">전문은 위 인용 상자에 있다.</p>
+    </article>
+
+    <article class="reply spam">
+      <div class="who"><b>@oneul.lab.kr</b><span class="badge hid">숨김 처리된 답글</span><span class="met">· ‘11시간 전’</span></div>
+      <p>핵심을 찔렀네요 AI를 쓰기 위해 문제를 만들어내는 경우가 꽤 많죠 저도 도구부터 붙였다가 한 달 만에 다 걷어낸 적이 있어서 요즘은 손이 먼저 아픈 일부터 자동화합니다</p>
+    </article>
+
+    <article class="reply soft">
+      <div class="who"><b>@artyenglish.4kids</b><span class="badge">2/3에 달린 답글</span><span class="met">· ‘50분 전’</span></div>
+      <p>맞아요. 우연과 실수. 비효율. 이런 것들의 소중함이 퇴색되는 것 같아서 쓸쓸해요.</p>
+    </article>
+  </div>
+
+  <div class="callout" style="margin-top:18px;">
+    <h3>◆ 상반된 두 답글이 같은 기준을 말한다</h3>
+    <p><b>@a.ibuildlog</b>는 자동화를 <b>10개까지 붙였다가 결국 1개만 남겼다</b>고 했다. 남긴 기준은 “돈이 안 나가고 매일 반복되는 것”이다. <b>@oneul.lab.kr</b>은 숨김 처리된 답글에서 “도구부터 붙였다가 한 달 만에 다 걷어낸 적이 있어서 요즘은 <b>손이 먼저 아픈 일부터</b> 자동화합니다”라고 썼다. 두 문장은 각자 다른 경험에서 나왔지만 남긴 기준이 겹친다 — 반복되는 일, 비용이 들지 않는 일, 먼저 손이 아픈 일.</p>
+    <p>스레드가 “불쾌하거나 스팸일 수 있는 답글이 숨김 처리되었습니다”라는 안내와 함께 숨겨 둔 답글 중 하나가 이 타래에서 가장 실무적인 답이었다는 점도 함께 적어 둔다. 반대로 숨김 답글이 모두 저품질이라는 뜻은 아니다(이 타래의 숨김 목록에는 @oneul.lab.kr 한 개만 확인됐다).</p>
+  </div>
+
+  <p style="margin-top:20px;">@jay_in_mel의 “본업을 잘하는 사람이 AI를 활용하면 대박인데 AI를 본업으로 하려니 되나...”는 1/3의 “회사에서도 결국 AI를 잘 활용하는 사람들을 보면 이전부터 일을 잘하던 사람들이다”를 다른 문장으로 다시 쓴 것이다. @essal__sr의 “신기술은 배워야 한다 주의지만 모든 사고를 넘기고 싶지 않아”는 3/3의 마지막 문장에 대한 공감으로 읽힌다. @artyenglish.4kids는 “우연과 실수. 비효율”이라는 2/3의 단어를 그대로 받아 쓴다.</p>
+</section>
+
+<section id="apply">
+  <div class="sec-head">
+    <span class="sec-num">07 — 실전 인사이트</span>
+    <h2>본업을 먼저 구조화한다 — 이 타래에서 가져갈 다섯 가지</h2>
+    <p class="sub">아래는 원문의 주장이 아니라, 세 편과 답글을 읽고 남은 해석과 응용입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li>
+      <b>AI를 본업으로 하려는 쪽과, 본업에 AI를 얹는 쪽</b>
+      “본업을 잘하는 사람이 AI를 활용하면 대박인데 AI를 본업으로 하려니 되나...”(@jay_in_mel). 1/3의 “모두가 크리에이터라는 미명 아래 콘텐츠를 찍어내고”라는 문장과 같은 방향이다. AI를 콘텐츠의 주제로 삼는 사람이 늘수록, 정작 잘 쓰는 사람은 원래 자기 일이 있던 사람이라는 관찰이다.
+    </li>
+    <li>
+      <b>“무엇을 물어볼지”가 이미 절반이다</b>
+      원문의 세 질문 — 무엇을 물어볼지 / 어떤 답을 얻어야 할지 / 그 답이 타당한지 판단 — 중 앞의 둘은 AI가 대신해 주지 않습니다. 도구를 사기 전에 내 업무가 이 세 관문 중 어디에서 막히는지 먼저 적어 보는 편이 빠릅니다.
+    </li>
+    <li>
+      <b>검증을 포기한 것을 ‘신뢰’라고 부르지 않는다</b>
+      “네가 AI보다 똑똑하냐”는 반문에 대한 원문의 답은 우열이 아니라 절차다. 사실 확인이 필요한 순간에 원자료·1차 출처를 보는 최소한의 절차를 남겨 두는 일이, AI를 쓰는 사람의 판단을 지킨다. <span style="color:var(--muted-2);font-size:13.5px;">(해석)</span>
+    </li>
+    <li>
+      <b>자동화는 ‘손이 먼저 아픈 일’부터</b>
+      @a.ibuildlog(10개 → 1개, “돈이 안 나가고 매일 반복되는 것만”)과 @oneul.lab.kr(도구부터 붙였다가 한 달 만에 걷어냄, “손이 먼저 아픈 일부터”)의 기준이 같습니다. “일이 없는데 자동화부터 붙이면” AI를 쓰기 위해 문제를 만드는 쪽이 된다는 것도 두 답글이 함께 말합니다.
+    </li>
+    <li>
+      <b>“귀찮고 비효율적인 과정”을 전부 넘기지 않는다</b>
+      발품·시행착오에서 자기 생각과 취향이 만들어진다는 2/3의 문장, 그리고 “생각하는 능력으로 생각하지 않아도 되는 방법만 열심히 궁리하는 모양새다”라는 3/3의 문장. AI가 대신할 수 있는 일과, 내 취향의 원천이 되는 경험을 구분해 두는 것이 콘텐츠·기획에서 특히 중요해 보입니다. <span style="color:var(--muted-2);font-size:13.5px;">(해석)</span>
+    </li>
+  </ol>
+
+  <div class="callout teal" style="margin-top:24px;">
+    <h3>◎ 이 리포트를 한 문장으로</h3>
+    <p>세 편은 AI를 반대하는 글이 아니라, AI가 <b>증폭기</b>로 도는 사람과 <b>문제 제조기</b>로 도는 사람을 가르는 것이 결국 도구가 아니라 업무 이해·사고 구조화·검증이라는 말입니다. 도구를 사기 전에 할 일이 있는지 묻는 1편, 도구의 답을 확인하고 판단하라는 2편, 그 판단을 만드는 생각이 남아 있는지 묻는 3편 — 세 질문은 같은 자리에서 출발합니다.</p>
+    <p class="small">이 문단과 07절의 다섯 가지는 원문에 없는 해석입니다.</p>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">08 — 원문 전문</span>
+    <h2>세 편의 타래, 그대로</h2>
+    <p class="sub">줄바꿈과 표기(‘~’, ‘..’, ‘...’)는 화면 표기를 따랐습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag" style="background:#F1EEE7;color:#5F6B78;">1 / 3</span>
+    <p>소신발언. 솔직히 일반적인 사람들의 일상이나 업무를 생각하면 그렇게까지 AI 에이전트를 돌리고, 최신 모델을 연결하고, 하루 종일 자동화 시스템을 구축해야 할 만큼 일이 많은가 싶다. 맥미니까지 따로 구입해서 쉴 새 없이 돌려야 할 일이 대체 무엇인지 궁금하다. 모두가 크리에이터라는 미명 아래 콘텐츠를 찍어내고, 게임에서나 하던 자동 사냥으로 돈 벌기 같은 허황된 이야기들이 너무 많이 판친다. 회사에서도 결국 AI를 잘 활용하는 사람들을 보면 이전부터 일을 잘하던 사람들이다. 기본적으로 업무에 대한 이해와 사고의 구조화가 되어 있어야 무엇을 물어볼지, 어떤 답을 얻어야 할지, 그 답이 타당한지 판단할 수 있다. 그렇지 않은 경우에는 문제를 해결하기 위해 AI를 쓰는 것이 아니라 AI를 쓰기 위해 문제를 만들어내는 경우도 적지 않다.</p>
+    <footer><b>@seantheawesome</b> · 2026-12-19 새벽 · <a href="https://www.threads.com/@seantheawesome/post/DhFs9P1GOV_" target="_blank" rel="noopener" style="color:#8A2C1C">1/3 링크</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">2 / 3</span>
+    <p>더 답답한 것은 아주 간단한 업무나 일상적인 궁금증조차 AI가 그렇게 말했다는 이유로 더 이상 확인하거나 검증하려는 노력도 하지 않는다는 점이다. 의문을 제기하면 돌아오는 말은 네가 AI보다 똑똑하냐는 것이다. 애초에 지능의 우열을 따질 문제가 아닌데 말이다. 스스로 판단하기를 포기한 것을 기술에 대한 신뢰라고 착각하는 것 같다.<br>
+    일상에서도 직접 발품을 팔고, 시행착오를 겪고, 경험을 통해 자기만의 생각과 취향을 만들어가는 과정마저 점점 외주를 주고 있다. 사실 그 귀찮고 비효율적인 과정에서 배우는 것들이 꽤 많은데.</p>
+    <footer><b>@seantheawesome</b> · 2026-12-19 새벽 · <a href="https://www.threads.com/@seantheawesome/post/DhFs9QMmETY" target="_blank" rel="noopener" style="color:#8A2C1C">2/3 링크</a></footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">3 / 3</span>
+    <p>기술은 발전하고 결과물은 정교해지는데 정작 그것을 사용하는 사람의 사고도 그만큼 깊어지고 있는지 모르겠다. 생각하는 능력으로 생각하지 않아도 되는 방법만 열심히 궁리하는 모양새다.<br>
+    머릿속은 점점 비어가는데 세상에는 그럴듯한 말만 부쩍 많아진다.</p>
+    <footer><b>@seantheawesome</b> · 2026-12-19 새벽 · <a href="https://www.threads.com/@seantheawesome/post/DhFs9ROGNz1" target="_blank" rel="noopener" style="color:#0B4A43">3/3 링크</a></footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문 (3편 타래)</dt>
+    <dd><a href="https://www.threads.com/@seantheawesome/post/DhFs9P1GOV_" target="_blank" rel="noopener">threads.com/@seantheawesome/post/DhFs9P1GOV_</a> (1/3) · <a href="https://www.threads.com/@seantheawesome/post/DhFs9QMmETY" target="_blank" rel="noopener">DhFs9QMmETY</a> (2/3) · <a href="https://www.threads.com/@seantheawesome/post/DhFs9ROGNz1" target="_blank" rel="noopener">DhFs9ROGNz1</a> (3/3) — 2026-12-19 새벽, 08:15 기준 ‘11시간 전’ 표시</dd>
+    <dt>작성자</dt>
+    <dd>@seantheawesome. 프로필 소개는 “Busan🇰🇷 &gt; New York🇺🇸 &gt; London🇬🇧”, 팔로워 138명.</dd>
+    <dt>지표</dt>
+    <dd>1/3: 조회 2.2천회 · 좋아요 94 · 답글 9 · 리포스트 1 · 공유 3 (2026-12-19 08:15 무렵 확인값. 08:05 확인 시 조회 2.1천회 · 좋아요 93 · 공유 2였음). 2/3: 조회 586회 · 좋아요 31 · 답글 2 · 리포스트 1. 3/3: 좋아요 18. 이후 변동 가능.</dd>
+    <dt>답글</dt>
+    <dd>1/3은 답글 9개로 표시됐고, 화면에서 공개 5개(@rosy.logy, @jay_in_mel, @samgakgimbap_in_us, @essal__sr, @a.ibuildlog)와 ‘숨겨진 답글’ 화면의 숨김 1개(@oneul.lab.kr)를 확인했다. 2/3은 답글 2개 표시 중 1개(@artyenglish.4kids)를 확인했다.</dd>
+    <dt>정리</dt>
+    <dd>2026-12-19 · 콘텐츠 인사이트 아카이브 · 인사이트(#AI 활용, #일하는 방식)</dd>
+  </dl>
+  <p class="fine">세 편의 문장과 답글은 화면 표기를 그대로 옮겼습니다. 05절의 두 도해와 ‘세 편을 한 장으로’ 표의 ‘겨누는 곳’ 열, 07절의 다섯 가지와 총평은 원문에 없는 이 리포트의 정리·해석입니다.</p>
+  <p class="fine">1/3에 표시된 답글 9개 가운데 화면에서 확인한 것은 6개(공개 5, 숨김 1)입니다. 확인하지 못한 3개는 화면에 나타나지 않았거나 접혀 있었습니다. 2/3의 답글 2개 중 1개는 확인하지 못했습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-19</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>35세부터 46세 사이, 인생을 다시 시작하고 싶다면 — @dark.motivaion._</title>
+<style>
+
+  :root{
+    --ink:#0E1720;
+    --ink-2:#25313D;
+    --muted:#5E6A76;
+    --muted-2:#8A939C;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --line:#E5E0D6;
+    --line-strong:#D3CCBE;
+    --accent:#B3402A;
+    --accent-soft:#F6E9E4;
+    --teal:#0F6B62;
+    --teal-soft:#E4F0ED;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    overflow-wrap:break-word;
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.78;
+    letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 22px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,44px);
+    line-height:1.24;
+    letter-spacing:-0.035em;
+    font-weight:800;
+    color:var(--ink);
+    margin:0 0 6px;
+    text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;
+    font-weight:650;
+    font-size:clamp(19px,4.2vw,27px);
+    line-height:1.4;
+    letter-spacing:-0.028em;
+    color:var(--ink-2);
+    margin-top:10px;
+  }
+  .rule{height:1px;background:var(--line);margin:26px 0 22px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 26px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);
+    background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;
+    font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EFD6CE;color:#8E3320;}
+  .metabar li.hot span{color:#B87F6C;}
+
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;
+    padding:12px 20px;border-radius:11px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover{background:#000;transform:translateY(-1px);}
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  figure.thumb{margin:30px 0 0;}
+  figure.thumb img{
+    width:100%;height:auto;display:block;
+    border-radius:var(--radius);
+    border:1px solid rgba(14,23,32,.09);
+    box-shadow:var(--shadow);
+  }
+  figure.thumb figcaption{
+    font-size:12.5px;color:var(--muted-2);
+    margin-top:11px;line-height:1.6;
+  }
+  figure.thumb figcaption b{color:var(--muted);font-weight:600;}
+
+  /* ---------- toc ---------- */
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,245,240,.96);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+    margin:34px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:30px -18px 0;padding:0 18px;} }
+  .toc{
+    display:flex;gap:6px;overflow-x:auto;padding:11px 0;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;
+    font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;
+    border:1px solid transparent;
+    transition:background .12s,color .12s;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  /* ---------- sections ---------- */
+  section{margin:64px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;
+    letter-spacing:.14em;color:var(--accent);text-transform:uppercase;
+    display:block;margin-bottom:8px;
+  }
+  h2{
+    font-size:clamp(21px,4.8vw,27px);
+    line-height:1.34;letter-spacing:-0.032em;font-weight:750;
+    color:var(--ink);margin:0;
+    text-wrap:balance;
+  }
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{
+    font-size:16.5px;font-weight:700;letter-spacing:-0.02em;
+    color:var(--ink);margin:30px 0 10px;
+  }
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  /* ---------- tldr ---------- */
+  .tldr{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px 26px 12px;
+    margin-top:44px;
+    position:relative;
+    overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;
+    padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);
+    margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);
+    position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;
+    color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;}
+
+  /* ---------- cards / stats ---------- */
+  .grid{display:grid;gap:14px;}
+  @media(min-width:620px){ .g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:repeat(3,1fr);} }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 20px 6px;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 20px 20px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .stat .num{
+    font-size:clamp(30px,7vw,38px);font-weight:800;letter-spacing:-0.045em;
+    color:var(--accent);line-height:1.05;font-variant-numeric:tabular-nums;
+  }
+  .stat .num small{font-size:.5em;font-weight:700;letter-spacing:-0.02em;margin-left:2px;}
+  .stat .lbl{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:7px;}
+  .stat .src{font-size:11.5px;color:var(--muted-2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line);line-height:1.55;}
+
+  /* ---------- timeline ---------- */
+  .tl{list-style:none;margin:0;padding:0;}
+  .tl li{
+    display:grid;grid-template-columns:72px 1fr;gap:16px;
+    padding:16px 0;border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .tl li:last-child{border-bottom:1px solid var(--line);}
+  .tl .t{
+    font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:#fff;background:var(--ink-2);
+    padding:3px 0;border-radius:6px;text-align:center;
+    font-variant-numeric:tabular-nums;letter-spacing:0;
+    margin-top:2px;
+  }
+  .tl li.now .t{background:var(--accent);}
+  .tl h4{margin:0 0 3px;font-size:15.5px;font-weight:680;color:var(--ink);letter-spacing:-0.02em;line-height:1.45;}
+  .tl p{margin:0;font-size:14px;color:var(--muted);line-height:1.62;}
+  .tl .tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;
+    color:var(--accent);background:var(--accent-soft);
+    padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:1px;
+  }
+
+  /* ---------- do / dont ---------- */
+  .dont, .do{
+    border-radius:13px;padding:18px 18px 4px;border:1px solid;
+  }
+  .dont{background:#FCF3F1;border-color:#EFD6CE;}
+  .do{background:var(--teal-soft);border-color:#CFE3DE;}
+  .dont .lab, .do .lab{
+    font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    display:flex;align-items:center;gap:7px;margin-bottom:12px;
+  }
+  .dont .lab{color:#A03A23;}
+  .do .lab{color:var(--teal);}
+  .dont .lab .mk, .do .lab .mk{
+    width:18px;height:18px;border-radius:5px;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#fff;
+  }
+  .dont .lab .mk{background:#A03A23;}
+  .do .lab .mk{background:var(--teal);}
+  .dont ul, .do ul{margin:0;padding:0 0 0 2px;list-style:none;}
+  .dont li, .do li{
+    font-size:14.5px;line-height:1.65;color:var(--ink-2);
+    padding:0 0 13px 16px;position:relative;
+  }
+  .dont li::before, .do li::before{
+    content:"";position:absolute;left:0;top:10px;
+    width:5px;height:5px;border-radius:50%;
+  }
+  .dont li::before{background:#C2705A;}
+  .do li::before{background:#4E9C90;}
+  .dont li b, .do li b{color:var(--ink);font-weight:680;}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{
+    overflow-x:auto;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;
+  }
+  table{border-collapse:collapse;width:100%;font-size:14.5px;}
+  th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{
+    font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted-2);background:#FBFAF6;white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12.5px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.dash{color:var(--muted-2);}
+
+  /* ---------- steps ---------- */
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+  .steps li{
+    counter-increment:s;position:relative;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 18px 18px 62px;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:16px;top:16px;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--ink);color:#fff;
+    display:grid;place-items:center;
+    font-family:var(--mono);font-size:14px;font-weight:700;
+  }
+  .steps .st{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:4px;}
+  .steps h4{margin:0;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+  .steps .dose{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;
+    color:var(--teal);background:var(--teal-soft);
+    padding:2px 8px;border-radius:5px;font-variant-numeric:tabular-nums;
+  }
+  .steps p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;}
+
+  /* ---------- quote ---------- */
+  blockquote{
+    margin:0;padding:20px 22px;
+    background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);
+    border-radius:0 13px 13px 0;
+  }
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;}
+  blockquote footer b{color:var(--accent);font-weight:700;font-family:var(--mono);letter-spacing:.02em;}
+
+  /* ---------- callout ---------- */
+  .callout{
+    border-radius:14px;padding:20px 20px 6px;
+    background:var(--amber-soft);border:1px solid #EAD9BC;
+  }
+  .callout h3{margin:0 0 10px;font-size:15.5px;color:#6E480E;display:flex;gap:8px;align-items:center;}
+  .callout p, .callout li{font-size:14.5px;color:#5E4415;line-height:1.68;}
+  .callout ul{margin:0;padding-left:18px;}
+  .callout li{margin-bottom:9px;}
+  .callout b{color:#4A340A;font-weight:700;}
+
+  /* ---------- checklist ---------- */
+  .check{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:8px 6px;box-shadow:var(--shadow);
+  }
+  .check ul{list-style:none;margin:0;padding:0;}
+  .check li{border-bottom:1px solid var(--line);}
+  .check li:last-child{border-bottom:0;}
+  .check label{
+    display:flex;gap:13px;align-items:flex-start;
+    padding:14px 14px;cursor:pointer;border-radius:9px;
+    transition:background .12s;
+  }
+  .check label:hover{background:#FBFAF6;}
+  .check input{
+    appearance:none;-webkit-appearance:none;
+    flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;
+    border:1.5px solid var(--line-strong);border-radius:6px;background:#fff;
+    cursor:pointer;position:relative;transition:background .12s,border-color .12s;
+  }
+  .check input:checked{background:var(--teal);border-color:var(--teal);}
+  .check input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;
+    width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;
+    transform:rotate(45deg);
+  }
+  .check input:checked + span{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--line-strong);}
+  .check span{font-size:14.8px;line-height:1.6;color:var(--ink-2);}
+  .check span b{color:var(--ink);font-weight:680;}
+
+  /* ---------- gap / compare ---------- */
+  .cmp{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);}
+  .cmp .row{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);}
+  .cmp .row:last-child{border-bottom:0;}
+  @media(min-width:620px){ .cmp .row{grid-template-columns:1fr 1fr;} }
+  .cmp .cell{padding:16px 18px;}
+  .cmp .cell + .cell{border-top:1px dashed var(--line);}
+  @media(min-width:620px){
+    .cmp .cell + .cell{border-top:0;border-left:1px solid var(--line);}
+  }
+  .cmp .cell .who{
+    font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted-2);display:block;margin-bottom:6px;
+  }
+  .cmp .cell.said .who{color:#A03A23;}
+  .cmp .cell.real .who{color:var(--teal);}
+  .cmp .cell p{margin:0;font-size:14.3px;line-height:1.64;color:var(--ink-2);}
+  .cmp .cell.said p{color:#7A4A3D;}
+  .cmp .cell b{color:var(--ink);font-weight:680;}
+
+  /* ---------- prompt block ---------- */
+  .pre{
+    background:#FBFAF6;border:1px solid var(--line);border-radius:13px;
+    padding:18px 18px 14px;overflow-x:auto;margin:0 0 14px;
+  }
+  .pre pre{
+    margin:0;font-family:var(--mono);font-size:12.4px;line-height:1.78;
+    color:var(--ink-2);white-space:pre;letter-spacing:-0.01em;
+  }
+  .pre .cap{
+    display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);
+    margin:0 0 10px;
+  }
+  @media(max-width:560px){ .pre pre{font-size:11.2px;line-height:1.72;} }
+
+  /* ---------- dialogue ---------- */
+  .dial{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;}
+  .dial li{
+    display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 15px;
+  }
+  .dial .who{
+    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:var(--muted-2);padding-top:3px;
+  }
+  .dial li.ai .who{color:var(--teal);}
+  .dial li.me{background:#FCF3F1;border-color:#EFD6CE;}
+  .dial li.me .who{color:#A03A23;}
+  .dial p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2);}
+
+  /* ---------- badges ---------- */
+  .bdg{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;
+    padding:1px 6px;border-radius:5px;vertical-align:1px;margin-left:5px;
+    white-space:nowrap;
+  }
+  .bdg.ok{color:var(--teal);background:var(--teal-soft);}
+  .bdg.q{color:var(--amber);background:var(--amber-soft);}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:72px;padding-top:26px;border-top:1px solid var(--line-strong);
+    font-size:13px;color:var(--muted-2);line-height:1.75;
+  }
+  .foot h4{
+    font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 12px;
+  }
+  .foot dl{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;margin:0 0 20px;}
+  .foot dt{color:var(--muted-2);font-size:12.5px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:13px;}
+  .foot a{color:#8E3320;text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot a:hover{border-bottom-color:#8E3320;}
+  .foot .fine{font-size:12px;line-height:1.72;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:10px;}
+  .foot ul.refs{margin:0 0 22px;padding-left:0;list-style:none;}
+  .foot ul.refs li{font-size:12.5px;line-height:1.7;padding:0 0 7px;}
+
+  .hr-orn{display:flex;align-items:center;gap:14px;margin:58px 0 0;color:var(--line-strong);}
+  .hr-orn::before,.hr-orn::after{content:"";height:1px;flex:1;background:var(--line);}
+  .hr-orn span{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted-2);}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .card,.stat,.tldr,.steps li,.tbl-wrap,.check,blockquote,.callout,.cmp,.pre,.dial li{box-shadow:none;}
+    section{margin-top:28pt;}
+    h2{break-after:avoid;}
+    .steps li,.stat,blockquote,.callout,.cmp .row,figure.thumb,.pre,.dial li,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+
+
+.page{max-width:860px;margin:0 auto;padding:24px 16px 64px;}
+.hero{border-bottom:2px solid #0E1720;padding-bottom:16px;margin-bottom:18px;}
+.hero-kicker{font-family:monospace;font-size:11px;font-weight:700;letter-spacing:.08em;color:#B3402A;margin-bottom:6px;}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.25;color:#0E1720;}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px;}
+.badge{font-size:12px;padding:3px 9px;border-radius:999px;background:#EFECE4;color:#0E1720;text-decoration:none;font-weight:600;}
+.badge.link{background:#0F6B62;color:#fff;}
+.toc{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.94);backdrop-filter:blur(6px);padding:8px 0;margin-bottom:16px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid rgba(14,23,32,.1);}
+.toc a{flex:0 0 auto;font-size:12px;font-weight:700;color:#0E1720;text-decoration:none;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid rgba(14,23,32,.12);}
+.card{background:#fff;border:1px solid rgba(14,23,32,.1);border-radius:10px;padding:18px 20px;margin-bottom:14px;}
+.sec-label{font-size:12px;font-weight:800;letter-spacing:.04em;color:#B3402A;margin-bottom:8px;text-transform:uppercase;}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th,.tbl td{border:1px solid rgba(14,23,32,.12);padding:8px 10px;text-align:left;vertical-align:top;}
+.tbl th{background:#EFECE4;font-weight:700;}
+.footer{text-align:center;font-size:12px;color:#64748B;margin-top:24px;}
+ol{padding-left:20px;margin:6px 0 0;}
+ol li{margin-bottom:6px;line-height:1.5;}
+@media print{.toc{display:none;}.card{break-inside:avoid;}}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="hero-kicker">INSTAGRAM CAROUSEL · SELF-DISCIPLINE &amp; HABITS</div>
+    <h1>35세부터 46세 사이, 인생을 다시 시작하고 싶다면 이 15가지부터 실천해라</h1>
+    <div class="meta-row">
+      <span class="badge">@dark.motivaion._ (다크심리학 · 표기: 박용남)</span>
+      <span class="badge">2026-12-14</span>
+      <span class="badge">좋아요 361 · 15가지 원칙 전문</span>
+      <a class="badge link" href="https://www.instagram.com/p/Dg7MJIxkx7k/">원문 보기 ↗</a>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#tldr">30초 요약</a>
+    <a href="#g1">비우기·환경 (1~4)</a>
+    <a href="#g2">몸·컨디션 (5, 9, 14)</a>
+    <a href="#g3">마음·태도 (6~8, 10)</a>
+    <a href="#g4">성장·목표 (11~13, 15)</a>
+    <a href="#factcheck">팩트체크</a>
+  </nav>
+
+  <section id="tldr" class="card">
+    <div class="sec-label">TL;DR · 30초 핵심 요약</div>
+    <p>35~46세 구간에서 삶을 재정비하기 위해 일본의 생활 철학 키워드(단샤리·카이젠·오소지·하라하치부·와비사비·가만·마·한세이·지코토시·마나비·쇼쿠닌·코코로자시 등)를 15가지 실천 원칙으로 엮은 카드뉴스다.</p>
+    <ul>
+      <li><strong>핵심 메시지</strong>: “인생을 다시 시작하기에 늦은 나이란 없다. 불필요한 것을 버리고, 몸과 마음을 관리하고, 매일 조금씩 나아져라.”</li>
+      <li><strong>4가지 축</strong>: ① 환경·관계 비우기 ② 기본 외모·식습관·수면 리듬 ③ 여백·인내·자기반성 ④ 자기투자·장인정신·종이 목표</li>
+    </ul>
+  </section>
+
+  <section id="g1" class="card">
+    <div class="sec-label">축 1 · 비우기와 환경 세팅 (1~4번)</div>
+    <ol>
+      <li><strong>옷보다 외모 관리에 신경 써라</strong> — 피부·치아·머리카락이 먼저다. 35세 이후에는 비싼 옷보다 잘 관리된 외모가 더 많은 것을 말해준다.</li>
+      <li><strong>단샤리(斷捨離), 버리는 법을 배워라</strong> — 집뿐 아니라 인간관계와 마음도 정리하라. 부정적 말을 늘어놓는 사람, 나를 초라하게 만드는 사람과 거리를 둬라.</li>
+      <li><strong>카이젠(改善), 매일 1%씩 나아져라</strong> — 팔굽혀펴기 1번, 독서 1페이지, 물 1잔. 거창한 결심보다 작은 실천의 매일 반복이 낫다.</li>
+      <li><strong>오소지(大掃除), 대청소를 해라</strong> — 옷장·서랍·휴대폰 속 불필요한 사진과 연락처를 비워라. 과거가 가득한 공간에서 새 인생을 시작하기 어렵다.</li>
+    </ol>
+  </section>
+
+  <section id="g2" class="card">
+    <div class="sec-label">축 2 · 몸과 하루 컨디션 (5, 9, 14번)</div>
+    <ol>
+      <li><strong>5. 하라하치부(腹八分目), 80%만 배를 채워라</strong> — 35세 이후에는 체중만큼 하루 컨디션 관리가 중요하다. 극단적 다이어트보다 오래 유지할 식습관을 만들어라.</li>
+      <li><strong>9. 라디오 체조처럼 매일 움직여라</strong> — 월요일에 무리하고 금요일에 포기하기보다, 하루 10분이라도 매일 몸을 움직여라.</li>
+      <li><strong>14. 태양의 리듬에 맞춰 살아라</strong> — 매일 같은 시간에 잠들고 일어나라. 나이가 들어 피곤한 것이 아니라 불규칙한 생활 때문일 수 있다.</li>
+    </ol>
+  </section>
+
+  <section id="g3" class="card">
+    <div class="sec-label">축 3 · 마음의 여백과 태도 (6, 7, 8, 10번)</div>
+    <ol>
+      <li><strong>6. 와비사비(侘び寂び), 불완전함을 받아들여라</strong> — SNS 속 완벽한 인생과 비교를 멈추라. 더 나은 사람이 되고 싶게 만드는 사람을 가까이해라.</li>
+      <li><strong>7. 가만(我慢), 묵묵히 견디는 법을 배워라</strong> — 결국 해내는 사람은 요란하게 결심한 사람이 아니라, 처음의 열정이 사라진 뒤에도 묵묵히 자기 할 일을 하는 사람이다.</li>
+      <li><strong>8. 마(間), 여백의 힘을 알아라</strong> — 하루를 약속과 일로 꽉 채우지 마라. 아무것도 하지 않는 시간은 낭비가 아니라 내 생각을 들여다보는 시간이다.</li>
+      <li><strong>10. 한세이(反省), 자책하지 말고 반성해라</strong> — 잠들기 전 2분만 오늘 잘한 것과 내일 바꿀 것을 생각하라. 반성은 괴롭히기 위함이 아니라 나아지기 위함이다.</li>
+    </ol>
+  </section>
+
+  <section id="g4" class="card">
+    <div class="sec-label">축 4 · 자기투자와 방향성 (11, 12, 13, 15번)</div>
+    <ol>
+      <li><strong>11. 지코토시(自己投資), 자신에게 투자해라</strong> — 책·기술·건강·지식. 당장의 편안함보다 앞으로의 삶을 개선하는 데 돈을 써라.</li>
+      <li><strong>12. 마나비(学び), 평생 배우며 살아라</strong> — 하루 5분이라도 새것을 배워라. 똑같이 휴대폰을 봐도 누군가는 시간을 낭비하고 누군가는 지식을 얻는다.</li>
+      <li><strong>13. 쇼쿠닌(職人), 장인 정신을 가져라</strong> — 35세 이후에는 열 가지를 어설프게 하는 것보다 한 가지를 누구보다 잘하는 것이 더 큰 경쟁력이다.</li>
+      <li><strong>15. 코코로자시(志), 인생의 목표를 종이에 적어라</strong> — 머릿속 목표는 쉽게 잊히지만 종이에 적힌 목표는 무엇을 해야 할지 끊임없이 일깨워준다.</li>
+    </ol>
+  </section>
+
+  <section id="factcheck" class="card">
+    <div class="sec-label">FACT CHECK · 출처 및 참고</div>
+    <table class="tbl">
+      <thead><tr><th>항목</th><th>확인 결과</th></tr></thead>
+      <tbody>
+        <tr><td><strong>원문 캡션 성격</strong></td><td>캡션은 책 《기분이 태도가 되지 않도록》 구매 링크 안내(프로필 유도형)이며, 카드 본문 우측 상단에는 '박용남 / 2026'으로 표기됨</td></tr>
+        <tr><td><strong>주제 구조</strong></td><td>일본 자기계발·생활철학 개념어 12개 + 수면·외모·목표 3가지를 묶어 35~46세 타깃의 자기관리 체크리스트로 재구성한 콘텐츠</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="footer">
+    작성 기준: @dark.motivaion._ 인스타그램 게시물(2026-12-14 업로드, 2026-12-16 전 슬라이드 16장 확인) · 단일 완결형 HTML 리포트
+  </footer>
+</div>
+</body>
+</html>

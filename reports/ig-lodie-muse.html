@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>계정 5개 운영, 뮤즈한테 맡겼더니? — @lodieathome 카드뉴스 11장, 댓글 1,030개를 부른 배치</title>
+<meta name="description" content="@lodieathome(로디앳홈) 인스타그램 카드뉴스 11장 해부. 하루 만에 댓글 1,030개·리포스트 22개. 표지 하단 CTA, 본업 사진 위의 고통 카피, 목차 1장, 메타 공개, '아무 댓글이나 + 무료 10억 토큰'까지 — 터진 순서와 복제 템플릿.">
+<style>
+  :root{
+    --ink:#181410;
+    --ink-2:#33291F;
+    --muted:#6B6055;
+    --muted-2:#8E8377;
+    --paper:#F9F7F2;
+    --paper-2:#F3EFE6;
+    --card:#FFFFFF;
+    --line:#E7E0D3;
+    --line-strong:#D6CCB9;
+    --accent:#A14B2C;
+    --accent-deep:#7E3820;
+    --accent-soft:#F7EAE2;
+    --olive:#4E5B3B;
+    --olive-soft:#EEF1E5;
+    --sand:#C8A469;
+    --sand-soft:#F6EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(24,20,16,.04), 0 10px 26px -16px rgba(24,20,16,.22);
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    --serif:'Hahmlet', 'Nanum Myeongjo', Georgia, 'Times New Roman', serif;
+    --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.4px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#EDDCCE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 74px;} }
+
+  /* ── hero ── */
+  .hero{padding:46px 0 0;position:relative;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-family:var(--mono);font-size:11.4px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-family:var(--serif);font-size:clamp(28px,6.6vw,42px);line-height:1.3;letter-spacing:-0.035em;
+    font-weight:700;color:var(--ink);margin:0;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-family:var(--sans);font-weight:650;font-size:clamp(16px,3.9vw,21px);
+    line-height:1.58;letter-spacing:-0.026em;color:var(--ink-2);margin-top:14px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(15.6px,3.7vw,17.4px);color:var(--muted);margin:0 0 22px;max-width:64ch;line-height:1.76;}
+  .deck strong{color:var(--ink);font-weight:680;}
+  .metabar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:12.6px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:10.8px;letter-spacing:.04em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EBD3C6;color:var(--accent-deep);}
+  .metabar li.hot span{color:#B98A72;}
+  a.cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#FBF9F4;text-decoration:none;
+    font-size:14.2px;font-weight:650;letter-spacing:-0.01em;padding:12px 19px;border-radius:11px;
+  }
+  a.cta .arw{font-size:14px;opacity:.7;}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:22px 0 0;}
+  @media(min-width:660px){ .stats{grid-template-columns:repeat(4,1fr);} }
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 14px 13px;min-width:0;}
+  .stat .num{
+    font-family:var(--mono);font-size:clamp(19px,4.4vw,24px);font-weight:700;letter-spacing:-0.045em;
+    color:var(--accent);line-height:1.15;font-variant-numeric:tabular-nums;
+  }
+  .stat .num small{font-size:.52em;font-weight:700;letter-spacing:0;color:var(--muted-2);margin-left:2px;}
+  .stat .lbl{font-size:12.2px;color:var(--muted);line-height:1.55;margin-top:6px;}
+  .stat.t .num{color:var(--olive);}
+  .stat.o .num{color:var(--ink);}
+
+  /* ── sections ── */
+  section{margin-top:50px;}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;font-family:var(--mono);
+    font-size:10.8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 10px;
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line);}
+  h2{
+    font-family:var(--serif);font-size:clamp(21px,4.7vw,28px);line-height:1.38;letter-spacing:-0.03em;
+    font-weight:700;color:var(--ink);margin:0 0 14px;text-wrap:balance;
+  }
+  h2 em{font-style:normal;color:var(--accent);}
+  h3{font-size:16.8px;line-height:1.46;letter-spacing:-0.022em;font-weight:730;color:var(--ink);margin:26px 0 10px;}
+  p{margin:0 0 14px;}
+  strong{color:var(--ink);font-weight:680;}
+  em.k{font-style:normal;color:var(--accent-deep);font-weight:650;}
+  .lead{font-size:16.2px;color:var(--muted);line-height:1.78;}
+
+  /* ── TL;DR ── */
+  .tldr{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 8px;box-shadow:var(--shadow);}
+  .tldr h2{font-size:19px;margin:0 0 4px;letter-spacing:-0.02em;}
+  .tldr .cap{font-size:12.6px;color:var(--muted-2);margin:0;}
+  .tldr ol{list-style:none;counter-reset:t;margin:16px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 15px 38px;
+    border-bottom:1px dashed var(--line);margin-bottom:15px;font-size:15.1px;line-height:1.72;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:6px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:3px;
+    font-family:var(--mono);font-size:12.2px;font-weight:700;color:var(--muted-2);
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  /* ── figure ── */
+  figure.art{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 12px 14px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.4px;color:var(--muted-2);line-height:1.64;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:650;}
+
+  /* ── reason cards ── */
+  .reasons{display:grid;gap:12px;margin-top:18px;}
+  .reason{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 17px 15px;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;box-shadow:var(--shadow);}
+  .reason .rn{
+    font-family:var(--mono);font-size:14px;font-weight:700;color:#FBF7F1;background:var(--accent);
+    width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  }
+  .reason h4{margin:0 0 5px;font-size:15.8px;font-weight:730;letter-spacing:-0.02em;color:var(--ink);line-height:1.46;}
+  .reason p{margin:0;font-size:14.1px;color:var(--muted);line-height:1.7;}
+  .reason p + p{margin-top:7px;}
+  .reason p b{color:var(--ink-2);font-weight:660;}
+
+  /* ── slide cards ── */
+  .pcs{display:grid;gap:13px;margin-top:18px;}
+  .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .pc-h{display:flex;align-items:flex-start;gap:13px;padding:15px 17px 12px;background:#FBFAF5;border-bottom:1px solid var(--line);}
+  .pc-n{
+    flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:var(--ink);color:#FBF7F1;
+    display:grid;place-items:center;font-family:var(--mono);font-size:12.4px;font-weight:700;margin-top:1px;
+  }
+  .pc.cta .pc-n{background:var(--accent);}
+  .pc-t{min-width:0;flex:1;}
+  .pc-t h3{margin:0;font-size:16.2px;font-weight:750;letter-spacing:-0.024em;color:var(--ink);line-height:1.42;}
+  .pc-t p{margin:2px 0 0;font-size:12.4px;color:var(--muted-2);line-height:1.55;}
+  .pc-tag{
+    flex:0 0 auto;align-self:center;font-size:10.8px;font-weight:700;letter-spacing:.02em;
+    color:var(--olive);background:var(--olive-soft);border-radius:999px;padding:4px 9px;white-space:nowrap;
+  }
+  .pc.cta .pc-tag{color:var(--accent-deep);background:var(--accent-soft);}
+  @media(max-width:480px){ .pc-tag{display:none;} }
+  .pc-b{padding:14px 17px 16px;}
+  .say{
+    position:relative;background:#FBFAF5;border:1px solid var(--line);border-left:3px solid var(--sand);
+    border-radius:0 11px 11px 0;padding:12px 14px 11px;margin:0 0 13px;
+  }
+  .say-lab{
+    display:block;font-family:var(--mono);font-size:10.1px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:#A9834A;margin-bottom:6px;
+  }
+  .say p{margin:0;font-size:14.4px;line-height:1.74;color:var(--ink);letter-spacing:-0.015em;}
+  .say p + p{margin-top:7px;}
+  .say .small{font-size:12.7px;color:var(--muted);line-height:1.66;}
+  .pc-meta{display:grid;gap:9px;margin:0;}
+  .pc-meta > div{display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:start;}
+  .pc-meta dt{font-size:10.4px;font-weight:700;letter-spacing:.05em;color:var(--muted-2);text-transform:uppercase;padding-top:3px;}
+  .pc-meta dd{margin:0;font-size:13.8px;line-height:1.68;color:var(--ink-2);}
+  .pc-meta dd b{color:var(--ink);font-weight:680;}
+
+  /* ── table ── */
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch;margin-top:16px;}
+  table{border-collapse:collapse;width:100%;font-size:13.7px;}
+  th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:10.7px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF5;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  tr.mine td{background:#FDF6F1;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent);font-weight:700;font-size:12.6px;}
+  td .note{display:block;font-size:12.1px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;}
+
+  /* ── template ── */
+  .tpl{display:grid;gap:11px;margin-top:16px;}
+  .tplc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;}
+  .tplc h4{margin:0 0 8px;font-size:14.4px;font-weight:740;color:var(--ink);letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .tplc h4 .badge{font-family:var(--mono);font-size:10.2px;letter-spacing:.06em;background:var(--accent-soft);color:var(--accent-deep);border-radius:999px;padding:2px 8px;font-weight:700;}
+  .tplc .line{font-size:14.4px;line-height:1.82;color:var(--ink);letter-spacing:-0.015em;}
+  .tplc .line + .line{margin-top:5px;}
+  .tplc .why{font-size:12.6px;color:var(--muted);line-height:1.64;margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line);}
+  .var{display:inline-block;font-family:var(--mono);font-size:11.4px;font-weight:600;color:var(--accent-deep);background:var(--accent-soft);border:1px solid #EBD6CB;border-radius:5px;padding:0 5px;letter-spacing:0;}
+
+  blockquote{margin:16px 0 0;padding:16px 18px;background:#FBFAF5;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0;font-family:var(--serif);font-size:15.6px;line-height:1.8;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote footer{font-size:12.2px;color:var(--muted-2);margin-top:9px;font-family:var(--sans);}
+
+  .callout{border-radius:14px;padding:17px 18px 5px;background:var(--sand-soft);border:1px solid #EADCC1;margin:16px 0 0;}
+  .callout h3{margin:0 0 8px;font-size:15px;color:#78531A;}
+  .callout p,.callout li{font-size:14px;color:#5E4718;line-height:1.7;}
+  .callout ul{margin:0 0 11px;padding-left:18px;}
+  .callout li{margin-bottom:8px;}
+  .callout b{color:#4A370F;font-weight:700;}
+  .callout.olive{background:var(--olive-soft);border-color:#DBE1CE;}
+  .callout.olive h3{color:var(--olive);}
+  .callout.olive p,.callout.olive li{color:#3B462E;}
+  .callout.olive b{color:#2C3621;}
+  .callout.olive .tpl-line{font-size:14.2px;color:#2C3621;line-height:1.9;}
+
+  .foot{margin-top:60px;padding-top:22px;border-top:1px solid var(--line-strong);font-size:12.9px;color:var(--muted-2);line-height:1.75;}
+  .foot h4{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .foot dl{display:grid;grid-template-columns:62px 1fr;gap:6px 14px;margin:0 0 18px;}
+  .foot dt{color:var(--muted-2);font-size:12.2px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:12.7px;overflow-wrap:anywhere;}
+  .foot a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot .fine{font-size:11.9px;line-height:1.74;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:8px;}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    a.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .stat,.tldr,.pc,.reason,.tbl-wrap,.tplc,blockquote,.callout,figure.art{box-shadow:none;break-inside:avoid;}
+    section{margin-top:26pt;}
+    h2{break-after:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <b>고반응 콘텐츠 분석 랩 · 4호</b><span class="dot"></span><span>인스타그램 카드뉴스</span><span class="dot"></span><span>2026-12-17</span>
+  </div>
+  <h1>계정 5개, 맡긴 일 9가지
+    <span class="thin">@lodieathome <b>11장 카드뉴스</b> 해부 — 본업 사진 위에 AI 비서 후기를 얹고, 표지에서 먼저 댓글을 청한 판</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck">게시 하루 만에 댓글 <strong>1,030개</strong>, 리포스트 22개. 팔로워 8,411명 계정에서 댓글이 팔로워의 <strong>12%</strong>까지 올라온 판입니다. 힘은 기능 설명이 아니라 <strong>배치</strong>에 있습니다. 1장 표지 하단에서 댓글을 한 번 청하고, 11장에서 한 번 더 청합니다. 사이의 9장은 그 청을 정당화하는 증거이고, 읽는 사람이 지금 보고 있는 캐러셀 자체가 증거로 쓰입니다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @lodieathome · 로디앳홈 | 그릇·리빙 셀렉샵</li>
+    <li><span>규모</span> 게시물 585 · 팔로워 8,411</li>
+    <li><span>게시</span> 2026-12-15</li>
+    <li><span>구성</span> 11장 (표지 1 + 목차 1 + 기능 7 + 마무리 1)</li>
+    <li class="hot"><span>반응</span> 댓글 1,030+ · 🔁 22+</li>
+  </ul>
+  <a class="cta" href="https://www.instagram.com/p/Dg-TSJwEiDY/" target="_blank" rel="noopener">원본 게시물 열기 <span class="arw">↗</span></a>
+
+  <div class="stats">
+    <div class="stat"><div class="num">1,030<small>+</small></div><div class="lbl">댓글 — 게시 1일 기준 확인값</div></div>
+    <div class="stat o"><div class="num">22<small>+</small></div><div class="lbl">리포스트 — 요구하지 않은 행동</div></div>
+    <div class="stat t"><div class="num">46.8<small>:1</small></div><div class="lbl">댓글 ÷ 리포스트. 요구한 쪽에만 쌓였다</div></div>
+    <div class="stat o"><div class="num">12.2<small>%</small></div><div class="lbl">댓글 ÷ 팔로워 8,411 — 팔로워의 8분의 1이 댓글</div></div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-label">TL;DR</div>
+  <div class="tldr">
+    <h2>3분 요약</h2>
+    <p class="cap">이 카드뉴스에서 배울 것은 11장의 내용이 아니라 11장의 순서와, 댓글을 청한 두 자리다.</p>
+    <ol>
+      <li><b>표지에서 이미 댓글을 청했다.</b> 1장 맨 아래 흰 알약 안에 <em>"아무 댓글이나 달아주시면, 세팅 문구 바로 보내드려요"</em>. 대부분의 카드뉴스는 마지막 장에만 CTA를 두는데, 이 카드는 1장과 11장 두 곳에 둔다. 스와이프를 안 한 사람도, 끝까지 본 사람도 같은 댓글을 남긴다.</li>
+      <li><b>AI 툴 소개인데 첫 화면이 툴 화면이 아니다.</b> 표지는 베이글·그릇·커피 사진이고, 말풍선은 <em>"오늘 뭐 올리지?", "DM 또 밀렸어…"</em>. 계정의 세계관을 그대로 두고 그 위에 운영자의 고통만 얹었다. 그래서 기능 소개가 광고로 판정되지 않는다.</li>
+      <li><b>숫자 두 개와 메타 공개.</b> "계정 5개", "맡긴 일 9가지"로 규모를 못 박고, 7장에서 <em>"지금 보고 있는 이 캐러셀도 뮤즈가 만들었어요"</em>. 읽는 사람이 소비하는 물건 자체가 시연이 된다.</li>
+      <li><b>행동 장벽을 바닥까지 내렸다.</b> "아무 댓글이나" + "무료 10억 토큰". 무엇을 써야 할지 고민할 필요가 없다. 목표가 댓글의 <em>내용</em>이 아니라 <em>개수</em>라서, 이렇게 설계할 수 있었다.</li>
+      <li><b>대가는 리포스트다.</b> 댓글 1,030에 리포스트 22. 이 구조는 대화는 남기고 확산은 적게 남긴다. 도달이 목적이면 다른 구조가 필요하다.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">설계도</div>
+  <h2>11장의 배치 — <em>댓글을 청한 두 자리</em>와 카드 밖의 퍼널</h2>
+  <p class="lead">왼쪽이 카드 순서, 오른쪽이 그 구간이 요구하는 행동이다. 순서를 보면 이 카드가 <b>기능 소개</b>가 아니라 <b>댓글을 받기 위한 증거 묶음</b>이라는 게 드러난다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 764" role="img" aria-label="표지에서 댓글을 청하고 9장으로 증명한 뒤 마지막에 다시 청하는 11장 구조와 카드 밖 자동 DM 퍼널 도해">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L8,4.5 L0,9 z" fill="#A14B2C"/>
+        </marker>
+        <marker id="arO" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L8,4.5 L0,9 z" fill="#4E5B3B"/>
+        </marker>
+      </defs>
+
+      <text x="20" y="22" font-family="ui-monospace, monospace" font-size="10.6" font-weight="700" letter-spacing="1.4" fill="#8E8377">VIRAL STRUCTURE · @lodieathome · CAROUSEL 11</text>
+
+      <!-- stage 1 -->
+      <rect x="20" y="38" width="436" height="112" rx="12" fill="#FFFFFF" stroke="#D6CCB9"/>
+      <circle cx="46" cy="66" r="13" fill="#A14B2C"/>
+      <text x="46" y="71" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="ui-monospace, monospace">1</text>
+      <text x="70" y="64" font-size="14.6" font-weight="700" fill="#181410">표지 · 본업 사진 위에 고통 두 줄</text>
+      <text x="70" y="85" font-size="12.6" fill="#6B6055">베이글·그릇·커피 + 말풍선 "오늘 뭐 올리지?" "DM 또 밀렸어…"</text>
+      <text x="70" y="104" font-size="12.6" fill="#6B6055">"계정 5개 운영, 뮤즈한테 맡겼더니?" · "맡긴 일 9가지"</text>
+      <text x="70" y="127" font-size="12.6" font-weight="700" fill="#8F3F22">↓ 하단 흰 알약 안 댓글 CTA — 화면에서 가장 밝은 요소</text>
+      <text x="70" y="144" font-size="11.4" fill="#8E8377" font-family="ui-monospace, monospace">"아무 댓글이나 달아주시면, 세팅 문구 바로 보내드려요"</text>
+
+      <rect x="472" y="46" width="228" height="96" rx="10" fill="#F7EAE2" stroke="#EBD3C6"/>
+      <text x="592" y="70" text-anchor="middle" font-size="11.4" font-weight="700" fill="#8F3F22" font-family="ui-monospace, monospace">요구 ① 댓글</text>
+      <text x="592" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#7E3820">스와이프 전에 받는다</text>
+      <text x="592" y="110" text-anchor="middle" font-size="11.2" fill="#A9705A">1장에서 나간 사람도</text>
+      <text x="592" y="126" text-anchor="middle" font-size="11.2" fill="#A9705A">댓글 층에 들어온다</text>
+
+      <path d="M238,152 L238,176" stroke="#A14B2C" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <!-- stage 2 -->
+      <rect x="20" y="182" width="436" height="104" rx="12" fill="#FFFFFF" stroke="#D6CCB9"/>
+      <circle cx="46" cy="210" r="13" fill="#A14B2C"/>
+      <text x="46" y="215" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="ui-monospace, monospace">2</text>
+      <text x="70" y="208" font-size="14.6" font-weight="700" fill="#181410">2~3장 · 내 숫자 공개 + 9가지 목차</text>
+      <text x="70" y="229" font-size="12.6" fill="#6B6055">2장 두 계정 피드 비교 — 게시물 585·팔로워 8,411 vs 75·324</text>
+      <text x="70" y="248" font-size="12.6" fill="#6B6055">"다들 계최몇? 저는 5개랍니다" — 숫자를 먼저 깐다</text>
+      <text x="70" y="267" font-size="12.6" fill="#6B6055">3장 9가지 활용법 목차 + "매일 오전 10시 브리핑"</text>
+
+      <rect x="472" y="192" width="228" height="84" rx="10" fill="#EEF1E5" stroke="#DBE1CE"/>
+      <text x="586" y="215" text-anchor="middle" font-size="11.4" font-weight="700" fill="#4E5B3B" font-family="ui-monospace, monospace">요구 ② 공감 · 저장</text>
+      <text x="586" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#3B462E">"나도 여러 개 굴리는데"</text>
+      <text x="586" y="255" text-anchor="middle" font-size="11.2" fill="#6B7459">목차가 있으면 끝까지 넘긴다</text>
+
+      <path d="M238,288 L238,312" stroke="#A14B2C" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <!-- stage 3 -->
+      <rect x="20" y="318" width="436" height="122" rx="12" fill="#FFFFFF" stroke="#D6CCB9"/>
+      <circle cx="46" cy="346" r="13" fill="#A14B2C"/>
+      <text x="46" y="351" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="ui-monospace, monospace">3</text>
+      <text x="70" y="344" font-size="14.6" font-weight="700" fill="#181410">4~10장 · 기능 7장, 목차를 하나씩 증명</text>
+      <text x="70" y="365" font-size="12.6" fill="#6B6055">1 DM 분류(59건·오전 10:28) · 2 비슷한 계정 분석(×4.4)</text>
+      <text x="70" y="384" font-size="12.6" fill="#6B6055">3 DM·댓글·업로드 자동(사고 수습 장면) · 4 콘텐츠 제작</text>
+      <text x="70" y="403" font-size="12.6" fill="#6B6055">5 콘텐츠 달력(빈칸) · 6 인기 게시물 취합 · 7 기획(3개)</text>
+      <text x="70" y="428" font-size="12.2" fill="#8E8377">7장: "지금 보고 있는 이 캐러셀도 뮤즈가 만들었어요"</text>
+
+      <rect x="472" y="328" width="228" height="102" rx="10" fill="#F3EFE6" stroke="#D6CCB9"/>
+      <text x="586" y="351" text-anchor="middle" font-size="11.4" font-weight="700" fill="#6B6055" font-family="ui-monospace, monospace">요구 ③ 신뢰</text>
+      <text x="586" y="373" text-anchor="middle" font-size="12" font-weight="700" fill="#33291F">숫자·화면·사고 수습</text>
+      <text x="586" y="391" text-anchor="middle" font-size="11.2" fill="#8E8377">"진짜 쓰고 있구나"</text>
+      <text x="586" y="411" text-anchor="middle" font-size="11.2" fill="#8E8377">빈 달력이 부끄러움을 만든다</text>
+
+      <path d="M238,444 L238,468" stroke="#A14B2C" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <!-- stage 4 -->
+      <rect x="20" y="474" width="436" height="100" rx="12" fill="#FFFFFF" stroke="#D6CCB9"/>
+      <circle cx="46" cy="502" r="13" fill="#A14B2C"/>
+      <text x="46" y="507" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="ui-monospace, monospace">4</text>
+      <text x="70" y="500" font-size="14.6" font-weight="700" fill="#181410">11장 · 정보 0, 행동 3줄</text>
+      <text x="70" y="521" font-size="12.6" fill="#6B6055">캐릭터를 크게 — "뮤즈는 귀엽게 커스텀도 돼요"</text>
+      <text x="70" y="540" font-size="12.6" font-weight="700" fill="#8F3F22">"아무 댓글이나 남겨주세요 / 세팅 문구 보내드릴게요"</text>
+      <text x="70" y="559" font-size="12.6" fill="#6B6055">보상 알약 — "뮤즈 무료 10억 토큰도 드려요"</text>
+
+      <rect x="472" y="482" width="228" height="84" rx="10" fill="#F7EAE2" stroke="#EBD3C6"/>
+      <text x="586" y="505" text-anchor="middle" font-size="11.4" font-weight="700" fill="#8F3F22" font-family="ui-monospace, monospace">요구 ④ 댓글 (한 번 더)</text>
+      <text x="586" y="527" text-anchor="middle" font-size="12" font-weight="700" fill="#7E3820">표지와 같은 문장으로 닫는다</text>
+      <text x="586" y="545" text-anchor="middle" font-size="11.2" fill="#A9705A">기억은 반복에서 남는다</text>
+
+      <!-- funnel -->
+      <path d="M238,580 L238,596" stroke="#4E5B3B" stroke-width="1.8" marker-end="url(#arO)"/>
+      <rect x="20" y="600" width="680" height="96" rx="12" fill="#221C15"/>
+      <text x="40" y="625" font-size="10.8" font-weight="700" letter-spacing="1.2" fill="#C8A469" font-family="ui-monospace, monospace">카드 밖의 퍼널 — 댓글 1개로 시작</text>
+      <rect x="40" y="638" width="140" height="40" rx="8" fill="#3A2E22"/>
+      <text x="110" y="662" text-anchor="middle" font-size="12" font-weight="700" fill="#F6EEDF">① 아무 댓글이나</text>
+      <path d="M184,658 L202,658" stroke="#C8A469" stroke-width="1.6"/>
+      <rect x="206" y="638" width="150" height="40" rx="8" fill="#3A2E22"/>
+      <text x="281" y="662" text-anchor="middle" font-size="12" font-weight="700" fill="#F6EEDF">② 자동 DM 회신</text>
+      <path d="M360,658 L378,658" stroke="#C8A469" stroke-width="1.6"/>
+      <rect x="382" y="638" width="150" height="40" rx="8" fill="#3A2E22"/>
+      <text x="457" y="662" text-anchor="middle" font-size="12" font-weight="700" fill="#F6EEDF">③ 세팅 문구 지급</text>
+      <path d="M536,658 L554,658" stroke="#C8A469" stroke-width="1.6"/>
+      <rect x="558" y="638" width="122" height="40" rx="8" fill="#A14B2C"/>
+      <text x="619" y="662" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">④ 10억 토큰</text>
+      <text x="40" y="690" font-size="11" fill="#9C8C76">댓글은 대화가 아니라 명단이다 — 자동 DM이 댓글을 연락처로 바꾼다</text>
+
+      <!-- result -->
+      <rect x="20" y="712" width="680" height="44" rx="12" fill="#EEF1E5" stroke="#DBE1CE"/>
+      <text x="360" y="740" text-anchor="middle" font-size="12.6" font-weight="700" fill="#4E5B3B">결과 · 댓글 1,030+ · 리포스트 22+ · 팔로워 8,411 → 댓글은 팔로워의 12.2%</text>
+    </svg>
+    <figcaption><b>읽는 법</b> 왼쪽 번호가 카드 순서, 오른쪽 색 박스가 그 구간이 요구하는 행동이다. 댓글 요구가 <b>맨 앞(①)과 맨 뒤(④)</b>에 한 번씩 있다. 가운데 7장은 요구가 아니라 증거이고, 그 증거의 마지막에 카드 밖 퍼널(자동 DM)이 붙는다. <b>요구하지 않은 리포스트는 22개</b>에 그쳤다 — 반응은 요구한 곳에만 쌓인다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sec-label">해부</div>
+  <h2>왜 터졌나 — <em>네 개의 스위치</em></h2>
+  <p class="lead">같은 기능을 소개하는 카드뉴스는 흔하다. 이 카드가 다른 지점은 네 가지다.</p>
+
+  <div class="reasons">
+    <div class="reason">
+      <div class="rn">1</div>
+      <div>
+        <h4>본업 감성 사진 위에 AI 후기를 얹어 이질감을 지웠다</h4>
+        <p>표지는 <b>베이글·그릇·커피가 놓인 테이블</b>이다. 첫 화면 어디에도 앱 화면이나 UI가 없다. 대신 사진 위에 운영자의 말풍선 두 개 — <em class="k">"오늘 뭐 올리지?", "DM 또 밀렸어…"</em> — 를 얹었다. 셀렉샵 계정을 보러 온 사람의 기대를 깨지 않으면서, AI 툴이라는 낯선 주제를 <b>이 집의 고민</b>으로 바꿔 놓는다.</p>
+        <p>기능 소개 카드뉴스가 실패하는 대표적인 이유가 첫 장의 이질감이다. 잡지 같은 피드 사이에 앱 스크린샷이 끼면 그 순간 광고로 판정되고, 판정은 스와이프로 끝난다. 이 카드는 <b>사진이 계정의 것을 유지하고 카피만 새 것</b>이라 그 판정을 피했다.</p>
+      </div>
+    </div>
+    <div class="reason">
+      <div class="rn">2</div>
+      <div>
+        <h4>표지(1장)에 댓글 CTA를 노출해 스와이프 전 이탈자까지 댓글로 전환</h4>
+        <p>1장 하단 흰 알약: <em class="k">"아무 댓글이나 달아주시면, 세팅 문구 바로 보내드려요"</em>. 캐러셀의 가장 큰 손실 구간은 1→2장이다. 이 카드는 <b>그 구간을 넘기 전에 요구를 먼저 꺼낸다</b>. 넘긴 사람에게는 11장에서 같은 문장을 다시 보여준다.</p>
+        <p>효과는 수치로도 읽힌다. 댓글 1,030 ÷ 리포스트 22 = <b>46.8:1</b>. 좋아요·저장·공유를 부탁하지 않았고, 부탁한 행동 하나에만 반응이 몰렸다. CTA를 두 번 두는 것은 반복이 아니라 <b>서로 다른 이탈 지점을 각각 붙잡는 일</b>이다.</p>
+      </div>
+    </div>
+    <div class="reason">
+      <div class="rn">3</div>
+      <div>
+        <h4>'계정 5개 / 9가지 일' 구체적 숫자 + 실제 화면과 제작 비하인드 공개</h4>
+        <p>"AI로 SNS 운영이 편해졌어요"는 아무 힘이 없다. <em class="k">"계정 5개 운영"</em>, <em class="k">"맡긴 일 9가지"</em>, 2장의 <b>게시물 585·팔로워 8,411 vs 75·324</b>, 4장의 <b>DM 59건·오전 10:28</b>, 5장의 <b>평균 좋아요 159.7(내 계정 ×4.4)</b>. 전부 이 계정에서 나온, 반박할 수 없는 숫자다.</p>
+        <p>여기에 <b>메타 구조</b>가 붙는다. 7장의 한 줄 — <em class="k">"지금 보고 있는 이 캐러셀도 뮤즈가 만들었어요"</em> — 는 읽는 사람이 이미 검증한 물건을 증거로 쓴다. 7장 안에 1~3장 목차와 캡션, 자동 DM 문구까지 노출되어 있어서 카드 전체가 하나의 시연이 된다.</p>
+      </div>
+    </div>
+    <div class="reason">
+      <div class="rn">4</div>
+      <div>
+        <h4>'아무 댓글이나 + 무료 10억 토큰' — 행동 장벽을 바닥까지</h4>
+        <p>댓글을 남기려면 보통 무엇을 쓸지 고민해야 한다. 이 카드는 그 고민을 없앴다. <em class="k">"아무 댓글이나"</em>. 어떤 내용이든 되고, 대신 보상이 명확하다 — <b>세팅 문구</b>와 <b>무료 10억 토큰</b>.</p>
+        <p>결과적으로 댓글의 목적이 <b>대화가 아니라 명단</b>이 된다. 댓글 → 자동 DM → 세팅 문구 → 토큰으로 이어지는 네 단계가 카드 밖에 설계되어 있고, 1장 CTA와 11장 CTA는 그 퍼널의 입구를 두 곳에 만든 것이다.</p>
+      </div>
+    </div>
+  </div>
+
+  <blockquote>
+    <p>“이 카드뉴스의 진짜 상품은 뮤즈 사용법이 아니라 <b>댓글 1,030개의 명단</b>이다. 사용법은 명단을 만들기 위한 미끼였고, 그래서 9가지 기능이 전부 ‘내 계정에서 돌아간 장면’으로만 소개된다.”</p>
+    <footer>— 분석 메모</footer>
+  </blockquote>
+</section>
+
+<section>
+  <div class="sec-label">장별 해부</div>
+  <h2>11장, 한 장씩 — <em>적힌 문구와 켜진 장치</em></h2>
+  <p class="lead">슬라이드 11장을 직접 끝까지 넘겨 읽었습니다. 아래 인용은 화면에 적힌 문구 그대로입니다(맞춤법·말줄임 포함).</p>
+
+  <div class="pcs">
+
+    <article class="pc cta">
+      <div class="pc-h">
+        <div class="pc-n">01</div>
+        <div class="pc-t">
+          <h3>표지 — 베이글과 그릇 위의 두 문장, 그리고 하단 CTA</h3>
+          <p>사진 1장 · 표지 · 첫 요구 지점</p>
+        </div>
+        <div class="pc-tag">표지</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>오늘 뭐 올리지?<br>DM 또 밀렸어…</p>
+          <p>계정 5개 운영,<br>뮤즈한테 맡겼더니?</p>
+          <p class="small">DM 분류부터 콘텐츠 제작까지 · 맡긴 일 9가지</p>
+          <p class="small">아무 댓글이나 달아주시면, 세팅 문구 바로 보내드려요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>사진</dt><dd>어두운 테이블 위 베이글·그릇·커피. <b>계정의 본업 그 자체</b>이고, 카피가 사진을 이기지 않도록 반투명 띠 위에 얹었다. 우측 상단에 뮤즈 캐릭터가 작게 서서 ‘도구’가 아니라 ‘함께 있는 것’으로 등장한다.</dd></div>
+          <div><dt>숫자</dt><dd>제목이 감정이고, 부제가 <b>규모</b>다. "맡긴 일 9가지"라는 숫자가 뒤 9장의 약속이 되고, 끝까지 넘길 이유를 만든다.</dd></div>
+          <div><dt>CTA</dt><dd>흰 알약 안 검은 글씨 — 화면에서 <b>가장 밝은 요소</b>라 시선이 마지막에 여기서 멈춘다. "댓글 달아주세요"가 아니라 <b>"세팅 문구 바로 보내드려요"</b>라서, 대가가 문장 안에 있다.</dd></div>
+          <div><dt>이식</dt><dd>표지 CTA는 <b>무엇을 주는지</b>가 문장에 있어야 한다. 보상이 없으면 그건 부탁이고, 부탁은 넘긴다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">02</div>
+        <div class="pc-t">
+          <h3>2장 — 주제가 다른 두 계정을 나란히. 숫자를 먼저 깐다</h3>
+          <p>프로필 2개 · 공감·비교</p>
+        </div>
+        <div class="pc-tag">공감</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p class="small">lodieathome — 게시물 585 · 팔로워 8,411 · 그릇·인테리어 · 로디앳홈 | 그릇·리빙 셀렉샵</p>
+          <p class="small">elodie_mmw — 게시물 75 · 팔로워 324 · 웨딩 · 메이크마이웨딩 대표</p>
+          <p>다들 계최몇? 저는 5개랍니다</p>
+          <p class="small">주력은 그릇·웨딩 2개, 주제가 달라 운영하는데 너~무 힘들었어요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd>스크린샷이 아니라 <b>두 계정의 피드 그리드를 나란히</b> 세웠다. 그릇과 웨딩, 전혀 다른 두 세계가 한 화면에 있으면 "한 사람이 이걸 다 한다"는 사실이 설명 없이 전달된다.</dd></div>
+          <div><dt>신뢰</dt><dd>팔로워 324명짜리 부계정까지 공개했다. 작은 계정도 숨기지 않는 사람은 <b>큰 숫자도 믿을 만하다</b>. 반대로 큰 계정만 보여주면 자랑으로 읽힌다.</dd></div>
+          <div><dt>말투</dt><dd>"계최몇"(계정 최대 몇 개) 같은 줄임말과 매끈하지 않은 문장을 그대로 뒀다. 카드가 <b>사람 말</b>로 들리게 하는 장치다.</dd></div>
+          <div><dt>이식</dt><dd>비교 카드는 <b>내 숫자를 먼저 까는 것</b>이 핵심. 감추면 비교가 아니라 광고가 된다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">03</div>
+        <div class="pc-t">
+          <h3>3장 — 9가지 목차. 뒤 7장을 '설명'에서 '증명'으로 바꾼다</h3>
+          <p>목록 1장 · 구조 제시</p>
+        </div>
+        <div class="pc-tag">목차</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>저는 뮤즈를 9가지 방법으로 활용 중이에요</p>
+          <p class="small">@lodieathome 그릇·인테리어 / @elodie_mmw 웨딩 → 뮤즈에서 계정별로 따로 정리하요</p>
+          <p class="small">DM 분류 · 오늘의 콘텐츠 아이디어 · 저장한 글 정리 · 메타 업로드 달력 · 내 팔로워 분석 · 비슷한 계정 분석 · 재작 타이밍 · 스레드 글 제안 · 인기 게시물</p>
+          <p class="small">매일 오전 10시, 확인할 DM과 오늘 정리 일 브리핑</p>
+          <p class="small">두 계정 다 뮤즈에 연동됐어요 / 계정만 바꾸면 그 계정 기준으로 정리해줘요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd>목차 한 장이 있으면 남은 7장은 정보가 아니라 <b>예고편의 회수</b>가 된다. 시청자는 다음 장이 무엇일지 예측할 수 있고, 예측이 맞으면 읽는 재미가 생긴다.</dd></div>
+          <div><dt>범위</dt><dd>"계정만 바꾸면 그 계정 기준으로"라는 한 줄이 <b>계정 5개 운영자</b>라는 표지의 주장을 기능 수준에서 다시 확인해 준다. 숫자로 던진 약속을 구조로 받는 자리다.</dd></div>
+          <div><dt>구성</dt><dd>3장 목차 + 7장 본문 + 마무리 1장 = 11장. 이 카드의 뼈대이자, 기능이 많은 계정이 가장 쉽게 복제할 수 있는 틀.</dd></div>
+          <div><dt>이식</dt><dd>기능이 5개를 넘으면 <b>목차 장을 반드시</b> 넣는다. 없으면 3장에서 이탈한다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">04</div>
+        <div class="pc-t">
+          <h3>4장 — DM 분류. 기능 설명에 '내 계정의 시각'을 붙였다</h3>
+          <p>기능 1 · 기록이 있는 화면</p>
+        </div>
+        <div class="pc-tag">기능①</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>1. DM 분류</p>
+          <p class="small">2026. 12. 15. 오전 10:28 확인 · 전체 59 · CS 2 · 쿠폰 11 · 협업 제안 14 · 개인 32 · 확인 필요 28 · 답변 완료 31</p>
+          <p class="small">(DM 예시) 쿠폰 넣어주세요 / 협업 문의드려요 / 배송 언제 오나요? / 그릇 너무 예뻐요</p>
+          <p class="small">쿠폰·CS·협업·개인으로 나눠서 받아요 / 매일 오전 10시, 확인할 DM만 골라서 브리핑해줘요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd>기능 소개에 <b>실제 숫자(59·28·31)와 시각(오전 10:28)</b>을 붙였다. "DM을 분류해 줍니다"가 아니라 "오늘 아침 10시 28분에 59건이 이렇게 나뉘어 있었다"가 된다.</dd></div>
+          <div><dt>언어</dt><dd>분류 이름이 <b>셀렉샵 운영자의 업무 언어</b>다 — 쿠폰·CS·협업 제안·개인. 도구가 아니라 이 사람의 하루에서 나온 단어라, 같은 업을 하는 사람이 자기 것으로 읽는다.</dd></div>
+          <div><dt>정직</dt><dd>DM 본문은 예시이고, 카드 하단에 "실제 아이디어가 아닌 예시를 위한 가상의 아이디어"라고 작게 적었다. 숫자는 실제, 이름은 가상 — 이 구분이 신뢰를 지킨다.</dd></div>
+          <div><dt>이식</dt><dd>목업에 <b>내 실제 숫자</b>를 넣는다. 가짜 예시 10개보다 내 숫자 1개가 강하다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">05</div>
+        <div class="pc-t">
+          <h3>5장 — 비슷한 계정 분석. 절대값이 아니라 배수로 말한다</h3>
+          <p>기능 2 · 비교 지표</p>
+        </div>
+        <div class="pc-tag">기능②</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>2. 비슷한 계정 분석</p>
+          <p class="small">평균 좋아요 159.7 (내 계정 ×4.4) · 평균 댓글 3.7 (내 계정 ×0.1) · 업로드 주 1.5회 (내 계정 ×0.4) · 잘되는 형식 캐러셀</p>
+          <p class="small">잘하는 점 — 팔로워는 비슷한데 평균 좋아요가 훨씬 높아요 / 적게 올려도 시리즈 캐러셀이 강하게 반응해요 / 제작 과정을 모아 보여줘 신뢰감을 만들어요</p>
+          <p class="small">가져올 아이디어 — 계정마다 그릇·소품 묶은 시리즈 캐러셀 / 입고 전 가을 모아 점검하는 제작 과정 콘텐츠 / 댓글 이벤트 감정은 그대로 유지하기</p>
+          <p class="small">내 계정과 비슷한 계정을 골라 잘되는 이유, 따라 할 아이디어까지 정리해줘요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd>남의 절대값은 남의 이야기지만 <b>×4.4, ×0.1, ×0.4</b>는 내 이야기다. 같은 크기 계정과 비교해야 "내가 뭘 못하고 있는지"가 보인다.</dd></div>
+          <div><dt>구조</dt><dd>'잘하는 점'에서 끝내지 않고 <b>'가져올 아이디어'</b>로 닫는다. 분석이 행동으로 끝나는 카드는 저장된다.</dd></div>
+          <div><dt>디테일</dt><dd>"적게 올려도(주 1.5회) 시리즈 캐러셀이 강하다"는 발견은, 이 카드 자신이 시리즈 캐러셀이라는 사실과 맞물린다. <b>분석과 결과물이 같은 문법</b>을 쓰고 있다.</dd></div>
+          <div><dt>이식</dt><dd>벤치마크 표에는 반드시 '그래서 뭘 할지' 칸을 붙인다. 지표만 있으면 감상이고, 아이디어가 붙으면 작업 지시가 된다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">06</div>
+        <div class="pc-t">
+          <h3>6장 — 자동 처리. 성공이 아니라 '사고 수습'을 보여준다</h3>
+          <p>기능 3 · 채팅 시연</p>
+        </div>
+        <div class="pc-tag">기능③</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>3. DM·댓글·업로드까지 자동으로</p>
+          <p class="small">(사용자) 자동 DM 공개서 못 받은 8명, 댓글 달린 답글 달아줘</p>
+          <p class="small">(뮤즈) 이 8명한테 각 답글 달글로 "죄송해요, 자동 DM 연동이 잠깐 끊겼었어요. 다시 댓글 달아주시면 바로 보내드릴게요!"라고 답글해. 공개 답글로 하면 확인 받고 답글.</p>
+          <p class="small">(선택지) 8명한테 재댓글 요청 답글 달아줘 / 내가 직접 확인할게</p>
+          <p class="small">✓ DM 답장 · ✓ 댓글 달기 · ✓ 게시글 올리기 — 말만 하면 처리해줘요</p>
+          <p class="small">실제로 인스타그램에 들어가지 않아도 뮤즈한테 말만 하면 다 해줘요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd>이 카드에서 가장 강한 장면. <b>실패한 자동 DM</b>을 공개 답글로 수습하는 문장까지 보여준다. 도구 자랑이 아니라 "사고가 났을 때 이렇게 처리된다"이고, 운영자가 진짜 궁금한 건 그쪽이다.</dd></div>
+          <div><dt>통제</dt><dd>선택지에 <b>"내가 직접 확인할게"</b>를 함께 뒀다. 자동화 도구에서 사람들이 가장 무서워하는 것은 통제 상실인데, 그 출구를 화면에 그려 넣었다.</dd></div>
+          <div><dt>연결</dt><dd>이 장면은 1장 CTA의 뒷면이다. 댓글을 받으면 자동 DM이 나가고, 그게 끊겼을 때 이렇게 수습한다 — 퍼널이 실제로 돌아간다는 증거.</dd></div>
+          <div><dt>이식</dt><dd>기능 소개에는 <b>실패 시나리오 1개</b>를 넣는다. 성공 사례만 있는 도구는 광고로 읽힌다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">07</div>
+        <div class="pc-t">
+          <h3>7장 — 콘텐츠 제작. 읽고 있는 이 카드가 곧 결과물</h3>
+          <p>기능 4 · 메타 구조</p>
+        </div>
+        <div class="pc-tag">기능④</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>4. 콘텐츠 제작</p>
+          <p>지금 보고 있는 이 캐러셀도 뮤즈가 만들었어요</p>
+          <p class="small">1. 사진 고르기 — 내 인스타 사진 중에서 / 2. 문구 짜기 — 장마다 제목과 설명 / 3. 시안 만들기 — 폰트·색·순서까지 / 4. 캡션 쓰기 — 복붙할 수 있게 정리</p>
+          <p class="small">(캐러셀 요약) 01장 계정 5개 운영 · 02장 다들 계최몇? 저는 5개랍니다 · 03장 뮤즈 활용 방법 9가지</p>
+          <p class="small">(캡션) 계정 5개 운영, 뮤즈한테 맡겼더니? / 아무 댓글이나 남겨주세요 / 자동 DM으로 보내드릴게요 / #뮤즈 #인스타그램운영</p>
+          <p class="small">캐러셀부터 영상까지, 원하는 폰트로도 만들어줘요 / 어떤 작업이든 말만 하면 다 해줘요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd><b>메타 구조</b>. 읽는 사람이 이미 눈으로 검증한 물건을 증거로 쓴다. "만들 수 있어요"보다 "이게 그렇게 만든 것"이 훨씬 세다.</dd></div>
+          <div><dt>자기 노출</dt><dd>이 장 안에 1~3장 목차, 캡션, 자동 DM 문구까지 그대로 깔았다. <b>카드가 자기 자신의 제작기를 담고 있는</b> 구조라, 7장만 캡처해도 하나의 사례가 된다.</dd></div>
+          <div><dt>조건</dt><dd>이 한 줄은 <b>사실일 때만</b> 쓸 수 있다. 실제로 다른 도구로 만든 카드에 이 문장을 얹으면, 댓글 대신 지적이 온다.</dd></div>
+          <div><dt>이식</dt><dd>"지금 보고 있는 이 ○○도 △△가 만든 것" — 이 카드뉴스 전체에서 가장 값싸고 강한 장치. 단, 검증 가능한 사실이어야 한다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">08</div>
+        <div class="pc-t">
+          <h3>8장 — 콘텐츠 달력. 채워진 칸보다 빈칸이 강하다</h3>
+          <p>기능 5 · 동기부여</p>
+        </div>
+        <div class="pc-tag">기능⑤</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>5. 콘텐츠 달력</p>
+          <p class="small">메타 업로드 달력 · 2026년 12월 — 1일부터 14일까지 썸네일, 15일 이후는 빈칸</p>
+          <p class="small">여기가 비었는지, 콘텐츠 달력으로 한눈에 확인해요 (나의 게으름을 반성하며 동기부여가 된다죠)</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd>달력의 힘은 채워진 칸이 아니라 <b>비어 있는 절반</b>이다. 12월 15일 이후가 텅 빈 화면은 보는 사람의 자기 달력을 소환한다.</dd></div>
+          <div><dt>자백</dt><dd>"나의 게으름을 반성하며" — 운영자가 먼저 자기를 깎으면, 독자는 비웃지 않고 함께 웃는다. 완벽한 대시보드는 남의 것이고 <b>빈칸 있는 달력은 내 것</b>이 된다.</dd></div>
+          <div><dt>위치</dt><dd>기능 4(제작) 다음, 기능 6(인기 취합) 앞. <b>내 빈칸 → 남의 잘된 것</b> 순서가 동기부여를 만든다. 순서가 뒤집히면 자괴감만 남는다.</dd></div>
+          <div><dt>이식</dt><dd>기능 화면에 <b>부끄러운 빈칸</b>을 일부러 보여준다. 단, 바로 다음 장에서 해결책(잘된 사례·아이디어)을 줘야 한다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">09</div>
+        <div class="pc-t">
+          <h3>9장 — 인기 게시물 취합. 다른 분야까지 보여줘 확장을 암시</h3>
+          <p>기능 6 · 저장 유도</p>
+        </div>
+        <div class="pc-tag">기능⑥</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>6. 인기 게시물 취합</p>
+          <p class="small">인스타 릴스·피드, 스레드까지 매일 모아줘요 · 인테리어 · 그릇 · 육아용품 · 웨딩</p>
+          <p class="small">(예시 4건) 인테리어·피드 / 그릇·릴스 / 육아용품·릴스("아기방에도 크리스마스가 찾아왔어요") / 웨딩·릴스</p>
+          <p class="small">최근 7일 인기 게시물을 분야별로 끌어와서 뭐가 터지는지 한눈에 보여줘요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd>이 장은 댓글보다 <b>저장</b>을 만든다. "다음에 볼 것"을 모아 주는 화면은 저장 버튼을 누르게 한다.</dd></div>
+          <div><dt>확장</dt><dd>그릇 계정인데 <b>육아용품</b>까지 예시로 넣었다. 지금 하는 일의 도구가 아니라 <b>다음 계정의 도구</b>임을 암시해, 5개 계정 운영자라는 표지의 주장과 맞물린다.</dd></div>
+          <div><dt>연결</dt><dd>8장의 빈칸에 대한 즉시 처방. "비었다" 다음에 "이게 터지고 있다"를 붙이면, 빈칸은 부끄러움이 아니라 <b>재료 부족</b>이 된다.</dd></div>
+          <div><dt>이식</dt><dd>취합형 기능은 <b>내 분야 + 인접 분야</b>를 함께 보여준다. 인접 분야가 다음 콘텐츠의 씨앗이 된다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">10</div>
+        <div class="pc-t">
+          <h3>10장 — 콘텐츠 기획. 표지의 말풍선을 여기서 회수한다</h3>
+          <p>기능 7 · 첫 화면 시안</p>
+        </div>
+        <div class="pc-tag">기능⑦</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>7. 콘텐츠 기획</p>
+          <p class="small">오늘 · 12월 15일 (화) — "추운 날엔 스프 한 그릇부터" · 태그: 릴스 · 저장한 글 정리</p>
+          <p class="small">(첫 화면 시안) 스프 한 그릇, 겨울 시작 — 9:16 / 장면·문구·컷 순서까지 정리</p>
+          <p class="small">오늘 뭐 올리지 고민될 때 / 매일 아이디어 3개씩, 첫 화면 시안까지 찍어줘요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd>1장 말풍선의 <b>"오늘 뭐 올리지?"</b>가 여기서 해결된다. 카드 전체가 표지의 질문에 답하는 구조라, 읽고 나면 질문과 답이 한 쌍으로 기억된다.</dd></div>
+          <div><dt>수준</dt><dd>아이디어 문장에서 멈추지 않고 <b>9:16 첫 화면 시안</b>까지 보여준다. "기획해 줘요"의 기대치를 화면으로 못 박는 장면.</dd></div>
+          <div><dt>숫자</dt><dd>"매일 3개씩" — 또 하나의 구체적 숫자. 매일 3개면 한 달 90개이고, 그 숫자가 곧 이 도구의 값이 된다.</dd></div>
+          <div><dt>이식</dt><dd>표지에서 던진 질문을 <b>마지막 기능 카드에서 같은 단어로</b> 회수한다. 회수된 질문이 신뢰를 만든다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc cta">
+      <div class="pc-h">
+        <div class="pc-n">11</div>
+        <div class="pc-t">
+          <h3>마무리 — 정보 0, 행동 3줄. 표지와 같은 문장으로 닫는다</h3>
+          <p>마지막 장 · 두 번째 요구 지점</p>
+        </div>
+        <div class="pc-tag">CTA ②</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p class="small">뮤즈는 귀엽게 커스텀도 돼요</p>
+          <p>아무 댓글이나 남겨주세요<br>세팅 문구 보내드릴게요</p>
+          <p class="small">뮤즈 무료 10억 토큰도 드려요</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd>마지막 장에 <b>새 정보가 없다</b>. 배경도 사진 한 장, 글자는 세 줄. 앞의 10장이 만든 긴장을 행동 하나로 모으는 자리다.</dd></div>
+          <div><dt>보상</dt><dd>세팅 문구(1차 보상) + 무료 10억 토큰(2차 보상). 알약 안에 두 번째 보상을 따로 담아, <b>댓글 하나에 두 개를 준다</b>는 인상을 만든다.</dd></div>
+          <div><dt>반복</dt><dd>1장과 11장의 문장이 사실상 같다. 같은 요구를 두 번 하면 잔소리가 아니라 <b>기억</b>이 된다. 1장에서 넘긴 사람에게는 이 장이 처음이자 마지막 기회다.</dd></div>
+          <div><dt>이식</dt><dd>마지막 장에는 새 정보를 넣지 않는다. 표지에서 약속한 것과 <b>같은 문장</b>으로 끝낸다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">표본 비교</div>
+  <h2>랩의 네 표본을 나란히 — <em>요구한 행동이 비율을 만든다</em></h2>
+  <p class="lead">같은 '고반응'이라도 요구한 행동이 다르면 남는 숫자가 다릅니다. 4호는 1호와 같은 계열(캐러셀 + 보상형 댓글)에 속하고, 스레드 표본들과는 다른 곡선을 그립니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>표본</th><th>형식</th><th>반응</th><th>댓글÷리포스트</th><th>요구한 행동</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">1호 @myo.saedek</td>
+          <td>카드뉴스 6장<span class="note">표지 + 공포 + 대안 + 영상 + Q&amp;A</span></td>
+          <td>댓글 2,240 · 🔁26</td>
+          <td class="num">86:1</td>
+          <td>고정댓글 2건(정답 퀴즈·도구 투표)</td>
+        </tr>
+        <tr>
+          <td class="k">2호 @sonax_dankye</td>
+          <td>스레드 4문장<span class="note">지역 명사 3회</span></td>
+          <td>조회 1만 · 답글 31 · 🔁3</td>
+          <td class="num">10:1</td>
+          <td>지역 사람의 연락</td>
+        </tr>
+        <tr>
+          <td class="k">3호 @pinkdolphinne</td>
+          <td>스레드 실명 폭로<span class="note">9줄 회고</span></td>
+          <td>조회 109.8만 · 답글 1.7천 · 🔁286</td>
+          <td class="num">5.9:1</td>
+          <td>공분·인용·재배포</td>
+        </tr>
+        <tr class="mine">
+          <td class="k">4호 @lodieathome</td>
+          <td>카드뉴스 11장<span class="note">목차 1 + 기능 7 + CTA 2</span></td>
+          <td>댓글 1,030+ · 🔁22+</td>
+          <td class="num">46.8:1</td>
+          <td>댓글 한 줄(보상 2개)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout olive">
+    <h3>표에서 읽히는 것</h3>
+    <ul>
+      <li><b>40을 넘는 비율은 둘 다 캐러셀이다.</b> 1호 86:1, 4호 46.8:1. 카드뉴스는 넘기는 매체라 반응이 한 행동에 응축되고, 보상형 CTA가 그 응축을 댓글로 모은다.</li>
+      <li><b>스레드는 인용·재배포가 섞여 비율이 낮다.</b> 3호는 리포스트 286으로 확산까지 갔지만, 이 카드는 확산이 아니라 명단을 목표로 했다. 목적이 다르면 지표도 달라야 한다.</li>
+      <li><b>4호는 도달이 작다.</b> 팔로워 8,411 기준 댓글 1,030은 대단하지만, 절대 도달은 2호·3호처럼 팔로워 밖으로 터진 사례에 비해 작다. 대신 <b>명단</b>은 가장 많다.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">복제 템플릿</div>
+  <h2>내 콘텐츠에 그대로 옮기는 <em>11장 틀과 문장</em></h2>
+  <p class="lead">구조만 가져오면 됩니다. 아래 <span class="var">변수</span> 자리에 내 숫자·내 사진·내 보상을 넣으세요.</p>
+
+  <div class="tpl">
+    <div class="tplc">
+      <h4>1장 · 표지 <span class="badge">요구 ①</span></h4>
+      <div class="line">상단 말풍선 2개 — <span class="var">내 고통 1</span> / <span class="var">내 고통 2</span></div>
+      <div class="line">헤드라인 — <span class="var">내 규모</span> 운영, <span class="var">도구</span>한테 맡겼더니?</div>
+      <div class="line">부제 — <span class="var">일의 범위</span>부터 <span class="var">결과물</span>까지 · 맡긴 일 <span class="var">N</span>가지</div>
+      <div class="line">하단 알약 — 아무 댓글이나 달아주시면, <span class="var">보상</span> 바로 보내드려요</div>
+      <p class="why">사진은 내 본업의 것. 카피는 사진을 이기지 않게 반투명 띠 위에. 하단 알약은 화면에서 가장 밝은 요소로.</p>
+    </div>
+    <div class="tplc">
+      <h4>2~3장 · 숫자 공개 + 목차</h4>
+      <div class="line">2장 — <span class="var">계정 A</span>(게시물·팔로워) vs <span class="var">계정 B</span>(게시물·팔로워) + "다들 <span class="var">몇 개</span>세요? 저는 <span class="var">N</span>개랍니다"</div>
+      <div class="line">3장 — "<span class="var">도구</span>를 <span class="var">N</span>가지 방법으로 활용 중이에요" + 목록 <span class="var">N</span>개 + "매일 <span class="var">시각</span>, 브리핑"</div>
+      <p class="why">숫자를 먼저 까는 것이 신뢰 장치. 목차가 있으면 뒤 카드가 설명이 아니라 회수가 된다.</p>
+    </div>
+    <div class="tplc">
+      <h4>4~10장 · 기능 7장 <span class="badge">증거</span></h4>
+      <div class="line">4장 분류 — 실제 건수 + 확인 시각 + <span class="var">내 업무 언어</span> 4개</div>
+      <div class="line">5장 비교 — <span class="var">평균 지표</span> (내 계정 ×<span class="var">배수</span>) + 잘하는 점 + 가져올 아이디어</div>
+      <div class="line">6장 자동 — <span class="var">사고 수습 시나리오</span> 1개 + "내가 직접 확인할게" 선택지</div>
+      <div class="line">7장 제작 — "지금 보고 있는 이 <span class="var">결과물</span>도 <span class="var">도구</span>가 만들었어요" + 제작 4단계</div>
+      <div class="line">8장 달력 — <span class="var">빈칸</span>이 보이는 화면 + 자백 한 줄</div>
+      <div class="line">9장 취합 — 최근 <span class="var">7일</span> 인기 · 내 분야 + <span class="var">인접 분야</span></div>
+      <div class="line">10장 기획 — 표지의 질문을 같은 단어로 회수 + <span class="var">첫 화면 시안</span></div>
+      <p class="why">모든 카드에 '내 계정에서 돌아간 숫자'를 하나씩. 빈칸(8장) 다음에 잘된 사례(9장) 순서를 지킬 것.</p>
+    </div>
+    <div class="tplc">
+      <h4>11장 · 마무리 <span class="badge">요구 ②</span></h4>
+      <div class="line">캐릭터·도구를 크게 — "<span class="var">커스텀 문구</span>"</div>
+      <div class="line">아무 댓글이나 남겨주세요 / <span class="var">보상 1</span> 보내드릴게요</div>
+      <div class="line">알약 — <span class="var">보상 2</span>도 드려요</div>
+      <p class="why">새 정보 0. 표지와 같은 문장으로 닫기. 보상은 두 개로 나눠 알약에 담기.</p>
+    </div>
+    <div class="tplc">
+      <h4>캡션 · 카드 밖 반쪽</h4>
+      <div class="line">계정 <span class="var">N</span>개 운영, <span class="var">도구</span>한테 맡겼더니? / 아무 댓글이나 남겨주세요 / 자동 DM으로 보내드릴게요 / #<span class="var">도구</span> #<span class="var">주제</span></div>
+      <p class="why">카드 안 CTA와 같은 약속을 캡션에도 둔다. 해시태그는 도구명 + 주제어 2개면 충분 — 검색으로 들어오는 사람을 직접 데려온다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">리스크</div>
+  <h2>그대로 옮기기 전에 <em>세 가지</em></h2>
+  <div class="callout">
+    <h3>⚠️ 따라 하기 전에</h3>
+    <ul>
+      <li><b>보상은 조건까지 적기.</b> "무료 10억 토큰" 같은 숫자는 강력하지만, 가입·플랜·기간·대상 조건이 붙는다. 조건을 빼고 쓰면 댓글이 아니라 "어떻게 받는데요?" 문의가 쌓이고, 그 문의는 1:1로 처리해야 한다. 카드 안이나 고정댓글에 <b>받는 방법 한 줄</b>을 반드시 붙인다.</li>
+      <li><b>자동 DM·자동 댓글은 계정 리스크.</b> 플랫폼은 자동 응답·대량 댓글을 정책으로 제한한다. 이 카드도 6장에서 연동이 끊긴 장면을 보여줄 만큼 실제로 흔들리는 영역이다. 자동화를 걸 때는 <b>발송 전 사람 확인 단계</b>를 남기고, 실패했을 때 공개 답글로 수습할 문장을 미리 정해 둔다.</li>
+      <li><b>이 구조는 확산이 아니라 명단용.</b> 댓글 1,030에 리포스트 22. 도달·저장이 목적이면 다른 구조가 필요하다. 목적이 '연락할 사람 모으기'일 때만 이 틀을 쓴다.</li>
+      <li><b>메타 주장은 사실일 때만.</b> "지금 보고 있는 이 캐러셀도 ○○가 만들었어요"는 이 카드에서 가장 강한 문장이자 가장 쉽게 무너지는 문장이다. 다른 도구로 만든 결과물에 이 문장을 얹으면 신뢰가 한 번에 날아간다.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">적용</div>
+  <h2>내 계정에 옮긴다면 — <em>두 가지 버전</em></h2>
+  <div class="callout olive">
+    <h3>기획·전략 콘텐츠 버전</h3>
+    <p class="tpl-line">표지 — 노트북 위에 "기획서 또 처음부터?", "회의는 또 밀렸어…" → <b>"프로젝트 5개 굴리면서, 기획 뼈대는 AI한테 맡겼더니?"</b> · 부제 "리서치부터 보고서 초안까지 · 맡긴 일 8가지" · 하단 알약 "아무 댓글이나 달아주시면, 기획 템플릿 바로 보내드려요"</p>
+    <p class="tpl-line">2~3장 — 내 프로젝트·채널 숫자 공개 → 8가지 목차 → 4~10장에 <b>실제 작업 화면(내 캡처)과 소요 시간</b> → 11장 같은 문장으로 마무리.</p>
+    <p>핵심은 7장입니다. "지금 보고 있는 이 리포트가 ○○로 만든 것"이 사실이면, 그 한 줄이 이 카드의 절반을 합니다.</p>
+  </div>
+  <div class="callout olive">
+    <h3>SNS 운영·인플루언서 버전</h3>
+    <p class="tpl-line">표지 — 내 피드의 대표 사진 위에 "오늘 뭐 올리지?", "DM 또 밀렸어…" → <b>"채널 4개 운영, ○○한테 맡겼더니?"</b> · 하단 알약 "아무 댓글이나 달아주시면, 세팅 문구 바로 보내드려요"</p>
+    <p class="tpl-line">2장은 네이버 블로그·스레드·인스타·유튜브 <b>네 채널을 나란히</b>. 주제가 다른 채널이 한 화면에 있으면 "한 사람이 이걸 다 한다"가 설명 없이 전달됩니다. 표본 비교(위 표)에서 1호·4호의 비율이 40을 넘는다는 점도 그대로 소재가 됩니다.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <h4>출처와 확인 방법</h4>
+  <dl>
+    <dt>원본</dt>
+    <dd><a href="https://www.instagram.com/p/Dg-TSJwEiDY/" target="_blank" rel="noopener">instagram.com/p/Dg-TSJwEiDY/</a> · @lodieathome (로디앳홈 | 그릇·리빙 셀렉샵 · 게시물 585 · 팔로워 8,411) · 부계정 @elodie_mmw (웨딩 · 메이크마이웨딩 대표 · 게시물 75 · 팔로워 324)</dd>
+    <dt>확인</dt>
+    <dd>슬라이드 11장 직접 열람(2026-12-17 23:35~23:36 캡처), 카피는 화면에 적힌 그대로. 반응 수치는 같은 날 확인값 — 댓글 1,030개 이상, 리포스트 22개 이상.</dd>
+    <dt>작성자 언급</dt>
+    <dd>작성자가 후속 게시물에서 이 카드뉴스를 두고 "릴스 아닌 게시물 중 역대급 조회수와 관심"이라고 직접 언급.</dd>
+    <dt>보관</dt>
+    <dd>콘텐츠 인사이트 아카이브 › 🔥 고반응 레퍼런스 폴더 · 마스터 인덱스 #고반응·바이럴</dd>
+  </dl>
+  <p class="fine">이 리포트는 게시물을 대신 읽고 구조를 분해한 분석물입니다. 인용문은 화면에 적힌 그대로이며, 지표는 확인 시점의 표시값이라 이후에도 변합니다. 댓글·리포스트는 '이상(1,030+, 22+)'으로 적었고, 비율은 그 하한값으로 계산했습니다.</p>
+  <p class="fine">카드에 적힌 기능 설명과 작성자의 운영 방식은 작성자의 주장이며, 이 리포트는 그 주장의 진위가 아니라 <b>구조</b>를 다룹니다. 자동 DM·자동 댓글의 플랫폼 정책과 계정 리스크는 별도로 확인이 필요한 영역입니다.</p>
+  <p class="fine">© 2026 고반응 콘텐츠 분석 랩 · 웜 페이퍼 에디션</p>
+</footer>
+
+</div>
+</body>
+</html>

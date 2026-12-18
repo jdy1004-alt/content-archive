@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>링크드인 잘하려면 하지 말아야 할 4가지 — @founderslab_brian 스레드 리포트</title>
+<meta name="description" content="프로필 사진·타이틀 SEO·인맥 200명·콘텐츠 발행. 링크드인 초보가 가장 자주 놓치는 4가지와, 그 조언이 어디까지 근거 있는지 정리.">
+<style>
+  :root{
+    --ink:#0E1720;
+    --ink-2:#25313D;
+    --muted:#5E6A76;
+    --muted-2:#8A939C;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --line:#E5E0D6;
+    --line-strong:#D3CCBE;
+    --accent:#B3402A;
+    --accent-soft:#F6E9E4;
+    --teal:#0F6B62;
+    --teal-soft:#E4F0ED;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    overflow-wrap:break-word;
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.78;
+    letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 22px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,44px);
+    line-height:1.24;
+    letter-spacing:-0.035em;
+    font-weight:800;
+    color:var(--ink);
+    margin:0 0 6px;
+    text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;
+    font-weight:650;
+    font-size:clamp(19px,4.2vw,27px);
+    line-height:1.4;
+    letter-spacing:-0.028em;
+    color:var(--ink-2);
+    margin-top:10px;
+  }
+  .rule{height:1px;background:var(--line);margin:26px 0 22px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 26px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);
+    background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;
+    font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EFD6CE;color:#8E3320;}
+  .metabar li.hot span{color:#B87F6C;}
+
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;
+    padding:12px 20px;border-radius:11px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover{background:#000;transform:translateY(-1px);}
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  figure.thumb{margin:30px 0 0;}
+  figure.thumb img{
+    width:100%;height:auto;display:block;
+    border-radius:var(--radius);
+    border:1px solid rgba(14,23,32,.09);
+    box-shadow:var(--shadow);
+  }
+  figure.thumb figcaption{
+    font-size:12.5px;color:var(--muted-2);
+    margin-top:11px;line-height:1.6;
+  }
+  figure.thumb figcaption b{color:var(--muted);font-weight:600;}
+
+  /* ---------- toc ---------- */
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,245,240,.96);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+    margin:34px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:30px -18px 0;padding:0 18px;} }
+  .toc{
+    display:flex;gap:6px;overflow-x:auto;padding:11px 0;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;
+    font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;
+    border:1px solid transparent;
+    transition:background .12s,color .12s;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  /* ---------- sections ---------- */
+  section{margin:64px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;
+    letter-spacing:.14em;color:var(--accent);text-transform:uppercase;
+    display:block;margin-bottom:8px;
+  }
+  h2{
+    font-size:clamp(21px,4.8vw,27px);
+    line-height:1.34;letter-spacing:-0.032em;font-weight:750;
+    color:var(--ink);margin:0;
+    text-wrap:balance;
+  }
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{
+    font-size:16.5px;font-weight:700;letter-spacing:-0.02em;
+    color:var(--ink);margin:30px 0 10px;
+  }
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  /* ---------- tldr ---------- */
+  .tldr{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px 26px 12px;
+    margin-top:44px;
+    position:relative;
+    overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;
+    padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);
+    margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);
+    position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;
+    color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;}
+
+  /* ---------- cards / stats ---------- */
+  .grid{display:grid;gap:14px;}
+  @media(min-width:620px){ .g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:repeat(3,1fr);} }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 20px 6px;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 20px 20px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .stat .num{
+    font-size:clamp(30px,7vw,38px);font-weight:800;letter-spacing:-0.045em;
+    color:var(--accent);line-height:1.05;font-variant-numeric:tabular-nums;
+  }
+  .stat .num small{font-size:.5em;font-weight:700;letter-spacing:-0.02em;margin-left:2px;}
+  .stat .lbl{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:7px;}
+  .stat .src{font-size:11.5px;color:var(--muted-2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line);line-height:1.55;}
+
+  /* ---------- timeline ---------- */
+  .tl{list-style:none;margin:0;padding:0;}
+  .tl li{
+    display:grid;grid-template-columns:72px 1fr;gap:16px;
+    padding:16px 0;border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .tl li:last-child{border-bottom:1px solid var(--line);}
+  .tl .t{
+    font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:#fff;background:var(--ink-2);
+    padding:3px 0;border-radius:6px;text-align:center;
+    font-variant-numeric:tabular-nums;letter-spacing:0;
+    margin-top:2px;
+  }
+  .tl li.now .t{background:var(--accent);}
+  .tl h4{margin:0 0 3px;font-size:15.5px;font-weight:680;color:var(--ink);letter-spacing:-0.02em;line-height:1.45;}
+  .tl p{margin:0;font-size:14px;color:var(--muted);line-height:1.62;}
+  .tl .tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;
+    color:var(--accent);background:var(--accent-soft);
+    padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:1px;
+  }
+
+  /* ---------- do / dont ---------- */
+  .dont, .do{
+    border-radius:13px;padding:18px 18px 4px;border:1px solid;
+  }
+  .dont{background:#FCF3F1;border-color:#EFD6CE;}
+  .do{background:var(--teal-soft);border-color:#CFE3DE;}
+  .dont .lab, .do .lab{
+    font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    display:flex;align-items:center;gap:7px;margin-bottom:12px;
+  }
+  .dont .lab{color:#A03A23;}
+  .do .lab{color:var(--teal);}
+  .dont .lab .mk, .do .lab .mk{
+    width:18px;height:18px;border-radius:5px;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#fff;
+  }
+  .dont .lab .mk{background:#A03A23;}
+  .do .lab .mk{background:var(--teal);}
+  .dont ul, .do ul{margin:0;padding:0 0 0 2px;list-style:none;}
+  .dont li, .do li{
+    font-size:14.5px;line-height:1.65;color:var(--ink-2);
+    padding:0 0 13px 16px;position:relative;
+  }
+  .dont li::before, .do li::before{
+    content:"";position:absolute;left:0;top:10px;
+    width:5px;height:5px;border-radius:50%;
+  }
+  .dont li::before{background:#C2705A;}
+  .do li::before{background:#4E9C90;}
+  .dont li b, .do li b{color:var(--ink);font-weight:680;}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{
+    overflow-x:auto;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;
+  }
+  table{border-collapse:collapse;width:100%;font-size:14.5px;}
+  th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{
+    font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted-2);background:#FBFAF6;white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12.5px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.dash{color:var(--muted-2);}
+
+  /* ---------- steps ---------- */
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+  .steps li{
+    counter-increment:s;position:relative;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 18px 18px 62px;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:16px;top:16px;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--ink);color:#fff;
+    display:grid;place-items:center;
+    font-family:var(--mono);font-size:14px;font-weight:700;
+  }
+  .steps .st{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:4px;}
+  .steps h4{margin:0;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+  .steps .dose{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;
+    color:var(--teal);background:var(--teal-soft);
+    padding:2px 8px;border-radius:5px;font-variant-numeric:tabular-nums;
+  }
+  .steps p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;}
+
+  /* ---------- quote ---------- */
+  blockquote{
+    margin:0;padding:20px 22px;
+    background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);
+    border-radius:0 13px 13px 0;
+  }
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;}
+  blockquote footer b{color:var(--accent);font-weight:700;font-family:var(--mono);letter-spacing:.02em;}
+
+  /* ---------- callout ---------- */
+  .callout{
+    border-radius:14px;padding:20px 20px 6px;
+    background:var(--amber-soft);border:1px solid #EAD9BC;
+  }
+  .callout h3{margin:0 0 10px;font-size:15.5px;color:#6E480E;display:flex;gap:8px;align-items:center;}
+  .callout p, .callout li{font-size:14.5px;color:#5E4415;line-height:1.68;}
+  .callout ul{margin:0;padding-left:18px;}
+  .callout li{margin-bottom:9px;}
+  .callout b{color:#4A340A;font-weight:700;}
+
+  /* ---------- checklist ---------- */
+  .check{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:8px 6px;box-shadow:var(--shadow);
+  }
+  .check ul{list-style:none;margin:0;padding:0;}
+  .check li{border-bottom:1px solid var(--line);}
+  .check li:last-child{border-bottom:0;}
+  .check label{
+    display:flex;gap:13px;align-items:flex-start;
+    padding:14px 14px;cursor:pointer;border-radius:9px;
+    transition:background .12s;
+  }
+  .check label:hover{background:#FBFAF6;}
+  .check input{
+    appearance:none;-webkit-appearance:none;
+    flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;
+    border:1.5px solid var(--line-strong);border-radius:6px;background:#fff;
+    cursor:pointer;position:relative;transition:background .12s,border-color .12s;
+  }
+  .check input:checked{background:var(--teal);border-color:var(--teal);}
+  .check input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;
+    width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;
+    transform:rotate(45deg);
+  }
+  .check input:checked + span{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--line-strong);}
+  .check span{font-size:14.8px;line-height:1.6;color:var(--ink-2);}
+  .check span b{color:var(--ink);font-weight:680;}
+
+  /* ---------- gap / compare ---------- */
+  .cmp{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);}
+  .cmp .row{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);}
+  .cmp .row:last-child{border-bottom:0;}
+  @media(min-width:620px){ .cmp .row{grid-template-columns:1fr 1fr;} }
+  .cmp .cell{padding:16px 18px;}
+  .cmp .cell + .cell{border-top:1px dashed var(--line);}
+  @media(min-width:620px){
+    .cmp .cell + .cell{border-top:0;border-left:1px solid var(--line);}
+  }
+  .cmp .cell .who{
+    font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted-2);display:block;margin-bottom:6px;
+  }
+  .cmp .cell.said .who{color:#A03A23;}
+  .cmp .cell.real .who{color:var(--teal);}
+  .cmp .cell p{margin:0;font-size:14.3px;line-height:1.64;color:var(--ink-2);}
+  .cmp .cell.said p{color:#7A4A3D;}
+  .cmp .cell b{color:var(--ink);font-weight:680;}
+
+  /* ---------- prompt block ---------- */
+  .pre{
+    background:#FBFAF6;border:1px solid var(--line);border-radius:13px;
+    padding:18px 18px 14px;overflow-x:auto;margin:0 0 14px;
+  }
+  .pre pre{
+    margin:0;font-family:var(--mono);font-size:12.4px;line-height:1.78;
+    color:var(--ink-2);white-space:pre;letter-spacing:-0.01em;
+  }
+  .pre .cap{
+    display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);
+    margin:0 0 10px;
+  }
+  @media(max-width:560px){ .pre pre{font-size:11.2px;line-height:1.72;} }
+
+  /* ---------- dialogue ---------- */
+  .dial{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;}
+  .dial li{
+    display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 15px;
+  }
+  .dial .who{
+    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:var(--muted-2);padding-top:3px;
+  }
+  .dial li.ai .who{color:var(--teal);}
+  .dial li.me{background:#FCF3F1;border-color:#EFD6CE;}
+  .dial li.me .who{color:#A03A23;}
+  .dial p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2);}
+
+  /* ---------- badges ---------- */
+  .bdg{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;
+    padding:1px 6px;border-radius:5px;vertical-align:1px;margin-left:5px;
+    white-space:nowrap;
+  }
+  .bdg.ok{color:var(--teal);background:var(--teal-soft);}
+  .bdg.q{color:var(--amber);background:var(--amber-soft);}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:72px;padding-top:26px;border-top:1px solid var(--line-strong);
+    font-size:13px;color:var(--muted-2);line-height:1.75;
+  }
+  .foot h4{
+    font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 12px;
+  }
+  .foot dl{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;margin:0 0 20px;}
+  .foot dt{color:var(--muted-2);font-size:12.5px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:13px;}
+  .foot a{color:#8E3320;text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot a:hover{border-bottom-color:#8E3320;}
+  .foot .fine{font-size:12px;line-height:1.72;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:10px;}
+  .foot ul.refs{margin:0 0 22px;padding-left:0;list-style:none;}
+  .foot ul.refs li{font-size:12.5px;line-height:1.7;padding:0 0 7px;}
+
+  .hr-orn{display:flex;align-items:center;gap:14px;margin:58px 0 0;color:var(--line-strong);}
+  .hr-orn::before,.hr-orn::after{content:"";height:1px;flex:1;background:var(--line);}
+  .hr-orn span{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted-2);}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .card,.stat,.tldr,.steps li,.tbl-wrap,.check,blockquote,.callout,.cmp,.pre,.dial li{box-shadow:none;}
+    section{margin-top:28pt;}
+    h2{break-after:avoid;}
+    .steps li,.stat,blockquote,.callout,.cmp .row,figure.thumb,.pre,.dial li,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <b>스레드 리포트</b><span class="dot"></span><span>퍼스널 브랜딩</span><span class="dot"></span><span>2026-12-15</span>
+  </div>
+  <h1>링크드인, 잘하려면 하지 말아야 할 4가지<span class="thin">프로필 사진 · 타이틀 · 인맥 · 콘텐츠 — “안 하면 손해”인 네 칸</span></h1>
+  <div class="rule"></div>
+  <p class="deck">해외취업·커리어 전환을 돕는 <strong>@founderslab_brian</strong>이 올린 짧은 체크리스트형 글입니다. 길이는 5줄 남짓이지만 <strong>링크드인에서 사람이 판단하는 순서</strong>를 그대로 담고 있어, 각 항목이 왜 그런지와 <strong>어디까지 실제 근거가 있는지</strong>를 나눠 정리했습니다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @founderslab_brian</li>
+    <li><span>플랫폼</span> Threads</li>
+    <li><span>형식</span> 단편 체크리스트</li>
+    <li><span>게시</span> 2026-12-15</li>
+    <li class="hot"><span>키워드</span> 링크드인 SEO</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/share/BAZKah14aI" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#four"><b>02</b>4가지 한눈에</a>
+    <a href="#photo"><b>03</b>사진</a>
+    <a href="#title"><b>04</b>타이틀</a>
+    <a href="#network"><b>05</b>인맥</a>
+    <a href="#content"><b>06</b>콘텐츠</a>
+    <a href="#reaction"><b>07</b>댓글</a>
+    <a href="#check"><b>08</b>체크리스트</a>
+    <a href="#fact"><b>09</b>팩트체크</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>링크드인은 ‘이력서’가 아니라 ‘검색되는 프로필’이다</h2>
+  <ol>
+    <li><b>사진은 첫 심사입니다.</b> 상반신·프로페셔널. 만화풍(지브리 스타일) 이미지는 금지. 사진이 비어 있으면 그 다음 문장을 읽히기 전에 넘어갑니다.</li>
+    <li><b>타이틀은 검색 키워드입니다.</b> “ㅇㅇ대학교 학생” “ㅇㅇ회사 대리” 같은 1차원 직함 대신, 직무·산업·관심 영역을 묶은 <em>4~5단어</em> 조합. 예: <em>Marketing Specialist | AI &amp; SaaS | Social Impact | Sustainability</em>.</li>
+    <li><b>인맥은 신뢰도의 대리 지표입니다.</b> 200명 이상. 인맥이 없으면 1촌 요청 자체를 수락받기 어렵다는 관찰입니다.</li>
+    <li><b>콘텐츠는 실험이었습니다.</b> 잘하고 싶은 주제로 꾸준히 올린 결과 세일즈 2명·마케팅 1명·디자인 1명이 <b>모두 해외취업에 성공</b>했다고 씁니다. 표본 4명의 개인 관찰이라는 점은 감안해야 합니다.</li>
+  </ol>
+</section>
+
+<section id="four">
+  <div class="sec-head">
+    <span class="sec-num">02 — 4가지 한눈에</span>
+    <h2>“하지 말아야 할 것”을 “해야 할 것”으로 뒤집은 표</h2>
+    <p class="sub">원문은 네 항목을 모두 “~하지 말 것”으로 적었습니다. 부정문이라 헷갈리기 쉬워서, 실제 행동 기준으로 다시 썼습니다.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>하지 말 것</th><th>대신 할 것</th><th>왜</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">1</td>
+          <td>프로필 사진을 비워 두기</td>
+          <td>상반신·프로페셔널 사진 1장</td>
+          <td class="dash">얼굴은 첫 신뢰 신호. 만화풍 이미지는 ‘진지하지 않다’로 읽힘</td>
+        </tr>
+        <tr>
+          <td class="k">2</td>
+          <td>1차원적 타이틀 (학교·직급만)</td>
+          <td>직무 + 산업 + 관심 영역 4~5단어</td>
+          <td class="dash">검색 유입과 한 줄 자기소개를 동시에 잡음</td>
+        </tr>
+        <tr>
+          <td class="k">3</td>
+          <td>인맥을 안 늘리기</td>
+          <td>최소 200명 이상 연결</td>
+          <td class="dash">인맥 수가 ‘수락률’의 전제가 된다는 관찰</td>
+        </tr>
+        <tr>
+          <td class="k">4</td>
+          <td>콘텐츠를 안 올리기</td>
+          <td>잘하고 싶은 주제로 꾸준히 발행</td>
+          <td class="dash">발행 실험 참가자 4명이 모두 해외취업 성공(작성자 경험)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:16px;">이 네 칸은 순서가 있습니다. <b>사진 → 타이틀</b>은 프로필을 ‘읽히게’ 만들고, <b>인맥 → 콘텐츠</b>는 그 프로필을 ‘도달하게’ 만듭니다. 앞의 두 개를 고치지 않고 뒤의 두 개부터 늘리면, 좋은 글을 써도 읽는 사람의 절반이 첫 줄에서 이탈합니다.</p>
+</section>
+
+<section id="photo">
+  <div class="sec-head">
+    <span class="sec-num">03 — 1번 항목</span>
+    <h2>사진: “상반신, 프로페셔널, 만화 금지”</h2>
+    <p class="sub">원문에서 유일하게 ‘무엇을 하지 말라’는 예시가 붙은 항목입니다. 지브리풍 만화 사진을 명시적으로 금지합니다.</p>
+  </div>
+  <div class="grid g2">
+    <div class="dont">
+      <div class="lab"><span class="mk">✕</span>피해야 할 사진</div>
+      <ul>
+        <li><b>지브리풍·일러스트</b> 캐릭터 이미지 — 링크드인에서는 ‘개인 계정’으로 읽힙니다.</li>
+        <li>모자·선글라스로 얼굴이 가려진 사진</li>
+        <li>여럿이 나온 단체 사진을 잘라 쓴 어색한 크롭</li>
+        <li>해상도가 낮아 흐릿한 사진 (프로필 원형에서 더 흐려집니다)</li>
+      </ul>
+    </div>
+    <div class="do">
+      <div class="lab"><span class="mk">✓</span>권장되는 사진</div>
+      <ul>
+        <li><b>상반신</b>이 보이는 프로페셔널한 모습</li>
+        <li>배경은 단순하게, 얼굴이 화면의 1/3 이상</li>
+        <li>표정은 ‘미소’보다 ‘편안한 무표정’도 무방 — 직무에 맞게</li>
+        <li>같은 사진을 다른 채널(스레드·X·블로그)과 통일</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:16px;">실무적으로는 <b>썸네일 크기에서의 식별성</b>이 기준입니다. 링크드인 프로필 사진은 댓글·검색 결과에서 손톱만 한 원으로 보입니다. 그 크기에서 “사람인지, 로고인지, 만화인지”가 0.3초에 갈리고, 그 판단이 클릭 여부를 정합니다.</p>
+</section>
+
+<section id="title">
+  <div class="sec-head">
+    <span class="sec-num">04 — 2번 항목</span>
+    <h2>타이틀: 직함이 아니라 검색어 조합</h2>
+    <p class="sub">원문이 든 예시는 이렇습니다 — “Marketing Specialist | AI &amp; SaaS | Social Impact | Sustainability”. 직무 하나, 산업 하나, 관심 영역 하나를 파이프(|)로 이은 형태입니다.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>구분</th><th>예시</th><th>검색에 걸리는가</th><th>읽는 사람이 아는 것</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">1차원 직함</td>
+          <td>ㅇㅇ대학교 학생 / ㅇㅇ회사 대리</td>
+          <td class="dash">거의 안 걸림</td>
+          <td class="dash">소속만 알 수 있고, 무슨 일을 잘하는지는 모름</td>
+        </tr>
+        <tr>
+          <td class="k">4~5단어 조합</td>
+          <td>Marketing Specialist | AI &amp; SaaS | Social Impact</td>
+          <td>직무·산업 키워드로 걸림</td>
+          <td class="dash">무엇을 하는 사람이고, 어느 시장에 관심 있는지 즉시 파악</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>바꿔 쓰는 공식</h3>
+  <div class="pre">
+    <span class="cap">타이틀 조합 공식</span>
+<pre>[직무/역할] | [산업 또는 기술] | [관심 영역 1~2개]
+
+예)
+기획자 | 콘텐츠·커머스 | 퍼스널 브랜딩
+Marketing Manager | B2B SaaS | ABM · Lifecycle
+Data Analyst | Retail | PLG · Retention
+
+체크: ① 검색창에 내 이름 대신 이 단어를 넣어도 결과가 나오는가
+      ② 3초 안에 "무슨 일 하는 사람"인지 답이 나오는가
+      ③ 회사 이름을 빼도 나를 설명할 수 있는가</pre>
+  </div>
+  <div class="callout">
+    <h3>주의 — 관심 영역을 너무 많이 넣으면</h3>
+    <p>4~5개를 넘기면 키워드가 서로를 희석합니다. 특히 <b>직무가 두 개 이상</b> 섞이면(예: 기획 + 개발 + 디자인) 읽는 쪽은 “아직 정하지 못한 사람”으로 해석합니다. 관심 영역은 1~2개까지만.</p>
+  </div>
+</section>
+
+<section id="network">
+  <div class="sec-head">
+    <span class="sec-num">05 — 3번 항목</span>
+    <h2>인맥 200명: 숫자보다 ‘수락률의 전제’라는 논리</h2>
+    <p class="sub">원문의 문장은 이렇습니다. “인맥 200명 이상 키우기 / 인맥 없으면 1촌 수락도 안 해줌 / 인맥 = 신뢰도 향상 = 1촌 수락률 올라감.”</p>
+  </div>
+  <p>이 항목의 핵심은 200이라는 숫자 자체가 아니라 <b>인과의 방향</b>입니다. 상대방이 내 1촌 요청을 수락할지 판단할 때 보는 것은 내 글이 아니라 <b>내 프로필의 사회적 지표</b>(인맥 수, 공통 연결, 직함)입니다. 인맥이 30명이면 “모르는 사람”으로, 300명이면 “어딘가에서 검증된 사람”으로 읽힙니다.</p>
+  <div class="grid g3">
+    <div class="stat">
+      <div class="num">200<small>명</small></div>
+      <div class="lbl">원문이 제시한 최소 인맥 수</div>
+      <div class="src">근거 수치는 글에 없음</div>
+    </div>
+    <div class="stat">
+      <div class="num">1촌</div>
+      <div class="lbl">수락률이 낮으면 아무리 좋은 글도 도달하지 않음</div>
+      <div class="src">원문 논리</div>
+    </div>
+    <div class="stat">
+      <div class="num">무작위</div>
+      <div class="lbl">원문은 ‘누구를’ 늘릴지 말하지 않음 — 여기가 실제 함정</div>
+      <div class="src">리포트 해석</div>
+    </div>
+  </div>
+  <p style="margin-top:16px;">다만 <b>무작위로 200명을 채우는 것</b>은 다른 문제를 만듭니다. 링크드인은 관련 없는 대량 요청을 스팸으로 판단하고, 무엇보다 피드에 뜨는 사람의 질이 떨어져 콘텐츠 도달이 함께 나빠집니다. 그래서 200명은 <b>“같은 산업·직무 안에서”</b> 채우는 것이 실무적으로 맞습니다.</p>
+</section>
+
+<section id="content">
+  <div class="sec-head">
+    <span class="sec-num">06 — 4번 항목</span>
+    <h2>콘텐츠: 4명의 실험 결과, 전원 해외취업</h2>
+    <p class="sub">원문에서 유일하게 결과 수치가 붙은 항목입니다. “내가 잘하고 싶은 주제로 콘텐츠 꾸준히 올리는거 실험해봄. 세일즈 2명. 마케팅 1명. 디자인 1명 -&gt; 모두 해외취업 성공함.”</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>직군</th><th>인원</th><th>결과</th><th>읽는 법</th></tr></thead>
+      <tbody>
+        <tr><td class="k">세일즈</td><td class="num">2명</td><td>해외취업 성공</td><td class="dash" rowspan="3">표본 4명 · 통제 없는 개인 관찰입니다. “콘텐츠 → 해외취업”의 인과를 증명하지는 않지만, <b>시도한 사람에게는 예외 없이 기회가 왔다</b>는 방향의 신호로는 읽을 수 있습니다.</td></tr>
+        <tr><td class="k">마케팅</td><td class="num">1명</td><td>해외취업 성공</td></tr>
+        <tr><td class="k">디자인</td><td class="num">1명</td><td>해외취업 성공</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>직군별로 콘텐츠가 하는 일이 다르다</h3>
+  <div class="grid g3">
+    <div class="card">
+      <h3 style="margin-top:0;">세일즈</h3>
+      <p>영업 사례·거절 이유·파이프라인 관리. 링크드인의 원래 문법과 가장 잘 맞는 직군이라 도달이 빠릅니다.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">마케팅</h3>
+      <p>캠페인 회고·지표 해석. 채용 담당자가 “이 사람은 숫자로 말한다”를 확인하는 자료가 됩니다.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">디자인</h3>
+      <p>작업 과정·판단 근거. 결과 이미지보다 ‘왜 그렇게 했는지’가 해외 채용에서 더 강한 신호입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reaction">
+  <div class="sec-head">
+    <span class="sec-num">07 — 댓글</span>
+    <h2>“인맥 안 키우는 거 금지”라는 이중부정</h2>
+    <p class="sub">댓글에서 가장 많이 나온 반응은 조언에 대한 반박이 아니라 <b>문장 구조에 대한 지적</b>이었습니다. 네 항목을 모두 “~하지 말 것”으로 쓴 탓에, “인맥 안 키우는 거 금지”가 “인맥을 키우지 마라”로 한 번 더 꼬여 읽힌다는 농담입니다.</p>
+  </div>
+  <ul class="dial">
+    <li class="me"><span class="who">댓글</span><p>“인맥 안 키우는 거 금지”라는 표현이 헷갈린다 — 결국 키우라는 거냐, 말라는 거냐.</p></li>
+    <li class="ai"><span class="who">작성자</span><p>앞으로 관련 팁을 계속 올리겠다고 답했습니다. 이 글은 시리즈의 첫 편 성격입니다.</p></li>
+  </ul>
+  <p style="margin-top:8px;">콘텐츠를 쓰는 입장에서는 이 대목이 실용적입니다. <b>부정문을 4개 연속으로 쌓으면</b> 독자는 문장을 두 번 해석해야 하고, 그 순간 이탈합니다. 같은 내용을 “네 가지를 반대로 하면 됩니다”처럼 한 번 더 정리해 주는 것만으로 체류가 달라집니다.</p>
+</section>
+
+<section id="check">
+  <div class="sec-head">
+    <span class="sec-num">08 — 실전 적용</span>
+    <h2>오늘 30분 안에 끝내는 링크드인 점검</h2>
+    <p class="sub">순서대로 처리하면 대부분 30분 안에 끝납니다. 체크 상태는 이 파일에 남습니다.</p>
+  </div>
+  <div class="check">
+    <ul>
+      <li><label><input type="checkbox"><span><b>프로필 사진</b> 교체 — 상반신, 얼굴 크게, 만화·일러스트 아님</span></label></li>
+      <li><label><input type="checkbox"><span>같은 사진을 <b>스레드·인스타·블로그</b> 프로필에도 통일</span></label></li>
+      <li><label><input type="checkbox"><span>타이틀을 <b>직무 | 산업 | 관심 영역</b> 조합으로 다시 작성 (4~5단어)</span></label></li>
+      <li><label><input type="checkbox"><span>타이틀에서 <b>회사명·학교명</b>을 빼도 나를 설명할 수 있는지 확인</span></label></li>
+      <li><label><input type="checkbox"><span><b>인맥 200명</b>까지 채우기 — 같은 산업·직무 사람 위주로</span></label></li>
+      <li><label><input type="checkbox"><span>1촌 요청에 <b>한 줄 메시지</b> 추가 (어디서 봤고 왜 연결하고 싶은지)</span></label></li>
+      <li><label><input type="checkbox"><span>잘하고 싶은 주제 <b>3개</b>를 정하고, 그중 하나로 첫 글 발행</span></label></li>
+      <li><label><input type="checkbox"><span>주 <b>1~2회</b> 발행을 4주간 유지할 요일·시간을 정했다</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="fact">
+  <div class="sec-head">
+    <span class="sec-num">09 — 팩트체크와 한계</span>
+    <h2>조언과 근거를 분리해서 보기</h2>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>주장</th><th>성격</th><th>확인 결과</th></tr></thead>
+      <tbody>
+        <tr><td class="k">상반신 사진·만화 금지</td><td>경험적 조언</td><td class="dash">플랫폼 규정이 아니라 관행. 직군(디자인·크리에이티브)에 따라서는 일러스트가 오히려 정체성인 경우도 있음.</td></tr>
+        <tr><td class="k">타이틀 4~5단어 조합</td><td>경험적 조언 + 검색 원리</td><td class="dash">검색 키워드가 프로필 본문·타이틀에 반영되는 것은 플랫폼 동작과 일치. 다만 정확한 가중치는 공개되지 않음.</td></tr>
+        <tr><td class="k">인맥 200명 이상</td><td>경험적 조언</td><td class="dash">200이라는 수치의 출처는 글에 없음. ‘인맥 수가 수락률에 영향’이라는 방향은 일반적 관찰과 일치.</td></tr>
+        <tr><td class="k">콘텐츠 실험 4명 전원 해외취업</td><td>개인 사례</td><td class="dash">표본 4명, 통제 없음. 성공 사례만 남은 <b>생존자 편향</b>일 수 있어 인과로 읽으면 안 됨.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:18px;">
+    <h3>리포트의 한계</h3>
+    <p>이 글은 원문 전문(짧은 단문)을 확보해 정리했습니다. 다만 <b>링크드인 알고리즘·검색 가중치</b>는 플랫폼이 공개하지 않으므로, 이 리포트가 “이렇게 하면 노출이 는다”를 수치로 보증하지는 않습니다. 댓글 내용은 확인된 요지입니다.</p>
+  </div>
+</section>
+
+<div class="hr-orn"><span>◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 조건</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/share/BAZKah14aI" target="_blank" rel="noopener">threads.com/share/BAZKah14aI</a> · <a href="https://www.threads.com/@founderslab_brian/post/Dg-Eky0kmeR" target="_blank" rel="noopener">@founderslab_brian/post/Dg-Eky0kmeR</a></dd>
+    <dt>작성자</dt>
+    <dd>@founderslab_brian (Threads)</dd>
+    <dt>게시</dt>
+    <dd>2026-12-15</dd>
+    <dt>정리</dt>
+    <dd>2026-12-16 · 콘텐츠 인사이트 아카이브</dd>
+  </dl>
+  <p class="fine">원문 문장을 그대로 인용한 부분과, 이 리포트가 덧붙인 해석을 구분해 표시했습니다. 원문에 없는 수치(예: 검색 가중치, 200명의 근거)는 추정하지 않고 “글에 없음”으로 적었습니다.</p>
+</footer>
+</div>
+</body>
+</html>

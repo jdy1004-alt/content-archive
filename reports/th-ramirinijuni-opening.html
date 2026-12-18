@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>청중의 시선을 잡는 첫 30초 발표 오프닝 &amp; 문장 축약 공식 — @ramirinijuni</title>
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --ink: #0E1720;
+    --muted: #5A6470;
+    --line: #E3DED4;
+    --accent: #B3402A;
+    --teal: #0F6B62;
+    --soft: #EFECE5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 28px 18px 72px; }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .badge.accent { background: #F8E8E4; color: var(--accent); }
+  .badge.teal { background: #E4F2F0; color: var(--teal); }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+  }
+  .meta { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .btn {
+    display: inline-block;
+    padding: 9px 15px;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .toc {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    margin: 18px 0;
+    background: rgba(247, 245, 240, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .toc a { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-top: 16px;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+  .tldr {
+    background: #FBF9F5;
+    border-left: 4px solid var(--teal);
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+    background: #FCFAF6;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--teal);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .tag.warm { background: var(--accent); }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .tpl {
+    background: #fff;
+    border: 1px dashed var(--line);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 8px 0;
+  }
+  .fit { font-size: 12.5px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 700; width: 26%; }
+  blockquote {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: var(--soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-size: 14.5px;
+  }
+  .chk { display: flex; flex-direction: column; gap: 8px; }
+  .chk label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .chk input { margin-top: 4px; accent-color: var(--teal); }
+  .chk input:checked + span { text-decoration: line-through; color: var(--muted); }
+  .footer-note { margin-top: 18px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  @media print {
+    .toc, .btn { display: none; }
+    body { background: #fff; }
+    section, .hero { border-color: #ccc; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badges">
+      <span class="badge accent">Threads 4편 이어쓰기</span>
+      <span class="badge teal">#커리어·조직</span>
+      <span class="badge">#마케팅·숏폼</span>
+      <span class="badge">조회 1.3만회</span>
+    </div>
+    <h1>청중의 시선을 잡는 첫 30초 발표 오프닝 &amp; 문장 축약 공식</h1>
+    <div class="meta">
+      작성자: <strong>@ramirinijuni</strong> · 작성: 2026-12-16 (약 10시간 전) · 좋아요 45 · 댓글 3 · 리포스트 2 · 공유 8
+    </div>
+    <a class="btn" href="https://www.threads.com/@ramirinijuni/post/Dg-wDKgEo1R" target="_blank" rel="noopener">원본 스레드 열기 ↗</a>
+  </header>
+
+  <nav class="toc">
+    <a href="#tldr">30초 요약</a>
+    <a href="#openings">오프닝 4가지 틀</a>
+    <a href="#shortening">문장 축약 4원칙</a>
+    <a href="#situation">상황별 선택 가이드</a>
+    <a href="#checklist">발표 직전 체크리스트</a>
+  </nav>
+
+  <section id="tldr">
+    <h2>⚡ 30초 핵심 요약</h2>
+    <div class="tldr">
+      “안녕하세요, 오늘 발표를 맡은 OOO입니다”로 시작하면 청중 절반은 이미 휴대폰을 본다며,
+      <strong>첫 30초에 바로 쓸 수 있는 오프닝 문장 틀 4가지</strong>(질문형·결론 선공개형·장면형·약속형)와
+      발표가 길어질 때 <strong>구어체로 줄이고 전환·마무리하는 4가지 공식</strong>을 빈칸 채우기 템플릿으로 정리한 실전 스레드입니다.
+    </div>
+  </section>
+
+  <section id="openings">
+    <h2>🎙️ 첫 30초 오프닝 문장 틀 4가지</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">업무·보고 발표 추천</span>
+        <h3>1. 질문형</h3>
+        <div class="tpl">“지난주 회의에서 [불편했던 상황], 한 번쯤 겪어보셨죠?”</div>
+        <div class="fit">청중의 최근 공통 경험·페인포인트를 짚어 즉각 고개를 들게 함.</div>
+      </div>
+      <div class="card">
+        <span class="tag">업무·보고 발표 추천</span>
+        <h3>2. 결론 선공개형</h3>
+        <div class="tpl">“오늘 발표의 결론부터 말씀드리겠습니다. [핵심 결론 한 문장]입니다.”</div>
+        <div class="fit">의사결정자·같은 팀 회의에서 두괄식으로 집중도를 높일 때 최적.</div>
+      </div>
+      <div class="card">
+        <span class="tag warm">강연·소개 발표 추천</span>
+        <h3>3. 장면형</h3>
+        <div class="tpl">“월요일 아침 9시, [구체적인 장면]. 오늘은 이 장면을 바꾸는 이야기를 드리려 합니다.”</div>
+        <div class="fit">처음 보는 청중에게 머릿속 그림을 먼저 띄워 몰입을 유도함.</div>
+      </div>
+      <div class="card">
+        <span class="tag warm">강연·소개 발표 추천</span>
+        <h3>4. 약속형</h3>
+        <div class="tpl">“앞으로 5분 동안 [얻어갈 것] 세 가지를 가져가시게 하겠습니다.”</div>
+        <div class="fit">시간 대비 얻을 이득(ROI)을 분명히 제시해 끝까지 듣게 함.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shortening">
+    <h2>✂️ 발표 문장이 길어질 때 쓰는 줄이기 공식 4가지</h2>
+    <table>
+      <tr>
+        <th>1. 1문장 1메시지</th>
+        <td>접속어(<code>~이고</code>, <code>~인데</code>)가 두 번 이상 나오면 무조건 문장을 둘로 자른다.</td>
+      </tr>
+      <tr>
+        <th>2. 숫자의 구어체화</th>
+        <td><code>12,480건</code>처럼 읽히지 않는 정밀 수치보다 <code>1만 2천 건 남짓</code>처럼 귀에 들리는 어림수로 바꾼다.</td>
+      </tr>
+      <tr>
+        <th>3. 전환 멘트 사전 고정</th>
+        <td>“여기까지가 현황이었다면, 이제 원인을 보겠습니다.” / “그럼 이걸 어떻게 해결할지 말씀드리겠습니다.”처럼 구간 연결 멘트를 미리 박아 둔다.</td>
+      </tr>
+      <tr>
+        <th>4. 요약 + 행동 닫기</th>
+        <td>“정리하면 [핵심]입니다. 오늘 돌아가시면 [행동] 하나만 해보시길 권합니다.”로 마무리를 완결한다.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="situation">
+    <h2>🧭 상황별 적용 및 연습 원칙</h2>
+    <table>
+      <tr>
+        <th>청중 관계별 추천</th>
+        <td>• <strong>처음 보는 청중</strong>: 장면형 · 약속형<br>• <strong>같은 팀 회의 / 보고</strong>: 결론 선공개형 (또는 질문형)</td>
+      </tr>
+      <tr>
+        <th>템플릿 변형 원칙</th>
+        <td>빈칸은 내 상황의 단어로 바꾸되, <strong>문장 구조(뼈대)는 그대로 유지</strong>한다.</td>
+      </tr>
+      <tr>
+        <th>최종 점검법</th>
+        <td>발표 시간·청중·분위기에 따라 맞는 틀이 다르므로 <strong>소리 내어 두세 번 읽어 보고</strong> 입에 붙는 쪽을 고른다.</td>
+      </tr>
+    </table>
+    <blockquote>
+      “응용할 때는 빈칸을 내 상황의 단어로 바꾸되, 문장 구조는 그대로 두세요.” — @ramirinijuni
+    </blockquote>
+  </section>
+
+  <section id="checklist">
+    <h2>✅ 발표 직전 체크리스트</h2>
+    <div class="chk">
+      <label><input type="checkbox"><span>첫 문장에서 “안녕하세요, OOO입니다” 인사를 빼고 4가지 오프닝 틀 중 하나로 교체하기</span></label>
+      <label><input type="checkbox"><span>대본에서 접속어(~이고, ~인데)가 2회 이상 이어진 긴 문장을 둘로 쪼개기</span></label>
+      <label><input type="checkbox"><span>정확한 끝자리 숫자를 “약 ~만 ~천 건” 같은 구어체 표현으로 바꾸기</span></label>
+      <label><input type="checkbox"><span>마지막 슬라이드 멘트를 [핵심 요약 1줄 + 청중 행동 1줄]로 고정하고 소리 내어 2~3회 읽어 보기</span></label>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    본 리포트는 2026-12-16 브라우저로 @ramirinijuni 스레드 4편 이어쓰기 전문을 직접 확인해 작성했습니다.
+  </div>
+
+</div>
+</body>
+</html>

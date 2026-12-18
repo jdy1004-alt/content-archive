@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>블랙햇 GEO 에이전시 7단계 — 풍자로 읽는 AI 검색 최적화의 어두운 모델 (@avcd.eee)</title>
+<meta name="description" content="위성 사이트 100개 + API 모니터링 툴 + 구독 계약. 풍자로 쓰인 블랙햇 GEO 모델 7단계를 해부하고, 왜 지속 불가능한지와 화이트햇 대안을 정리.">
+<style>
+  :root{
+    --ink:#0E1720;
+    --ink-2:#25313D;
+    --muted:#5E6A76;
+    --muted-2:#8A939C;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --line:#E5E0D6;
+    --line-strong:#D3CCBE;
+    --accent:#B3402A;
+    --accent-soft:#F6E9E4;
+    --teal:#0F6B62;
+    --teal-soft:#E4F0ED;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    overflow-wrap:break-word;
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.78;
+    letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 22px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,44px);
+    line-height:1.24;
+    letter-spacing:-0.035em;
+    font-weight:800;
+    color:var(--ink);
+    margin:0 0 6px;
+    text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;
+    font-weight:650;
+    font-size:clamp(19px,4.2vw,27px);
+    line-height:1.4;
+    letter-spacing:-0.028em;
+    color:var(--ink-2);
+    margin-top:10px;
+  }
+  .rule{height:1px;background:var(--line);margin:26px 0 22px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 26px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);
+    background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;
+    font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EFD6CE;color:#8E3320;}
+  .metabar li.hot span{color:#B87F6C;}
+
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;
+    padding:12px 20px;border-radius:11px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover{background:#000;transform:translateY(-1px);}
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  figure.thumb{margin:30px 0 0;}
+  figure.thumb img{
+    width:100%;height:auto;display:block;
+    border-radius:var(--radius);
+    border:1px solid rgba(14,23,32,.09);
+    box-shadow:var(--shadow);
+  }
+  figure.thumb figcaption{
+    font-size:12.5px;color:var(--muted-2);
+    margin-top:11px;line-height:1.6;
+  }
+  figure.thumb figcaption b{color:var(--muted);font-weight:600;}
+
+  /* ---------- toc ---------- */
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,245,240,.96);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+    margin:34px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:30px -18px 0;padding:0 18px;} }
+  .toc{
+    display:flex;gap:6px;overflow-x:auto;padding:11px 0;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;
+    font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;
+    border:1px solid transparent;
+    transition:background .12s,color .12s;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  /* ---------- sections ---------- */
+  section{margin:64px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;
+    letter-spacing:.14em;color:var(--accent);text-transform:uppercase;
+    display:block;margin-bottom:8px;
+  }
+  h2{
+    font-size:clamp(21px,4.8vw,27px);
+    line-height:1.34;letter-spacing:-0.032em;font-weight:750;
+    color:var(--ink);margin:0;
+    text-wrap:balance;
+  }
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{
+    font-size:16.5px;font-weight:700;letter-spacing:-0.02em;
+    color:var(--ink);margin:30px 0 10px;
+  }
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  /* ---------- tldr ---------- */
+  .tldr{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px 26px 12px;
+    margin-top:44px;
+    position:relative;
+    overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;
+    padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);
+    margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);
+    position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;
+    color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;}
+
+  /* ---------- cards / stats ---------- */
+  .grid{display:grid;gap:14px;}
+  @media(min-width:620px){ .g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:repeat(3,1fr);} }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 20px 6px;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 20px 20px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .stat .num{
+    font-size:clamp(30px,7vw,38px);font-weight:800;letter-spacing:-0.045em;
+    color:var(--accent);line-height:1.05;font-variant-numeric:tabular-nums;
+  }
+  .stat .num small{font-size:.5em;font-weight:700;letter-spacing:-0.02em;margin-left:2px;}
+  .stat .lbl{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:7px;}
+  .stat .src{font-size:11.5px;color:var(--muted-2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line);line-height:1.55;}
+
+  /* ---------- timeline ---------- */
+  .tl{list-style:none;margin:0;padding:0;}
+  .tl li{
+    display:grid;grid-template-columns:72px 1fr;gap:16px;
+    padding:16px 0;border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .tl li:last-child{border-bottom:1px solid var(--line);}
+  .tl .t{
+    font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:#fff;background:var(--ink-2);
+    padding:3px 0;border-radius:6px;text-align:center;
+    font-variant-numeric:tabular-nums;letter-spacing:0;
+    margin-top:2px;
+  }
+  .tl li.now .t{background:var(--accent);}
+  .tl h4{margin:0 0 3px;font-size:15.5px;font-weight:680;color:var(--ink);letter-spacing:-0.02em;line-height:1.45;}
+  .tl p{margin:0;font-size:14px;color:var(--muted);line-height:1.62;}
+  .tl .tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;
+    color:var(--accent);background:var(--accent-soft);
+    padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:1px;
+  }
+
+  /* ---------- do / dont ---------- */
+  .dont, .do{
+    border-radius:13px;padding:18px 18px 4px;border:1px solid;
+  }
+  .dont{background:#FCF3F1;border-color:#EFD6CE;}
+  .do{background:var(--teal-soft);border-color:#CFE3DE;}
+  .dont .lab, .do .lab{
+    font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    display:flex;align-items:center;gap:7px;margin-bottom:12px;
+  }
+  .dont .lab{color:#A03A23;}
+  .do .lab{color:var(--teal);}
+  .dont .lab .mk, .do .lab .mk{
+    width:18px;height:18px;border-radius:5px;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#fff;
+  }
+  .dont .lab .mk{background:#A03A23;}
+  .do .lab .mk{background:var(--teal);}
+  .dont ul, .do ul{margin:0;padding:0 0 0 2px;list-style:none;}
+  .dont li, .do li{
+    font-size:14.5px;line-height:1.65;color:var(--ink-2);
+    padding:0 0 13px 16px;position:relative;
+  }
+  .dont li::before, .do li::before{
+    content:"";position:absolute;left:0;top:10px;
+    width:5px;height:5px;border-radius:50%;
+  }
+  .dont li::before{background:#C2705A;}
+  .do li::before{background:#4E9C90;}
+  .dont li b, .do li b{color:var(--ink);font-weight:680;}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{
+    overflow-x:auto;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;
+  }
+  table{border-collapse:collapse;width:100%;font-size:14.5px;}
+  th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{
+    font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted-2);background:#FBFAF6;white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12.5px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.dash{color:var(--muted-2);}
+
+  /* ---------- steps ---------- */
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+  .steps li{
+    counter-increment:s;position:relative;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 18px 18px 62px;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:16px;top:16px;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--ink);color:#fff;
+    display:grid;place-items:center;
+    font-family:var(--mono);font-size:14px;font-weight:700;
+  }
+  .steps .st{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:4px;}
+  .steps h4{margin:0;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+  .steps .dose{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;
+    color:var(--teal);background:var(--teal-soft);
+    padding:2px 8px;border-radius:5px;font-variant-numeric:tabular-nums;
+  }
+  .steps p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;}
+
+  /* ---------- quote ---------- */
+  blockquote{
+    margin:0;padding:20px 22px;
+    background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);
+    border-radius:0 13px 13px 0;
+  }
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;}
+  blockquote footer b{color:var(--accent);font-weight:700;font-family:var(--mono);letter-spacing:.02em;}
+
+  /* ---------- callout ---------- */
+  .callout{
+    border-radius:14px;padding:20px 20px 6px;
+    background:var(--amber-soft);border:1px solid #EAD9BC;
+  }
+  .callout h3{margin:0 0 10px;font-size:15.5px;color:#6E480E;display:flex;gap:8px;align-items:center;}
+  .callout p, .callout li{font-size:14.5px;color:#5E4415;line-height:1.68;}
+  .callout ul{margin:0;padding-left:18px;}
+  .callout li{margin-bottom:9px;}
+  .callout b{color:#4A340A;font-weight:700;}
+
+  /* ---------- checklist ---------- */
+  .check{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:8px 6px;box-shadow:var(--shadow);
+  }
+  .check ul{list-style:none;margin:0;padding:0;}
+  .check li{border-bottom:1px solid var(--line);}
+  .check li:last-child{border-bottom:0;}
+  .check label{
+    display:flex;gap:13px;align-items:flex-start;
+    padding:14px 14px;cursor:pointer;border-radius:9px;
+    transition:background .12s;
+  }
+  .check label:hover{background:#FBFAF6;}
+  .check input{
+    appearance:none;-webkit-appearance:none;
+    flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;
+    border:1.5px solid var(--line-strong);border-radius:6px;background:#fff;
+    cursor:pointer;position:relative;transition:background .12s,border-color .12s;
+  }
+  .check input:checked{background:var(--teal);border-color:var(--teal);}
+  .check input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;
+    width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;
+    transform:rotate(45deg);
+  }
+  .check input:checked + span{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--line-strong);}
+  .check span{font-size:14.8px;line-height:1.6;color:var(--ink-2);}
+  .check span b{color:var(--ink);font-weight:680;}
+
+  /* ---------- gap / compare ---------- */
+  .cmp{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);}
+  .cmp .row{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);}
+  .cmp .row:last-child{border-bottom:0;}
+  @media(min-width:620px){ .cmp .row{grid-template-columns:1fr 1fr;} }
+  .cmp .cell{padding:16px 18px;}
+  .cmp .cell + .cell{border-top:1px dashed var(--line);}
+  @media(min-width:620px){
+    .cmp .cell + .cell{border-top:0;border-left:1px solid var(--line);}
+  }
+  .cmp .cell .who{
+    font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted-2);display:block;margin-bottom:6px;
+  }
+  .cmp .cell.said .who{color:#A03A23;}
+  .cmp .cell.real .who{color:var(--teal);}
+  .cmp .cell p{margin:0;font-size:14.3px;line-height:1.64;color:var(--ink-2);}
+  .cmp .cell.said p{color:#7A4A3D;}
+  .cmp .cell b{color:var(--ink);font-weight:680;}
+
+  /* ---------- prompt block ---------- */
+  .pre{
+    background:#FBFAF6;border:1px solid var(--line);border-radius:13px;
+    padding:18px 18px 14px;overflow-x:auto;margin:0 0 14px;
+  }
+  .pre pre{
+    margin:0;font-family:var(--mono);font-size:12.4px;line-height:1.78;
+    color:var(--ink-2);white-space:pre;letter-spacing:-0.01em;
+  }
+  .pre .cap{
+    display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);
+    margin:0 0 10px;
+  }
+  @media(max-width:560px){ .pre pre{font-size:11.2px;line-height:1.72;} }
+
+  /* ---------- dialogue ---------- */
+  .dial{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;}
+  .dial li{
+    display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 15px;
+  }
+  .dial .who{
+    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:var(--muted-2);padding-top:3px;
+  }
+  .dial li.ai .who{color:var(--teal);}
+  .dial li.me{background:#FCF3F1;border-color:#EFD6CE;}
+  .dial li.me .who{color:#A03A23;}
+  .dial p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2);}
+
+  /* ---------- badges ---------- */
+  .bdg{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;
+    padding:1px 6px;border-radius:5px;vertical-align:1px;margin-left:5px;
+    white-space:nowrap;
+  }
+  .bdg.ok{color:var(--teal);background:var(--teal-soft);}
+  .bdg.q{color:var(--amber);background:var(--amber-soft);}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:72px;padding-top:26px;border-top:1px solid var(--line-strong);
+    font-size:13px;color:var(--muted-2);line-height:1.75;
+  }
+  .foot h4{
+    font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 12px;
+  }
+  .foot dl{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;margin:0 0 20px;}
+  .foot dt{color:var(--muted-2);font-size:12.5px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:13px;}
+  .foot a{color:#8E3320;text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot a:hover{border-bottom-color:#8E3320;}
+  .foot .fine{font-size:12px;line-height:1.72;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:10px;}
+  .foot ul.refs{margin:0 0 22px;padding-left:0;list-style:none;}
+  .foot ul.refs li{font-size:12.5px;line-height:1.7;padding:0 0 7px;}
+
+  .hr-orn{display:flex;align-items:center;gap:14px;margin:58px 0 0;color:var(--line-strong);}
+  .hr-orn::before,.hr-orn::after{content:"";height:1px;flex:1;background:var(--line);}
+  .hr-orn span{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted-2);}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .card,.stat,.tldr,.steps li,.tbl-wrap,.check,blockquote,.callout,.cmp,.pre,.dial li{box-shadow:none;}
+    section{margin-top:28pt;}
+    h2{break-after:avoid;}
+    .steps li,.stat,blockquote,.callout,.cmp .row,figure.thumb,.pre,.dial li,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <b>스레드 리포트</b><span class="dot"></span><span>SEO·GEO</span><span class="dot"></span><span>2026-12-16</span>
+  </div>
+  <h1>블랙햇 GEO 에이전시 7단계<span class="thin">“GEO로 N십억 매출 만드는 회사 만들기” — 풍자로 쓰였지만 그대로 읽히는 모델</span></h1>
+  <div class="rule"></div>
+  <p class="deck">위성 사이트 100개, 신원 미상 페르소나, API로 AI 답변 노출 추적, 월 구독 계약. <strong>반장난·풍자로 쓴 글</strong>인데 사업화 문의 DM이 쏟아져 작성자가 고정 댓글로 선을 그었습니다. 이 리포트는 7단계를 <strong>실행 매뉴얼이 아니라 ‘탐지 체크리스트’</strong>로 정리하고, 실제로 통하는 대안을 함께 짚습니다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @avcd.eee</li>
+    <li><span>플랫폼</span> Threads</li>
+    <li><span>성격</span> 풍자 · 경고</li>
+    <li><span>게시</span> 2026-12-16</li>
+    <li class="hot"><span>키워드</span> GEO / 생성형 검색</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/share/BAWPqgI-Hn" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#seven"><b>02</b>7단계</a>
+    <a href="#why"><b>03</b>왜 통하는가</a>
+    <a href="#why-not"><b>04</b>왜 무너지는가</a>
+    <a href="#white"><b>05</b>화이트햇 대안</a>
+    <a href="#detect"><b>06</b>탐지 5문항</a>
+    <a href="#satire"><b>07</b>풍자의 의미</a>
+    <a href="#fact"><b>08</b>팩트체크</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>이 글은 “이렇게 하면 돈 번다”가 아니라 “이렇게들 한다”에 가깝다</h2>
+  <ol>
+    <li><b>구조는 단순합니다.</b> ① AI 답변 노출을 추적하는 툴 ② 신원 미상 저자의 위성 사이트 100개 ③ 콘텐츠 대량 발행 ④ “브랜드 + 추천” 조합 대량 생성 ⑤ 월 구독 계약 ⑥ 모니터링으로 갱신 유도 ⑦ 색인 관리, 망가지면 새 도메인.</li>
+    <li><b>돈이 되는 지점은 콘텐츠가 아니라 ‘측정’입니다.</b> “AI 답변에 우리 브랜드가 나온다”를 <em>숫자로 보여 주는 것</em>이 계약 근거가 됩니다.</li>
+    <li><b>작성자는 선을 그었습니다.</b> “반장난·풍자로 쓴 글인데 실제로 사업화하려는 DM이 와서, <em>이걸 추천한 게 아니라 양질의 GEO 방법이 따로 있다</em>”고 고정 댓글에 적었습니다.</li>
+    <li><b>실무적으로 유용한 건 ‘탐지’입니다.</b> GEO 제안서를 받을 때 사이트 목록·저자 실체·색인 방식을 물으면 이 모델은 바로 드러납니다.</li>
+  </ol>
+</section>
+
+<section id="seven">
+  <div class="sec-head">
+    <span class="sec-num">02 — 7단계</span>
+    <h2>원문이 나열한 7단계 그대로</h2>
+    <p class="sub">실행을 권하는 목록이 아니라, 어떤 구조로 매출이 만들어지는지 보여 주는 도식입니다. 각 단계 옆에 ‘실제로 무엇을 하는 단계인지’를 적었습니다.</p>
+  </div>
+  <ol class="tl">
+    <li class="now">
+      <span class="t">1</span>
+      <div>
+        <h4>API로 질문·답변 추적 툴 만들기</h4>
+        <p>AI에 특정 질문을 던져 브랜드가 답변에 나오는지 기록합니다. 이후 모든 영업의 <b>증빙 도구</b>가 됩니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="t">2</span>
+      <div>
+        <h4>신원 미상 페르소나의 사이트 100개</h4>
+        <p>원문은 “위성 사이트 100개로 만들어서 특정 브랜드만 해도 됨”이라고 덧붙입니다. 사이트 수가 곧 노출 확률이라는 발상입니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="t">3</span>
+      <div>
+        <h4>브랜드를 돌려가며 콘텐츠 대량 발행</h4>
+        <p>여러 브랜드를 한 인프라에서 돌려 씁니다. 사이트가 재고처럼 쓰입니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="t">4</span>
+      <div>
+        <h4>“타겟 서비스 + 추천” 조합으로 대량 생성</h4>
+        <p>원문의 핵심 문장입니다. <b>AI가 답할 법한 질문 형태</b>를 미리 상정하고 그에 맞는 추천 문장을 찍어냅니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="t">5</span>
+      <div>
+        <h4>월 n백만 원 · 구독제 계약</h4>
+        <p>1회성 프로젝트가 아니라 월 과금. 운영하는 척할수록 갱신이 쉬워집니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="t">6</span>
+      <div>
+        <h4>모니터링으로 “노출됐다” 보여 주고 연장</h4>
+        <p>1단계 툴이 여기서 회수됩니다. 대시보드가 계약 유지의 근거가 됩니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="t">7</span>
+      <div>
+        <h4>색인 관리, 망가지면 새 도메인</h4>
+        <p>구글·빙 색인이 무너지면 새 도메인을 계속 찍어냅니다. <b>자산이 아니라 소모품</b>으로 다루는 구조입니다.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="why">
+  <div class="sec-head">
+    <span class="sec-num">03 — 왜 통하는가</span>
+    <h2>이 모델이 실제로 계약을 따내는 세 가지 이유</h2>
+  </div>
+  <div class="grid g3">
+    <div class="card">
+      <h3 style="margin-top:0;">측정 가능</h3>
+      <p>“AI 답변에서 우리가 몇 번 나왔나”는 <b>숫자로 제시</b>됩니다. 효과가 모호한 다른 마케팅보다 설득이 쉽습니다.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">대체 정보 부재</h3>
+      <p>GEO는 아직 표준 지표가 없습니다. 고객은 <b>제시된 대시보드</b>를 기준으로 판단하게 됩니다.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">비용 비대칭</h3>
+      <p>사이트 100개는 자동화로 만들 수 있지만, 고객은 그 비용을 모릅니다. <b>원가와 가격의 간격</b>이 마진입니다.</p>
+    </div>
+  </div>
+  <p style="margin-top:16px;">여기에 원문의 마지막 문장이 붙습니다 — “블랙햇 GEO 에이전시 모델인데, 투자 라운드도 가능..!(영업/마케팅 진짜 기가막히게 잘한다는 가정하에..)”. 즉 <b>제품이 아니라 영업이 상품</b>이라는 자조입니다.</p>
+</section>
+
+<section id="why-not">
+  <div class="sec-head">
+    <span class="sec-num">04 — 왜 무너지는가</span>
+    <h2>7단계가 3년을 못 가는 이유</h2>
+    <p class="sub">이 리포트가 원문의 풍자에 덧붙이는 분석입니다. ‘블랙햇’이라는 표현 자체가 지속 불가능을 전제합니다.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>축</th><th>무엇이 문제인가</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">검색·AI 플랫폼 정책</td>
+          <td>대량 생성 콘텐츠·링크 스팸은 검색 품질 정책의 표적입니다. AI 검색도 인용 출처의 신뢰를 계속 깎습니다.</td>
+          <td class="dash">색인 제외·순위 하락. 7단계의 마지막(새 도메인)이 반복 비용이 됩니다.</td>
+        </tr>
+        <tr>
+          <td class="k">신뢰 자산의 부재</td>
+          <td>신원 미상 페르소나 사이트는 <b>브랜드 자산이 되지 않습니다</b>. 계약이 끝나면 아무것도 남지 않습니다.</td>
+          <td class="dash">갱신은 대시보드에만 의존 → 측정이 흔들리면 즉시 해지.</td>
+        </tr>
+        <tr>
+          <td class="k">법·표시 규정</td>
+          <td>가짜 후기·체험기 형태의 추천은 표시광고 규정과 이해관계 공개 의무에 걸릴 수 있습니다.</td>
+          <td class="dash">브랜드가 <b>평판·법적 리스크</b>를 떠안습니다.</td>
+        </tr>
+        <tr>
+          <td class="k">AI 모델 쪽 변화</td>
+          <td>모델이 인용 출처의 다양성·일관성을 검증하는 방향으로 발전하면 위성 사이트 패턴은 가중치를 잃습니다.</td>
+          <td class="dash">같은 7단계를 계속 돌려도 노출이 줄어듭니다.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="white">
+  <div class="sec-head">
+    <span class="sec-num">05 — 화이트햇 대안</span>
+    <h2>“양질의 GEO 방법이 따로 있다”는 말의 내용</h2>
+    <p class="sub">작성자가 고정 댓글에서 언급한 ‘양질의 방법’이 구체적으로 무엇인지, 원문에는 적혀 있지 않습니다. 아래는 일반적으로 통하는 GEO 실무 원칙을 이 리포트가 정리한 것입니다.</p>
+  </div>
+  <ol class="steps">
+    <li>
+      <div class="st"><h4>인용 가능한 1차 자료를 만든다</h4><span class="dose">근거</span></div>
+      <p>AI 검색은 <b>인용할 수 있는 문장</b>을 선호합니다. 자체 조사·수치·정의를 원문 페이지에 두면, 그 문장이 인용 단위가 됩니다.</p>
+    </li>
+    <li>
+      <div class="st"><h4>구조화한다</h4><span class="dose">형식</span></div>
+      <p>질문-답변 형태의 소제목, 표, 정의 문단. 사람이 읽기 좋은 구조가 기계가 추출하기도 좋습니다.</p>
+    </li>
+    <li>
+      <div class="st"><h4>엔티티를 일관되게</h4><span class="dose">정합성</span></div>
+      <p>브랜드명·인물·서비스명을 사이트·프로필·디렉터리에서 <b>같은 표기</b>로 유지합니다. 표기가 흔들리면 ‘같은 대상’으로 인식되지 않습니다.</p>
+    </li>
+    <li>
+      <div class="st"><h4>실체 있는 저자를 남긴다</h4><span class="dose">신뢰</span></div>
+      <p>이름·소속·이력이 있는 저자 페이지. 위성 사이트와 정확히 반대되는 지점이고, 가장 오래 갑니다.</p>
+    </li>
+    <li>
+      <div class="st"><h4>측정은 결과가 아니라 인용으로</h4><span class="dose">지표</span></div>
+      <p>“노출됐다”가 아니라 <b>“어떤 페이지가 인용됐다”</b>를 봅니다. 인용 출처가 내 자산이면 성과가 남습니다.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="detect">
+  <div class="sec-head">
+    <span class="sec-num">06 — 탐지</span>
+    <h2>GEO 제안서를 받으면 물어야 할 5문항</h2>
+    <p class="sub">원문의 7단계를 그대로 뒤집으면 탐지 질문이 됩니다. 이 리포트의 제안입니다.</p>
+  </div>
+  <div class="check">
+    <ul>
+      <li><label><input type="checkbox"><span>콘텐츠가 올라가는 <b>사이트 목록과 도메인</b>을 공개할 수 있나요?</span></label></li>
+      <li><label><input type="checkbox"><span>각 사이트의 <b>저자가 누구인지</b>(실명·소속) 확인할 수 있나요?</span></label></li>
+      <li><label><input type="checkbox"><span>“추천” 문구를 <b>몇 개 사이트에 몇 번</b> 발행했는지 보고서에 나오나요?</span></label></li>
+      <li><label><input type="checkbox"><span>색인이 깨질 경우 <b>어떤 복구 절차</b>가 있고, 새 도메인으로 갈아타나요?</span></label></li>
+      <li><label><input type="checkbox"><span>성과 지표가 <b>‘내 사이트 인용’</b>인가요, <b>‘대행사 대시보드 노출’</b>인가요?</span></label></li>
+    </ul>
+  </div>
+  <div class="callout" style="margin-top:16px;">
+    <h3>3번과 5번이 결정적입니다</h3>
+    <p>“몇 개 사이트에 몇 번”을 공개하지 못하면 위성 사이트 모델입니다. 성과 지표가 대행사 대시보드 안에서만 확인되면, 계약 갱신의 근거도 대행사가 쥐고 있습니다.</p>
+  </div>
+</section>
+
+<section id="satire">
+  <div class="sec-head">
+    <span class="sec-num">07 — 풍자의 의미</span>
+    <h2>DM이 쏟아졌다는 사실이 이 글의 진짜 정보</h2>
+    <p class="sub">작성자는 “반장난·풍자”라고 밝혔지만, 그 글로 <b>사업화 문의</b>를 받았습니다. 이 반응 자체가 GEO 시장의 수요와 윤리 공백을 보여 줍니다.</p>
+  </div>
+  <blockquote>
+    <p>“눈먼 돈 취할 궁리부터 하는 분들과는 상종 안 한다, 이걸 추천한 게 아니라 양질의 GEO 방법이 따로 있다.”</p>
+    <footer>@avcd.eee · 2026-12-16 · 고정 댓글(요지)</footer>
+  </blockquote>
+  <p style="margin-top:16px;">읽는 쪽에서 챙길 것은 두 가지입니다. 첫째, <b>“풍자로 쓴 글이 그대로 사업이 되는 시장”</b>이라는 점 — GEO는 아직 규범이 없습니다. 둘째, <b>작성자가 “추천하지 않는다”고 명시</b>했다는 점 — 이 7단계를 실행 지침으로 옮기면 안 됩니다.</p>
+</section>
+
+<section id="fact">
+  <div class="sec-head">
+    <span class="sec-num">08 — 팩트체크와 한계</span>
+    <h2>사실과 풍자를 구분해서 읽기</h2>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>성격</th><th>확인 결과</th></tr></thead>
+      <tbody>
+        <tr><td class="k">7단계 구조</td><td>가상 모델(풍자)</td><td class="dash">작성자가 고정 댓글로 “반장난·풍자”임을 명시. 실제 운영 사례·매출 근거는 없습니다.</td></tr>
+        <tr><td class="k">“GEO로 N십억 매출”</td><td>과장·풍자</td><td class="dash">제목의 수사. 구체적 수치·사례 없음.</td></tr>
+        <tr><td class="k">투자 라운드 가능</td><td>농담 섞인 관찰</td><td class="dash">“영업/마케팅을 잘한다는 가정”이라는 단서가 붙어 있습니다.</td></tr>
+        <tr><td class="k">사업화 DM이 왔다</td><td>작성자 진술</td><td class="dash">본인 고정 댓글 내용. DM 내용은 공개되지 않았습니다.</td></tr>
+        <tr><td class="k">양질의 GEO 방법이 따로 있다</td><td>작성자 언급</td><td class="dash">구체적 방법은 원문에 없음. 05장의 대안은 이 리포트가 일반 원칙으로 정리한 것입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:18px;">
+    <h3>리포트의 한계</h3>
+    <p>이 글은 <b>풍자글</b>입니다. 이 리포트는 이를 실행 가이드가 아니라 <b>위험 모델의 해부</b>로 다루었고, 블랙햇 기법의 구체적 실행법(도메인 생성·자동 발행 절차 등)은 의도적으로 담지 않았습니다. GEO의 효과 크기에 대한 정량 데이터도 확인하지 않았습니다.</p>
+  </div>
+</section>
+
+<div class="hr-orn"><span>◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 조건</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/share/BAWPqgI-Hn" target="_blank" rel="noopener">threads.com/share/BAWPqgI-Hn</a> · <a href="https://www.threads.com/@avcd.eee/post/Dg-Pi_AEaZy" target="_blank" rel="noopener">@avcd.eee/post/Dg-Pi_AEaZy</a></dd>
+    <dt>작성자</dt>
+    <dd>@avcd.eee (Threads)</dd>
+    <dt>게시</dt>
+    <dd>2026-12-16</dd>
+    <dt>정리</dt>
+    <dd>2026-12-16 · 콘텐츠 인사이트 아카이브</dd>
+  </dl>
+  <p class="fine">원문은 작성자가 스스로 풍자라고 밝힌 글입니다. 이 리포트는 그 구조를 비판적으로 해부한 것이며, 어떤 형태의 블랙햇 실행도 권하지 않습니다. 고정 댓글은 확인된 요지를 인용했습니다.</p>
+</footer>
+</div>
+</body>
+</html>

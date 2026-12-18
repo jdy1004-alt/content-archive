@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도어맨 오류(The Doorman Fallacy) — 효율성이 가치를 파괴하는 순간</title>
+<meta name="description" content="로리 서덜랜드가 제시한 도어맨 오류(Doorman Fallacy)의 개념, 심리적 원인, 2024~2026 AI 자동화 역풍 사례, 유사 개념 구분 및 실전 진단 체크리스트.">
+<style>
+  :root{
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --accent:#A83824;
+    --accent-soft:#F7EAE6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --serif:"Hahmlet", "Noto Serif KR", Georgia, "Times New Roman", serif;
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+    --shadow:0 2px 6px rgba(17,24,32,.04), 0 12px 28px -14px rgba(17,24,32,.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.82;
+    letter-spacing:-0.012em;-webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:860px;margin:0 auto;padding:0 24px 96px;}
+  @media(max-width:560px){ .page{padding:0 18px 72px;} }
+
+  /* Magazine Masthead & Hero */
+  .masthead{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+    padding:24px 0 14px;border-bottom:2px solid var(--ink);
+    font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+  .masthead .issue{color:var(--accent);}
+  .hero{
+    padding:36px 0 30px;border-bottom:1px solid var(--line);
+  }
+  .kicker{
+    display:inline-block;font-size:12px;font-weight:750;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:4px;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--serif);font-size:clamp(27px,5.2vw,42px);line-height:1.26;
+    letter-spacing:-0.03em;font-weight:800;color:var(--ink);margin:0 0 14px;
+  }
+  .lead{font-size:17.5px;color:var(--muted);line-height:1.72;margin:0 0 22px;max-width:740px;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .meta-chip{
+    font-size:12.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);
+    padding:4px 11px;border-radius:999px;
+  }
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    background:var(--ink);color:#fff;font-size:14px;font-weight:650;
+    padding:10px 18px;border-radius:999px;
+  }
+  .btn-secondary{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    background:var(--card);color:var(--ink);border:1px solid var(--ink);
+    font-size:14px;font-weight:650;padding:10px 18px;border-radius:999px;
+  }
+
+  /* Sticky Nav */
+  .toc{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.95);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    margin:0 -24px 36px;padding:10px 24px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  }
+  .toc::-webkit-scrollbar{display:none;}
+  @media(max-width:560px){ .toc{margin:0 -18px 28px;padding:10px 18px;} }
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:650;color:var(--muted);
+    padding:5px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .toc a:hover{color:var(--ink);background:var(--card);box-shadow:0 0 0 1px var(--line);}
+
+  /* Editorial Typography */
+  section{margin:0 0 54px;scroll-margin-top:64px;}
+  .sec-label{
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);margin-bottom:6px;display:block;
+  }
+  h2{
+    font-family:var(--serif);font-size:clamp(21px,4vw,27px);line-height:1.34;
+    color:var(--ink);margin:0 0 18px;font-weight:800;letter-spacing:-0.025em;
+  }
+  h3{font-size:17.5px;color:var(--ink);margin:26px 0 10px;font-weight:750;}
+  p{margin:0 0 15px;}
+
+  .pullquote{
+    margin:22px 0;padding:20px 24px;background:var(--card);
+    border-left:4px solid var(--accent);border-radius:0 14px 14px 0;
+    box-shadow:var(--shadow);font-family:var(--serif);font-size:18px;line-height:1.68;color:var(--ink);
+  }
+  .pullquote footer{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:8px;}
+
+  .insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0;}
+  @media(max-width:660px){ .insight-grid{grid-template-columns:1fr;} }
+  .insight-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+    box-shadow:var(--shadow);
+  }
+  .insight-card .num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--teal);}
+  .insight-card h4{margin:6px 0 8px;font-size:16px;color:var(--ink);}
+  .insight-card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;}
+
+  .callout{
+    background:var(--teal-soft);border-left:4px solid var(--teal);
+    border-radius:0 14px 14px 0;padding:18px 20px;margin:18px 0;
+  }
+  .callout.warn{background:var(--accent-soft);border-left-color:var(--accent);}
+  .callout.amber{background:var(--amber-soft);border-left-color:var(--amber);}
+  .callout strong{color:var(--ink);}
+
+  .vs-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+  @media(max-width:600px){ .vs-wrap{grid-template-columns:1fr;} }
+  .vs-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+  .vs-box.bad{border-top:3px solid var(--accent);}
+  .vs-box.good{border-top:3px solid var(--teal);}
+  .vs-box h4{margin:0 0 10px;font-size:15.5px;color:var(--ink);}
+  .vs-box ul{margin:0;padding-left:18px;font-size:14.5px;}
+  .vs-box li{margin-bottom:7px;}
+
+  .diagram-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px;margin:20px 0;box-shadow:var(--shadow);
+  }
+  .diagram-card svg{display:block;width:100%;height:auto;}
+  .diagram-cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:16px 0;box-shadow:var(--shadow);}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px;}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#F2EEE5;color:var(--ink);font-weight:750;font-size:13px;}
+  tr:last-child td{border-bottom:none;}
+
+  /* Checklist */
+  .checklist{list-style:none;padding:0;margin:14px 0 0;}
+  .checklist li{margin-bottom:10px;}
+  .checklist label{
+    display:flex;align-items:flex-start;gap:11px;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;font-size:14.5px;
+  }
+  .checklist input[type="checkbox"]{
+    appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;
+    margin-top:2px;border:2px solid #C8C0B0;border-radius:6px;background:#fff;
+    position:relative;cursor:pointer;
+  }
+  .checklist input[type="checkbox"]:checked{background:var(--teal);border-color:var(--teal);}
+  .checklist input[type="checkbox"]:checked::after{
+    content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg);
+  }
+  .checklist input[type="checkbox"]:checked + span{color:var(--muted);text-decoration:line-through;}
+
+  .sources-list{padding-left:18px;font-size:13.8px;color:var(--muted);}
+  .sources-list li{margin-bottom:6px;}
+  .sources-list a{color:var(--teal);word-break:break-all;}
+
+  @media print{
+    body{background:#fff;font-size:11.5pt;}
+    .toc,.btn-row{display:none !important;}
+    .insight-card,.pullquote,.tbl-wrap,.vs-box,.diagram-card{box-shadow:none;break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <span>INSIGHT MAGAZINE · RESEARCH BRIEF</span>
+    <span class="issue">BEHAVIORAL ECONOMICS &amp; AI STRATEGY</span>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">THE DOORMAN FALLACY</span>
+    <h1>도어맨 오류: 보이는 기능만 자동화하다 보이지 않는 가치를 파괴하는 함정</h1>
+    <p class="lead">
+      “호텔 도어맨의 역할을 ‘문을 여는 것’으로 정의한 뒤 자동문으로 교체하면, 인건비는 아끼지만 호텔의 품격과 안전, 객실 단가까지 함께 무너진다.”<br>
+      행동경제학자 로리 서덜랜드가 명명한 <strong>도어맨 오류(The Doorman Fallacy)</strong>의 본질부터 최근 AI 도입 기업들이 겪은 역풍 사례, 그리고 내 일과 비즈니스에서 이 함정을 피하는 진단 프레임워크까지 한눈에 정리했습니다.
+    </p>
+    <div class="meta-row">
+      <span class="meta-chip">제창자 <b>로리 서덜랜드 (Rory Sutherland)</b></span>
+      <span class="meta-chip">출전 <b>《연금술(Alchemy)》, 2019</b></span>
+      <span class="meta-chip">핵심 키워드 <b>기능 환원주의 · 측정 편향 · AI 도입</b></span>
+    </div>
+    <div class="btn-row">
+      <a class="btn-primary" href="#cases">📊 AI 시대 실제 실패 사례 보기</a>
+      <a class="btn-secondary" href="#checklist">✓ 5가지 자가진단 체크리스트</a>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="아티클 목차">
+    <a href="#origin">개념과 유래</a>
+    <a href="#anatomy">빙산 구조 해부</a>
+    <a href="#psychology">빠지는 3가지 이유</a>
+    <a href="#cases">AI 역풍 사례</a>
+    <a href="#confusion">유사 개념 구분</a>
+    <a href="#checklist">실전 진단표</a>
+  </nav>
+
+  <section id="origin">
+    <span class="sec-label">01 · ORIGIN &amp; DEFINITION</span>
+    <h2>도어맨 오류란 무엇인가?</h2>
+    <p>
+      <strong>도어맨 오류(The Doorman Fallacy)</strong>는 영국의 대표적 광고 전략가이자 오길비(Ogilvy) 부회장인 <strong>로리 서덜랜드(Rory Sutherland)</strong>가 2019년 저서 《연금술(<em>Alchemy: The Dark Art and Curious Science of Creating Magic in Brands, Business, and Life</em>)》에서 대중화한 개념입니다.
+    </p>
+    <p>
+      경영·경제·기술 조직이 비용 절감과 측정 가능한 효율성만을 쫓다 보면, <strong>복합적이고 다층적인 인간의 역할을 가장 눈에 띄고 단순한 단일 기능으로 축소 정의(Reductionism)</strong>하게 됩니다. 그 결과 “이 기능은 기계나 AI로 싸게 대체할 수 있다”고 판단해 자동화를 단행하지만, 실제로는 그 역할이 조용히 지탱하던 수많은 <strong>‘측정 불가능한 무형 가치’</strong>까지 통째로 삭제해 버리는 오류를 가리킵니다.
+    </p>
+
+    <div class="pullquote">
+      “도어맨 오류는 전략이 비용 절감·효율성과 동의어가 될 때 벌어진다. 먼저 도어맨의 역할을 ‘문을 여는 것’이라 정의한 뒤 자동문으로 교체한다. 문제는 ‘문을 여는 일’이 도어맨의 명목상 역할일 뿐이라는 데 있다.”
+      <footer>— Rory Sutherland, 《Alchemy》(2019), p.126</footer>
+    </div>
+  </section>
+
+  <section id="anatomy">
+    <span class="sec-label">02 · THE ICEBERG ANATOMY</span>
+    <h2>호텔 도어맨 vs 자동문: 빙산 아래에 숨은 90%의 가치</h2>
+    <p>
+      5성급 호텔에 효율성 컨설턴트가 방문했다고 가정해 봅시다. 컨설턴트의 스톱워치와 직무표에 잡히는 도어맨의 일은 “출입구 앞에 서서 가벼운 인사를 건네고 문을 여닫는 것”뿐입니다. 적외선 센서가 달린 자동문을 설치하면 연간 수천만 원의 인건비를 줄일 수 있고, 컨설턴트는 비용 절감 보고서를 쓰고 떠납니다.
+    </p>
+
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="도어맨 역할의 빙산 구조 다이어그램">
+        <defs>
+          <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E3F0EE"/>
+            <stop offset="100%" stop-color="#C8E1DD"/>
+          </linearGradient>
+        </defs>
+        <!-- Sky & Sea -->
+        <rect x="0" y="0" width="760" height="105" fill="#F9F7F2" rx="10"/>
+        <rect x="0" y="105" width="760" height="205" fill="url(#seaGrad)" rx="0"/>
+        <line x1="0" y1="105" x2="760" y2="105" stroke="#0E645B" stroke-width="2" stroke-dasharray="6,5"/>
+        <text x="18" y="96" font-size="11.5" font-weight="700" fill="#A83824">수면 위 · 컨설턴트와 재무제표에 보이는 영역 (약 10%)</text>
+        <text x="18" y="126" font-size="11.5" font-weight="700" fill="#0E645B">수면 아래 · 실제로 가치를 만드는 비가시적 영역 (약 90%)</text>
+
+        <!-- Iceberg Top -->
+        <polygon points="180,105 245,32 310,105" fill="#FFFFFF" stroke="#A83824" stroke-width="2.5"/>
+        <text x="245" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#111820">문 여닫기</text>
+
+        <!-- Iceberg Bottom -->
+        <polygon points="180,105 310,105 355,210 295,285 155,285 125,195" fill="#FFFFFF" stroke="#0E645B" stroke-width="2.5"/>
+        <text x="240" y="150" text-anchor="middle" font-size="12.5" font-weight="750" fill="#111820">보안 · 수상한 출입 억제</text>
+        <text x="240" y="180" text-anchor="middle" font-size="12.5" font-weight="750" fill="#111820">환대 · Peak-End 인상</text>
+        <text x="240" y="210" text-anchor="middle" font-size="12.5" font-weight="750" fill="#111820">단골 인지 · 택시·짐 케어</text>
+        <text x="240" y="240" text-anchor="middle" font-size="12.5" font-weight="750" fill="#111820">5성급 지위 신호 (가격 방어)</text>
+        <text x="240" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#5F6B78">타 호텔 도어맨과의 암묵지 공유</text>
+
+        <!-- Right Callout Boxes -->
+        <rect x="410" y="28" width="325" height="62" rx="10" fill="#F7EAE6" stroke="#A83824" stroke-width="1.2"/>
+        <text x="426" y="53" font-size="13" font-weight="800" fill="#A83824">자동문으로 대체 가능한 것</text>
+        <text x="426" y="74" font-size="12.5" fill="#28323D">적외선 센서로 물리적 출입문 개폐만 자동화</text>
+
+        <rect x="410" y="138" width="325" height="145" rx="10" fill="#FFFFFF" stroke="#0E645B" stroke-width="1.2"/>
+        <text x="426" y="164" font-size="13" font-weight="800" fill="#0E645B">자동문 설치 6개월 뒤 벌어지는 일</text>
+        <text x="426" y="190" font-size="12.5" fill="#28323D">• 입구 주변 노숙·무단 출입 증가 (보안 공백)</text>
+        <text x="426" y="214" font-size="12.5" fill="#28323D">• 도착과 출발(Peak-End)의 정서적 환대 소멸</text>
+        <text x="426" y="238" font-size="12.5" fill="#28323D">• "이 호텔 예전만 못하다" → 객실 단가(Rack Rate) 하락</text>
+        <text x="426" y="262" font-size="12.5" fill="#28323D">• 단기 인건비 절감보다 큰 브랜드·매출 손실 발생</text>
+      </svg>
+      <div class="diagram-cap">로리 서덜랜드의 도어맨 비유: 측정 가능한 단일 과업(Task)과 다층적 역할(Role)의 괴리</div>
+    </div>
+
+    <div class="callout">
+      <strong>심리학의 정점-종점 법칙(Peak-End Rule)과의 연결:</strong>
+      사람은 어떤 경험의 전체 평균이 아니라 <strong>가장 강렬한 순간(Peak)</strong>과 <strong>끝나는 순간(End)</strong>으로 전체 품질을 기억합니다. 호텔에서 도착의 첫 환대와 출발의 마지막 배웅을 동시에 쥐고 있는 사람이 바로 도어맨입니다.
+    </div>
+  </section>
+
+  <section id="psychology">
+    <span class="sec-label">03 · WHY WE FALL FOR IT</span>
+    <h2>똑똑한 리더도 반복해서 빠지는 3가지 구조적 이유</h2>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <span class="num">BIAS 01</span>
+        <h4>측정 가능성 편향</h4>
+        <p>문을 연 횟수, 챗봇 응답 시간(2분 vs 12분)은 엑셀에 깔끔하게 찍히지만, 고객이 느끼는 안도감과 신뢰는 숫자로 잡히지 않아 의사결정에서 0원 취급됩니다.</p>
+      </div>
+      <div class="insight-card">
+        <span class="num">BIAS 02</span>
+        <h4>엔지니어링식 환원주의</h4>
+        <p>기계는 “이 부품은 무슨 기능인가?”에 답이 하나지만, 인간의 역할은 입(호흡·식사·말하기)처럼 여러 기능이 얽힌 진화적 생태계입니다. 한 줄 JD로 쪼개면 본질이 깨집니다.</p>
+      </div>
+      <div class="insight-card">
+        <span class="num">BIAS 03</span>
+        <h4>비용과 손실의 시차 비대칭</h4>
+        <p>인건비 절감은 다음 분기 손익계산서에 즉시 성과로 잡히지만, 브랜드 품격 저하와 고객 이탈은 6개월~2년 뒤에 서서히 드러나 원인을 연결하기 어렵습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <span class="sec-label">04 · REAL-WORLD AI BACKFIRES (2024–2026)</span>
+    <h2>AI 시대에 되살아난 도어맨 오류: 실제 기업 선회 사례</h2>
+    <p>
+      생성형 AI와 음성 봇이 확산되면서, 2024~2026년 사이 전 세계 기업들이 “상담원·응대 인력의 핵심 과업은 안내와 입력”이라고 좁게 정의했다가 역풍을 맞고 다시 사람을 불러들이는 사례가 잇따르고 있습니다.
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">기업 / 기관</th>
+            <th style="width:28%;">단순화된 가정 (도어맨 오류)</th>
+            <th style="width:27%;">실제 발생한 역풍</th>
+            <th>수정된 결론 (선회)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>클라르나<br>(Klarna)</strong></td>
+            <td>2024년 “AI 챗봇이 상담원 700명(이후 800명) 몫을 해낸다”며 2,000명 감원·채용 동결</td>
+            <td>복잡한 예외·감정적 분쟁에서 고객 불만 누적. CEO가 “비용을 너무 우선시해 서비스 품질 저하” 인정</td>
+            <td>2025년 5월 “언제든 사람과 연결될 수 있어야 한다”며 인간 상담원 재채용 파일럿 가동</td>
+          </tr>
+          <tr>
+            <td><strong>호주 커먼웰스은행<br>(CBA)</strong></td>
+            <td>2025년 7월 AI 음성 봇 도입을 근거로 고객 상담 인력 45명 해고</td>
+            <td>실제 현장 통화량은 줄지 않고 남은 직원 초과근무 폭증, 노조 이의제기</td>
+            <td>“모든 사업적 고려사항을 충분히 검토하지 못했다”며 오류 인정, 해고 철회 및 복직 옵션 제시</td>
+          </tr>
+          <tr>
+            <td><strong>타코벨<br>(Taco Bell)</strong></td>
+            <td>드라이브스루 주문을 음성 AI로 대체해 속도 향상·오류 절감 기대</td>
+            <td>주문 오류·SNS 조롱 영상·고객 불만 폭증</td>
+            <td>CTO가 WSJ에 “드라이브스루를 AI만으로 운영하는 건 무리, 피크타임엔 사람이 낫다”며 전략 재검토</td>
+          </tr>
+          <tr>
+            <td><strong>글로벌 기업 설문<br>(Orgvue 2025)</strong></td>
+            <td>AI 도입 = 인력 대체·즉각적 비용 절감 공식 적용</td>
+            <td>예상치 못한 운영 마찰과 회복 비용 증가</td>
+            <td>AI로 인력을 대체한 기업의 <strong>최대 55%</strong>가 “너무 성급했다”고 인정, 일부 재고용 진행</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="vs-wrap">
+      <div class="vs-box bad">
+        <h4>실패한 접근: AI = 인간 대체(Replacement)</h4>
+        <ul>
+          <li>직무를 ‘가장 눈에 띄는 반복 동작’ 하나로 환원</li>
+          <li>예외 상황·감정 완화·최종 책임 주체가 증발</li>
+          <li>단기 인건비 절감 후 복구 비용·이탈 비용 폭증</li>
+        </ul>
+      </div>
+      <div class="vs-box good">
+        <h4>성공하는 접근: AI = 인간 증강(Augmentation)</h4>
+        <ul>
+          <li>AI는 <strong>규칙·반복·속도</strong>가 중요한 1차 과업 처리</li>
+          <li>인간은 <strong>맥락·공감·예외 판단·신뢰 형성</strong>에 집중</li>
+          <li>복잡한 순간 즉시 사람으로 이어지는 에스컬레이션 설계</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="confusion">
+    <span class="sec-label">05 · BEYOND JOBS &amp; SIMILAR TERMS</span>
+    <h2>개인의 뇌로 번진 도어맨 오류 &amp; 헷갈리기 쉬운 유사 개념</h2>
+
+    <h3>① 개인 인지 생태계의 도어맨 오류 (2026년 최신 논의)</h3>
+    <p>
+      최근에는 이 개념이 기업 인사 문제를 넘어 <strong>개인의 사고 습관</strong>으로도 확장되고 있습니다. 요약, 기획, 문장 다듬기, 일상적 정리처럼 겉보기에 사소하고 지루해 보이는 인지 작업을 전부 AI에 위임해 버리면, 뇌가 저강도 작업을 수행하는 동안 활성화되던 <strong>디폴트 모드 네트워크(DMN·Default Mode Network)</strong>의 작동 공간이 사라집니다. 당장은 시간이 절약된 듯 보이지만, 생각이 엉키고 숙성되며 창의적 통찰이 떠오르던 ‘보이지 않는 인지적 여유’가 함께 지워질 수 있다는 지적입니다.
+    </p>
+
+    <h3>② 이름과 맥락이 비슷해 혼동하기 쉬운 개념 구분</h3>
+    <div class="callout amber">
+      <strong>⚠️ 주의: 심리학의 ‘문 실험(The Door Study)’과는 다른 개념입니다!</strong><br>
+      • <strong>도어맨 오류 (The Doorman Fallacy):</strong> 로리 서덜랜드(2019). 단순 기능만 보고 자동화했다가 무형 가치를 잃는 <em>경영·행동경제학 오류</em>.<br>
+      • <strong>문 실험 (The Door Study, 1998):</strong> 다니엘 사이먼스(Daniel Simons) &amp; 다니엘 레빈(Daniel Levin). 길 묻는 보행자 사이로 큰 문(Door)을 든 사람이 지나가는 1초 사이 질문자를 바꿔치기해도 절반 이상이 못 알아차린 <em>시각 심리학의 변화맹(Change Blindness)</em> 실험.<br>
+      • <strong>맥나마라의 오류 (McNamara Fallacy):</strong> 측정 가능한 지표만 진짜라고 믿고 측정할 수 없는 가치는 무시하는 통계·경영 오류. 도어맨 오류를 낳는 직접적인 인지 편향입니다.
+    </div>
+  </section>
+
+  <section id="checklist">
+    <span class="sec-label">06 · ACTION DIAGNOSTIC</span>
+    <h2>내 일·조직에서 도어맨 오류를 피하는 5가지 점검표</h2>
+    <p>새로운 AI 도구나 자동화 시스템을 도입하기 전, 혹은 내 업무 일부를 떼어내 위임하기 전에 아래 5가지를 먼저 점검해 보세요.</p>
+    <ul class="checklist">
+      <li><label><input type="checkbox"><span><strong>JD 밖의 숨은 역할 찾기:</strong> 이 사람(또는 공정)이 공식 업무표에 안 적힌 채 조용히 막아주고 있던 예외 상황·불안·사고는 무엇인가?</span></label></li>
+      <li><label><input type="checkbox"><span><strong>‘마찰(Friction)’의 정체 구분하기:</strong> 내가 없애려는 번거로운 접점이 사실은 고객이 느끼는 배려·신뢰·품격의 신호는 아닌가?</span></label></li>
+      <li><label><input type="checkbox"><span><strong>과업(Task) vs 역할(Role) 분리:</strong> 자동화하려는 대상이 단일 과업인가, 아니면 여러 맥락이 얽힌 역할 전체인가?</span></label></li>
+      <li><label><input type="checkbox"><span><strong>지연 지표 함께 설계하기:</strong> 당장의 비용·시간 절감 외에 6개월~1년 뒤 반응하는 재방문율·단가·평판 지표를 같이 추적하고 있는가?</span></label></li>
+      <li><label><input type="checkbox"><span><strong>인간 연결 출구(Escape Hatch) 남기기:</strong> AI가 막히거나 감정이 개입되는 순간, 고객이 즉시 사람과 연결될 수 있는 경로가 열려 있는가?</span></label></li>
+    </ul>
+  </section>
+
+  <section id="sources">
+    <span class="sec-label">07 · REFERENCES</span>
+    <h2>참고 출처 및 원문 자료</h2>
+    <ol class="sources-list">
+      <li>Rory Sutherland, <em>Alchemy: The Dark Art and Curious Science of Creating Magic in Brands, Business, and Life</em> (2019), p.126.</li>
+      <li>Gediminas Lipnickas, <a href="https://theconversation.com/the-doorman-fallacy-why-careless-adoption-of-ai-backfires-so-easily-268380" target="_blank" rel="noopener">The ‘doorman fallacy’: why careless adoption of AI backfires so easily</a>, The Conversation (2025-11-03).</li>
+      <li>ZDNet Korea, <a href="https://zdnet.co.kr/view/?no=20251228085643" target="_blank" rel="noopener">"AI로 인건비 줄이려다 비용만 늘어"…뼈아픈 ‘도어맨 오류’</a> (2025-12-28).</li>
+      <li>CX Dive / Fortune, <a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI-chatbot/747586/" target="_blank" rel="noopener">Klarna changes its AI tune and again recruits humans for customer service</a> (2025-05-09).</li>
+      <li>Alex Baxter, <a href="https://forum.effectivealtruism.org/posts/SpQvNfwDhrKikaHkx/the-doorman-fallacy" target="_blank" rel="noopener">The Doorman Fallacy (DMN &amp; Cognitive Ecology)</a>, EA Forum (2026-04-02).</li>
+      <li>Daniel J. Simons &amp; Daniel T. Levin, <a href="https://link.springer.com/article/10.3758/BF03208840" target="_blank" rel="noopener">Failure to detect changes to people during a real-world interaction</a>, <em>Psychonomic Bulletin &amp; Review</em> (1998) — 유사 용어(Door Study) 구분용.</li>
+    </ol>
+  </section>
+
+</div>
+</body>
+</html>

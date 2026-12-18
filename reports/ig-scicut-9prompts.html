@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>'셀카 한 장을 화보처럼' 챗GPT 사진 보정 프롬프트 9가지 — @sci_cut</title>
+<meta name="description" content="사이언스 컷(@sci_cut) 카드뉴스 10장 전문. 챗GPT 사진 보정 프롬프트 9가지 원문과 4개 공통 축, 용도별 조합, 변수 치환 사전, 실전 운용법.">
+<style>
+  :root{
+    --ink:#0E1720;
+    --ink-2:#25313D;
+    --muted:#5E6A76;
+    --muted-2:#8A939C;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --line:#E5E0D6;
+    --line-strong:#D3CCBE;
+    --accent:#B3402A;
+    --accent-soft:#F6E9E4;
+    --teal:#0F6B62;
+    --teal-soft:#E4F0ED;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:56px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 22px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,44px);line-height:1.24;letter-spacing:-0.035em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,24px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:26px 0 22px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EFD6CE;color:#8E3320;}
+  .metabar li.hot span{color:#B87F6C;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover{background:#000;transform:translateY(-1px);}
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .hero-fig{display:flex;align-items:center;gap:16px;margin:24px 0 0;}
+  .hero-fig img{width:118px;height:auto;border-radius:9px;border:1px solid var(--line-strong);display:block;box-shadow:var(--shadow);}
+  .hero-fig p{margin:0;font-size:12.8px;line-height:1.65;color:var(--muted-2);max-width:34ch;}
+  .hero-fig p b{color:var(--ink-2);font-weight:650;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(247,245,240,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:34px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:30px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+    transition:background .12s,color .12s;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:64px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:44px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0 0;}
+  @media(min-width:660px){ .stats{grid-template-columns:repeat(4,1fr);} }
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 16px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .stat .num{font-size:clamp(22px,5vw,28px);font-weight:800;letter-spacing:-0.045em;color:var(--accent);line-height:1.1;}
+  .stat .num small{font-size:.54em;font-weight:700;letter-spacing:0;color:var(--muted-2);margin-left:2px;}
+  .stat .lbl{font-size:12.6px;color:var(--muted);line-height:1.55;margin-top:6px;}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch;}
+  table{border-collapse:collapse;width:100%;font-size:14.2px;}
+  th,td{padding:12px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.3px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12.4px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;white-space:normal;}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent);font-weight:700;font-size:12.8px;}
+  td.dash{color:var(--muted-2);}
+  code{font-family:var(--mono);font-size:.87em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  .pcs{display:grid;gap:14px;}
+  .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .pc-h{display:flex;align-items:flex-start;gap:13px;padding:17px 18px 14px;background:#FBFAF6;border-bottom:1px solid var(--line);}
+  .pc-n{
+    flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.02em;
+    margin-top:1px;
+  }
+  .pc-t{min-width:0;flex:1;}
+  .pc-t h3{margin:0;font-size:17px;font-weight:750;letter-spacing:-0.025em;color:var(--ink);line-height:1.4;}
+  .pc-t p{margin:2px 0 0;font-size:12.6px;color:var(--muted-2);line-height:1.55;}
+  .pc-tag{
+    flex:0 0 auto;align-self:center;font-size:11.5px;font-weight:700;letter-spacing:.02em;
+    color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:4px 10px;white-space:nowrap;
+  }
+  @media(max-width:480px){ .pc-tag{display:none;} }
+  .pc-b{padding:16px 18px 18px;}
+  .say{
+    position:relative;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 11px 11px 0;padding:15px 16px 14px;margin:0 0 15px;
+  }
+  .say-lab{
+    display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:7px;
+  }
+  .say p{margin:0;font-size:15px;line-height:1.82;color:var(--ink);letter-spacing:-0.015em;}
+  .say .varline{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line-strong);font-size:12.8px;color:var(--muted);line-height:1.6;}
+  .var{
+    display:inline-block;font-family:var(--mono);font-size:11.8px;font-weight:600;color:#8E3320;
+    background:var(--accent-soft);border:1px solid #EFD6CE;border-radius:5px;padding:0 5px;margin:0 1px;
+    letter-spacing:0;
+  }
+  .pc-meta{display:grid;gap:9px;margin:0;}
+  @media(min-width:620px){ .pc-meta{grid-template-columns:1fr 1fr;} }
+  .pc-meta > div{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;}
+  .pc-meta dt{
+    font-size:10.8px;font-weight:700;letter-spacing:.06em;color:var(--muted-2);
+    text-transform:uppercase;padding-top:2px;
+  }
+  .pc-meta dd{margin:0;font-size:13.8px;line-height:1.65;color:var(--ink-2);}
+  .pc-meta > div.warn{grid-column:1/-1;}
+  .pc-meta > div.warn dt{color:var(--amber);}
+  .pc-meta > div.warn dd{color:#6A4A14;}
+  .pc-meta > div:not(.warn) dd{font-size:13.6px;}
+
+  blockquote{margin:0;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:15.5px;line-height:1.78;color:var(--ink);letter-spacing:-0.018em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);margin-top:10px;}
+  blockquote footer b{color:var(--accent);font-weight:700;}
+
+  .callout{border-radius:14px;padding:20px 20px 6px;background:var(--amber-soft);border:1px solid #EAD9BC;margin:20px 0 0;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;color:#6E480E;display:flex;gap:8px;align-items:center;}
+  .callout p, .callout li{font-size:14.5px;color:#5E4415;line-height:1.68;}
+  .callout ul{margin:0;padding-left:18px;}
+  .callout li{margin-bottom:9px;}
+  .callout b{color:#4A340A;font-weight:700;}
+  .callout.teal{background:var(--teal-soft);border-color:#CFE3DE;}
+  .callout.teal h3{color:var(--teal);}
+  .callout.teal p,.callout.teal li{color:#1F4A44;}
+  .callout.teal b{color:#123F39;}
+
+  .check{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 6px;box-shadow:var(--shadow);}
+  .check ul{list-style:none;margin:0;padding:0;}
+  .check li{border-bottom:1px solid var(--line);}
+  .check li:last-child{border-bottom:0;}
+  .check label{display:flex;gap:13px;align-items:flex-start;padding:14px;cursor:pointer;border-radius:9px;transition:background .12s;}
+  .check label:hover{background:#FBFAF6;}
+  .check input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;
+    border:1.5px solid var(--line-strong);border-radius:6px;background:#fff;cursor:pointer;position:relative;
+    transition:background .12s,border-color .12s;
+  }
+  .check input:checked{background:var(--teal);border-color:var(--teal);}
+  .check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  .check input:checked + span{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--line-strong);}
+  .check span{font-size:14.6px;line-height:1.6;color:var(--ink-2);}
+  .check span b{color:var(--ink);font-weight:680;}
+
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+  .steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 62px;}
+  .steps li::before{
+    content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:9px;
+    background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:var(--mono);font-size:14px;font-weight:700;
+  }
+  .steps h4{margin:0 0 4px;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+  .steps p{margin:0;font-size:14.4px;color:var(--muted);line-height:1.66;}
+  .steps p b{color:var(--ink-2);font-weight:660;}
+
+  .saylist{display:grid;gap:8px;margin:0;padding:0;list-style:none;}
+  .saylist li{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;
+    font-size:14.2px;color:var(--ink);line-height:1.6;display:flex;gap:10px;align-items:flex-start;
+  }
+  .saylist li::before{content:"“";font-family:var(--mono);color:var(--accent);font-weight:700;flex:0 0 auto;}
+  @media(min-width:640px){ .saylist{grid-template-columns:1fr 1fr;} }
+
+  .foot{margin-top:72px;padding-top:26px;border-top:1px solid var(--line-strong);font-size:13px;color:var(--muted-2);line-height:1.75;}
+  .foot h4{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .foot dl{display:grid;grid-template-columns:72px 1fr;gap:6px 14px;margin:0 0 20px;}
+  .foot dt{color:var(--muted-2);font-size:12.5px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:13px;}
+  .foot a{color:#8E3320;text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot a:hover{border-bottom-color:#8E3320;}
+  .foot .fine{font-size:12px;line-height:1.72;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:10px;}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .stat,.tldr,.steps li,.tbl-wrap,.check,blockquote,.callout,.pc,figure.art{box-shadow:none;}
+    section{margin-top:28pt;}
+    h2{break-after:avoid;}
+    .pc,.steps li,.stat,blockquote,.callout,figure.art,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <b>인스타그램 카드뉴스</b><span class="dot"></span><span>#AI 활용</span><span class="dot"></span><span>2026-12-17</span>
+  </div>
+  <h1>‘셀카 한 장을 화보처럼’<span class="thin">챗GPT 사진 보정 프롬프트 9가지 — 원문 전문과 4개 공통 축, 용도별 조합까지</span></h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>사이언스 컷(@sci_cut)</strong>이 올린 10장 카드뉴스입니다. 사진 한 장을 올리고 <strong>얼굴은 그대로, 배경과 빛만 바꾸라</strong>고 지시하는 방식으로, DSLR 인물 사진부터 골든아워 화보까지 9가지 프롬프트를 담았습니다. 이 리포트는 카드 10장을 모두 읽고 <strong>9개 프롬프트 원문을 한 글자도 줄이지 않고</strong> 옮긴 뒤, 왜 먹히는지를 4개 축으로 분해했습니다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @sci_cut · 사이언스 컷</li>
+    <li><span>게시</span> 2026-12-08 표기</li>
+    <li><span>슬라이드</span> 10장 완독</li>
+    <li class="hot"><span>반응</span> 댓글 150 · 공유·리포스트 116</li>
+  </ul>
+  <a class="cta" href="https://www.instagram.com/p/DguDs1zEhos/" target="_blank" rel="noopener">원본 게시물 열기 <span class="arw">↗</span></a>
+
+  <div class="hero-fig">
+    <img src="data:image/jpeg;base64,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" alt="원문 표지 카드. SCI CUT, ‘셀카 한 장을 화보처럼’ 챗GPT 보정 프롬프트 9가지.">
+    <p><b>표지 1/10.</b> 프롬프트 9개는 2~10번 슬라이드에 한 장씩 담겨 있고, 댓글·DM으로 나머지를 받는 구조가 아닙니다. 10장 안에 전부 공개되어 있습니다.</p>
+  </div>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#axes"><b>02</b>구조 도해</a>
+    <a href="#glance"><b>03</b>9개 한눈에</a>
+    <a href="#prompts"><b>04</b>프롬프트 전문</a>
+    <a href="#matrix"><b>05</b>용도별 추천</a>
+    <a href="#vars"><b>06</b>변수 사전</a>
+    <a href="#practice"><b>07</b>실전 운용</a>
+    <a href="#check"><b>08</b>체크리스트</a>
+    <a href="#text"><b>09</b>원문 캡션</a>
+    <a href="#fact"><b>10</b>팩트체크</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>9개는 서로 다른 기술이 아니라, 같은 4문장의 목적별 변형이다</h2>
+  <ol>
+    <li><b>구조는 하나.</b> ① 얼굴·정체성을 <em>고정</em>하고 ② 장소·의상 같은 <em>변수만 치환</em>하고 ③ DSLR·얕은 심도·색보정 같은 <em>광학 용어로 결과를 지정</em>하고 ④ “실제 사진작가가 찍은 것처럼” <em>리얼리즘을 선언</em>합니다. 9개 프롬프트는 이 틀에 목적만 바꿔 끼운 것입니다.</li>
+    <li><b>그래서 하나만 익히면 된다.</b> 처음에는 01(DSLR 모드)로 감을 잡고, 쓸 일이 많은 07(배경만 교체)·08(프로필 헤드샷)을 추가로 익히면 대부분의 용도가 해결됩니다.</li>
+    <li><b>03만 예외.</b> ‘럭셔리 인스타그램 화보’에는 9개 중 유일하게 <em>얼굴 유지 문장이 없습니다</em>. 그대로 쓰면 다른 사람이 나올 수 있어, 리포트에서 보완 문장 한 줄을 붙여 두었습니다.</li>
+    <li><b>결과는 사진이 좌우한다.</b> 원문도 “결과물은 사진과 조건에 따라 달라질 수 있습니다”라고 밝힙니다. 정면·단일 인물·얼굴이 크게 나온 원본일수록 닮게 나옵니다.</li>
+  </ol>
+  <div class="stats">
+    <div class="stat"><div class="num">9<small>/9</small></div><div class="lbl">프롬프트 원문 전문 수록</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl">모든 프롬프트에 반복되는 공통 축</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">정체성 유지 문장이 빠진 프롬프트(03)</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">먼저 익힐 만한 프롬프트(01·07·08)</div></div>
+  </div>
+</section>
+
+<section id="axes">
+  <div class="sec-head">
+    <span class="sec-num">02 — 구조 도해</span>
+    <h2>프롬프트 한 문단에 들어가는 네 가지</h2>
+    <p class="sub">9개 문장을 나란히 놓으면 표현만 다를 뿐 같은 순서가 반복됩니다. 이 틀을 알면 원문에 없는 상황에도 직접 프롬프트를 쓸 수 있습니다.</p>
+  </div>
+  <figure class="art">
+    <svg viewBox="0 0 380 430" role="img" aria-label="사진 보정 프롬프트의 구조. 업로드 사진 한 장에서 시작해 정체성 고정, 변수 치환, 광학·조명·심도 지정, 리얼리즘 선언의 네 축을 거쳐 화보 같은 인물 사진이 된다.">
+      <circle cx="22" cy="34" r="7" fill="#B3402A"/>
+      <text x="40" y="31" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="700" fill="#0E1720">업로드 사진 1장</text>
+      <text x="40" y="49" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#5E6A76">정면 · 단일 인물 · 얼굴이 화면의 1/3</text>
+      <line x1="22" y1="41" x2="22" y2="86" stroke="#D3CCBE" stroke-width="1.5"/>
+
+      <rect x="8" y="86" width="364" height="246" rx="14" fill="none" stroke="#D3CCBE" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <text x="20" y="80" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.6" fill="#8A939C">PROMPT · 한 문단</text>
+
+      <rect x="18" y="96" width="344" height="54" rx="10" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <circle cx="40" cy="113" r="10" fill="#F6E9E4"/>
+      <text x="40" y="117" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#B3402A">01</text>
+      <text x="58" y="112" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0E1720">정체성 고정</text>
+      <text x="58" y="130" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#5E6A76">얼굴·이목구비·피부 톤 유지</text>
+      <rect x="300" y="106" width="52" height="20" rx="10" fill="#E4F0ED"/>
+      <text x="326" y="120" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#0F6B62">8 / 9</text>
+
+      <rect x="18" y="154" width="344" height="54" rx="10" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <circle cx="40" cy="171" r="10" fill="#F6E9E4"/>
+      <text x="40" y="175" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#B3402A">02</text>
+      <text x="58" y="170" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0E1720">변수 치환</text>
+      <text x="58" y="188" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#5E6A76">[장소]·[의상]·[여행지]만 교체</text>
+      <rect x="300" y="164" width="52" height="20" rx="10" fill="#E4F0ED"/>
+      <text x="326" y="178" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#0F6B62">7 / 9</text>
+
+      <rect x="18" y="212" width="344" height="54" rx="10" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <circle cx="40" cy="229" r="10" fill="#F6E9E4"/>
+      <text x="40" y="233" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#B3402A">03</text>
+      <text x="58" y="228" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0E1720">광학 · 조명 · 심도</text>
+      <text x="58" y="246" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#5E6A76">DSLR · 얕은 심도 · 색보정</text>
+      <rect x="300" y="222" width="52" height="20" rx="10" fill="#E4F0ED"/>
+      <text x="326" y="236" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#0F6B62">9 / 9</text>
+
+      <rect x="18" y="270" width="344" height="54" rx="10" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <circle cx="40" cy="287" r="10" fill="#F6E9E4"/>
+      <text x="40" y="291" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#B3402A">04</text>
+      <text x="58" y="286" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0E1720">리얼리즘 선언</text>
+      <text x="58" y="304" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#5E6A76">“실제 사진처럼” 한 문장</text>
+      <rect x="300" y="280" width="52" height="20" rx="10" fill="#E4F0ED"/>
+      <text x="326" y="294" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#0F6B62">9 / 9</text>
+
+      <line x1="22" y1="332" x2="22" y2="352" stroke="#D3CCBE" stroke-width="1.5"/>
+      <rect x="8" y="352" width="364" height="64" rx="12" fill="#0E1720"/>
+      <text x="27" y="378" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">화보 같은 인물 사진</text>
+      <text x="27" y="397" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#B9C1C9">프로필 1:1 · 피드 4:5 · 링크드인·명함</text>
+      <text x="345" y="381" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10" letter-spacing="1.2" fill="#8A939C">OUTPUT</text>
+    </svg>
+    <figcaption><b>오른쪽 8/9·7/9는 9개 프롬프트 중 그 요소를 실제로 담은 개수입니다.</b> 정체성 유지 문장은 03을 빼고 8개, 대괄호 변수는 06·08을 빼고 7개에 들어 있습니다. 04번 축은 9개 모두에 있습니다. 8개는 “실제 사진처럼”, “실제 사진작가가 직접 찍은”처럼 결과를 사진 쪽으로 못박고, 03은 “인위적이거나 과하게 보정한 티가 나지 않으면서”로 같은 역할을 합니다.</figcaption>
+  </figure>
+
+  <h3>네 축이 각각 하는 일</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>축</th><th>맡는 일</th><th>원문에 쓰인 표현</th><th>빠지면</th></tr></thead>
+      <tbody>
+        <tr><td class="k">01 정체성 고정</td><td>내 얼굴을 유지하라는 지시</td><td>“내 얼굴, 이목구비, 피부 톤, 헤어스타일, 정체성은 알아볼 수 있게 자연스럽게 유지해 줘”</td><td class="dash">얼굴이 다른 사람으로 바뀐다</td></tr>
+        <tr><td class="k">02 변수 치환</td><td>결과를 바꾸는 빈칸</td><td>[원하는 장소] · [여행지] · [럭셔리한 장소] · [의상/스타일]</td><td class="dash">배경이 원본 그대로 남는다</td></tr>
+        <tr><td class="k">03 광학·조명·심도</td><td>‘사진’처럼 보이게 하는 물리 조건</td><td>“얕은 피사계 심도, 은은한 배경 흐림(아웃포커싱), 실제 렌즈의 원근감, 컬러 그레이딩”</td><td class="dash">AI 그림 같은 평면적 결과</td></tr>
+        <tr><td class="k">04 리얼리즘 선언</td><td>최종 판정을 사진 쪽으로 못박기</td><td>“AI가 만든 이미지가 아니라 실제 사진작가가 직접 찍은 사진처럼”<span class="note">03은 “인위적이거나 과하게 보정한 티가 나지 않으면서”</span></td><td class="dash">색·질감이 일러스트 쪽으로 기운다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:16px;font-size:14px;color:var(--muted);">이 구조는 원문 캡션의 설명과도 일치합니다. 캡션은 “조명과 구도, 피부 질감, 배경, 피사계 심도를 지정하고 얼굴과 이목구비를 그대로 유지하라는 지시를 함께 적는 방식”이라고 요약합니다.</p>
+</section>
+
+<section id="glance">
+  <div class="sec-head">
+    <span class="sec-num">03 — 9개 한눈에</span>
+    <h2>같은 틀, 다른 목적</h2>
+    <p class="sub">먼저 표로 전체를 훑고, 아래에서 원문을 그대로 복사해 쓰면 됩니다. ‘변수’ 칸이 비어 있는 06·08은 빈칸 없이 바로 쓸 수 있습니다.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>No</th><th>이름</th><th>목적 한 줄</th><th>변수</th><th>먼저 쓸 곳</th></tr></thead>
+      <tbody>
+        <tr><td class="num">01</td><td class="k">DSLR 포토그래퍼 모드</td><td>전문가가 DSLR로 찍은 듯한 실사 인물</td><td><span class="var">[원하는 장소]</span></td><td>프로필·블로그 대표컷</td></tr>
+        <tr><td class="num">02</td><td class="k">시네마틱 화보 촬영</td><td>영화 한 장면 같은 톤과 색보정</td><td><span class="var">[원하는 장면/배경]</span></td><td>릴스 커버·브랜드 무드</td></tr>
+        <tr><td class="num">03</td><td class="k">럭셔리 인스타그램 화보</td><td>과보정 없이 고급스러운 라이프스타일</td><td><span class="var">[럭셔리한 장소]</span> <span class="var">[원하는 의상]</span></td><td>인스타 피드·프로필</td></tr>
+        <tr><td class="num">04</td><td class="k">여행 인플루언서 룩</td><td>여행지에서 전문가가 찍어준 자연스러운 사진</td><td><span class="var">[여행지]</span></td><td>여행 콘텐츠</td></tr>
+        <tr><td class="num">05</td><td class="k">매거진 커버 룩</td><td>패션지 화보 같은 스튜디오 컷</td><td><span class="var">[의상/스타일]</span></td><td>커버·룩북</td></tr>
+        <tr><td class="num">06</td><td class="k">오래된 사진 복원</td><td>옛 사진을 오늘의 카메라 화질로</td><td class="dash">없음</td><td>가족사진·흑백 복원</td></tr>
+        <tr><td class="num">07</td><td class="k">배경 장소 변경</td><td>인물은 그대로, 배경만 완전히 교체</td><td><span class="var">[원하는 장소]</span></td><td>같은 인물로 여러 장소 연출</td></tr>
+        <tr><td class="num">08</td><td class="k">비즈니스 헤드샷</td><td>링크드인·회사 소개용 프로필</td><td class="dash">없음</td><td>링크드인·이력서·명함</td></tr>
+        <tr><td class="num">09</td><td class="k">골든아워 화보</td><td>노을빛 자연광의 감성 인물</td><td><span class="var">[원하는 장소]</span></td><td>감성 프로필·연말 인사</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="prompts">
+  <div class="sec-head">
+    <span class="sec-num">04 — 프롬프트 전문</span>
+    <h2>9개 원문, 그대로</h2>
+    <p class="sub">카드에 적힌 문장을 줄이지 않고 옮겼습니다. 회색 상자 안 문단을 통째로 복사해 챗GPT에 붙여 넣고, <span class="var">[대괄호]</span> 자리만 내 상황으로 바꾸면 됩니다.</p>
+  </div>
+
+  <div class="pcs">
+
+  <article class="pc">
+    <div class="pc-h">
+      <span class="pc-n">01</span>
+      <div class="pc-t"><h3>DSLR 포토그래퍼 모드</h3><p>PROMPT 01 / 09 · 가장 범용적인 기본값</p></div>
+      <span class="pc-tag">기본값</span>
+    </div>
+    <div class="pc-b">
+      <div class="say">
+        <span class="say-lab">원문 프롬프트 · 복사해서 쓰기</span>
+        <p>업로드한 사진을 전문가가 DSLR로 촬영한 인물 사진처럼 바꿔줘. 내 얼굴, 이목구비, 피부 톤, 헤어스타일, 정체성은 알아볼 수 있게 자연스럽게 유지해 줘. 배경은 <span class="var">[원하는 장소]</span>로 설정하고, 사실적인 조명과 자연스러운 피부 질감, 얕은 피사계 심도, 은은한 배경 흐림(아웃포커싱), 실제 렌즈의 원근감, 전문적인 구도, 진짜 사진 같은 디테일을 살려줘. AI가 만든 이미지가 아니라 실제 사진작가가 직접 찍은 사진처럼 보이게 만들어 줘.</p>
+        <div class="varline">바꿔 넣는 자리 — <span class="var">[원하는 장소]</span> 하나뿐입니다. 예: “성수동 벽돌 골목, 늦은 오후”.</div>
+      </div>
+      <dl class="pc-meta">
+        <div><dt>목적</dt><dd>배경을 정돈하고 사진의 질감만 끌어올리는, 9개 중 가장 안전한 기본값.</dd></div>
+        <div><dt>적합</dt><dd>블로그·스레드 프로필, 이력서 사진, 일상 사진의 배경 교체.</dd></div>
+        <div class="warn"><dt>주의</dt><dd>‘DSLR’은 카메라 기종이 아니라 얕은 심도·원근·디테일을 한 번에 부르는 별칭입니다. 원본에서 얼굴이 작게 나왔으면 닮게 나올 확률이 떨어집니다.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="pc">
+    <div class="pc-h">
+      <span class="pc-n">02</span>
+      <div class="pc-t"><h3>시네마틱 화보 촬영</h3><p>PROMPT 02 / 09 · 영화 한 장면</p></div>
+      <span class="pc-tag">무드</span>
+    </div>
+    <div class="pc-b">
+      <div class="say">
+        <span class="say-lab">원문 프롬프트 · 복사해서 쓰기</span>
+        <p>업로드한 사진을 영화 속 한 장면 같은 전문 화보 사진으로 바꿔줘. <span class="var">[원하는 장면/배경]</span> 속에 나를 배치하고, 드라마틱하면서도 사실적인 조명, 자연스러운 그림자, 얕은 피사계 심도, 은은한 배경 흐림, 영화적인 구도, 실제 같은 피부 질감, 디테일한 의상, 전문적인 색보정(컬러 그레이딩)을 적용해 줘. 내 정체성과 이목구비는 일관되게 유지해 줘. 최종 결과물이 고퀄리티 시네마틱 화보 촬영에서 건진 실제 사진처럼 보여야 해.</p>
+        <div class="varline">바꿔 넣는 자리 — <span class="var">[원하는 장면/배경]</span>. 장면 하나를 그림처럼 서술하면 좋습니다. 예: “비 내리는 밤 골목, 네온이 젖은 노면에 반사되는 장면”.</div>
+      </div>
+      <dl class="pc-meta">
+        <div><dt>목적</dt><dd>빛과 색으로 분위기를 만드는 프롬프트. 인물보다 ‘장면’이 주인공입니다.</dd></div>
+        <div><dt>적합</dt><dd>릴스·쇼츠 커버, 브랜드 무드 이미지, 시리즈물의 통일된 톤.</dd></div>
+        <div class="warn"><dt>주의</dt><dd>어두운 톤은 잡티를 가리는 대신 얼굴 식별력을 떨어뜨립니다. 역광이 아닌, 밝고 정면에 가까운 원본을 쓰세요.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="pc">
+    <div class="pc-h">
+      <span class="pc-n">03</span>
+      <div class="pc-t"><h3>럭셔리 인스타그램 화보</h3><p>PROMPT 03 / 09 · 과보정 없이 고급스럽게</p></div>
+      <span class="pc-tag">보완 필요</span>
+    </div>
+    <div class="pc-b">
+      <div class="say">
+        <span class="say-lab">원문 프롬프트 · 복사해서 쓰기</span>
+        <p>업로드한 사진을 하이엔드 인스타그램 프로필에 어울리는 고급스러운 라이프스타일 사진으로 바꿔줘. <span class="var">[럭셔리한 장소]</span>에 <span class="var">[원하는 의상]</span>을 입은 내 모습으로 연출하고, 세련된 조명, 사실적인 주변 환경 디테일, 자연스러운 포즈, 전문적인 구도, 얕은 피사계 심도, 실제 피부 질감을 살려줘. 인위적이거나 과하게 보정한 티가 나지 않으면서도 고급스럽고 화보 같은 분위기가 나게 만들어 줘.</p>
+        <div class="varline">바꿔 넣는 자리 — <span class="var">[럭셔리한 장소]</span>, <span class="var">[원하는 의상]</span>. 예: “한남동 호텔 루프탑, 늦은 오후” / “아이보리 니트와 검정 슬랙스”.</div>
+      </div>
+      <dl class="pc-meta">
+        <div><dt>목적</dt><dd>‘티 나지 않는’ 고급스러움. 보정 흔적을 지우는 문장이 들어 있는 유일한 프롬프트입니다.</dd></div>
+        <div><dt>적합</dt><dd>인스타 피드·프로필, 하이엔드 톤을 쓰는 브랜드 계정.</dd></div>
+        <div class="warn"><dt>주의</dt><dd>9개 중 유일하게 ‘얼굴·정체성 유지’ 문장이 없습니다. 그대로 쓰면 다른 사람이 나올 수 있으니, 아래 한 줄을 문단 끝에 붙여 쓰세요.</dd></div>
+      </dl>
+      <div class="callout" style="margin-top:2px;">
+        <h3>03에 붙일 보완 문장</h3>
+        <p style="font-size:14.8px;color:var(--ink);background:#FFFDF9;border:1px solid #EAD9BC;border-radius:9px;padding:12px 14px;margin-bottom:14px;">내 얼굴, 이목구비, 피부 톤, 헤어스타일, 정체성은 알아볼 수 있게 자연스럽게 유지해 줘.</p>
+        <p>다른 8개 프롬프트가 이미 쓰고 있는 문장을 그대로 가져온 것입니다. 캡션도 “대부분의 프롬프트에는 원래 얼굴과 정체성을 알아볼 수 있게 유지하라는 문장이 들어 있습니다”라고 ‘대부분’이라고만 적어 두었습니다.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="pc">
+    <div class="pc-h">
+      <span class="pc-n">04</span>
+      <div class="pc-t"><h3>여행 인플루언서 룩</h3><p>PROMPT 04 / 09 · 장소에 자연스럽게 어울리기</p></div>
+      <span class="pc-tag">여행</span>
+    </div>
+    <div class="pc-b">
+      <div class="say">
+        <span class="say-lab">원문 프롬프트 · 복사해서 쓰기</span>
+        <p>업로드한 사진을 <span class="var">[여행지]</span>에서 전문가가 찍어준 것 같은 자연스러운 여행 사진으로 바꿔줘. 내 얼굴과 정체성은 그대로 유지하면서 해당 장소에 자연스럽게 어우러지게 합성해 줘. 조명, 그림자, 원근감, 날씨, 의상, 주변 환경을 현실감 있게 맞춰줘. 실제 같은 깊이감과 자연스러운 색감, 디테일한 주변 풍경, 은은한 배경 분리가 돋보이는 전문 여행 사진 구도로 연출해 줘.</p>
+        <div class="varline">바꿔 넣는 자리 — <span class="var">[여행지]</span>. 도시·지역 이름에 계절을 붙이면 훨씬 자연스럽습니다. 예: “파리, 11월 흐린 오후”.</div>
+      </div>
+      <dl class="pc-meta">
+        <div><dt>목적</dt><dd>장소의 빛·날씨·원근까지 맞추는 ‘합성’ 프롬프트. 조명과 환경을 함께 조율하라고 요구하는 점이 다릅니다.</dd></div>
+        <div><dt>적합</dt><dd>여행 콘텐츠, 시즌 인사, 숙소·여행 상품 소개 이미지.</dd></div>
+        <div class="warn"><dt>주의</dt><dd>날씨·계절을 비워 두면 겨울 사진에 여름 옷이 붙습니다. 원본 사진의 옷차림과 맞는 시점을 반드시 적으세요.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="pc">
+    <div class="pc-h">
+      <span class="pc-n">05</span>
+      <div class="pc-t"><h3>매거진 커버 룩</h3><p>PROMPT 05 / 09 · 패션지 화보</p></div>
+      <span class="pc-tag">커버</span>
+    </div>
+    <div class="pc-b">
+      <div class="say">
+        <span class="say-lab">원문 프롬프트 · 복사해서 쓰기</span>
+        <p>업로드한 사진을 하이엔드 패션 매거진 화보 사진으로 바꿔줘. 내 정체성은 알아볼 수 있게 자연스럽게 유지해 줘. 세련된 포즈와 <span class="var">[의상/스타일]</span>을 적용하고, 전문 스튜디오 또는 화보 조명, 사실적인 피부 질감, 정교하게 조절된 그림자, 고급스러운 구도, 은은한 피사계 심도, 세련되면서도 현실감 있는 색보정을 더해줘. 실제 패션 포토그래퍼가 유명 잡지 화보용으로 촬영한 사진처럼 보이게 만들어 줘.</p>
+        <div class="varline">바꿔 넣는 자리 — <span class="var">[의상/스타일]</span>. 예: “블랙 터틀넥, 미니멀 스타일”.</div>
+      </div>
+      <dl class="pc-meta">
+        <div><dt>목적</dt><dd>스튜디오 조명과 정교한 그림자로 잡지 표지를 만드는 프롬프트.</dd></div>
+        <div><dt>적합</dt><dd>커버 이미지, 룩북, 캠페인 컷.</dd></div>
+        <div class="warn"><dt>주의</dt><dd>정체성 유지 표현이 “알아볼 수 있게”로 완화되어 있어 01·08보다 닮음이 덜 보장됩니다. 중요한 프로필이면 08 문장으로 바꿔 쓰세요.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="pc">
+    <div class="pc-h">
+      <span class="pc-n">06</span>
+      <div class="pc-t"><h3>오래된 사진 복원</h3><p>PROMPT 06 / 09 · 빈칸 없이 바로 쓰기</p></div>
+      <span class="pc-tag">복원</span>
+    </div>
+    <div class="pc-b">
+      <div class="say">
+        <span class="say-lab">원문 프롬프트 · 복사해서 쓰기</span>
+        <p>업로드한 사진을 복원해서 현대적인 전문 인물 사진으로 바꿔줘. 내 실제 얼굴 정체성과 자연스러운 이목구비는 그대로 보존하면서 조명, 구도, 선명도, 피부 디테일, 노출, 배경, 전반적인 사진 화질을 개선해 줘. 마치 원본 사진을 오늘날 전문 카메라와 고급 인물용 렌즈로 새로 촬영한 것처럼 보이게 만들어 줘.</p>
+        <div class="varline">바꿔 넣는 자리 — 없습니다. 9개 중 06·08은 대괄호 없이 그대로 쓸 수 있습니다.</div>
+      </div>
+      <dl class="pc-meta">
+        <div><dt>목적</dt><dd>화질·노출·선명도·배경을 한 번에 끌어올리는 복원 프롬프트.</dd></div>
+        <div><dt>적합</dt><dd>가족 옛 사진, 부모님 사진, 흑백 사진의 컬러·선명도 개선.</dd></div>
+        <div class="warn"><dt>주의</dt><dd>복원은 원본에 없는 디테일을 추정해 채우는 일입니다. 이목구비가 조금 달라질 수 있으니 원본과 나란히 놓고 확인하세요. 해상도가 낮으면 얼굴이 뭉개집니다.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="pc">
+    <div class="pc-h">
+      <span class="pc-n">07</span>
+      <div class="pc-t"><h3>배경 장소 변경</h3><p>PROMPT 07 / 09 · 인물은 그대로, 배경만</p></div>
+      <span class="pc-tag">재사용 1순위</span>
+    </div>
+    <div class="pc-b">
+      <div class="say">
+        <span class="say-lab">원문 프롬프트 · 복사해서 쓰기</span>
+        <p>업로드한 사진 속 내 모습은 정확히 알아볼 수 있게 유지하되, 주변 배경과 환경을 <span class="var">[원하는 장소]</span>로 완전히 바꿔줘. 조명, 그림자, 원근감, 빛 반사, 분위기, 의상과의 조화, 배경이 새로운 장소와 자연스럽게 어우러지게 만들어 줘. 전문 DSLR 카메라로 그 장소에서 직접 촬영한 것처럼 연출하고, 사실적인 피부 질감과 자연스러운 얼굴 디테일을 그대로 살려줘.</p>
+        <div class="varline">바꿔 넣는 자리 — <span class="var">[원하는 장소]</span>. 같은 사진으로 여러 장소를 만들 수 있어 재사용성이 가장 높습니다.</div>
+      </div>
+      <dl class="pc-meta">
+        <div><dt>목적</dt><dd>유일하게 ‘배경만’ 바꾸는 프롬프트. 인물은 건드리지 않겠다고 명시합니다.</dd></div>
+        <div><dt>적합</dt><dd>한 장으로 여러 장소 연출, 촬영하지 못한 장소 보정, 시리즈 이미지.</dd></div>
+        <div class="warn"><dt>주의</dt><dd>인물과 배경의 광원 방향이 어긋나면 티가 납니다. “빛 반사, 분위기, 의상과의 조화” 문장을 빼지 마세요.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="pc">
+    <div class="pc-h">
+      <span class="pc-n">08</span>
+      <div class="pc-t"><h3>비즈니스 프로페셔널 헤드샷</h3><p>PROMPT 08 / 09 · 빈칸 없이 바로 쓰기</p></div>
+      <span class="pc-tag">프로필</span>
+    </div>
+    <div class="pc-b">
+      <div class="say">
+        <span class="say-lab">원문 프롬프트 · 복사해서 쓰기</span>
+        <p>업로드한 사진을 링크드인(LinkedIn), 회사 웹사이트, 개인 브랜딩에 쓰기 좋은 전문 프로필 사진(헤드샷)으로 바꿔줘. 내 얼굴, 이목구비, 피부 톤, 헤어스타일, 정체성은 알아볼 수 있게 자연스럽게 유지해 줘. 깔끔한 전문 조명, 사실적인 피부 질감, 자연스러운 표정, 은은한 배경 분리, 선명한 이목구비 디테일, 정돈된 구도를 적용해 줘. 전문 포토그래퍼가 최고급 카메라로 촬영한 실제 인물 사진처럼 보이게 만들어 줘.</p>
+        <div class="varline">바꿔 넣는 자리 — 없습니다. 다만 비율은 프롬프트가 아니라 생성 옵션에서 정사각(1:1)로 고르세요.</div>
+      </div>
+      <dl class="pc-meta">
+        <div><dt>목적</dt><dd>용도를 못박은 프롬프트. “비즈니스에 쓰기 좋은”이라는 조건이 구도와 표정을 정돈합니다.</dd></div>
+        <div><dt>적합</dt><dd>링크드인, 명함, 회사 소개, 강의·프로필 페이지.</dd></div>
+        <div class="warn"><dt>주의</dt><dd>정면에서 무표정하게 찍은 원본이 가장 잘 나옵니다. 프로필은 원형으로 잘리므로 가슴 위 크롭을 전제로 여유 있게 생성하세요.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="pc">
+    <div class="pc-h">
+      <span class="pc-n">09</span>
+      <div class="pc-t"><h3>골든아워(노을) 화보 촬영</h3><p>PROMPT 09 / 09 · 따뜻한 자연광</p></div>
+      <span class="pc-tag">감성</span>
+    </div>
+    <div class="pc-b">
+      <div class="say">
+        <span class="say-lab">원문 프롬프트 · 복사해서 쓰기</span>
+        <p>업로드한 사진을 전문가가 골든아워(해 질 녘)에 촬영한 감성 인물 사진으로 바꿔줘. 내 얼굴, 이목구비, 피부 톤, 헤어스타일, 정체성은 알아볼 수 있게 자연스럽게 유지해 줘. <span class="var">[원하는 장소]</span>를 배경으로 따뜻한 자연광, 사실적인 그림자, 부드러운 하이라이트, 자연스러운 색감, 은은한 배경 분리, 사실적인 주변 환경 디테일을 더해줘. 조명과 원근감을 해당 장소에 맞게 현실적으로 조화시켜 줘. AI가 만든 이미지가 아니라 전문 사진작가가 골든아워에 직접 찍은 진짜 사진처럼 보이게 만들어 줘.</p>
+        <div class="varline">바꿔 넣는 자리 — <span class="var">[원하는 장소]</span>. 예: “강릉 안목해변, 해 질 무렵”.</div>
+      </div>
+      <dl class="pc-meta">
+        <div><dt>목적</dt><dd>해 질 녘의 따뜻한 빛과 부드러운 그림자로 감성을 만드는 프롬프트.</dd></div>
+        <div><dt>적합</dt><dd>감성 프로필, 계절 인사, 연말 카드 이미지.</dd></div>
+        <div class="warn"><dt>주의</dt><dd>노을은 역광이라 얼굴이 어두워지기 쉽습니다. “얼굴에 부드러운 반사광을 더해 줘”를 붙이면 실패가 줄어듭니다.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  </div>
+</section>
+
+<section id="matrix">
+  <div class="sec-head">
+    <span class="sec-num">05 — 용도별 추천</span>
+    <h2>무엇에 쓸지 먼저 정하면, 프롬프트는 하나로 좁혀진다</h2>
+    <p class="sub">프롬프트를 고르는 기준은 분위기가 아니라 <strong>결과물이 놓일 자리</strong>입니다. 잘리는 모양과 보는 사람이 먼저 정해지면 나머지는 따라옵니다.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>쓰는 곳</th><th>1순위</th><th>함께 쓰면 좋은</th><th>왜 이 조합인가</th><th>붙일 문장</th></tr></thead>
+      <tbody>
+        <tr><td class="k">인스타 프로필·피드 대표컷</td><td class="num">03</td><td>09</td><td>원형 크롭에서 상반신이 안정적이고, 배경 밝기 차가 고급스러움을 만듭니다.<span class="note">03은 정체성 유지 문장을 꼭 붙일 것</span></td><td>“상반신, 인물을 화면 중앙에, 정사각형 1:1”</td></tr>
+        <tr><td class="k">링크드인·명함·강의 소개</td><td class="num">08</td><td>01</td><td>정면·얕은 심도·정돈된 구도가 신뢰를 만듭니다. 배경은 단색에 가까울수록 좋습니다.</td><td>“가슴 위 크롭, 배경은 단색, 정사각 1:1”</td></tr>
+        <tr><td class="k">여행·라이프스타일 콘텐츠</td><td class="num">04</td><td>07</td><td>장소의 날씨·계절 정합이 자연스러움을 좌우합니다. 한 장으로 여러 장소를 만들 때는 07.</td><td>“12월 겨울 오후, 흐린 빛”</td></tr>
+        <tr><td class="k">브랜드 화보·커버</td><td class="num">02</td><td>05</td><td>어두운 톤과 색보정이 무드를 만들고, 스튜디오 조명이 제품·의상을 살립니다.</td><td>“필름 그레인을 약간, 채도는 낮게”</td></tr>
+        <tr><td class="k">옛 사진·가족 앨범</td><td class="num">06</td><td>08</td><td>복원한 얼굴을 그대로 프로필용 헤드샷으로 한 번 더 다듬을 수 있습니다.</td><td>“원본 비율 유지, 흑백은 그대로”</td></tr>
+        <tr><td class="k">인물은 그대로, 배경만</td><td class="num">07</td><td>01</td><td>‘배경만 바꾼다’고 명시한 유일한 프롬프트입니다. 얼굴이 바뀌는 사고가 가장 적습니다.</td><td>“배경 심도는 더 흐리게”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout teal">
+    <h3>한 장으로 네 가지를 뽑는 순서</h3>
+    <p>정면 사진 한 장이 있다면 <b>08(프로필) → 01(블로그·SNS 대표) → 07(장소만 교체) → 09(감성 컷)</b> 순으로 같은 사진을 돌려 쓰는 것이 가장 효율적입니다. 원본이 같으면 얼굴이 네 장에서 일관되게 유지됩니다.</p>
+  </div>
+</section>
+
+<section id="vars">
+  <div class="sec-head">
+    <span class="sec-num">06 — 변수 사전</span>
+    <h2>대괄호 안에 무엇을 넣을 것인가</h2>
+    <p class="sub">원문 캡션도 “프롬프트 속 대괄호는 장소나 의상, 여행지처럼 직접 바꿔 넣는 자리”라고 안내합니다. 결과 차이는 대부분 이 빈칸에서 갈립니다.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>변수</th><th>쓰는 프롬프트</th><th>넣는 요령</th><th>예시</th></tr></thead>
+      <tbody>
+        <tr><td class="k">[원하는 장소]</td><td class="num">01·07·09</td><td>지역 + 장소 유형 + 시간대를 한 덩어리로</td><td>“성수동 벽돌 골목, 늦은 오후”<span class="note">강릉 안목해변, 해 질 무렵</span></td></tr>
+        <tr><td class="k">[원하는 장면/배경]</td><td class="num">02</td><td>장소가 아니라 ‘장면’을 그림처럼</td><td>“비 내리는 밤 골목, 네온이 젖은 노면에 반사되는 장면”</td></tr>
+        <tr><td class="k">[럭셔리한 장소]</td><td class="num">03</td><td>호텔·리조트·루프탑 같은 공간 명사</td><td>“한남동 호텔 루프탑, 늦은 오후”</td></tr>
+        <tr><td class="k">[원하는 의상]</td><td class="num">03</td><td>색 + 소재 + 핏을 함께</td><td>“아이보리 니트와 검정 슬랙스”</td></tr>
+        <tr><td class="k">[의상/스타일]</td><td class="num">05</td><td>화보 톤에 맞춰 단순하게</td><td>“블랙 터틀넥, 미니멀”</td></tr>
+        <tr><td class="k">[여행지]</td><td class="num">04</td><td>도시·지역 이름 + 계절</td><td>“파리, 11월 흐린 오후”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <h3>빈칸은 짧을수록 좋다</h3>
+    <ul>
+      <li>장소는 <b>한 문장 안에 다 들어가게</b> 씁니다. 여러 곳을 나열하면 모델이 하나만 고르거나 섞습니다.</li>
+      <li>“예쁜 카페”보다 <b>“성수동 벽돌 골목, 늦은 오후”</b>처럼 구체적인 편이 결과가 안정적입니다.</li>
+      <li>의상은 <b>색·소재·핏</b> 세 가지만 정하면 충분합니다. 브랜드명은 넣지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="sec-head">
+    <span class="sec-num">07 — 실전 운용</span>
+    <h2>한 번에 다 바꾸지 말고, 한 축씩</h2>
+    <p class="sub">프롬프트보다 결과를 좌우하는 것은 입력 사진과 수정 순서입니다. 실패의 대부분은 사진 선택과 한꺼번에 여러 개를 바꾸는 요청에서 나옵니다.</p>
+  </div>
+  <ol class="steps">
+    <li>
+      <h4>입력 사진을 먼저 거른다</h4>
+      <p>정면, 단일 인물, 얼굴이 화면의 1/3 이상, 초점이 얼굴에 맞은 사진. <b>역광·흔들림·여러 명이 함께 나온 사진</b>은 피하세요. 얼굴이 클수록 닮게 나옵니다.</p>
+    </li>
+    <li>
+      <h4>용도와 비율을 먼저 정한다</h4>
+      <p>프로필은 정사각(1:1), 피드는 4:5, 스토리·릴스는 9:16. 생성 전에 비율을 고르고, 프롬프트 끝에 <b>“정사각형 1:1”</b>처럼 구도를 함께 적으면 잘림 사고가 줄어듭니다.</p>
+    </li>
+    <li>
+      <h4>원문을 그대로 붙이고, 빈칸만 채운다</h4>
+      <p>처음부터 문장을 고쳐 쓰지 마세요. 카드의 문단을 통째로 붙이고 <span class="var">[대괄호]</span>만 바꾸는 것이 원문이 검증한 조합입니다. 03만 보완 문장을 추가합니다.</p>
+    </li>
+    <li>
+      <h4>수정은 한 번에 하나씩</h4>
+      <p>같은 대화에서 “얼굴은 그대로 두고 배경만 더 흐리게”처럼 <b>한 축만</b> 요청하세요. 여러 개를 동시에 바꾸면 얼굴이 함께 흔들립니다. 새 대화를 열면 톤이 달라지므로 같은 대화에서 이어가는 편이 좋습니다.</p>
+    </li>
+    <li>
+      <h4>닮지 않으면 프롬프트를 늘리지 말고 사진을 바꾼다</h4>
+      <p>정체성 유지 문장을 아무리 반복해도 원본 얼굴이 작거나 흐리면 한계가 있습니다. <b>더 크고 선명한 정면 사진</b>으로 다시 시도하는 편이 빠릅니다.</p>
+    </li>
+  </ol>
+
+  <h3>그대로 붙여 쓰는 수정 문구</h3>
+  <ul class="saylist">
+    <li>얼굴은 그대로 두고 배경만 더 흐리게 해 줘.</li>
+    <li>피부는 보정하지 말고 원래 질감 그대로 살려 줘.</li>
+    <li>구도만 바꿔서 가슴 위로 크롭해 줘.</li>
+    <li>조명만 골든아워처럼 따뜻하게 바꿔 줘.</li>
+    <li>의상만 검정 재킷으로 바꾸고 나머지는 유지해 줘.</li>
+    <li>표정만 자연스럽게 웃는 얼굴로 바꿔 줘.</li>
+  </ul>
+
+  <h3>받은 결과를 보는 다섯 곳</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>보는 곳</th><th>무엇을 확인하나</th></tr></thead>
+      <tbody>
+        <tr><td class="k">눈·눈썹</td><td>좌우 눈 모양과 눈썹 산이 원본과 같은가. 여기가 가장 먼저 무너집니다.</td></tr>
+        <tr><td class="k">손</td><td>손가락 수·관절·손톱. 손이 화면에 들어오면 실패 확률이 크게 올라갑니다.</td></tr>
+        <tr><td class="k">머리카락 경계</td><td>배경과 맞닿은 잔머리. 합성 티가 가장 잘 보이는 자리입니다.</td></tr>
+        <tr><td class="k">그림자 방향</td><td>얼굴의 광원과 배경의 광원이 같은 방향인가.</td></tr>
+        <tr><td class="k">반사·유리</td><td>안경·창문·물에 비친 상이 자연스러운가.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h3>쓰기 전에 정해 둘 선</h3>
+    <ul>
+      <li><b>타인 사진</b>은 본인 동의 없이 보정해 올리지 않습니다. 얼굴을 바꾸는 일은 당사자에게 돌아갑니다.</li>
+      <li>프로필·명함처럼 <b>실제 사람을 소개하는 자리</b>에 쓸 때는 보정했다는 사실을 밝히는 편이 안전합니다.</li>
+      <li>실물과 다른 외모로 <b>오인하게 만드는 용도</b>(데이팅 프로필, 대면 상담 예약)는 쓰지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="check">
+  <div class="sec-head">
+    <span class="sec-num">08 — 체크리스트</span>
+    <h2>생성 버튼 누르기 전 열 문항</h2>
+    <p class="sub">한 장을 뽑는 데 드는 시간보다 다시 뽑는 시간이 깁니다. 순서대로 확인하면 재생성이 절반으로 줄어듭니다.</p>
+  </div>
+  <div class="check">
+    <ul>
+      <li><label><input type="checkbox"><span><b>정면·단일 인물·얼굴이 큰</b> 사진을 골랐다</span></label></li>
+      <li><label><input type="checkbox"><span>원본 해상도가 충분하고 <b>역광이 아니다</b></span></label></li>
+      <li><label><input type="checkbox"><span>쓸 곳과 <b>비율(1:1·4:5·9:16)</b>을 정했다</span></label></li>
+      <li><label><input type="checkbox"><span>프롬프트를 <b>원문 그대로</b> 붙였다</span></label></li>
+      <li><label><input type="checkbox"><span><span class="var">[대괄호]</span>를 내 장소·의상으로 <b>모두</b> 바꿨다</span></label></li>
+      <li><label><input type="checkbox"><span><b>03</b>을 쓴다면 정체성 유지 문장을 추가했다</span></label></li>
+      <li><label><input type="checkbox"><span>04를 쓴다면 <b>계절·날씨</b>를 원본 옷차림과 맞췄다</span></label></li>
+      <li><label><input type="checkbox"><span>첫 결과에서 <b>눈·눈썹</b>이 원본과 같은지 확인했다</span></label></li>
+      <li><label><input type="checkbox"><span>수정 요청은 <b>한 번에 하나</b>만 했다</span></label></li>
+      <li><label><input type="checkbox"><span>타인 사진·프로필 사용 시 <b>동의와 고지</b>를 확인했다</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">09 — 원문 캡션</span>
+    <h2>게시물이 직접 밝힌 사용법과 한계</h2>
+    <p class="sub">카드에 담기지 않은 설명이 캡션에 있습니다. 특히 마지막 두 문장이 이 카드뉴스의 전제입니다.</p>
+  </div>
+  <blockquote>
+    <p>[ "내가 찍은 사진을 전문가처럼, 챗GPT 보정 프롬프트 9가지" ] 챗GPT에 내가 찍은 사진을 올리고 원하는 조건을 구체적으로 적으면, 평범한 사진을 DSLR로 찍은 인물 사진이나 화보 같은 분위기로 바꿔 볼 수 있습니다. 조명과 구도, 피부 질감, 배경, 피사계 심도를 지정하고 얼굴과 이목구비를 그대로 유지하라는 지시를 함께 적는 방식입니다. 결과물은 사진과 조건에 따라 달라질 수 있습니다. 이번 카드뉴스에는 9가지 프롬프트를 담았습니다. DSLR 인물 사진, 시네마틱 화보, 럭셔리 인스타그램 화보, 여행 인플루언서 룩, 매거진 커버 룩, 오래된 사진 복원, 배경 장소 변경, 비즈니스 헤드샷, 골든아워 촬영입니다. 프롬프트 속 대괄호는 장소나 의상, 여행지처럼 직접 바꿔 넣는 자리입니다. 예를 들어 [원하는 장소]에 '제주 해안도로'를, [여행지]에 '파리'를 넣는 식입니다. 대부분의 프롬프트에는 원래 얼굴과 정체성을 알아볼 수 있게 유지하라는 문장이 들어 있습니다. 오래된 사진 복원처럼 화질을 크게 바꾸는 경우에도 같은 문장으로 얼굴을 지키도록 요청합니다. 원하는 분위기와 카메라 구도를 구체적으로 적을수록 결과를 조절하기 쉬워집니다.</p>
+    <footer>@sci_cut 게시물 캡션 전문 · <b>2026-12-08</b> 표기</footer>
+  </blockquote>
+  <p style="margin-top:16px;font-size:14.2px;color:var(--muted);">캡션의 “원하는 분위기와 카메라 구도를 구체적으로 적을수록 결과를 조절하기 쉬워집니다”가 이 카드뉴스의 결론입니다. 9개 프롬프트는 출발점이고, 실제 완성도는 빈칸을 얼마나 구체적으로 채우는지에서 갈립니다.</p>
+</section>
+
+<section id="fact">
+  <div class="sec-head">
+    <span class="sec-num">10 — 팩트체크</span>
+    <h2>카드 10장을 직접 읽고 확인한 것</h2>
+    <p class="sub">캡처한 슬라이드를 한 장씩 대조했습니다. 확인된 사실과 이 리포트의 판단을 구분해 적었습니다.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>확인 항목</th><th>확인한 내용</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td class="k">슬라이드 수</td><td>표지 1장 + 프롬프트 9장 = 10장. 표지의 ‘9가지’와 실제 공개된 프롬프트 수가 일치하며, 댓글이나 DM으로 나머지를 보내는 리드마그넷 구조가 아님</td><td>확인</td></tr>
+        <tr><td class="k">프롬프트 전문</td><td>9개 모두 카드 안에 전문이 실려 있고, 이 리포트의 문장과 캡처가 일치</td><td>확인</td></tr>
+        <tr><td class="k">정체성 유지 문장</td><td>9개 중 8개에 포함. <b>03(럭셔리 인스타그램 화보)에만 없음</b> — 캡션의 “대부분”이라는 표현과 맞음</td><td>보완 필요</td></tr>
+        <tr><td class="k">대괄호 변수</td><td>01·02·03·04·05·07·09에 있음. 06·08은 빈칸 없이 완성된 문장</td><td>확인</td></tr>
+        <tr><td class="k">결과 보장</td><td>원문이 직접 “결과물은 사진과 조건에 따라 달라질 수 있습니다”라고 명시. 같은 프롬프트로도 사진에 따라 결과가 달라짐</td><td>원문 명시</td></tr>
+        <tr><td class="k">표지 이미지</td><td>표지에는 카메라를 든 인물과 로고 이미지가 합성되어 있음. 프롬프트 결과 예시가 아니라 주제를 상징하는 표지로 보임<span class="note">이미지의 성격은 리포트 작성자의 판단</span></td><td>해석</td></tr>
+        <tr><td class="k">게시 날짜</td><td>대체 텍스트는 ‘December 08, 2026’, 화면 표기는 ‘7일 전’. 12월 8~10일 사이 게시로 보이며 날짜 표기가 서로 조금 다름</td><td>표기 차이</td></tr>
+        <tr><td class="k">반응 수치</td><td>캡처 시점 기준 댓글 150, 공유·리포스트 116. 좋아요는 ‘여러 명’으로만 표기되어 정확한 수치 없음</td><td>변동 가능</td></tr>
+        <tr><td class="k">도구 전제</td><td>‘챗GPT’ 이미지 기능을 전제로 쓰였으나, 문장 자체는 도구에 종속되지 않아 다른 이미지 생성 도구에도 그대로 쓸 수 있음<span class="note">이 리포트의 판단</span></td><td>해석</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>이 리포트가 더한 것</h3>
+  <p style="font-size:15px;color:var(--muted);">원문은 프롬프트 9개와 짧은 캡션만 있습니다. 4개 축 분해, 용도별 조합, 변수 사전, 수정 문구, 검수 항목은 이 리포트에서 원문을 분석해 더한 것입니다. 원문에 없는 내용이므로, 실제 사용에서 다르게 나타나면 그쪽이 우선입니다.</p>
+
+  <div class="hero-fig" style="margin-top:24px;">
+    <img src="data:image/jpeg;base64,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" alt="마지막 10번째 슬라이드. PROMPT 09 / 09 골든아워(노을) 화보 촬영.">
+    <p><b>마지막 10번 슬라이드 = PROMPT 09.</b> 표지부터 09까지 빠진 장이 없고, 카드마다 프롬프트 번호가 01/09 ~ 09/09로 이어집니다.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <h4>출처와 제작</h4>
+  <dl>
+    <dt>원문</dt><dd><a href="https://www.instagram.com/p/DguDs1zEhos/" target="_blank" rel="noopener">instagram.com/p/DguDs1zEhos</a> · @sci_cut (사이언스 컷)</dd>
+    <dt>형식</dt><dd>인스타그램 카드뉴스 10장 (표지 1 + 프롬프트 9)</dd>
+    <dt>수집</dt><dd>캐러셀 10장을 한 장씩 캡처해 문장을 대조</dd>
+    <dt>제작</dt><dd>Pickle · 2026-12-17</dd>
+  </dl>
+  <p class="fine">프롬프트 문장은 원문 카드의 표기를 그대로 옮겼고, 띄어쓰기와 문장부호만 카드와 맞췄습니다. 카드에 없는 분석과 추천은 이 리포트의 해석입니다.</p>
+  <p class="fine">사진 보정 결과는 사용한 사진, 도구 버전, 조건에 따라 달라집니다. 이 리포트는 특정 결과를 보장하지 않습니다.</p>
+</footer>
+
+</div>
+</body>
+</html>

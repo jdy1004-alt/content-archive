@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>‘뭐 해먹고 살지’ 막막해서 돈 받고 한 일을 포스트잇에 붙여 봄 — @uxui_needesignlab</title>
+<meta name="description" content="성과 × 에너지 4칸 표로 돈 받고 한 일을 ‘동사’로 다시 보는 법. 오른쪽 위 일을 AI로 키우는 질문, SaaS 버전의 변형, ‘어떤 회사’보다 ‘어떤 일’이라는 결론까지 3편 연작 정리.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#A83824;
+    --accent-soft:#F7EAE6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:56px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 22px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,44px);line-height:1.24;letter-spacing:-0.035em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(18px,4.1vw,25px);
+    line-height:1.45;letter-spacing:-0.028em;color:var(--ink-2);margin-top:10px;
+  }
+  .rule{height:1px;background:var(--line);margin:26px 0 22px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 26px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EED8D2;color:#8A2C1C;}
+  .metabar li.hot span{color:#B87F6C;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover{background:#000;transform:translateY(-1px);}
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:34px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:30px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+    transition:background .12s,color .12s;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:64px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:44px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .grid{display:grid;gap:14px;}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px 18px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .stat .num{font-size:clamp(24px,5.4vw,30px);font-weight:800;letter-spacing:-0.045em;color:var(--accent);line-height:1.1;}
+  .stat .lbl{font-size:13px;color:var(--muted);line-height:1.55;margin-top:6px;}
+  .stat .src{font-size:11.5px;color:var(--muted-2);margin-top:9px;padding-top:9px;border-top:1px solid var(--line);line-height:1.5;}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;}
+  th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12.5px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.dash{color:var(--muted-2);}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote footer b{color:var(--accent);font-weight:700;font-family:var(--mono);letter-spacing:.02em;}
+
+  .callout{border-radius:14px;padding:20px 20px 6px;background:var(--amber-soft);border:1px solid #EAD9BC;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;color:#6E480E;display:flex;gap:8px;align-items:center;}
+  .callout p, .callout li{font-size:14.5px;color:#5E4415;line-height:1.68;}
+  .callout ul{margin:0;padding-left:18px;}
+  .callout li{margin-bottom:9px;}
+  .callout b{color:#4A340A;font-weight:700;}
+  .callout.teal{background:var(--teal-soft);border-color:#CFE3DE;}
+  .callout.teal h3{color:var(--teal);}
+  .callout.teal p{color:#1F4A44;}
+
+  .check{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 6px;box-shadow:var(--shadow);}
+  .check ul{list-style:none;margin:0;padding:0;}
+  .check li{border-bottom:1px solid var(--line);}
+  .check li:last-child{border-bottom:0;}
+  .check label{display:flex;gap:13px;align-items:flex-start;padding:14px 14px;cursor:pointer;border-radius:9px;transition:background .12s;}
+  .check label:hover{background:#FBFAF6;}
+  .check input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;
+    border:1.5px solid var(--line-strong);border-radius:6px;background:#fff;cursor:pointer;position:relative;
+    transition:background .12s,border-color .12s;
+  }
+  .check input:checked{background:var(--teal);border-color:var(--teal);}
+  .check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  .check input:checked + span{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--line-strong);}
+  .check span{font-size:14.8px;line-height:1.6;color:var(--ink-2);}
+  .check span b{color:var(--ink);font-weight:680;}
+  .check .who{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 6px;margin-right:7px;vertical-align:1px;}
+
+  .mind{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .mind + .mind{margin-top:14px;}
+  .mind-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:16px 20px 14px;background:#FBFAF6;border-bottom:1px solid var(--line);}
+  .mind-n{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);border:1px solid #EED8D2;background:var(--accent-soft);border-radius:6px;padding:2px 7px;}
+  .mind-h h3{margin:0;font-size:clamp(17px,4vw,19px);font-weight:800;letter-spacing:-0.025em;color:var(--ink);}
+  .mind-h h3 span{font-size:13px;font-weight:550;color:var(--muted);margin-left:8px;letter-spacing:-0.01em;}
+  .mind-q{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);letter-spacing:-0.01em;}
+  @media(max-width:560px){ .mind-q{margin-left:0;flex-basis:100%;font-size:13px;} }
+  .mind-b{padding:16px 20px 18px;}
+  .mind-b p{margin:0 0 14px;font-size:15px;line-height:1.72;color:var(--ink-2);}
+  .mind-b p strong{color:var(--ink);font-weight:680;}
+  .mind-grid{display:grid;gap:6px 22px;}
+  @media(min-width:620px){ .mind-grid{grid-template-columns:1.45fr 1fr;} }
+  .lab{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2);margin:0 0 7px;}
+  .qs{list-style:none;margin:0;padding:0;}
+  .qs li{position:relative;padding:0 0 8px 14px;font-size:14.2px;line-height:1.6;color:var(--ink-2);}
+  .qs li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#C2705A;}
+  .out{font-size:14px;color:var(--ink-2);line-height:1.6;margin:0 0 12px;}
+  .trap{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0;}
+
+  .vs th:first-child{width:96px;}
+  .vs thead th.plan{color:#8A2C1C;background:var(--accent-soft);}
+  .vs thead th.run{color:var(--teal);background:var(--teal-soft);}
+  .vs td.plan{background:#FDF8F6;}
+  .vs td.run{background:#F6FAF9;}
+
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+  .steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 62px;}
+  .steps li::before{
+    content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:9px;
+    background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:var(--mono);font-size:14px;font-weight:700;
+  }
+  .steps h4{margin:0 0 4px;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+  .steps p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;}
+
+  .foot{margin-top:72px;padding-top:26px;border-top:1px solid var(--line-strong);font-size:13px;color:var(--muted-2);line-height:1.75;}
+  .foot h4{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .foot dl{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;margin:0 0 20px;}
+  .foot dt{color:var(--muted-2);font-size:12.5px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:13px;}
+  .foot a{color:#8A2C1C;text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot a:hover{border-bottom-color:#8A2C1C;}
+  .foot .fine{font-size:12px;line-height:1.72;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:10px;}
+  .hr-orn{display:flex;align-items:center;gap:14px;margin:58px 0 0;color:var(--line-strong);}
+  .hr-orn::before,.hr-orn::after{content:"";height:1px;flex:1;background:var(--line);}
+  .hr-orn span{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted-2);}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .stat,.tldr,.steps li,.tbl-wrap,.check,blockquote,.callout,.mind,figure.art{box-shadow:none;}
+    section{margin-top:28pt;}
+    h2{break-after:avoid;}
+    .steps li,.stat,blockquote,.callout,.mind,figure.art,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+
+  .pull{
+    margin:30px 0;padding:26px 24px;background:#FFFFFF;border:1px solid var(--line);
+    border-left:4px solid var(--accent);border-radius:0 14px 14px 0;box-shadow:var(--shadow);
+  }
+  .pull p{margin:0;font-size:clamp(17px,4vw,20px);line-height:1.62;letter-spacing:-0.03em;font-weight:700;color:var(--ink);}
+  .pull cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;color:var(--muted-2);letter-spacing:.02em;}
+  .twocol{display:grid;gap:14px;margin:22px 0 8px;}
+  @media(min-width:640px){ .twocol{grid-template-columns:1fr 1fr;} }
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 6px;box-shadow:var(--shadow);}
+  .box h4{margin:0 0 8px;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;display:flex;gap:8px;align-items:center;}
+  .box .tagm{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--muted-2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;}
+  .box p, .box li{font-size:14.4px;line-height:1.66;color:var(--ink-2);}
+  .box ul{margin:0 0 12px;padding-left:17px;}
+  .box li{margin-bottom:6px;}
+  .box.neg{border-color:#EBD3C9;background:#FDF6F3;}
+  .box.neg h4{color:#8A2C1C;}
+  .box.pos{border-color:#CFE3DE;background:#F4FAF8;}
+  .box.pos h4{color:var(--teal);}
+  .small{font-size:13px;color:var(--muted-2);line-height:1.65;}
+  .num-list{list-style:none;margin:0 0 14px;padding:0;counter-reset:n;}
+  .num-list li{counter-increment:n;position:relative;padding:0 0 10px 30px;font-size:14.8px;line-height:1.66;color:var(--ink-2);}
+  .num-list li::before{content:counter(n);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;background:#EFEAE1;color:var(--muted);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;}
+  .quote-src{font-size:12px;color:var(--muted-2);margin:-6px 0 18px;}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <b>스레드 리포트</b><span class="dot"></span><span>커리어·조직</span><span class="dot"></span><span>2026-12-17</span>
+  </div>
+  <h1>‘뭐 해먹고 살지’ 막막해서 돈 받고 한 일을 포스트잇에 붙여 봄<span class="thin">직업이 아니라 ‘동사’로 적는 4칸 표 — 내 일의 좌표를 찾는 세 편의 기록</span></h1>
+  <div class="rule"></div>
+  <p class="deck">“AI 영향으로 이제는 100% 안전하다고 장담할 직업이 없음.” UXUI 디자이너 <strong>Lab Needesign(@uxui_needesignlab)</strong>이 인스타그램에서 본 4칸 표를 직접 그려, 돈을 받고 해 온 일을 포스트잇으로 붙여 본 기록입니다. 표를 그리는 법 → AI로 키우는 법 → 결론까지, 3편이 한 편의 방법론이 됩니다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @uxui_needesignlab · Lab Needesign</li>
+    <li><span>소개</span> 웹·앱 UXUI 디자이너</li>
+    <li><span>채널</span> 팔로워 1,000</li>
+    <li><span>게시</span> 2026-12-17</li>
+    <li class="hot"><span>구성</span> 3편 연작 (1/3 ~ 3/3)</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@uxui_needesignlab/post/DhCGX1GCWSs" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#matrix"><b>02</b>4칸 표 도해</a>
+    <a href="#verb"><b>03</b>왜 ‘동사’인가</a>
+    <a href="#p1"><b>04</b>1/3 표 그리기</a>
+    <a href="#p2"><b>05</b>2/3 AI로 키우기</a>
+    <a href="#saas"><b>06</b>2/3 SaaS 버전</a>
+    <a href="#p3"><b>07</b>3/3 결론</a>
+    <a href="#text"><b>08</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>내 이력서를 직업명이 아니라 ‘한 일’로 다시 쓰는 표</h2>
+  <ol>
+    <li><b>표의 축은 두 개.</b> 가로축은 <em>성과(나빴음 ↔ 좋았음)</em>, 세로축은 <em>에너지(빨리 방전됨 ↔ 충전됨)</em>. 돈을 받고 했던 일을 포스트잇에 적어 이 사분면에 붙입니다.</li>
+    <li><b>적는 단위가 핵심.</b> “디자인”, “상세페이지 디자인”이 아니라 “화면을 시각적으로 예쁘게 꾸미기”, “복잡한 내용을 위계로 정리해 정보 구조(IA) 만들기”, “수집한 데이터를 다이어그램으로 정리하기”처럼 <em>동사</em>로 적어야 표가 작동합니다.</li>
+    <li><b>오른쪽 위가 다음 질문의 출발점.</b> 성과도 좋고 에너지도 충전되는 일을 골라, 그 일을 AI로 어떻게 더 잘할 수 있는지 연구합니다. “웬만한 ‘기능’은 카피가 너무 쉬워진” 지금, 이 칸의 일이 남는 자리입니다.</li>
+    <li><b>결론은 회사가 아니라 일.</b> 이제는 ‘어떤 회사’에 들어갈까보다 ‘어떤 일’을 할까를 고민하고, 그 일도 “디자인, 개발”처럼 뭉뚱그리지 말고 구체적이고 뾰족하게 정의해야 합니다.</li>
+  </ol>
+</section>
+
+<section id="matrix">
+  <div class="sec-head">
+    <span class="sec-num">02 — 4칸 표 도해</span>
+    <h2>성과 × 에너지, 두 축이 만드는 네 칸</h2>
+    <p class="sub">원문이 정의한 것은 두 축과, “오른쪽 위(성과도 좋고 충전도 됐던 일)를 AI로 더 잘할 방법을 연구하면 됨”이라는 처방까지입니다. 각 칸에 붙는 이름과 해석은 리포트가 이어 붙인 것으로, 원문의 주장이 아닙니다.</p>
+  </div>
+  <figure class="art">
+    <svg viewBox="0 0 360 428" role="img" aria-label="성과와 에너지 두 축의 사분면. 세로축 위쪽은 에너지 충전됨, 아래쪽은 빨리 방전됨. 가로축 왼쪽은 성과 나빴음, 오른쪽은 성과 좋았음. 오른쪽 위 칸은 성과도 좋고 충전도 된 일로 IA 만들기, 다이어그램 그리기 같은 데이터 정리. 왼쪽 위는 좋아하지만 성과가 안 난 일, 오른쪽 아래는 성과는 나지만 나를 태우는 일, 왼쪽 아래는 그만두거나 넘길 일.">
+      <text x="8" y="12" font-size="10" font-weight="700" fill="#5F6B78">에너지 충전됨 ▲</text>
+      <text x="8" y="418" font-size="10" font-weight="700" fill="#5F6B78">빨리 방전됨 ▼</text>
+
+      <rect x="34" y="22" width="148" height="160" rx="10" fill="#FFFFFF" stroke="#E6E0D4"/>
+      <rect x="188" y="22" width="148" height="160" rx="10" fill="#F4FAF8" stroke="#CFE3DE"/>
+      <rect x="34" y="188" width="148" height="150" rx="10" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <rect x="188" y="188" width="148" height="150" rx="10" fill="#FDF6F3" stroke="#EBD3C9"/>
+
+      <line x1="182" y1="18" x2="182" y2="342" stroke="#D9D1C0" stroke-width="1.5"/>
+      <line x1="30" y1="184" x2="338" y2="184" stroke="#D9D1C0" stroke-width="1.5"/>
+
+      <text x="46" y="40" font-size="11" font-weight="800" fill="#5F6B78">좋아하지만 돈이 안 되는 일</text>
+      <text x="46" y="58" font-size="9.8" fill="#8A939C">취미 · 연습 · 실험 · 봉사</text>
+      <text x="46" y="74" font-size="9.8" fill="#8A939C">지금은 ‘자본’이 아니라 ‘충전’</text>
+      <text x="46" y="90" font-size="9.8" fill="#8A939C">작게 유지하거나 기술로 옮긴다</text>
+
+      <text x="200" y="40" font-size="11" font-weight="800" fill="#0E645B">여기가 내 자리</text>
+      <text x="200" y="58" font-size="9.8" fill="#1F4A44">IA 만들기 · 다이어그램 그리기</text>
+      <text x="200" y="74" font-size="9.8" fill="#1F4A44">= 데이터 정리하는 일</text>
+      <rect x="198" y="82" width="128" height="42" rx="6" fill="#FFFFFF" stroke="#CFE3DE"/>
+      <text x="206" y="97" font-size="9.2" font-weight="700" fill="#0E645B">AI로 더 잘할 방법을</text>
+      <text x="206" y="110" font-size="9.2" font-weight="700" fill="#0E645B">연구하는 칸 (원문)</text>
+      <text x="200" y="140" font-size="9.8" fill="#1F4A44">도구를 바꿔도 남는 일</text>
+      <text x="200" y="156" font-size="9.8" fill="#1F4A44">→ 셀링 포인트로 전환</text>
+
+      <text x="46" y="206" font-size="11" font-weight="800" fill="#5F6B78">그만두거나 넘길 일</text>
+      <text x="46" y="224" font-size="9.8" fill="#8A939C">방전되고 성과도 안 남</text>
+      <text x="46" y="240" font-size="9.8" fill="#8A939C">위임 · 자동화 · 정리 대상</text>
+      <text x="46" y="256" font-size="9.8" fill="#8A939C">여기서 버티는 시간이</text>
+      <text x="46" y="272" font-size="9.8" fill="#8A939C">오른쪽 위를 잡아먹는다</text>
+
+      <text x="200" y="206" font-size="11" font-weight="800" fill="#8A2C1C">돈은 되지만 나를 태우는 일</text>
+      <text x="200" y="224" font-size="9.8" fill="#8A5544">성과는 좋지만 방전</text>
+      <text x="200" y="240" font-size="9.8" fill="#8A5544">표준화 · 단가 조정 · 양 줄이기</text>
+      <text x="200" y="256" font-size="9.8" fill="#8A5544">버리기보다 ‘덜 쓰는’ 설계</text>
+
+      <text x="34" y="360" font-size="10" font-weight="700" fill="#5F6B78">◀ 성과 나빴음</text>
+      <text x="336" y="360" text-anchor="end" font-size="10" font-weight="700" fill="#5F6B78">성과 좋았음 ▶</text>
+
+      <rect x="34" y="372" width="302" height="42" rx="10" fill="#F7EAE6" stroke="#EED8D2"/>
+      <text x="46" y="390" font-size="10.5" font-weight="800" fill="#8A2C1C">축은 성과가 아니라 ‘돈을 받고 했던 일’에서 시작한다</text>
+      <text x="46" y="405" font-size="9.6" fill="#8A5544">직업명으로 적으면 네 칸이 아니라 한 칸에만 붙는다</text>
+    </svg>
+    <figcaption><b>읽는 법.</b> 원문이 채운 칸은 오른쪽 위 하나입니다. 나머지 세 칸의 이름과 대응은 이 리포트가 표의 논리를 이어 붙인 해석이므로, 표에 붙일 때는 자기 경험으로 다시 확인해야 합니다. 세로축은 감정이 아니라 <b>“빨리 방전되는가, 충전되는가”</b>라는 몸의 신호로 적는 것이 요령입니다.</figcaption>
+  </figure>
+</section>
+
+<section id="verb">
+  <div class="sec-head">
+    <span class="sec-num">03 — 왜 ‘동사’인가</span>
+    <h2>직업명은 남이 묶어 둔 단위, 동사는 내가 실제로 한 일</h2>
+    <p class="sub">원문이 “주의할 점”으로 따로 강조한 부분입니다. 표가 작동하지 않는 가장 흔한 이유가 여기 있습니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>이렇게 적으면 (X)</th><th>이렇게 적어야 (O)</th><th>왜 달라지나</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="dash">디자인</td><td class="k">화면을 시각적으로 예쁘게 꾸미기</td><td>직군 전체를 가리키는 말이라 무엇이 좋았고 무엇이 힘들었는지 표에 담기지 않음</td></tr>
+        <tr><td class="dash">상세페이지 디자인</td><td class="k">복잡한 내용을 위계로 정리해 정보 구조(IA) 만들기</td><td>같은 ‘상세페이지’ 안에도 성격이 다른 여러 동사가 섞여 있다</td></tr>
+        <tr><td class="dash">—</td><td class="k">수집한 데이터를 다이어그램으로 정리하기</td><td>성과와 에너지를 각각 따로 느낀 ‘한 덩어리’ 경험이 드러남</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>같은 직업 안에서도 일의 성격은 쪼개집니다. 화면을 예쁘게 꾸미는 일과, 복잡한 내용을 위계로 정리하는 일은 같은 ‘디자인’이지만 성과가 나는 방식도, 에너지가 오르내리는 방식도 다릅니다. 직업명으로 적으면 이 차이가 한 칸에 뭉개져 표가 아무것도 알려주지 못합니다. 동사로 쪼개야 비로소 <strong>“어느 일이 나를 충전시키고 성과도 내는가”</strong>가 보입니다. AI가 잘하는 일과 사람이 남는 일을 가르는 경계도 이 동사 단위에서 드러납니다.</p>
+</section>
+
+<section id="p1">
+  <div class="sec-head">
+    <span class="sec-num">04 — 1/3</span>
+    <h2>표를 그리는 네 단계</h2>
+    <p class="sub">원문 1편의 순서를 그대로 따라갑니다. 준비물은 포스트잇과, 돈을 받고 했던 일에 대한 기억입니다.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <h4>축 두 개를 먼저 그린다</h4>
+      <p>가로축은 왼쪽 ‘성과 나빴음’ → 오른쪽 ‘성과 좋았음’. 세로축은 아래 ‘빨리 방전됨’ → 위 ‘에너지 충전됨’. 표에 이름을 붙이기 전에 축을 종이에 먼저 긋는다.</p>
+    </li>
+    <li>
+      <h4>돈 받고 했던 일을 포스트잇에 적는다</h4>
+      <p>“그동안의 직업, 즉 돈 받고 했던 일들”이 대상이다. 무급으로 즐긴 취미가 아니라, 누군가 값을 지불한 일에서 시작해야 ‘해먹고 사는’ 질문에 답이 된다.</p>
+    </li>
+    <li>
+      <h4>직업명을 동사로 바꾼다</h4>
+      <p>한 장에 직업명이 적혀 있으면 여러 장으로 쪼갠다. “상세페이지 디자인” → “복잡한 내용을 위계로 정리해 IA 만들기” + “화면을 시각적으로 예쁘게 꾸미기”.</p>
+    </li>
+    <li>
+      <h4>네 칸에 붙인다</h4>
+      <p>성과와 에너지를 각각 떠올리며 자리를 잡는다. 애매한 포스트잇은 억지로 붙이지 않고 옆에 둔다 — 원문이 말한 “케바케”가 바로 이 애매한 것들이다.</p>
+    </li>
+  </ol>
+
+  <div class="callout">
+    <h3>⚑ 표를 붙일 때 흔히 어긋나는 곳</h3>
+    <ul>
+      <li><b>성과를 ‘칭찬받은 기억’으로 착각하기.</b> 성과는 기분이 아니라 결과(매출·전환·채택·재의뢰)로 확인하는 편이 안전합니다.</li>
+      <li><b>에너지를 ‘잘하는 일’로 대신 적기.</b> 세로축은 능력이 아니라 소모·충전의 신호입니다. 잘하지만 방전되는 일은 오른쪽 아래 칸에 따로 있습니다.</li>
+      <li><b>최근 1년만 떠올리기.</b> 원문의 전제는 “그동안의 직업” 전체이므로, 오래된 외주·아르바이트까지 포함해야 칸이 채워집니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="p2">
+  <div class="sec-head">
+    <span class="sec-num">05 — 2/3</span>
+    <h2>오른쪽 위는 ‘지킬 자리’가 아니라 ‘키울 자리’</h2>
+    <p class="sub">표를 그리고 끝내면 그냥 자기 이해다. 원문은 다음 질문을 붙입니다 — 그 일을 AI로 어떻게 더 잘할 수 있는가.</p>
+  </div>
+
+  <p>원문이 오른쪽 위로 든 예는 <strong>IA 만들기, 다이어그램 그리기 같은 데이터 정리하는 일</strong>입니다. 흥미로운 점은 이 일이 AI가 가장 잘하는 영역과 겹친다는 것입니다. 그런데도 저자가 이 칸을 ‘연구 대상’으로 삼는 이유는, 도구가 대신하는 것이 <em>손놀림</em>이지 <em>무엇을 어떻게 정리할지 판단하는 일</em>은 아니기 때문입니다. 그래서 질문은 “이 일을 AI가 대신할 수 있나”가 아니라 <strong>“이 일을 AI와 함께하면 어디까지 갈 수 있나”</strong>가 됩니다.</p>
+
+  <div class="twocol">
+    <div class="box">
+      <h4><span class="tagm">질문 1</span> 입력을 늘릴 수 있나</h4>
+      <p>지금은 사람 손으로 모으는 자료를 자동으로 모이게 하면, 같은 판단을 더 많은 사례로 할 수 있는가.</p>
+    </div>
+    <div class="box">
+      <h4><span class="tagm">질문 2</span> 초안을 맡길 수 있나</h4>
+      <p>구조 초안·도식 초안을 AI가 만들고, 내가 검수·수정하는 방식으로 바꾸면 처리량과 품질이 같이 오르는가.</p>
+    </div>
+    <div class="box">
+      <h4><span class="tagm">질문 3</span> 판단 기준을 말로 만들 수 있나</h4>
+      <p>내가 ‘좋은 구조’라고 느끼는 기준을 문서·예시로 적어 두면, 그 기준으로 검사하게 할 수 있는가.</p>
+    </div>
+    <div class="box">
+      <h4><span class="tagm">질문 4</span> 결과물의 형태를 바꿀 수 있나</h4>
+      <p>보고서 한 장으로 끝내던 일을, 고객이 직접 만지는 화면·도구로 바꾸면 같은 일이 더 멀리 가는가.</p>
+    </div>
+  </div>
+  <p class="small">위 네 질문은 원문의 “AI를 활용해서 더 잘 할 수 있는지 연구”를 실행 가능한 형태로 옮긴 것으로, 리포트가 덧붙인 것입니다.</p>
+
+  <div class="pull">
+    <p>“우측 위에 있는 포스트잇 일들을 어떻게 AI를 활용해서 더 잘 할 수 있는지 연구하면 됨.”</p>
+    <cite>원문 2/3 — @uxui_needesignlab</cite>
+  </div>
+</section>
+
+<section id="saas">
+  <div class="sec-head">
+    <span class="sec-num">06 — 2/3 · 확장</span>
+    <h2>같은 표를 개인이 아니라 ‘제품’에 붙이면</h2>
+    <p class="sub">원문은 이 표가 사람에게만 쓰이는 게 아니라고 말합니다. 웬만한 기능은 카피가 너무 쉬워진 상황에서, 제품의 셀링 포인트를 다시 찾는 도구가 됩니다.</p>
+  </div>
+
+  <p>개인에게 대입할 때와 결정적으로 다른 점은 <strong>세로축을 없앤다</strong>는 것입니다. 구성원이 하는 일은 워낙 다양해 ‘사람’이 하는 일로 적으면 표가 흩어지지만, 제품이 하는 일은 그 폭이 좁습니다. 그리고 제품에는 ‘에너지 충전’이라는 감정 축이 없습니다. 남는 축은 하나 — <em>성과</em>, 즉 고객 만족도입니다.</p>
+
+  <div class="tbl-wrap">
+    <table class="vs">
+      <thead>
+        <tr><th>구분</th><th class="plan">개인 버전</th><th class="run">SaaS·제품 버전</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">적는 단위</td><td class="plan">내가 돈 받고 한 일을 ‘동사’로</td><td class="run">내 제품이 하는 일(function)로</td></tr>
+        <tr><td class="k">축</td><td class="plan">가로 성과 · 세로 에너지 (2축)</td><td class="run">성과(고객 만족도) 한 축 — 세로축 없음</td></tr>
+        <tr><td class="k">채우는 자료</td><td class="plan">기억과 포스트잇</td><td class="run">고객 반응·문의·리뷰·유지율</td></tr>
+        <tr><td class="k">다음 행동</td><td class="plan">오른쪽 위 일을 AI로 강화</td><td class="run">만족도 높았던 기능을 집중 개선하고 셀링 포인트로</td></tr>
+        <tr><td class="k">전제</td><td class="plan" colspan="2">“웬만한 ‘기능’은 카피가 너무 쉬워짐” — 기능만 나열하는 것으로는 차별이 되지 않는 시대</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>제품 버전의 결론은 단순합니다. <strong>성과, 즉 고객 만족도도 좋았던 일을 집중적으로 개선하고 셀링 포인트로 활용</strong>하는 것. 기능 목록을 늘리는 대신, 이미 만족을 만든 지점을 더 날카롭게 다듬는 쪽이 남는 차이를 만든다는 판단입니다.</p>
+</section>
+
+<section id="p3">
+  <div class="sec-head">
+    <span class="sec-num">07 — 3/3</span>
+    <h2>결론 — ‘어떤 회사’보다 ‘어떤 일’, 그 일도 뾰족하게</h2>
+    <p class="sub">세 편을 관통하는 한 문장. 앞의 두 편이 도구였다면, 이 편은 그 도구로 무엇을 결정할지에 대한 답입니다.</p>
+  </div>
+
+  <div class="pull">
+    <p>“이제는 ‘어떤 회사’에 들어갈까보다 ‘어떤 일’을 할까를 고민해야 함. 그 일도 ‘디자인, 개발’처럼 뭉뚱그리지 말고 구체적이고 뾰족하게. AI 때문에 직군 경계가 흐려지고 있기 때문.”</p>
+    <cite>원문 3/3 — @uxui_needesignlab</cite>
+  </div>
+
+  <p>직군 경계가 흐려지면 조직도(어느 팀에 속했는가)와 직함(무슨 직군인가)이 실력을 설명하지 못합니다. 남는 것은 <strong>“이 사람이 어떤 동사를 잘하는가”</strong>입니다. 그래서 표에서 찾은 오른쪽 위의 동사를 그대로 이력·소개·제안서의 언어로 옮기는 것이 이 연작의 실질적인 결론이 됩니다.</p>
+
+  <div class="twocol">
+    <div class="box neg">
+      <h4><span class="tagm">뭉뚱그린 정의</span> 흔한 자기소개</h4>
+      <ul>
+        <li>“10년 차 UXUI 디자이너입니다.”</li>
+        <li>“디자인과 개발을 두루 합니다.”</li>
+        <li>“다양한 프로젝트를 경험했습니다.”</li>
+      </ul>
+      <p class="small">직군이 흐려질수록 이 문장들은 누구에게나 해당됩니다.</p>
+    </div>
+    <div class="box pos">
+      <h4><span class="tagm">뾰족한 정의</span> 동사로 바꾼 소개</h4>
+      <ul>
+        <li>“복잡한 내용을 위계로 정리해 IA로 만듭니다.”</li>
+        <li>“수집한 데이터를 다이어그램으로 정리합니다.”</li>
+        <li>“화면을 시각적으로 예쁘게 꾸밉니다.”</li>
+      </ul>
+      <p class="small">세 문장 중 어느 것이 AI로 대체되고 어느 것이 남는지가 바로 보입니다.</p>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <h3>◎ 원문이 스스로 남긴 단서</h3>
+    <p>“물론 케바케다 나이보다 각자의 백그라운드가 더 중요할 수 있고, AI가 무서운 속도로 진화하고 있어 이런 구분 자체가 곧 사라지거나 바뀔 수도 있다.” — 표는 세대나 직군을 가르는 도구가 아니라, 자기 일을 다시 관찰하는 임시 도구로 읽는 편이 원문에 가깝습니다.</p>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">08 — 원문 전문</span>
+    <h2>세 편, 그대로 옮김</h2>
+    <p class="sub">줄바꿈과 표기는 원문을 따랐고, 각 편의 원문 링크를 함께 두었습니다.</p>
+  </div>
+
+  <blockquote>
+    <p>‘뭐 해먹고 살지’ 막막해서 돈 받고 한 일을 포스트잇에 붙여 봄</p>
+    <p>AI 영향으로 이제는 100% 안전하다고 장담할 직업이 없음. 인스타에서 유용한 4칸 표를 보고 직접 그려 봄. 그동안의 직업, 즉 돈 받고 했던 일들을 포스트잇에 적어서 다음의 4칸 표에 붙이는 것.<br>
+    - 가로축: 왼쪽 성과 나빴음, 오른쪽 좋았음<br>
+    - 세로축: 빨리 방전됨, 에너지 충전됨</p>
+    <p>주의할 점은 “직업”이 아니라 “동사”로 적어야 함.<br>
+    - 디자인 (X)<br>
+    - 상세페이지 디자인 (X)<br>
+    - 화면을 시각적으로 예쁘게 꾸미기 (O)<br>
+    - 복잡한 내용을 위계로 정리해 정보 구조(IA) 만들기 (O)<br>
+    - 수집한 데이터를 다이어그램으로 정리하기 (O)</p>
+    <footer><b>1/3</b> · <a href="https://www.threads.com/@uxui_needesignlab/post/DhCGX1GCWSs" target="_blank" rel="noopener" style="color:#8A2C1C">원문</a></footer>
+  </blockquote>
+
+  <blockquote>
+    <p>● 오른쪽 위 (성과도 좋고 충전도 됐던 일) IA 만들기, 다이어그램 그리기 같은 데이터 정리하는 일.</p>
+    <p>그리고 우측 위에 있는 포스트잇 일들을 어떻게 AI를 활용해서 더 잘 할 수 있는지 연구하면 됨.</p>
+    <p>사람 뿐만 아니라 SaaS도 비슷하게 적용해볼 수 있을 듯. 웬만한 ‘기능’은 카피가 너무 쉬워짐.</p>
+    <p>개인에게 대입할 때와 다른 점은 이것. 구성원의 하는 일이 워낙 다양하기 때문에 “사람”이 하는 일 말고, 내 “제품”이 하는 일로 적어보기. 제품이 하는 일이니 세로축은 없애고.</p>
+    <p>성과 즉, 고객 만족도도 좋았던 일을 집중적으로 개선하고, 셀링 포인트로 활용하면 좋을 듯.</p>
+    <footer><b>2/3</b> · <a href="https://www.threads.com/@uxui_needesignlab/post/DhCGZGgidfN" target="_blank" rel="noopener" style="color:#8A2C1C">원문</a></footer>
+  </blockquote>
+
+  <blockquote>
+    <p>● 결론 이제는 ‘어떤 회사’에 들어갈까보다 ‘어떤 일’을 할까를 고민해야 함.</p>
+    <p>그 일도 ‘디자인, 개발’처럼 뭉뚱그리지 말고 구체적이고 뾰족하게. AI 때문에 직군 경계가 흐려지고 있기 때문.</p>
+    <footer><b>3/3</b> · <a href="https://www.threads.com/@uxui_needesignlab/post/DhCGaRPieal" target="_blank" rel="noopener" style="color:#8A2C1C">원문</a></footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@uxui_needesignlab/post/DhCGX1GCWSs" target="_blank" rel="noopener">스레드 1/3</a> · <a href="https://www.threads.com/@uxui_needesignlab/post/DhCGZGgidfN" target="_blank" rel="noopener">2/3</a> · <a href="https://www.threads.com/@uxui_needesignlab/post/DhCGaRPieal" target="_blank" rel="noopener">3/3</a> (2026-12-17)</dd>
+    <dt>작성자</dt>
+    <dd>@uxui_needesignlab — Lab Needesign. 웹·앱 UXUI 디자이너, 팔로워 1,000. 본인 소개란: “웹, 앱 UXUI 디자이너 작업의뢰: DM 주세요”.</dd>
+    <dt>맥락</dt>
+    <dd>이 계정은 UXUI·AI 관련 짧은 글을 “매일 1개씩” 올릴 예정이라고 소개하고 있고, 최근 글에는 디자인 시스템 대조표로 클로드의 임의 요소 생성을 잡은 기록, 바이브 코딩 앱 출시기가 있습니다. 이 리포트는 4칸 표 연작 3편만 다룹니다.</dd>
+  </dl>
+  <p class="fine">원문은 모두 짧은 스레드라 문장 사이의 논리를 리포트가 이어 붙였습니다. 본문에서 원문의 주장과 리포트의 해석을 구분해 표시했으며, 사분면 이름·실행 질문·적용 예시는 원문에 없는 2차 해석입니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-17</p>
+</footer>
+</div>
+</body>
+</html>

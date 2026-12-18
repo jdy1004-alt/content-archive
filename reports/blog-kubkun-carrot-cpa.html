@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>당근 부업 하는법 '이렇게'만 했는데 월 200만원 벌었다 — 직장인 경제노트 (kubkun)</title>
+<meta name="description" content="네이버 블로그 글. 당근마켓 광고 자리에 제휴(CPA) 상품 광고를 올려 상담 1건당 16,000~32,000원을 받는다는 주장과, 원문에 없는 광고비(CPC·CPM)·전환율 기준의 손익분기 구조를 도해·비교표로 정리한 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#A83824;
+    --accent-soft:#F7EAE6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EED8D2;color:#8A2C1C;}
+  .metabar li.hot span{color:#B87F6C;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .num small{font-size:.55em;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0;}
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .down{color:var(--accent);font-weight:700;}
+  .gain{color:var(--teal);font-weight:700;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+  .calc{font-family:var(--mono);font-size:13.5px;line-height:2.05;font-variant-numeric:tabular-nums;color:var(--ink-2);margin:0 0 14px;}
+  .calc b{color:var(--ink);}
+  .calc .down{color:var(--accent);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.risk{border-top:3px solid var(--accent);}
+  .col-card.spread{border-top:3px solid var(--teal);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+  .col-card .lbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase;display:block;margin:14px 0 4px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:"0" counter(th);position:absolute;left:0;top:0;
+    font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);
+    letter-spacing:.04em;padding-top:5px;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+
+  .replies{display:grid;gap:12px;margin:22px 0 0;}
+  .reply{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px 14px;box-shadow:0 1px 2px rgba(16,23,32,.03);}
+  .reply .who{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12.5px;color:var(--muted-2);margin-bottom:7px;}
+  .reply .who b{color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:-0.01em;}
+  .reply .who .badge{background:var(--accent-soft);color:#8A2C1C;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;}
+  .reply .who .badge.hid{background:#F1EEE7;color:#6B6152;}
+  .reply .who .met{font-variant-numeric:tabular-nums;}
+  .reply p{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:var(--ink);letter-spacing:-0.015em;}
+  .reply .ans{border-left:2px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 4px;font-size:15px;color:var(--ink-2);}
+  .reply .ans span{display:block;font-size:12px;color:var(--muted-2);margin-bottom:3px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  .steps{counter-reset:s;list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;}
+  .steps li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px 62px;box-shadow:var(--shadow);}
+  .steps li::before{
+    content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:9px;
+    background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:var(--mono);font-size:14px;font-weight:700;
+  }
+  .steps h4{margin:0 0 5px;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+  .steps p{margin:0;font-size:14.6px;color:var(--muted);line-height:1.68;}
+  .callout ul li{font-size:14.6px;line-height:1.72;margin-bottom:10px;color:#4A340A;}
+  .callout ul li b{color:#3A2A08;}
+  .callout .calc{font-size:13px;line-height:1.95;}
+  @media print{ .steps li{break-inside:avoid;box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>네이버 블로그 리포트</span><span class="dot"></span>
+    <b>직장인 경제노트 · kubkun</b><span class="dot"></span>
+    <span>2026-09-13</span>
+  </div>
+  <h1>당근 부업 하는법 ‘이렇게’만 했는데 월 200만원 벌었다
+    <span class="thin">이미지 1장과 문구로 상담 1건당 1만 6천~3만 2천 원 — 글은 그 구조를 말하고, 광고비는 말하지 않는다</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck">당근마켓 광고 자리에 제휴(CPA) 상품 광고를 올려 <strong>상담 1건당 16,000~32,000원</strong>을 받는다는 글이다. 작성자는 하루 1시간 이내, 월 50~200만원이 현실적인 상한이라고 적는다. 다만 글의 후반부는 작성자의 전자책과 네이버밴드로 이어지고, <strong>그 수익을 만들기 위한 광고비와 정산 조건은 본문에 숫자로 나오지 않는다.</strong></p>
+  <ul class="metabar">
+    <li><span>작성자</span> 직장인 경제노트 (kubkun)</li>
+    <li><span>게시</span> 2026-09-13 17:27</li>
+    <li><span>채널</span> 네이버 블로그</li>
+    <li class="hot"><span>주장</span> 월 50~200만원 · 하루 1시간 이내</li>
+  </ul>
+  <a class="cta" href="https://m.blog.naver.com/kubkun/224410267371" target="_blank" rel="noopener">원문 블로그 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#structure"><b>02</b>수익 구조</a>
+    <a href="#flow"><b>03</b>흐름도</a>
+    <a href="#breakeven"><b>04</b>손익분기</a>
+    <a href="#table"><b>05</b>상품 비교</a>
+    <a href="#limits"><b>06</b>장점과 한계</a>
+    <a href="#apply"><b>07</b>실전 시사점</a>
+    <a href="#text"><b>08</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>“이미지 1장 + 문구” 뒤에 숨은 세 가지 숫자</h2>
+  <ol>
+    <li><b>무엇을 말하나.</b> 당근마켓을 하다 보면 중간중간 광고가 나오는데, 여기에 제휴(CPA) 상품 광고를 올릴 수 있다고 한다. <em>사업자등록증 없이 개인도 가능</em>하다는 점을 괄호로 강조한다.</li>
+    <li><b>어떻게 돈이 되나.</b> ① 당근 광고를 올린다 → ② 이용자가 광고를 클릭하고 상담을 신청한다 → ③ 건당 수수료가 들어온다. 원문이 든 예는 <em>정수기 렌탈 16,000원, 이사 21,000원, 보험 32,000원</em>이다. 제휴 사이트에서 상품을 고르고 이미지 1장과 문구만 넣으면 세팅이 끝난다고 한다.</li>
+    <li><b>얼마나 되나.</b> 작성자는 하루 1시간 이내로 <em>월 50~200만원</em>이 현실적이고 그 이상(월 500만원·본업화)은 맞지 않는다고 선을 긋는다. “성과는 개인의 노력 및 역량에 따라 다를 수 있다”는 단서를 붙인다.</li>
+    <li><b>이 리포트가 덧붙이는 것.</b> 글은 수수료가 들어오는 쪽만 보여 준다. 그 앞에는 <em>광고비(CPC·CPM)</em>가 있고, 제휴사 승인·정산 조건과 개인 광고 정책도 본문에 없다. 상담 1건을 얻는 데 드는 광고비가 수수료보다 커지는 순간이 <b>손익분기점</b>이며, 그 선은 상품 단가와 전환율로 계산할 수 있다 — 4·5절에서 계산한다.</li>
+  </ol>
+</section>
+
+<section id="structure">
+  <div class="sec-head">
+    <span class="sec-num">02 — 수익 구조</span>
+    <h2>제휴사 상품을 당근 광고 자리에 얹는 세 단계</h2>
+    <p class="sub">원문이 설명하는 구조는 단순하다. 상품을 고르고, 광고 자리에 올리고, 상담이 들어오면 수수료가 붙는다. 아래 수치는 모두 원문에 적힌 값이다.</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <span class="num">16,000<small>원</small></span>
+      <span class="lab">정수기 렌탈<br>상담 1건당</span>
+    </div>
+    <div class="metric">
+      <span class="num">21,000<small>원</small></span>
+      <span class="lab">이사<br>상담 1건당</span>
+    </div>
+    <div class="metric up">
+      <span class="num">32,000<small>원</small></span>
+      <span class="lab">보험<br>상담 1건당</span>
+    </div>
+    <div class="metric">
+      <span class="num">1<small>시간 이내</small></span>
+      <span class="lab">하루 투입 시간<br>(원문 주장)</span>
+    </div>
+    <div class="metric hl">
+      <span class="num">50~200<small>만</small></span>
+      <span class="lab">월 수익 상한<br>(작성자 주장)</span>
+    </div>
+  </div>
+
+  <p>원문은 “당근마켓을 하다보면 중간중간 광고가 나오잖아요. 여기에 광고를 올릴수있습니다”라고 시작한다. 돈이 되는 경로는 세 칸으로 적혀 있다 — <strong>① 당근마켓에 광고를 올린다 ② 이용자들이 광고를 클릭하고 상담 신청 등을 한다 ③ 돈이 들어온다.</strong> 그리고 광고 상품을 제공하는 제휴 사이트에서 원하는 상품(서비스)을 선택해 광고를 올리면 된다고 설명한다.</p>
+
+  <ol class="steps">
+    <li>
+      <h4>제휴(CPA) 사이트에서 상품을 고른다</h4>
+      <p>렌탈·이사·보험처럼 상담을 받는 상품을 고른다. 원문이 밝힌 건당 수수료는 정수기 렌탈 16,000원, 이사 21,000원, 보험 32,000원이다. 어느 제휴사인지, 승인 기준이 무엇인지는 적혀 있지 않다.</p>
+    </li>
+    <li>
+      <h4>당근마켓 광고 자리에 이미지 1장 + 문구를 올린다</h4>
+      <p>“이미지 + 광고 문구만 넣으면 끝!!”이라고 적는다. 사업자등록증 없이 개인도 게재할 수 있다는 설명이 괄호로 붙는다. 광고가 어떤 방식으로 과금되는지(CPC·CPM), 단가가 얼마인지는 본문에 없다.</p>
+    </li>
+    <li>
+      <h4>이용자가 클릭하고 상담을 신청하면 건당 수수료가 들어온다</h4>
+      <p>“한번 세팅해놓으면 광고가 계속 돌아가면서 수익을 안겨주는 구조입니다.” 작성자는 “솔직히 하루 1시간도 필요없고, 주말에 날잡아 세팅을 해놓으면 할게 없습니다”라고 덧붙인다.</p>
+    </li>
+  </ol>
+
+  <div class="callout soft" style="margin-top:22px;">
+    <h3>◆ 원문의 표현 그대로</h3>
+    <p>“이미지 + 광고 문구만 넣으면 끝!!” · “한번 세팅해놓으면 광고가 계속 돌아가면서 수익을 안겨주는 구조입니다.” · “솔직히 하루 1시간도 필요없고, 주말에 날잡아 세팅을 해놓으면 할게 없습니다.”</p>
+    <p class="small">위 세 문장은 원문 본문에서 그대로 옮겼습니다. ‘계속 돌아간다’는 것은 작성자의 설명이며, 광고가 언제까지·얼마의 비용으로 게재되는지는 원문에 적혀 있지 않습니다.</p>
+  </div>
+
+  <p style="margin-top:22px;">구조를 한 문장으로 줄이면 이렇다. <strong>당근마켓의 광고 자리를 빌려, 제휴사 상품의 ‘상담 신청’이라는 결과를 팔고, 그 결과 1건마다 수수료를 받는다.</strong> 내가 만드는 것은 상품이 아니라 상품으로 이어지는 광고 한 장이고, 돈이 붙는 순간은 광고를 올린 때가 아니라 <em>상담 신청이 들어온 때</em>다. 이 비대칭이 뒤에서 다룰 손익분기의 출발점이다.</p>
+</section>
+
+<section id="flow">
+  <div class="sec-head">
+    <span class="sec-num">03 — 흐름도</span>
+    <h2>수수료가 들어오는 길과, 광고비가 나가는 길</h2>
+    <p class="sub">위 칸에서 아래로 내려가는 것이 원문이 설명한 흐름입니다. 맨 아래 붉은 상자는 원문이 말하지 않은 지출 쪽입니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 360 470" role="img" aria-label="CPA 수익 흐름도. 제휴 CPA 사이트에서 상품을 고르고, 당근마켓 광고 자리에 이미지 1장과 문구를 올리면, 이용자가 클릭해 상담을 신청하고, 광고주가 상담을 받으면 작성자에게 상담 1건당 16,000원에서 32,000원이 정산된다. 광고 자리에는 CPC·CPM 광고비가 붙지만 원문은 단가를 밝히지 않았다.">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#8A939C"/>
+        </marker>
+        <marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#0E645B"/>
+        </marker>
+      </defs>
+
+      <text x="14" y="15" font-size="11.5" font-weight="800" fill="#111820">① 상품 → 광고 → 상담 → 정산, 네 칸의 흐름</text>
+
+      <!-- box 1 -->
+      <rect x="16" y="26" width="328" height="48" rx="10" fill="#FFFFFF" stroke="#E6E0D4"/>
+      <text x="30" y="47" font-size="11" font-weight="800" fill="#111820">제휴(CPA) 사이트</text>
+      <text x="30" y="63" font-size="9" fill="#5F6B78">원하는 상품(서비스) 선택 · 건당 수수료 약정</text>
+
+      <line x1="180" y1="74" x2="180" y2="92" stroke="#8A939C" stroke-width="1.4" marker-end="url(#ar)"/>
+      <text x="188" y="88" font-size="8" fill="#5F6B78">① 상품 고르기</text>
+
+      <!-- box 2 -->
+      <rect x="16" y="96" width="328" height="64" rx="10" fill="#FFFFFF" stroke="#E6E0D4"/>
+      <text x="30" y="117" font-size="11" font-weight="800" fill="#111820">당근마켓 광고 자리</text>
+      <text x="30" y="133" font-size="9" fill="#5F6B78">이미지 1장 + 광고 문구 — 사업자등록증 없이 개인도 가능</text>
+      <rect x="30" y="139" width="212" height="15" rx="7.5" fill="#FDF6F3" stroke="#EEDCD5" stroke-dasharray="3 2"/>
+      <text x="38" y="150" font-size="7.8" font-weight="700" fill="#8A2C1C">광고비 CPC·CPM 발생 — 원문에 단가 없음</text>
+
+      <line x1="180" y1="160" x2="180" y2="178" stroke="#8A939C" stroke-width="1.4" marker-end="url(#ar)"/>
+      <text x="188" y="174" font-size="8" fill="#5F6B78">② 클릭 · 상담 신청</text>
+
+      <!-- box 3 -->
+      <rect x="16" y="182" width="328" height="46" rx="10" fill="#FFFFFF" stroke="#E6E0D4"/>
+      <text x="30" y="203" font-size="11" font-weight="800" fill="#111820">당근 이용자</text>
+      <text x="30" y="219" font-size="9" fill="#5F6B78">광고 클릭 → 상담 신청</text>
+
+      <line x1="180" y1="228" x2="180" y2="246" stroke="#8A939C" stroke-width="1.4" marker-end="url(#ar)"/>
+      <text x="188" y="242" font-size="8" fill="#5F6B78">③ 상담 1건 성사</text>
+
+      <!-- box 4 -->
+      <rect x="16" y="250" width="328" height="46" rx="10" fill="#FFFFFF" stroke="#E6E0D4"/>
+      <text x="30" y="271" font-size="11" font-weight="800" fill="#111820">광고주 (렌탈 · 이사 · 보험사)</text>
+      <text x="30" y="287" font-size="9" fill="#5F6B78">상담 접수</text>
+
+      <line x1="180" y1="296" x2="180" y2="314" stroke="#0E645B" stroke-width="1.6" marker-end="url(#arT)"/>
+      <text x="188" y="310" font-size="8" font-weight="700" fill="#0E645B">정산 — 상담 1건당</text>
+
+      <!-- box 5 -->
+      <rect x="16" y="318" width="328" height="52" rx="10" fill="#F4FAF8" stroke="#CFE3DE"/>
+      <text x="30" y="339" font-size="11" font-weight="800" fill="#0B4A43">작성자에게 들어오는 수수료</text>
+      <text x="30" y="358" font-size="11" font-weight="800" fill="#0E645B">16,000원 · 21,000원 · 32,000원</text>
+      <text x="330" y="358" text-anchor="end" font-size="8" fill="#5F6B78">정수기 · 이사 · 보험</text>
+
+      <!-- missing box -->
+      <rect x="16" y="386" width="328" height="70" rx="10" fill="#FDF8F5" stroke="#EEDCD5"/>
+      <text x="30" y="406" font-size="10.4" font-weight="800" fill="#8A2C1C">이 그림에서 빠져 있는 것 (원문 미공개)</text>
+      <text x="30" y="422" font-size="8.6" fill="#6B4A3E">· 광고비 — 노출·클릭마다 나가는 CPC·CPM. 단가가 없다</text>
+      <text x="30" y="436" font-size="8.6" fill="#6B4A3E">· 제휴사 승인 기준 · 정산 주기 · 최소 지급액</text>
+      <text x="30" y="450" font-size="8.6" fill="#6B4A3E">· 플랫폼 광고 심사 · 개인 계정의 광고 게재 제한 여부</text>
+    </svg>
+    <figcaption><b>읽는 법.</b> 원문이 설명하는 것은 위쪽 네 칸(제휴사 → 당근 광고 → 이용자 → 광고주)과 맨 아래 초록 칸(정산)까지입니다. 광고 자리에는 광고비가 붙는다는 점은 구조상 분명하지만 <b>원문에는 단가도, 과금 방식도 적혀 있지 않아</b> 붉은 상자로 따로 표시했습니다. 이 상자는 이 리포트의 정리이며 원문에 없는 내용입니다.</figcaption>
+  </figure>
+</section>
+
+<section id="breakeven">
+  <div class="sec-head">
+    <span class="sec-num">04 — 손익분기</span>
+    <h2>수수료는 상담 1건에, 광고비는 클릭 1회에 붙는다</h2>
+    <p class="sub">두 숫자는 단위가 달라서 그대로 비교할 수 없습니다. 전환율(클릭 중 상담으로 이어지는 비율)로 이어 붙이면 손익분기점이 보입니다. 아래 계산은 원문에 없는 이 리포트의 계산입니다.</p>
+  </div>
+
+  <div class="callout teal">
+    <h3>◎ 손익분기 공식</h3>
+    <div class="calc">
+      상담 1건을 얻는 광고비 = CPC ÷ 전환율<br>
+      남으려면 &nbsp;: CPC ÷ 전환율 &lt; 상담 1건당 수수료(CPA)<br>
+      바꿔 쓰면 &nbsp;: 손익분기 전환율 = CPC ÷ CPA &nbsp;·&nbsp; 최대 CPC = CPA × 전환율
+    </div>
+    <p class="small">CPC는 클릭 1회당 광고비(원), 전환율은 클릭한 사람이 상담 신청까지 간 비율(%)입니다. 예를 들어 CPC 200원에 전환율 1%면 상담 1건을 얻는 데 20,000원이 듭니다. 정수기 렌탈(16,000원)은 적자, 이사(21,000원)와 보험(32,000원)은 남습니다.</p>
+  </div>
+
+  <figure class="art" style="margin-top:22px;">
+    <svg viewBox="0 0 360 320" role="img" aria-label="손익분기 도해. 가로축은 클릭당 광고비 CPC 0에서 400원, 세로축은 상담 전환율 0에서 2%다. 정수기 렌탈 16,000원, 이사 21,000원, 보험 32,000원 세 상품 각각의 손익분기선이 있다. 각 선보다 위쪽(전환율이 높은 쪽)은 흑자, 아래쪽은 적자다. CPC 200원 점선에서 손익분기 전환율은 정수기 1.25%, 이사 0.95%, 보험 0.63%다.">
+      <defs>
+        <clipPath id="plot">
+          <rect x="44" y="48" width="298" height="200"/>
+        </clipPath>
+      </defs>
+
+      <text x="14" y="15" font-size="11.5" font-weight="800" fill="#111820">② CPC와 CPA 단가 — 손익분기 상담 전환율</text>
+
+      <!-- profitable-for-all region : above 정수기 line -->
+      <polygon points="44,48 282.4,48 44,248" fill="#E3F0EE" clip-path="url(#plot)"/>
+      <!-- loss-for-all region : below 보험 line -->
+      <polygon points="44,248 342,123 342,248" fill="#FBEBE5" clip-path="url(#plot)"/>
+
+      <!-- grid + y ticks -->
+      <line x1="44" y1="48" x2="342" y2="48" stroke="#EFEBE2"/>
+      <line x1="44" y1="98" x2="342" y2="98" stroke="#EFEBE2"/>
+      <line x1="44" y1="148" x2="342" y2="148" stroke="#EFEBE2"/>
+      <line x1="44" y1="198" x2="342" y2="198" stroke="#EFEBE2"/>
+      <text x="39" y="51" text-anchor="end" font-size="7.5" fill="#8A939C">2.0%</text>
+      <text x="39" y="101" text-anchor="end" font-size="7.5" fill="#8A939C">1.5%</text>
+      <text x="39" y="151" text-anchor="end" font-size="7.5" fill="#8A939C">1.0%</text>
+      <text x="39" y="201" text-anchor="end" font-size="7.5" fill="#8A939C">0.5%</text>
+      <text x="39" y="251" text-anchor="end" font-size="7.5" fill="#8A939C">0</text>
+
+      <!-- axes -->
+      <line x1="44" y1="48" x2="44" y2="248" stroke="#D9D1C0"/>
+      <line x1="44" y1="248" x2="342" y2="248" stroke="#D9D1C0"/>
+
+      <!-- lines -->
+      <g clip-path="url(#plot)">
+        <line x1="44" y1="248" x2="282.4" y2="48" stroke="#A83824" stroke-width="2"/>
+        <line x1="44" y1="248" x2="342" y2="57.5" stroke="#8A5A12" stroke-width="2"/>
+        <line x1="44" y1="248" x2="342" y2="123" stroke="#0E645B" stroke-width="2"/>
+      </g>
+
+      <!-- CPC 200 dashed + dots -->
+      <line x1="193" y1="48" x2="193" y2="248" stroke="#5F6B78" stroke-dasharray="3 3"/>
+      <circle cx="193" cy="123" r="3" fill="#A83824"/>
+      <circle cx="193" cy="152.8" r="3" fill="#8A5A12"/>
+      <circle cx="193" cy="185.5" r="3" fill="#0E645B"/>
+      <text x="198" y="117" font-size="7.6" font-weight="700" fill="#A83824">1.25%</text>
+      <text x="198" y="161" font-size="7.6" font-weight="700" fill="#8A5A12">0.95%</text>
+      <text x="198" y="198" font-size="7.6" font-weight="700" fill="#0E645B">0.63%</text>
+      <text x="193" y="263" text-anchor="middle" font-size="7.8" font-weight="700" fill="#5F6B78">CPC 200원</text>
+
+      <!-- region labels -->
+      <text x="60" y="74" font-size="8" font-weight="800" fill="#0E645B">세 상품 모두 흑자</text>
+      <text x="60" y="86" font-size="7.2" fill="#3E7A72">(선 위 = 전환율이 더 높은 쪽)</text>
+      <text x="256" y="230" text-anchor="middle" font-size="8" font-weight="800" fill="#A83824">세 상품 모두 적자</text>
+
+      <!-- x ticks -->
+      <text x="44" y="263" text-anchor="middle" font-size="7.5" fill="#8A939C">0</text>
+      <text x="118.5" y="263" text-anchor="middle" font-size="7.5" fill="#8A939C">100</text>
+      <text x="267.5" y="263" text-anchor="middle" font-size="7.5" fill="#8A939C">300</text>
+      <text x="342" y="263" text-anchor="middle" font-size="7.5" fill="#8A939C">400</text>
+
+      <text x="44" y="40" font-size="8" fill="#5F6B78">상담 전환율</text>
+      <text x="342" y="282" text-anchor="end" font-size="8" fill="#5F6B78">클릭당 광고비 CPC (원)</text>
+
+      <!-- legend -->
+      <line x1="44" y1="300" x2="56" y2="300" stroke="#A83824" stroke-width="2"/>
+      <text x="60" y="303" font-size="8" fill="#28323D">정수기 렌탈 16,000원</text>
+      <line x1="152" y1="300" x2="164" y2="300" stroke="#8A5A12" stroke-width="2"/>
+      <text x="168" y="303" font-size="8" fill="#28323D">이사 21,000원</text>
+      <line x1="244" y1="300" x2="256" y2="300" stroke="#0E645B" stroke-width="2"/>
+      <text x="260" y="303" font-size="8" fill="#28323D">보험 32,000원</text>
+    </svg>
+    <figcaption><b>읽는 법.</b> 각 선은 “상담 1건 수수료 = 상담 1건을 얻는 광고비”가 되는 전환율입니다. 선보다 위쪽(전환율이 높은 쪽)이면 남고, 아래쪽이면 손해입니다. 세 선 가운데 <b>정수기 렌탈 선이 가장 가파르다</b> — 단가가 가장 낮아 같은 전환율에서도 가장 높은 전환율을 요구한다는 뜻입니다. CPC 200원 점선에서 필요 전환율은 정수기 1.25%, 이사 0.95%, 보험 0.63%입니다. <b>원문에는 CPC도 전환율도 없으므로 이 곡선은 CPA 단가와 가정한 CPC(0~400원)로 계산한 예시이며, 실제 수치가 아닙니다.</b></figcaption>
+  </figure>
+
+  <p style="margin-top:22px;">그림에서 먼저 읽을 것은 <strong>기울기의 순서</strong>입니다. 단가가 낮은 정수기 렌탈(16,000원)은 전환율이 같은 조건에서 가장 먼저 적자로 들어가고, 단가가 가장 높은 보험(32,000원)은 가장 낮은 전환율에서 흑자로 넘어갑니다. 즉 “어느 상품을 고르느냐”가 광고 문구를 어떻게 쓰느냐만큼 손익을 좌우합니다. 같은 클릭 100번, 같은 전환율 1%라도 정수기에선 1건당 16,000원, 보험에선 32,000원이 들어오기 때문입니다.</p>
+
+  <p>두 번째는 <strong>‘자동’의 반대편에 있는 숫자</strong>입니다. 원문은 광고를 한 번 세팅하면 계속 돌아간다고 말하지만, 광고가 돌아가는 동안 클릭은 계속 발생하고 클릭에는 광고비가 붙습니다. 수수료는 상담이 들어와야 붙습니다. 그래서 이 구조의 손익은 “얼마 벌었나”가 아니라 <em>“클릭 100번 중 상담이 몇 건 들어왔나”</em>로 결정됩니다. 원문은 그 비율을 제시하지 않습니다.</p>
+</section>
+
+<section id="table">
+  <div class="sec-head">
+    <span class="sec-num">05 — 상품 비교</span>
+    <h2>수수료 단가가 높을수록 문턱은 낮아진다</h2>
+    <p class="sub">왼쪽 두 열은 원문에 적힌 값이고, 오른쪽 세 열은 위 공식으로 계산한 이 리포트의 값입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>상품</th>
+          <th>상담 1건당 수수료<br>(원문)</th>
+          <th>CPC 100원일 때<br>손익분기 전환율</th>
+          <th>CPC 200원일 때<br>손익분기 전환율</th>
+          <th>CPC 300원일 때<br>손익분기 전환율</th>
+          <th>전환율 1%일 때<br>최대 CPC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="k">정수기 렌탈</td>
+          <td class="num">16,000원</td>
+          <td class="num">0.63%</td>
+          <td class="num"><span class="down">1.25%</span></td>
+          <td class="num">1.88%</td>
+          <td class="num">160원</td>
+        </tr>
+        <tr>
+          <td class="k">이사</td>
+          <td class="num">21,000원</td>
+          <td class="num">0.48%</td>
+          <td class="num">0.95%</td>
+          <td class="num">1.43%</td>
+          <td class="num">210원</td>
+        </tr>
+        <tr>
+          <td class="k">보험</td>
+          <td class="num">32,000원</td>
+          <td class="num">0.31%</td>
+          <td class="num"><span class="gain">0.63%</span></td>
+          <td class="num">0.94%</td>
+          <td class="num">320원</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:20px;">표의 읽는 법은 하나입니다. <strong>전환율(%)이 그 칸의 숫자보다 높으면 남고, 낮으면 손해</strong>입니다. 예를 들어 CPC 200원이라면 정수기 렌탈은 클릭 100번 중 상담이 1.25건을 넘어야 손익분기가 되고, 보험은 0.63건만 넘으면 됩니다. 같은 광고비를 쓰고도 상품에 따라 요구되는 전환율이 두 배 가까이 차이 납니다.</p>
+
+  <p>한 줄로 정리하면 <strong>“수수료가 높은 상품이 문턱이 낮다”</strong>입니다. 다만 이 표는 수수료 단가만으로 계산한 것이고, 원문에는 상품별 상담 전환율·제휴사 승인 조건·광고 단가가 없습니다. 단가가 높은 상품일수록 상담 1건을 받기까지의 조건이 까다로울 수 있다는 점은 이 표에 반영되지 않았습니다.</p>
+</section>
+
+<section id="limits">
+  <div class="sec-head">
+    <span class="sec-num">06 — 장점과 한계</span>
+    <h2>작성자가 내세운 세 가지, 그리고 글에 없는 것들</h2>
+    <p class="sub">왼쪽은 원문이 말하는 장점이고, 오른쪽은 이 글을 읽을 때 확인해야 할 빈칸입니다. 오른쪽 항목은 원문에 없는 이 리포트의 정리입니다.</p>
+  </div>
+
+  <div class="cols">
+    <div class="col-card spread">
+      <span class="tagl">원문이 내세운 장점</span>
+      <h3>쉽다 · 빠르다 · 재미있다</h3>
+      <span class="lbl">1) 너무 쉽다</span>
+      <ul>
+        <li>유튜브는 영상을 만들어야 하고 블로그는 매일 포스팅을 해야 하지만, 당근은 “이미지 1장과 문구만 넣으면 끝!!”</li>
+      </ul>
+      <span class="lbl">2) 수익이 빠르다</span>
+      <ul>
+        <li>유튜브·블로그는 수익 창출 조건을 쌓아야 하지만, 당근은 “이미지와 문구만 잘 올리면 첫날부터 수익을 낼 수 있는 게 가장 큰 장점”</li>
+      </ul>
+      <span class="lbl">3) 자동으로 돌아간다</span>
+      <ul>
+        <li>“내가 자는 동안에도 일을 하는 동안에도 수익을 날 수 있습니다.” 하루 1시간 이내로 할 수 있다고 적는다.</li>
+      </ul>
+    </div>
+    <div class="col-card risk">
+      <span class="tagl">글에 없는 것 · 이 리포트의 정리</span>
+      <h3>퍼널 글 · 광고비 실종 · 조건 부재</h3>
+      <span class="lbl">글의 목적</span>
+      <ul>
+        <li>후반부가 “2개월에 걸쳐 전자책을 만들었습니다” → “전자책 한권이면 끝입니다!!” → “[네이버밴드]를 만들었습니다”로 이어진다. 수익 구조 설명 뒤에 전자책·밴드 권유가 놓인 퍼널 구조다.</li>
+      </ul>
+      <span class="lbl">광고비와 ROAS</span>
+      <ul>
+        <li>CPC·CPM 단가가 한 줄도 없다. “지출 없이 버는 돈”처럼 읽히지만 광고 게재에는 비용이 붙는다. 광고비 대비 순수익(ROAS)도 제시되지 않는다.</li>
+      </ul>
+      <span class="lbl">제휴사 승인·정산 조건</span>
+      <ul>
+        <li>어느 제휴사인지, 가입·승인 기준, 정산 주기, 최소 지급액이 없다. “첫날부터 수익”은 작성자 주장이다.</li>
+      </ul>
+      <span class="lbl">개인 광고 정책 제한 가능성</span>
+      <ul>
+        <li>“사업자등록증 X, 개인도 가능”이라는 말만 있다. 플랫폼 광고 심사, 개인 계정의 게재 제한, 금지 업종 여부는 확인되지 않는다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pull">
+    <p>“한번 세팅해놓으면 광고가 계속 돌아가면서 수익을 안겨주는 구조입니다.”</p>
+    <cite>원문 본문 · 직장인 경제노트 · 2026-09-13</cite>
+  </div>
+
+  <p>이 문장이 글의 중심 주장입니다. 구조 자체는 틀리지 않습니다 — 광고가 게재되는 동안 상담 신청이 들어오면 수수료가 붙는 성과형 제휴(CPA)입니다. 다만 <strong>‘계속 돌아간다’는 것은 ‘비용 없이 굴러간다’와 다릅니다.</strong> 클릭이 나오는 만큼 광고비가 나가고, 상담이 안 들어오는 클릭은 그대로 손해입니다. 글은 이 반대쪽 숫자를 적지 않았기 때문에, 독자는 수익 구조는 알게 되지만 <em>흑자인지 적자인지 판단할 근거</em>는 얻지 못합니다.</p>
+
+  <p>또 하나, 글에서 “실제로 전자책을 통해 많은분들이 수익을 내고있습니다”, “첫 달에 200만원 수익을 올리신분들도 있습니다”, “저희 와이프도 한달에 100만원 정도씩 수익을 보고있습니다”라고 밝히는 부분도 <strong>정산 내역이나 화면 같은 근거 없이 문장으로만 제시</strong>됩니다. 마지막에 붙은 “* 성과는 개인의 노력 및 역량에 따라 다를수있습니다”가 이 모든 수치에 걸리는 단서입니다.</p>
+</section>
+
+<section id="apply">
+  <div class="sec-head">
+    <span class="sec-num">07 — 실전 시사점</span>
+    <h2>시작하기 전에 계산해 볼 네 가지</h2>
+    <p class="sub">아래는 원문의 주장이 아니라, 원문의 구조와 단가를 읽고 남은 해석입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li>
+      <b>‘상담 1건을 얻는 광고비’를 먼저 계산한다</b>
+      CPC ÷ 전환율입니다. 예를 들어 CPC 200원에 전환율 1%면 20,000원 — 정수기 렌탈(16,000원)은 적자, 이사(21,000원)와 보험(32,000원)은 남습니다. 이 값이 상품의 수수료보다 작아야 그 광고는 남습니다. 시작 전에 상품을 고르는 기준이 ‘쉬운 것’이 아니라 이 계산이 되어야 합니다.
+    </li>
+    <li>
+      <b>수수료 단가가 높은 상품이 문턱이 낮다 — 단, 조건을 함께 본다</b>
+      같은 CPC·전환율이면 보험(32,000원)이 가장 먼저 흑자로 넘어갑니다. 다만 단가가 높은 상품일수록 상담 1건이 성사되기까지의 조건이 까다로울 수 있습니다. 제휴사 승인 기준과 정산 주기, 최소 지급액을 먼저 확인하는 것이 단가 순서만큼 중요합니다.
+    </li>
+    <li>
+      <b>광고비는 고정값이 아니다</b>
+      CPC·CPM은 경쟁과 노출에 따라 움직입니다. 손익분기선은 한 번 그어 놓고 끝나는 선이 아니라 매일 움직입니다. 작은 예산으로 며칠 돌려 실제 CPC와 전환율을 재고, 손익분기를 다시 계산하는 것이 순서입니다. 원문의 “주말에 날잡아 세팅” 뒤에 이 재보는 과정이 빠져 있습니다.
+    </li>
+    <li>
+      <b>글의 목적과 수익 구조를 분리해서 읽는다</b>
+      이 글의 후반부는 전자책과 네이버밴드로 이어지는 퍼널입니다. CPA 구조 설명 자체는 참고할 만하지만, “월 200만원”은 작성자의 주장이고 원문은 실제 정산 내역·광고비 내역을 제시하지 않습니다. 구조는 가져가되 숫자는 따로 검증하는 편이 안전합니다.
+    </li>
+  </ol>
+
+  <h3>콘텐츠로 옮길 때 쓸 만한 세 각도</h3>
+  <p>이 글의 소재는 ‘부업 추천’보다 <strong>‘수수료가 1만 6천 원인데 광고비는 얼마인가’</strong>라는 질문에 있습니다. 각도마다 보여 줄 것을 정해 두면 좋습니다.</p>
+  <div class="callout" style="margin-top:6px;">
+    <ul style="margin:4px 0 14px;padding-left:18px;font-size:15px;line-height:1.75;">
+      <li><b>“상담 1건당 1만 6천 원, 그런데 광고비는?”</b> — CPA 수익 구조를 3단계로 소개하고, 손익분기 공식(CPC ÷ 전환율)으로 넘어가는 글. 숫자 두 개로 계산하는 형식이라 저장률이 붙는 종류입니다.</li>
+      <li><b>“정수기·이사·보험, 어디가 남나”</b> — 같은 CPC 200원을 가정하고 세 상품의 손익분기를 나란히 비교하는 표·차트형 글. “단가가 높은 상품이 문턱이 낮다”가 결론입니다.</li>
+      <li><b>“월 200만원 글을 읽을 때 확인할 것”</b> — 부업 글의 퍼널 구조(설명 → 전자책 → 밴드)와 빠진 숫자(광고비·승인·정산)를 짚는 미디어 리터러시 글. 원문을 비난하지 않고 “이 질문을 해보자”로 닫으면 됩니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">08 — 원문 전문</span>
+    <h2>한 편, 그대로</h2>
+    <p class="sub">문단과 표기(‘>’, ‘!!’, ‘~’, 띄어쓰기)는 원문을 따랐고, 원문의 이미지는 옮기지 않았습니다.</p>
+  </div>
+
+  <blockquote>
+    <p><b>당근 부업 하는법 '이렇게'만 했는데 월 200만원 벌었다</b></p>
+    <p>안녕하세요.<br>
+    경제 인플루언서 '직장인 경제노트' 입니다.</p>
+    <p>요즘 유튜브를 보면 부업으로 월 1,000만원 이상 벌었다. 인생 역전했다.<br>
+    이런 강의팔이 영상들이 많은데요.<br>
+    가능 할수도 있지만 대부분은 사기인 경우가 많습니다.</p>
+    <p>하지만, 하루 1시간 이내로 부업을 하면서 한달에 50 ~ 200만원까지 버는건 가능합니다.<br>
+    그 중에서도 가장 현실성 있는게 바로 당근 부업인데요.</p>
+    <p>&gt; 당근 부업이 뭔데?</p>
+    <p>당근으로 돈을 번다고? 라고 생각하시는분들이 많으실텐데요.<br>
+    수익 구조를 간단하게 설명하면 다음과 같습니다.</p>
+    <p>당근마켓을 하다보면 중간중간 광고가 나오잖아요.<br>
+    여기에 광고를 올릴수있습니다.<br>
+    (사업자등록증 X, 개인도 가능)</p>
+    <p>① 당근 마켓에 광고를 올린다.<br>
+    ② 이용자들이 광고를 클릭하고 상담 신청등을 한다.<br>
+    ③ 돈이 들어온다.</p>
+    <p>예를 들어,<br>
+    위에 이미지 처럼 정수기렌탈 광고를 올렸는데 이용자가 광고를 클릭하고 상담을 신청한다면<br>
+    1건당 16,000원을 받을수 있습니다.</p>
+    <p>광고 상품을 제공하는 제휴 사이트에서 원하사는 상품(서비스)를 선택해서 광고를 올리면 됩니다.<br>
+    이사는 1건당 21,000원, 보험은 1건당 32,000원 등을 받으실수있습니다.</p>
+    <p>이미지 + 광고 문구만 넣으면 끝!!</p>
+    <p>한번 세팅해놓으면 광고가 계속 돌아가면서 수익을 안겨주는 구조입니다.</p>
+    <p>솔직히 하루 1시간도 필요없고, 주말에 날잡아 세팅을 해놓으면 할게 없습니다.</p>
+    <p>&gt; 당근 부업 어떻게 하는건가요?</p>
+    <p>당근 부업 관련 수익 포스팅을 작성했을때,<br>
+    많은분들이 댓글이나 메일로 알려달라고 문의를 주셨는데요.<br>
+    그렇게 한분 한분 답변을 드리고 설명을 하다가 주먹구구식은 안될것 같아서 2개월에 걸쳐 전자책을 만들었습니다.</p>
+    <p>▼ 당근 CPA 광고 부업 하는 방법 (전자책) ▼</p>
+    <p>초보분들이 하나 하나씩 쉽게 따라할수있도록<br>
+    당근 광고 세팅하는 방법부터 수익률 높이는 방법까지 모두 담았습니다.<br>
+    이 전자책 한권이면 끝입니다!!</p>
+    <p>그리고 혼자서 하기 어려워하시는분들을 위해서 [네이버밴드]를 만들었습니다.<br>
+    서로 정보도 공유하고 응원도 하며 꾸준하게 할수있도록 만들었습니다.<br>
+    실제로 전자책을 통해 많은분들이 수익을 내고있습니다.</p>
+    <p>첫 날부터 수익을 얻으신분도 많고,<br>
+    첫 달에 200만원 수익을 올리신분들도 있습니다.<br>
+    다른 부업을 하다가 시간만 낭비하던 저희 와이프도 한달에 100만원 정도씩 수익을 보고있습니다.<br>
+    직장인부터 주부까지 누구나 쉽게 할수있습니다.</p>
+    <p>&gt; 당근 부업을 추천하는 이유는?</p>
+    <p>전자책을 통해서 시작한분들이 말하는 당근 부업의 장점은 뭘까요?</p>
+    <p>1) 너무 쉽다.</p>
+    <p>온라인 부업 생각하면 가장 먼저 떠오르는게 유튜브와 블로그 정도일겁니다.<br>
+    하지만 유튜브는 영상을 만들어야하고, 블로그도 매일 포스팅을 해야합니다.<br>
+    하지만 이미지 1장과 문구만 넣으면 끝!!<br>
+    정말 간단하게 할수있다는 점입니다.</p>
+    <p>2) 수익이 빠르다.</p>
+    <p>유튜브나 블로그는 수익을 얻기까지 많은 시간이 걸립니다.<br>
+    유튜브는 구독자와 시청시간을 쌓아서 수익창출 조건을 맞춰야하고, 블로그도 글이 쌓여야 합니다.<br>
+    하지만 당근은 그렇게 없습니다.<br>
+    이미지와 문구만 잘 올리면 첫날부터 수익을 낼수있는게 가장 큰 장점 입니다.</p>
+    <p>3) 재미있다.</p>
+    <p>당근 부업의 가장 큰 장점이지 않을까합니다.<br>
+    일단 광고를 올려놓으면 내가 자는 동안에도 일을 하는 동안에도 수익을 날수있습니다.<br>
+    그러다 보니 로또 사놓고 토요일을 기다리는것 처럼 매일 매일이 설레고, 수익이 나면 하루종일 기분이 좋고 재미있습니다.<br>
+    그 외에도 하루 1시간 이내로 할수있다라는 점도 있습니다.<br>
+    아무래도 다른 부업보다는 확실히 장점이 있는것 같습니다.</p>
+    <p>물론 단점도 있습니다.<br>
+    개인의 역량에 따라 다르겠지만 한달에 50 ~ 200만원이 맥스가 아닐까 합니다.<br>
+    이걸로 한달에 500만원 벌겠다 ~ 본업으로 삼겠다 이런분들에게는 안맞는거 같습니다.</p>
+    <p>* 성과는 개인의 노력 및 역량에 따라 다를수있습니다.</p>
+    <p>&gt; 마치는 글</p>
+    <p>제가 당근부업을 하게 된 이유는 와이프 때문입니다.<br>
+    어떻게든 살림에 보탬이 되어보겠다고 부업을 알아보다가 사기도 당하고 돈도 벌리면서 우울해하는 와이프를 보면서<br>
+    누구나 쉽게 할수있고 욕심 안부리며 소소하게 할수있는걸 찾아가 알게되었습니다.</p>
+    <p>다들 저와 같은 직장인이나 살림에 조금이라도 보탬이 되고싶은 주부분들일것입니다.<br>
+    이런분들에게 조금이나마 희망이 될수있으면 정말 좋겠습니다.</p>
+    <footer><b>직장인 경제노트</b> · 2026-09-13 17:27 · <a href="https://m.blog.naver.com/kubkun/224410267371" target="_blank" rel="noopener" style="color:#8A2C1C">원문 링크</a></footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://m.blog.naver.com/kubkun/224410267371" target="_blank" rel="noopener">m.blog.naver.com/kubkun/224410267371</a> — 「당근 부업 하는법 '이렇게'만 했는데 월 200만원 벌었다」 (2026-09-13 17:27)</dd>
+    <dt>작성자</dt>
+    <dd>직장인 경제노트 (네이버 블로그 아이디 kubkun). 같은 필명 ‘직장인 경제노트’로 스레드 @moneybook.lab을 운영한다.</dd>
+    <dt>게시</dt>
+    <dd>2026-09-13 17:27 · 네이버 블로그</dd>
+    <dt>정리</dt>
+    <dd>2026-12-17 · 콘텐츠 인사이트 아카이브</dd>
+  </dl>
+  <p class="fine">원문 본문은 표기를 그대로 옮겼고, 원문에 실린 이미지(정수기 렌탈 광고 예시 등)는 옮기지 않았습니다. 02절의 단가·투입 시간·월 수익 범위는 원문의 주장이며, 03절 도해의 붉은 상자, 04절의 손익분기 공식과 도해, 05절 표의 오른쪽 세 열, 06절 오른쪽 카드, 07절의 시사점·콘텐츠 각도는 원문에 없는 이 리포트의 정리·계산입니다.</p>
+  <p class="fine">손익분기 수치는 상담 1건당 수수료(16,000·21,000·32,000원)와 가정한 CPC(100·200·300원)로 계산했습니다. 원문에는 실제 광고비(CPC·CPM)도, 상담 전환율도, 제휴사 이름·승인 기준·정산 조건도 적혀 있지 않습니다. 표의 퍼센트는 소수 둘째 자리에서 반올림했습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-17</p>
+</footer>
+
+</div>
+</body>
+</html>

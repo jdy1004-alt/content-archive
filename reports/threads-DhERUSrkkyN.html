@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>월 50만 원은 어디서 나오나 — 현실 부업 다섯 줄의 단가·물량·조회수 손익분기 (@misa_yumyum · @nnerryfree)</title>
+<meta name="description" content="'월 150~200, 아니 50~100만 원이라도' 묻는 스레드에 @nnerryfree가 답한 현실 부업 다섯 줄 — 블로그 원고료 3만원×17개, 블로그 대행 30만원×2업체, 쇼츠 400만 회, 롱폼 40만 회, 인스타 광고 5~10만원/건. 단가·물량·조회수 손익분기 비교표와 대행 실행 구조, 자동화·강의 경계를 정리한 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#A83824;
+    --accent-soft:#F7EAE6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EED8D2;color:#8A2C1C;}
+  .metabar li.hot span{color:#B87F6C;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .num small{font-size:.55em;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0;}
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .down{color:var(--accent);font-weight:700;}
+  .gain{color:var(--teal);font-weight:700;}
+  table.cmp{font-size:13.4px;min-width:720px;}
+  table.cmp th,table.cmp td{padding:11px 11px;}
+  table.cmp td.k{white-space:normal;}
+  table.cmp td.num{white-space:normal;}
+  table.cmp tbody tr:nth-child(even) td{background:#FDFCF9;}
+  table.cmp .tier{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:999px;background:#F1EEE7;color:#6B6152;margin-bottom:4px;}
+  table.cmp .tier.t{background:var(--teal-soft);color:#0B4A43;}
+  table.cmp .tier.a{background:var(--accent-soft);color:#8A2C1C;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+  .calc{font-family:var(--mono);font-size:13.5px;line-height:2.05;font-variant-numeric:tabular-nums;color:var(--ink-2);margin:0 0 14px;}
+  .calc b{color:var(--ink);}
+  .calc .down{color:var(--accent);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.risk{border-top:3px solid var(--accent);}
+  .col-card.spread{border-top:3px solid var(--teal);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+  .col-card .lbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase;display:block;margin:14px 0 4px;}
+
+  .steps{margin:24px 0 8px;display:grid;gap:12px;}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px 66px;box-shadow:var(--shadow);}
+  .step .n{position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#F3EFE7;font-family:var(--mono);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;}
+  .step h3{margin:0 0 4px;font-size:16px;}
+  .step p{margin:0;font-size:14.8px;line-height:1.72;color:var(--ink-2);}
+  .step .src{display:block;margin-top:6px;font-size:12.5px;color:var(--muted-2);line-height:1.6;}
+  @media(max-width:520px){ .step{padding:16px 16px 14px 58px;} .step .n{left:14px;top:16px;width:30px;height:30px;} }
+
+  .bgrid{display:grid;gap:12px;margin:20px 0 6px;}
+  @media(min-width:640px){ .bgrid{grid-template-columns:repeat(3,1fr);} }
+  .bcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;box-shadow:var(--shadow);border-top:3px solid var(--line-strong);}
+  .bcard.go{border-top-color:var(--teal);}
+  .bcard.warn{border-top-color:var(--amber);}
+  .bcard.stop{border-top-color:var(--accent);}
+  .bcard .tagl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:5px;}
+  .bcard h3{margin:0 0 6px;font-size:15.5px;}
+  .bcard ul{margin:0 0 14px;padding-left:17px;font-size:14px;line-height:1.7;}
+  .bcard li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:"0" counter(th);position:absolute;left:0;top:0;
+    font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);
+    letter-spacing:.04em;padding-top:5px;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+
+  .replies{display:grid;gap:12px;margin:22px 0 0;}
+  .reply{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px 14px;box-shadow:0 1px 2px rgba(16,23,32,.03);}
+  .reply.nested{margin-left:22px;}
+  .reply.nested-2{margin-left:22px;}
+  .reply.spam{background:#FDF8F5;border-color:#EEDCD5;border-left:3px solid var(--accent);}
+  .reply.soft{background:#FBFAF6;}
+  .reply .who{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12.5px;color:var(--muted-2);margin-bottom:7px;}
+  .reply .who b{color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:-0.01em;}
+  .reply .who .badge{background:var(--accent-soft);color:#8A2C1C;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;}
+  .reply .who .badge.hid{background:#F1EEE7;color:#6B6152;}
+  .reply .who .badge.ver{background:var(--teal-soft);color:#0B4A43;}
+  .reply .who .badge.wr{background:#F1EEE7;color:#5F6B78;}
+  .reply .who .met{font-variant-numeric:tabular-nums;}
+  .reply p{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:var(--ink);letter-spacing:-0.015em;}
+  .reply p:last-child{margin-bottom:2px;}
+  .reply .note{margin:0 0 2px;font-size:12.5px;color:var(--muted-2);line-height:1.6;}
+  .reply .linkchip{display:inline-block;font-family:var(--mono);font-size:12px;background:#F1EEE7;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:#5B4636;margin-top:2px;}
+  .reply .ans{border-left:2px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 4px;font-size:15px;color:var(--ink-2);}
+  .reply .ans span{display:block;font-size:12px;color:var(--muted-2);margin-bottom:3px;}
+  @media(max-width:520px){ .reply.nested,.reply.nested-2{margin-left:10px;} }
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@misa_yumyum</b><span class="dot"></span>
+    <span>2026-12-18</span>
+  </div>
+  <h1>월 50만 원은 어디서 나오나
+    <span class="thin">‘가장 현실적인 방법’에 돌아온 다섯 줄 — 3만 원짜리 글 17개부터 400만 회 조회수까지, 단가와 물량으로 다시 계산한 부업의 최소 조건</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck">“인터넷으로 한 달 150에서 200 정도면 수익으로 벌고 싶은데…” <strong>@misa_yumyum</strong>의 질문은 스스로 “아니 다시 생각해 보니까 … 50 100이라도”로 낮춰 다시 쓰였다. 그 아래 <strong>@nnerryfree</strong>(인증 계정 · 팔로워 1.3만 명)가 다섯 가지 방법을 한 줄씩 적어 답했다. 블로그 원고료, 블로그 대행, 유튜브 쇼츠 짜집기, 유튜브 롱폼 짜집기, 인스타 광고 수주. 다섯 줄 모두 월 50~60만 원에 맞춰져 있다. 숫자를 단가·물량·조회수로 풀어 보면, 어느 쪽이 무엇을 몇 개 팔아야 하는지가 보인다. 그리고 목록 끝에는 “강의부터 지르지 말라”는 단서가 붙어 있었다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 1.9천회</li>
+    <li><span>좋아요</span> 15</li>
+    <li><span>답글</span> 15</li>
+    <li><span>공유</span> 1</li>
+    <li class="hot"><span>작성</span> 2026-12-18 오전 · ‘2시간 전’ 표시</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@misa_yumyum/post/DhERUSrkkyN" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#answer"><b>02</b>질문과 다섯 줄</a>
+    <a href="#table"><b>03</b>단가·물량 비교표</a>
+    <a href="#diagram"><b>04</b>도해</a>
+    <a href="#agency"><b>05</b>블로그 대행 구조</a>
+    <a href="#boundary"><b>06</b>자동화·강의 경계</a>
+    <a href="#apply"><b>07</b>실전 인사이트</a>
+    <a href="#replies"><b>08</b>답글 풍경</a>
+    <a href="#text"><b>09</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>다섯 줄은 모두 ‘월 50~60만 원’을 서로 다른 단위로 적은 것이다</h2>
+  <ol>
+    <li><b>무엇을 물었나.</b> @misa_yumyum이 “인터넷으로 한 달 150에서 200 정도면 수익으로… 아니 다시 생각해 보니까 150 에서 200만원이 아니라 50 100 이라도 안정적인 수익… 가장 현실적인 꿀팁 방법”을 물었다. 조회 1.9천회 · 좋아요 15 · 답글 15개. 답글에서 질문자는 “블로그 쓰고는있는데 조회수도 50-100정도밖에 안 돼”라고 덧붙였다.</li>
+    <li><b>무엇이 돌아왔나.</b> 인증 계정 @nnerryfree(메리의 자유 영수증 🪽 · 팔로워 1.3만 명)가 다섯 가지를 한 줄씩 적었다 — ① 블로그 원고료·홍보 포스팅 3만원 × 월 17개 = 50 ② 블로그 대행 1업체 월 30만원 × 2업체 = 60 ③ 유튜브 쇼츠 짜집기 월 400만 회 = 50~60 ④ 유튜브 롱폼 짜집기 월 40만 회 = 50 ⑤ 인스타 광고 수주 5~10만원/건, 조회수가 터지는 채널은 50만원~/건. 답변은 좋아요 18 · 리포스트 5로 질문(좋아요 15)보다 반응이 높다.</li>
+    <li><b>숫자를 다시 펴면.</b> 다섯 줄은 같은 목표 금액을 <em>건(원고료) · 업체(대행) · 조회수(쇼츠·롱폼) · 광고 건(인스타)</em>으로 바꿔 적은 표다. 같은 1,000회라면 롱폼이 쇼츠보다 약 8~10배(약 1,250원 vs 125~150원). 인스타는 채널의 조회수가 터지느냐에 따라 건당 5~10만원과 50만원~으로 갈린다. <em>이 단가 비교는 이 리포트의 계산이다.</em></li>
+    <li><b>원문이 단 단서.</b> “자동화 어쩌구 많은데 기초 없으면 진입해도 재미보기 쉽지않아”, “계정정지, 채널삭제 다양한 장벽이 기다리고 있으니”, “간절한 마음 때문에 혹하는 강의부터 지르진 말기”. 실제로 이 스레드에는 CPA 링크 댓글 하나와, 스레드가 숨김 처리한 스팸성 답글 두 개가 붙어 있었다.</li>
+  </ol>
+</section>
+
+<section id="answer">
+  <div class="sec-head">
+    <span class="sec-num">02 — 질문과 다섯 줄</span>
+    <h2>질문은 두 번 쓰였다 — 150~200에서, 50~100으로</h2>
+    <p class="sub">목표를 낮춘 질문에 돌아온 답은 ‘무엇을 하면 되는지’를 다섯 줄로 적은 목록이다. 원문에는 우선순위도, 기간도, 성공 확률도 없다.</p>
+  </div>
+
+  <p class="lead">질문자 @misa_yumyum(냠냠이 | 맛집.일상기록, 팔로워 1,086명)은 2026-12-18 오전 스레드에 이렇게 물었다. 첫 문장은 “한 달 150에서 200”이었는데, 바로 이어서 스스로 “아니 다시 생각해 보니까”라고 말을 고쳐 “50 100이라도”로 낮췄다. 목표 금액보다 “안정적인 수익”과 “가장 현실적인”이라는 말이 앞에 놓였다.</p>
+
+  <blockquote>
+    <p>인터넷으로 한 달 150에서 200 정도면 수익으로 벌고 싶은데 도대체 어떻게 해야 되는 걸까 내 목표야 꼭 이루어져서 스레드에 글을 쓰는 날이 오기를. . 아니 다시 생각해 보니까 150 에서 200만원이 아니라 50 100 이라도 안정적인 수익 하고 싶다 가장 현실적인 꿀팁 방법 알려 줄 수 있어?</p>
+    <footer><b>@misa_yumyum</b> · 2026-12-18 오전 · 조회 1.9천회 · 좋아요 15 · 답글 15 · 공유 1</footer>
+  </blockquote>
+
+  <div class="metrics">
+    <div class="metric">
+      <span class="num">1.9천</span>
+      <span class="lab">질문 조회</span>
+    </div>
+    <div class="metric">
+      <span class="num">15</span>
+      <span class="lab">질문 좋아요</span>
+    </div>
+    <div class="metric">
+      <span class="num">15</span>
+      <span class="lab">답글 (확인 14)</span>
+    </div>
+    <div class="metric hl">
+      <span class="num">18</span>
+      <span class="lab">핵심 답변 좋아요<br>질문 15보다 높다</span>
+    </div>
+    <div class="metric up">
+      <span class="num">5</span>
+      <span class="lab">핵심 답변 리포스트</span>
+    </div>
+  </div>
+
+  <p>답은 약 한 시간 뒤 @nnerryfree가 달았다. 프로필에 스스로 “디지털 노가다 10년차”라고 적어 둔 인증 계정이고, 팔로워는 1.3만 명, 최근 조회수는 602.8만 회다. 답글은 “어디서부터 어떻게 말해줘야할지 모르겠지만”으로 시작해 다섯 가지 방법을 단가·물량과 함께 한 줄씩 적고, 마지막 세 줄에 경고를 붙였다.</p>
+
+  <blockquote class="answer">
+    <span class="tag">핵심 답변</span>
+    <p><span class="line">어디서부터 어떻게 말해줘야할지 모르겠지만</span>
+    <span class="line">블로그 글 원고료 제품, 홍보 포스팅 3만원 매월 17개씩 하면 50</span>
+    <span class="line">블로그 대행 업체 1건당 매월 글 8~10개 쓰고 30 업체 2건 하면 월 60</span>
+    <span class="line">유튜브 쇼츠 짜집기 월 조회수 합산 400만회 기준 월 50 ~ 60</span>
+    <span class="line">유튜브 롱폼 짜집기 월 조회수 합산 40만회 기준 월 50 (조회수 rpm 낮은 채널 )</span>
+    <span class="line">인스타 키워서 광고받기 팔로워 1만 미만은 건당 5~10만원 팔로워 적어도 조회수 잘 터지는 채널은 50 ~</span>
+    <span class="line">자동화 어쩌구 많은데 기초 없으면 진입해도 재미보기 쉽지않아</span>
+    <span class="line">계정정지, 채널삭제 다양한 장벽이 기다리고 있으니,, 직접 뭐라도 해보면서 공부하는거 추천!!</span>
+    <span class="line">간절한 마음 때문에 혹하는 강의부터 지르진 말기ㅠㅠ</span></p>
+    <footer><b>@nnerryfree</b> · 2026-12-18 오전 · 조회 1.3천회 · 좋아요 18 · 답글 2 · 리포스트 5 · 공유 1</footer>
+  </blockquote>
+
+  <div class="callout soft">
+    <h3>◆ 답글이 질문보다 강했다</h3>
+    <p>답변의 좋아요 18 · 리포스트 5 · 공유 1은 질문(좋아요 15 · 공유 1, 리포스트 수 표시 없음)보다 높다. 답변의 조회수 1.3천회도 질문 조회 1.9천회의 약 3분의 2다. 질문 글 하나를 통해 답변이 따로 회자된 셈이다.</p>
+    <p class="small">질문에는 답글 15개가 붙어 있다. 이 리포트가 확인한 것은 14개(공개 11, 숨김 3)이며, 나머지 1개는 화면에 나타나지 않았다. 08절 참고.</p>
+  </div>
+
+  <p style="margin-top:24px;">이 리포트가 이 글에서 읽으려는 것은 조언의 당위가 아니라 <strong>숫자의 구조</strong>다. 답변의 다섯 줄은 모두 “월 50~60만 원”이라는 같은 목표에 맞춰져 있지만, 그 목표에 이르는 단위가 서로 다르다 — 건, 업체, 조회수, 광고 건. 같은 목표를 단위별로 나란히 놓으면 무엇이 얼마만큼 필요한지가 바로 드러난다.</p>
+</section>
+
+<section id="table">
+  <div class="sec-head">
+    <span class="sec-num">03 — 단가·물량 비교표</span>
+    <h2>다섯 줄을 같은 단위로 펴 보면 — 무엇을 몇 개 팔아야 50만 원인가</h2>
+    <p class="sub">‘원문의 단가’와 ‘월 50만원’은 원문에서 그대로 가져왔고, ‘월 60만원 · 월 100만원’과 ‘1,000회당 단가’는 원문 수치를 같은 비율로 환산한 이 리포트의 계산이다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th>수단</th>
+          <th>원문이 밝힌 단가</th>
+          <th>월 50만원<br>손익분기</th>
+          <th>월 60만원<br>(계산)</th>
+          <th>월 100만원<br>(계산)</th>
+          <th>병목 · 조건</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="k"><span class="tier a">① 글</span><br>블로그 원고료 · 홍보 포스팅<span class="note">원문 “제품, 홍보 포스팅 3만원”</span></td>
+          <td>건당 <b>3만원</b><span class="note">원문 “3만원 매월 17개씩”</span></td>
+          <td class="num"><b>17개</b><span class="note">3만원 × 17 = 51만원</span></td>
+          <td class="num">20개<span class="note">3만원 × 20 = 60만원</span></td>
+          <td class="num">34개<span class="note">102만원</span></td>
+          <td>건마다 광고주·원고료 수주.<span class="note">원문은 17개를 다 어디서 구하는지는 적지 않았다.</span></td>
+        </tr>
+        <tr>
+          <td class="k"><span class="tier a">② 글</span><br>블로그 대행 (자영업자 대상)<span class="note">원문 “블로그 대행 업체 1건당 매월 글 8~10개 쓰고 30”</span></td>
+          <td>1업체 월 <b>30만원</b><span class="note">글 8~10개 → 개당 3.0~3.75만원</span></td>
+          <td class="num"><b>2업체 = 60만원</b><span class="note">1업체 30만원으로는 50 미달</span></td>
+          <td class="num">2업체<span class="note">월 16~20개</span></td>
+          <td class="num">4업체<span class="note">월 32~40개 · 120만원</span></td>
+          <td>첫 업체 1곳을 얻는 일.<span class="note">자영업자 1:1 컨택 · 크몽·숨고 참고 · 동네 키워드</span></td>
+        </tr>
+        <tr>
+          <td class="k"><span class="tier">③ 조회</span><br>유튜브 쇼츠 짜집기</td>
+          <td>월 <b>400만 회</b> = 50~60만원<span class="note">1,000회당 약 125~150원 (계산)</span></td>
+          <td class="num"><b>400만 회</b><span class="note">원문 기준</span></td>
+          <td class="num">400~480만 회<span class="note">60만원(상단)에서 비율 환산</span></td>
+          <td class="num">670~800만 회<span class="note">같은 비율 환산</span></td>
+          <td>채널·계정 유지.<span class="note">원문 목록 바로 뒤에 “계정정지, 채널삭제” 경고가 붙는다.</span></td>
+        </tr>
+        <tr>
+          <td class="k"><span class="tier">④ 조회</span><br>유튜브 롱폼 짜집기</td>
+          <td>월 <b>40만 회</b> = 50만원<span class="note">“조회수 rpm 낮은 채널” 기준 · 1,000회당 약 1,250원 (계산)</span></td>
+          <td class="num"><b>40만 회</b><span class="note">원문 기준</span></td>
+          <td class="num">48만 회<span class="note">같은 단가 환산</span></td>
+          <td class="num">80만 회<span class="note">같은 단가 환산</span></td>
+          <td>같은 조회수로 단가가 쇼츠의 약 8~10배.<span class="note">단가가 높은 대신, 그 조회수를 한 채널에 모아야 한다.</span></td>
+        </tr>
+        <tr>
+          <td class="k"><span class="tier t">⑤ 광고</span><br>인스타 광고 수주<span class="note">팔로워 1만 미만</span></td>
+          <td>건당 <b>5~10만원</b><span class="note">원문 “팔로워 1만 미만은 건당 5~10만원”</span></td>
+          <td class="num"><b>5~10건</b></td>
+          <td class="num">6~12건</td>
+          <td class="num">10~20건</td>
+          <td>건당 단가가 낮아 건수가 곧 일.<span class="note">팔로워보다 실제 반응·신뢰도가 먼저다.</span></td>
+        </tr>
+        <tr>
+          <td class="k"><span class="tier t">⑤ 광고</span><br>인스타 광고 수주<span class="note">조회수 잘 터지는 채널</span></td>
+          <td>건당 <b>50만원 ~</b><span class="note">원문 “팔로워 적어도 조회수 잘 터지는 채널은 50 ~” · 상한 없음</span></td>
+          <td class="num"><b>1건</b></td>
+          <td class="num">1~2건</td>
+          <td class="num">2건</td>
+          <td>“팔로워 적어도 조회수 잘 터지는 채널”이 조건.<span class="note">원문은 팔로워 수가 아니라 조회수를 봤다.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:20px;">표에서 먼저 눈에 들어오는 것은 <strong>단위가 다르다</strong>는 점입니다. 다섯 가지 모두 “월 50~60만 원”이 목표지만, ①은 글 17~20개, ②는 업체 2곳(글 16~20개), ③은 조회수 400만 회, ④는 조회수 40만 회, ⑤는 광고 5~10건(또는 1건)입니다. “월 50만 원”이라는 말만 남기면 서로 비교할 수 없지만, 단위를 붙이면 바로 실행표가 됩니다.</p>
+
+  <div class="callout teal">
+    <h3>◎ 표를 읽는 세 가지 실마리</h3>
+    <p><b>① 블로그 두 줄은 ‘건당 단가’가 비슷하다.</b> 원고료는 3만원/건, 대행은 30만원 ÷ 8~10개 = 3.0~3.75만원/개다. 다른 것은 수주 횟수다 — 원고료 17건은 17번 수주해야 하고, 대행 2업체는 16~20개를 한 번에 맡는다. 대행의 첫 관문은 글솜씨가 아니라 거래처 1곳이다.</p>
+    <p><b>② 쇼츠와 롱폼은 같은 ‘조회수’인데 50만원에 필요한 양이 10배 차이다.</b> 400만 회 vs 40만 회. 롱폼 줄에는 “조회수 rpm 낮은 채널”이라는 단서가 붙어 있다 — 그런 채널에서도 40만 회면 50만원이라는 뜻이고, 원문의 두 줄을 나란히 놓으면 롱폼의 조회당 단가가 약 8~10배로 계산된다.</p>
+    <p><b>③ 인스타는 두 계단이다.</b> 팔로워 1만 미만이면 5~10만원/건으로 5~10건, 조회수가 터지는 채널이면 50만원~/건으로 1건. 같은 “광고 수주”인데 단가가 5~10배 갈린다.</p>
+    <p class="small">“월 60만원 · 월 100만원” 열, 1,000회당 단가, 대행 개당 단가는 이 표의 산술이며 원문에 적혀 있지 않다. 원문은 투입 시간·기간·성공 확률도 밝히지 않았다.</p>
+  </div>
+</section>
+
+<section id="diagram">
+  <div class="sec-head">
+    <span class="sec-num">04 — 도해</span>
+    <h2>같은 금액, 다른 ‘한 단위’의 무게</h2>
+    <p class="sub">위는 조회수에 값이 붙는 두 방법(롱폼·쇼츠)의 1,000회당 단가, 아래는 인스타 광고 1건의 단가입니다. 모두 원문 수치로 계산한 값입니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 380 452" role="img" aria-label="두 패널 도해. 첫 패널은 유튜브 롱폼 짜집기의 1,000회당 단가 약 1,250원과 쇼츠 짜집기의 약 125~150원을 막대로 비교해 롱폼이 약 8~10배 높다는 것을 보인다. 둘째 패널은 인스타 광고 1건의 단가로, 팔로워 1만 미만은 5~10만원, 조회수가 잘 터지는 채널은 50만원부터로 나타난다.">
+      <!-- panel A -->
+      <text x="14" y="18" font-size="11.5" font-weight="800" fill="#111820">① 조회수 단가 — 1,000회당 얼마인가</text>
+      <rect x="8" y="28" width="364" height="190" rx="12" fill="#FBFAF6" stroke="#E6E0D4"/>
+
+      <!-- row 1 : longform -->
+      <text x="22" y="56" font-size="10.4" font-weight="800" fill="#111820">유튜브 롱폼 짜집기</text>
+      <text x="358" y="56" text-anchor="end" font-size="9.6" font-weight="700" fill="#0E645B">약 1,250원</text>
+      <rect x="22" y="64" width="336" height="16" rx="8" fill="#EFEBE2"/>
+      <rect x="22" y="64" width="280" height="16" rx="8" fill="#0E645B"/>
+      <text x="22" y="98" font-size="9.2" fill="#5F6B78">원문: 월 40만 회 = 50만원 (조회수 RPM 낮은 채널 기준)</text>
+
+      <!-- multiplier pill -->
+      <rect x="262" y="104" width="96" height="20" rx="10" fill="#F7EAE6" stroke="#EED8D2"/>
+      <text x="310" y="118" text-anchor="middle" font-size="9.4" font-weight="700" fill="#8A2C1C">롱폼이 약 8~10배</text>
+
+      <!-- row 2 : shorts -->
+      <text x="22" y="140" font-size="10.4" font-weight="800" fill="#111820">유튜브 쇼츠 짜집기</text>
+      <text x="358" y="140" text-anchor="end" font-size="9.6" font-weight="700" fill="#A83824">약 125~150원</text>
+      <rect x="22" y="148" width="336" height="16" rx="8" fill="#EFEBE2"/>
+      <rect x="22" y="148" width="33.6" height="16" rx="8" fill="#D9A396"/>
+      <rect x="22" y="148" width="28" height="16" rx="8" fill="#A83824"/>
+      <text x="22" y="182" font-size="9.2" fill="#5F6B78">원문: 월 400만 회 = 50~60만원</text>
+
+      <text x="22" y="206" font-size="7.8" fill="#8A939C">0</text>
+      <text x="358" y="206" text-anchor="end" font-size="7.8" fill="#8A939C">1,500원</text>
+
+      <!-- panel B -->
+      <text x="14" y="234" font-size="11.5" font-weight="800" fill="#111820">② 인스타 광고 1건의 단가 — 어디에 값이 붙나</text>
+      <rect x="8" y="244" width="364" height="196" rx="12" fill="#FBFAF6" stroke="#E6E0D4"/>
+
+      <!-- row 1 : under 10k followers -->
+      <text x="22" y="272" font-size="10.4" font-weight="800" fill="#111820">팔로워 1만 미만</text>
+      <text x="358" y="272" text-anchor="end" font-size="9.6" font-weight="700" fill="#A83824">건당 5~10만원</text>
+      <rect x="22" y="280" width="336" height="16" rx="8" fill="#EFEBE2"/>
+      <rect x="22" y="280" width="56" height="16" rx="8" fill="#D9A396"/>
+      <rect x="22" y="280" width="28" height="16" rx="8" fill="#A83824"/>
+      <text x="22" y="314" font-size="9.2" fill="#5F6B78">원문: 팔로워 1만 미만은 건당 5~10만원 → 월 50만원에 5~10건</text>
+
+      <!-- row 2 : high-view channel -->
+      <text x="22" y="348" font-size="10.4" font-weight="800" fill="#111820">조회수 잘 터지는 채널 (팔로워가 적어도)</text>
+      <text x="358" y="348" text-anchor="end" font-size="9.6" font-weight="700" fill="#0E645B">건당 50만원~</text>
+      <rect x="22" y="356" width="336" height="16" rx="8" fill="#EFEBE2"/>
+      <rect x="22" y="356" width="280" height="16" rx="8" fill="#0E645B"/>
+      <rect x="304" y="356" width="30" height="16" rx="8" fill="#9CC9C1" opacity="0.55"/>
+      <text x="22" y="390" font-size="9.2" fill="#5F6B78">원문 표기 ‘50 ~’ — 상한 없음 · 월 50만원에 1건</text>
+
+      <text x="22" y="418" font-size="7.8" fill="#8A939C">막대 길이 = 1건당 단가 (0~60만원 기준). 오른쪽 연한 막대는 ‘~’(상한 없음)를 나타내는 표시로,</text>
+      <text x="22" y="430" font-size="7.8" fill="#8A939C">눈금 값이 아니다. 첫 패널의 막대 길이는 1,000회당 원 (0~1,500원 기준).</text>
+    </svg>
+    <figcaption><b>읽는 법.</b> 첫 패널에서 롱폼 막대(약 1,250원)는 쇼츠 막대(약 125~150원)의 약 8~10배 길다. 두 방법의 원문 기준은 ‘월 40만 회 = 50만원(롱폼)’, ‘월 400만 회 = 50~60만원(쇼츠)’이다. 둘째 패널은 인스타 광고 1건의 단가로, 팔로워 1만 미만은 5~10만원(월 50만원에 5~10건), 조회수가 잘 터지는 채널은 50만원~(월 50만원에 1건)이다. <b>단가·배율은 원문 수치를 원 단위로 나눈 이 리포트의 계산</b>이며, 원문에는 시간·성공률이 없다.</figcaption>
+  </figure>
+
+  <p style="margin-top:22px;">그림을 한 줄로 줄이면 이렇습니다. <strong>쇼츠는 ‘조회수의 양’이 일하고, 롱폼은 ‘조회수의 값’이 일한다.</strong> 같은 50만원을 벌려면 쇼츠는 400만 회를 모아야 하고 롱폼은 40만 회면 된다. 인스타는 여기에 채널의 신뢰가 얹히느냐에 따라 건당 5~10만원이 50만원~으로 바뀐다. 원문이 “팔로워 1만 미만”과 “팔로워 적어도 조회수 잘 터지는 채널”을 굳이 나눠 적은 이유도 이 차이를 보이려는 것으로 읽힌다.</p>
+
+  <h3>월 100만원은 다섯 줄 중 두 개를 겹치면 닿는다</h3>
+  <p>질문자는 결국 50~100만 원을 원했다. 원문은 50~60만원짜리 다섯 줄만 줬으니, 100만원은 그중 두 줄을 겹치는 계산이 된다. 아래는 원문에 없는 이 리포트의 산술 예시다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 380 312" role="img" aria-label="네 가지 조합의 누적 막대. 원고료 17건(51만원)과 롱폼 40만 회(50만원)를 겹치면 101만원, 대행 2업체(60만원)와 인스타 1건(50만원)은 110만원, 쇼츠 400만 회(50~60만원)와 롱폼 40만 회는 100~110만원, 대행 2업체와 원고료 17건은 111만원으로 100만원 선을 넘는다.">
+      <text x="14" y="18" font-size="11.5" font-weight="800" fill="#111820">월 100만원은 다섯 줄 중 두 개를 겹치면 닿는다</text>
+      <rect x="8" y="28" width="364" height="272" rx="12" fill="#FBFAF6" stroke="#E6E0D4"/>
+
+      <!-- 100 line -->
+      <line x1="262" y1="40" x2="262" y2="252" stroke="#8A939C" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <text x="262" y="264" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5F6B78">100만원 선</text>
+
+      <!-- row 1 -->
+      <text x="22" y="56" font-size="9.8" font-weight="700" fill="#111820">원고료 17건 + 롱폼 40만 회</text>
+      <text x="358" y="56" text-anchor="end" font-size="10.2" font-weight="800" fill="#111820">101만원</text>
+      <rect x="22" y="62" width="122.4" height="18" rx="4" fill="#A83824"/>
+      <rect x="146.4" y="62" width="120" height="18" rx="4" fill="#0E645B"/>
+      <text x="83.2" y="74.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#FFFFFF">51</text>
+      <text x="206.4" y="74.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#FFFFFF">50</text>
+
+      <!-- row 2 -->
+      <text x="22" y="110" font-size="9.8" font-weight="700" fill="#111820">대행 2업체 + 인스타 1건</text>
+      <text x="358" y="110" text-anchor="end" font-size="10.2" font-weight="800" fill="#111820">110만원</text>
+      <rect x="22" y="116" width="144" height="18" rx="4" fill="#A83824"/>
+      <rect x="168" y="116" width="120" height="18" rx="4" fill="#0E645B"/>
+      <text x="94" y="128.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#FFFFFF">60</text>
+      <text x="228" y="128.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#FFFFFF">50</text>
+
+      <!-- row 3 -->
+      <text x="22" y="164" font-size="9.8" font-weight="700" fill="#111820">쇼츠 400만 회 + 롱폼 40만 회</text>
+      <text x="358" y="164" text-anchor="end" font-size="10.2" font-weight="800" fill="#111820">100~110만원</text>
+      <rect x="22" y="170" width="132" height="18" rx="4" fill="#A83824"/>
+      <rect x="156" y="170" width="120" height="18" rx="4" fill="#0E645B"/>
+      <text x="88" y="182.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#FFFFFF">50~60</text>
+      <text x="216" y="182.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#FFFFFF">50</text>
+
+      <!-- row 4 -->
+      <text x="22" y="218" font-size="9.8" font-weight="700" fill="#111820">대행 2업체 + 원고료 17건</text>
+      <text x="358" y="218" text-anchor="end" font-size="10.2" font-weight="800" fill="#111820">111만원</text>
+      <rect x="22" y="224" width="144" height="18" rx="4" fill="#A83824"/>
+      <rect x="168" y="224" width="122.4" height="18" rx="4" fill="#0E645B"/>
+      <text x="94" y="236.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#FFFFFF">60</text>
+      <text x="229.2" y="236.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#FFFFFF">51</text>
+
+      <!-- legend -->
+      <rect x="22" y="276" width="9" height="9" rx="2" fill="#A83824"/>
+      <text x="35" y="284" font-size="8" fill="#5F6B78">첫 번째 방법</text>
+      <rect x="102" y="276" width="9" height="9" rx="2" fill="#0E645B"/>
+      <text x="115" y="284" font-size="8" fill="#5F6B78">두 번째 방법</text>
+      <text x="358" y="284" text-anchor="end" font-size="8" fill="#8A939C">단위: 만원 · 원문 수치 기준 · 조합은 리포트 계산</text>
+    </svg>
+    <figcaption><b>읽는 법.</b> 막대의 첫 칸(빨강)과 둘째 칸(초록)이 각각 원문의 두 가지 방법을 나타낸다. 예를 들어 ‘대행 2업체(60만원) + 인스타 1건(50만원)’은 110만원으로 100만원 선을 넘는다. <b>이 조합은 원문에 없는 산술 예시</b>이며, 두 가지를 같은 시간에 병행할 수 있는지, 고객·계정이 겹치지 않는지는 원문이 말하지 않는다.</figcaption>
+  </figure>
+</section>
+
+<section id="agency">
+  <div class="sec-head">
+    <span class="sec-num">05 — 블로그 대행 실행 구조</span>
+    <h2>“업체는 내가 알아보는 거야?” — 대행을 얻는 다섯 단계</h2>
+    <p class="sub">질문자의 되묻는 말에 @nnerryfree가 다시 답했다. “대행을 구하는 업체들은 대부분 시간이 없는 자영업자들”이라는 한 문장에서 시작해, 크몽·숨고로 견본을 보고, 주변 사장님에게 1:1로 컨택하라는 순서다.</p>
+  </div>
+
+  <p class="lead">질문자는 답글에서 이렇게 되물었다. “블로그는 업체는 내가알아보는거야? 아니면 제안이 들어오나. .ㅠ 블로그 쓰고는있는데 조회수도 50-100정도밖에 안돼ㅠㅠ 공부좀해볼게ㅠ답글고마워” — 제안을 기다리는 것인지, 찾아 나서는 것인지가 첫 질문이었다. 답은 “찾아 나서는” 쪽이다. 다만 ‘업체’가 아니라 ‘시간이 없는 자영업자’가 먼저다.</p>
+
+  <blockquote class="follow">
+    <span class="tag">이어지는 답변</span>
+    <p><span class="line">블로그 대행을 구하는 업체들은 대부분 시간이 없는 자영업자들이얌 자영업자들이 필요한 서비스가 무엇인지부터 파악하고 내가 제공할 수 있는 것과 블로그로 기대할 수 있는 효과, 나만의 역량, 경쟁력을 상품으로 만들어야해..</span>
+    <span class="line">이미 상품을 만들어서 파는 대행업체들을 참조할 만한 곳은 크몽, 숨고에서 볼 수 있어.</span>
+    <span class="line">나는 개인적으로 주변 사장님들, 지인들 중 블로그로 업장을 홍보하고 싶은 사람들에게 1:1 컨택해서 해도 충분하다고 보는 편이야.</span>
+    <span class="line">스친이가 전문적이지 않더라도 한번도 블로그를 안 해본 사람보단 잘할테니.. 최대한 다른 업체보다 포스팅 1개라도 더 해드리고 동네 키워드 잡아드리면 지속가능하겠지..?!</span>
+    <span class="line">근데 꼭 블로그여야만 하는지도 고민해보기!! 스친이가 잘하는게 분명 있을건데 다양하게 고민해보는거 추천행👍🏻</span></p>
+    <footer><b>@nnerryfree</b> · 질문자의 되묻는 말에 대한 답글 · 2026-12-18 오전</footer>
+  </blockquote>
+
+  <div class="steps">
+    <div class="step">
+      <span class="n">01</span>
+      <h3>고객 정의 — “대행을 구하는 업체들은 대부분 시간이 없는 자영업자들”</h3>
+      <p>자영업자가 필요로 하는 서비스가 무엇인지부터 파악한다. 출발점은 ‘업체 목록’이 아니라 ‘고객이 없는 시간’이다. 이 한 문장이 뒤의 모든 단계의 기준이 된다.</p>
+      <span class="src">원문: “자영업자들이 필요한 서비스가 무엇인지부터 파악하고”</span>
+    </div>
+    <div class="step">
+      <span class="n">02</span>
+      <h3>상품 만들기 — 제공할 것 + 기대 효과 + 나의 역량을 한 상품으로</h3>
+      <p>“내가 제공할 수 있는 것과 블로그로 기대할 수 있는 효과, 나만의 역량, 경쟁력을 상품으로 만들어야” 한다. 잘 쓰는 능력과 파는 상품은 다르다. 세 조각을 묶어 가격표가 붙는 형태로 만드는 단계다.</p>
+      <span class="src">원문: “내가 제공할 수 있는 것과 블로그로 기대할 수 있는 효과, 나만의 역량, 경쟁력”</span>
+    </div>
+    <div class="step">
+      <span class="n">03</span>
+      <h3>견본 보기 — 크몽·숨고에서 이미 팔리는 대행 상품을 참고한다</h3>
+      <p>“이미 상품을 만들어서 파는 대행업체들을 참조할 만한 곳은 크몽, 숨고”다. 가격대, 제공 범위, 작성 개수, 후기 문구를 보고 내 상품의 형식을 잡는다. 원문은 특정 가격을 권하지 않고 ‘참조’만 말한다.</p>
+      <span class="src">원문: “크몽, 숨고에서 볼 수 있어”</span>
+    </div>
+    <div class="step">
+      <span class="n">04</span>
+      <h3>첫 거래처 — 주변 사장님·지인에게 1:1 컨택</h3>
+      <p>“개인적으로 주변 사장님들, 지인들 중 블로그로 업장을 홍보하고 싶은 사람들에게 1:1 컨택해서 해도 충분하다”고 한다. 제안을 기다리지 말고, 홍보 의지가 있는 가까운 곳부터 직접 말을 거는 단계다.</p>
+      <span class="src">원문: “1:1 컨택해서 해도 충분하다고 보는 편이야”</span>
+    </div>
+    <div class="step">
+      <span class="n">05</span>
+      <h3>유지 — “포스팅 1개라도 더” + “동네 키워드”로 지속가능하게</h3>
+      <p>전문가가 아니어도 “한 번도 블로그를 안 해본 사람보단 잘할테니” 경쟁 업체보다 포스팅 1개라도 더 쓰고, 동네 키워드를 잡아 주면 “지속가능하겠지..?!”라고 말한다. 단가를 깎기보다 제공량을 1개 더하는 차별화다.</p>
+      <span class="src">원문: “최대한 다른 업체보다 포스팅 1개라도 더 해드리고 동네 키워드 잡아드리면 지속가능하겠지..?!”</span>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <h3>◎ 대행의 산수 — 건당 단가는 원고료와 비슷하고, 거래처 수가 다르다</h3>
+    <div class="calc">
+      1업체 &nbsp;=&nbsp; 월 30만원 ÷ 월 8~10개 = <b>개당 3.0~3.75만원</b><br>
+      2업체 &nbsp;=&nbsp; 월 60만원 · 월 16~20개<br>
+      원고료 &nbsp;=&nbsp; 건당 3만원 × 17개 = 51만원 <span class="down">(수주 17번)</span>
+    </div>
+    <p>원고료 17건(51만원)과 대행 2업체(60만원)는 건당 단가가 3만원 안팎으로 비슷하다. 다른 것은 <b>수주 횟수</b>다. 원고료는 17건을 각각 따로 받아야 하고, 대행은 업체 2곳과 한 달에 16~20개를 묶는다. 그만큼 대행의 첫 관문은 글을 잘 쓰는 일이 아니라 <b>첫 업체 1곳을 만드는 일</b>에 있다.</p>
+    <p class="small">개당 단가는 원문의 “월 30만원 · 8~10개”를 나눈 계산이다. 실제 대행 시장의 가격대가 이 값과 같은지는 원문에 근거가 없다.</p>
+  </div>
+
+  <div class="callout amber" style="margin-top:14px;">
+    <h3>◇ 마지막 한 줄 — “꼭 블로그여야만 하는지도 고민해보기”</h3>
+    <p>대행 답변의 끝은 자기 점검이다. “스친이가 잘하는게 분명 있을건데 다양하게 고민해보는거 추천행👍🏻”. 이미 블로그를 쓰고 있는 질문자에게는 블로그가 가장 가까운 수단이지만, 원문은 그것이 유일한 답이 아니라는 단서를 마지막에 붙였다.</p>
+  </div>
+</section>
+
+<section id="boundary">
+  <div class="sec-head">
+    <span class="sec-num">06 — 자동화·강의 경계</span>
+    <h2>목록 끝의 세 문장 — “기초 없이 자동화”, “강의부터 지르지 말기”</h2>
+    <p class="sub">다섯 가지 방법을 다 적어 주고, @nnerryfree는 마지막에 세 문장을 붙였다. 이 스레드 댓글에는 그 문장을 그대로 보여 주듯 외부 링크와 DM 유도가 달렸다.</p>
+  </div>
+
+  <div class="pull">
+    <p>“간절한 마음 때문에 혹하는 강의부터 지르진 말기ㅠㅠ”</p>
+    <cite>원문 답변 마지막 줄 · @nnerryfree · 2026-12-18</cite>
+  </div>
+
+  <p>세 문장은 “어떻게 시작하라”가 아니라 “어떻게 시작하지 말라”입니다.</p>
+
+  <ol class="theses">
+    <li>
+      <b>자동화는 기초 다음에 오는 증폭기</b>
+      원문은 “자동화 어쩌구 많은데 기초 없으면 진입해도 재미보기 쉽지않아”라고 적었다. 자동화 도구를 부정하지도 않지만, 기초보다 앞에 놓지는 않는다. 기초 없이 자동화로 들어간 사람은 “재미보기 쉽지 않다”는 것이 원문의 표현이다.
+    </li>
+    <li>
+      <b>“짜집기” 두 줄 바로 뒤에 ‘계정정지, 채널삭제’ 경고가 놓인다</b>
+      원문의 목록에서 쇼츠·롱폼 두 줄은 “짜집기”라고 불렸고, 그 바로 뒤 세 줄째에 “계정정지, 채널삭제 다양한 장벽이 기다리고 있으니,, 직접 뭐라도 해보면서 공부하는거 추천!!”이 이어진다. 남의 것을 잘라 붙이는 방법일수록 채널이라는 그릇이 먼저 깨질 수 있다는 뜻으로 읽힌다. <span style="color:var(--muted-2);font-size:13.5px;">(문장 순서에서 읽은 해석)</span>
+    </li>
+    <li>
+      <b>돈을 쓰는 순서를 뒤집는다 — 강의 → 시작이 아니라 시작 → 필요할 때</b>
+      “간절한 마음 때문에 혹하는 강의부터 지르진 말기ㅠㅠ”. “직접 뭐라도 해보면서 공부하는 거 추천!!”이라는 앞 문장과 짝을 이룬다. 먼저 손으로 해 보고, 막히는 지점에서 돈을 쓴다는 순서다.
+    </li>
+  </ol>
+
+  <h3>이 스레드 댓글에서 실제로 관찰된 세 가지</h3>
+  <p>질문이 “가장 현실적인 꿀팁”을 묻자, 답글 칸에는 방법을 알려 주는 답 하나 옆에 외부 링크와 DM 유도가 붙었다. 아래는 확인한 댓글 그대로다. 링크 대상 페이지는 열어 보지 않았다.</p>
+
+  <div class="replies">
+    <article class="reply spam">
+      <div class="who"><b>@kimmeejeong6311</b><span class="badge">공개 댓글</span><span class="met">· 확인 시각 기준 ‘약 12분 전’</span></div>
+      <p>부업하고 싶은데 뭐부터 해야 할지 막막하지?<br>
+      부업 시작 못 하는 진짜이유 1위는 뭘할지 몰라서가 아니라 완벽하게 시작하려고 해서래<br>
+      오늘 할일 관심 있는거 하나씩 검색해 보고 덜망하는 방법을 찾아야지...<br>
+      부업 무료로 풀어주는 사이트가 있어 유료강의 유혹 오기전에 해봐<br>
+      스레드 수익화 방법도 있어</p>
+      <p><span class="linkchip">airdbcpa.com/MjE2M…</span></p>
+      <p class="note">“유료강의 유혹 오기전에 해봐”라고 말하면서 외부 사이트 링크를 보낸다. 링크 대상은 확인하지 않았다.</p>
+    </article>
+
+    <article class="reply spam">
+      <div class="who"><b>@oct.2_</b><span class="badge hid">숨김 처리된 답글</span><span class="met">· ‘약 1시간 전’</span></div>
+      <p>내 프로필로 카톡줘! 난 이미 내 월급90 넘고 안정적으로 파이프라인 만들고 있어! 처음엔 30 50 100도 감사할거 같았는데 정말 된다!!!</p>
+      <p class="note">수익 인증 + 프로필·카톡 유도. 스레드가 “불쾌하거나 스팸일 수 있는 답글이 숨김 처리되었습니다”라고 안내한 숨김 목록에 있었다.</p>
+    </article>
+
+    <article class="reply spam">
+      <div class="who"><b>@seok2_97</b><span class="badge hid">숨김 처리된 답글</span><span class="met">· ‘50분 전’</span></div>
+      <p>이거하면 돼 진짜 설명도 필요없엌ㅋㅋ</p>
+      <p><span class="linkchip">ufssdf987-creator.github.io</span></p>
+      <p class="note">“이것만 하면 된다”는 외부 링크. 이 답글도 숨김 목록에 있었다. 링크 대상은 확인하지 않았다.</p>
+    </article>
+  </div>
+
+  <div class="callout" style="margin-top:18px;">
+    <h3>◆ 숨김이 곧 스팸은 아니다</h3>
+    <p>숨김 목록에 함께 있던 <b>@iamthecook.dev</b>의 “50이라도 안정적이면 크죠”는 링크도, 연락처도 없는 짧은 공감 댓글이다. 숨김은 자동 필터가 “불쾌하거나 스팸일 수 있는” 답글을 모아 둔 목록이라는 점을 함께 보여 준다.</p>
+    <p class="small">숨김 답글 3개는 스레드의 ‘숨겨진 답글’ 화면에서 읽었다. 화면 상단에 위 안내 문구가 붙어 있었다.</p>
+  </div>
+
+  <div class="bgrid">
+    <div class="bcard go">
+      <span class="tagl">원문이 권하는 것</span>
+      <h3>직접 해 보며 배우기</h3>
+      <ul>
+        <li>“직접 뭐라도 해보면서 공부하는 거 추천”</li>
+        <li>크몽·숨고에서 팔리는 상품 구조를 본다</li>
+        <li>주변 사장님·지인에게 1:1로 컨택해 본다</li>
+        <li>기존에 쓰는 블로그가 있다면 그걸로 시작</li>
+      </ul>
+    </div>
+    <div class="bcard warn">
+      <span class="tagl">기초 없이 들어가면 조심</span>
+      <h3>자동화 · 짜집기 · 큰 물량</h3>
+      <ul>
+        <li>“기초 없으면 진입해도 재미보기 쉽지 않아” — 자동화</li>
+        <li>“계정정지, 채널삭제” — 짜집기 채널의 장벽</li>
+        <li>400만 회·16~20개처럼 큰 물량은 계정·시간이 먼저</li>
+        <li>실패했을 때 되돌아갈 계정 한 개는 남겨 둔다</li>
+      </ul>
+    </div>
+    <div class="bcard stop">
+      <span class="tagl">거를 신호</span>
+      <h3>강의 · 수익 인증 · 외부 링크</h3>
+      <ul>
+        <li>“간절한 마음 때문에 혹하는 강의부터 지르지 말기”</li>
+        <li>“내 월급 90 넘고…” 같은 수익 인증 + 카톡/DM 유도</li>
+        <li>“이거하면 돼” + 외부 링크</li>
+        <li>“무료로 풀어주는 사이트”라며 보내는 링크</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="sec-head">
+    <span class="sec-num">07 — 실전 인사이트</span>
+    <h2>이 표에서 실행으로 넘어갈 때 — 여섯 가지</h2>
+    <p class="sub">아래는 원문의 주장이 아니라, 원문의 숫자와 답글을 읽고 남은 해석과 응용입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li>
+      <b>목표 금액이 아니라 ‘단위’로 계획을 쓴다</b>
+      다섯 줄은 모두 월 50~60만 원이지만 단위가 다릅니다. 계획표에는 “월 50만 원”이 아니라 <em>“3만 원 × 17건”, “30만 원 × 2업체”, “월 40만 회”</em>처럼 적어야 합니다. 금액은 결과이고, 단위는 이번 주에 할 일입니다.
+    </li>
+    <li>
+      <b>단가가 낮으면 물량이, 단가가 높으면 조건이 일한다</b>
+      쇼츠 400만 회 vs 롱폼 40만 회, 인스타 5~10건 vs 1건. 물량이 일하는 쪽은 시간과 계정 유지가 먼저 필요하고, 조건이 일하는 쪽은 채널의 신뢰(조회수·반응)가 먼저입니다. 같은 50만 원인데 준비할 것이 다릅니다.
+    </li>
+    <li>
+      <b>블로그 대행은 ‘건당 단가’보다 ‘거래처 수’가 지렛대다</b>
+      대행은 개당 3.0~3.75만 원으로 원고료 3만 원과 비슷합니다. 다른 것은 한 업체가 월 8~10개를 묶는다는 점입니다. 2업체면 16~20개·60만 원. 첫 업체 1곳이 월 8~10개를 채웁니다. 글을 더 잘 쓰는 것보다 첫 거래처 1곳을 만드는 데 시간을 쓰는 편이 먼저입니다.
+    </li>
+    <li>
+      <b>질문자는 이미 ‘한 번도 안 해본 사람’이 아니다</b>
+      질문자는 “블로그 쓰고 있는데 조회수도 50-100정도밖에 안 돼”라고 했습니다. 대행 답변의 전제는 “한 번도 블로그를 안 해본 사람보단 잘할테니”입니다. 아직 결과는 없지만 이미 쓰고 있다는 것 자체가 그 조건을 충족합니다. 남은 질문은 “조회수 50~100을 올리는 일”과 “대행 계약을 얻는 일” 중 어디부터 할지의 순서입니다.
+    </li>
+    <li>
+      <b>꼭 블로그인지부터 점검한다</b>
+      답변의 마지막 줄은 “꼭 블로그여야만 하는지도 고민해보기!! 스친이가 잘하는게 분명 있을건데”입니다. 다섯 가지 중 블로그 두 줄(원고료·대행)은 이미 쓰고 있는 사람에게 유리하고, 유튜브 두 줄은 채널 운영이 먼저입니다. 남이 잘되는 수단보다 내가 이미 하고 있는 것으로 시작하는 편이 빠릅니다.
+    </li>
+    <li>
+      <b>100만 원이면 두 줄을 겹친다 — 시간이 겹치는지부터 확인한다</b>
+      04절에서 계산한 조합입니다. 대행 2업체(60) + 인스타 1건(50) = 110만 원, 원고료 17건(51) + 롱폼 40만 회(50) = 101만 원. 어느 조합이든 ‘2개’입니다. 원문은 조합을 말하지 않았고, 두 가지를 동시에 만들 시간이 있는지는 별도의 질문입니다.
+    </li>
+  </ol>
+
+  <div class="callout teal" style="margin-top:24px;">
+    <h3>◎ 이 리포트를 한 문장으로</h3>
+    <p>원문은 다섯 가지 “방법”을 줬지만 그중 유일한 답을 고르지 않았습니다. 고르는 기준은 단가가 아니라 <b>① 내가 이미 하는 것인지 ② 그 단위를 몇 개 채울 수 있는지 ③ 기초 없이 들어가는 것은 아닌지</b>입니다. 가장 현실적인 방법은 아직 표에 없고, 표에 있는 것은 단가와 물량뿐입니다.</p>
+    <p class="small">이 문단과 07절의 여섯 가지는 원문에 없는 해석입니다.</p>
+  </div>
+</section>
+
+<section id="replies">
+  <div class="sec-head">
+    <span class="sec-num">08 — 답글 풍경</span>
+    <h2>정직한 목록 옆에 붙은 스팸과, 두 번째 질문</h2>
+    <p class="sub">답글 15개 가운데 2026-12-18 10:00 무렵 확인한 14개(공개 11, 숨김 3)를 화면 순서대로 옮겼습니다. 좋아요·답글 수는 화면 표시값입니다.</p>
+  </div>
+
+  <div class="replies">
+    <article class="reply">
+      <div class="who"><b>@nnerryfree</b><span class="badge ver">인증</span><span class="badge">핵심 답변</span><span class="met">· ‘약 1시간 전’ · 조회 1.3천 · 좋아요 18 · 리포스트 5 · 답글 2</span></div>
+      <p>어디서부터 어떻게 말해줘야할지 모르겠지만<br>
+      블로그 글 원고료 제품, 홍보 포스팅 3만원 매월 17개씩 하면 50<br>
+      블로그 대행 업체 1건당 매월 글 8~10개 쓰고 30 업체 2건 하면 월 60<br>
+      유튜브 쇼츠 짜집기 월 조회수 합산 400만회 기준 월 50 ~ 60<br>
+      유튜브 롱폼 짜집기 월 조회수 합산 40만회 기준 월 50 (조회수 rpm 낮은 채널 )<br>
+      인스타 키워서 광고받기 팔로워 1만 미만은 건당 5~10만원 팔로워 적어도 조회수 잘 터지는 채널은 50 ~<br>
+      자동화 어쩌구 많은데 기초 없으면 진입해도 재미보기 쉽지않아<br>
+      계정정지, 채널삭제 다양한 장벽이 기다리고 있으니,, 직접 뭐라도 해보면서 공부하는거 추천!!<br>
+      간절한 마음 때문에 혹하는 강의부터 지르진 말기ㅠㅠ</p>
+    </article>
+
+    <article class="reply nested soft">
+      <div class="who"><b>@seonghyi8089</b><span class="met">· ‘약 1시간 전’ · 좋아요 1</span></div>
+      <p>감사글이네요~</p>
+    </article>
+
+    <article class="reply nested">
+      <div class="who"><b>@misa_yumyum</b><span class="badge wr">작성자</span><span class="met">· ‘약 1시간 전’ · 답글 1</span></div>
+      <p>블로그는 업체는 내가알아보는거야? 아니면 제안이 들어오나. .ㅠ 블로그 쓰고는있는데 조회수도 50-100정도밖에 안돼ㅠㅠ 공부좀해볼게ㅠ답글고마워</p>
+    </article>
+
+    <article class="reply nested-2 soft">
+      <div class="who"><b>@nnerryfree</b><span class="badge ver">인증</span><span class="met">· ‘약 1시간 전’ · 답글 1</span></div>
+      <p>블로그 대행을 구하는 업체들은 대부분 시간이 없는 자영업자들이얌 자영업자들이 필요한 서비스가 무엇인지부터 파악하고 내가 제공할 수 있는 것과 블로그로 기대할 수 있는 효과, 나만의 역량, 경쟁력을 상품으로 만들어야해..<br>
+      이미 상품을 만들어서 파는 대행업체들을 참조할 만한 곳은 크몽, 숨고에서 볼 수 있어.<br>
+      나는 개인적으로 주변 사장님들, 지인들 중 블로그로 업장을 홍보하고 싶은 사람들에게 1:1 컨택해서 해도 충분하다고 보는 편이야.<br>
+      스친이가 전문적이지 않더라도 한번도 블로그를 안 해본 사람보단 잘할테니.. 최대한 다른 업체보다 포스팅 1개라도 더 해드리고 동네 키워드 잡아드리면 지속가능하겠지..?!<br>
+      근데 꼭 블로그여야만 하는지도 고민해보기!! 스친이가 잘하는게 분명 있을건데 다양하게 고민해보는거 추천행👍🏻</p>
+      <p class="note">전문은 05절에 실행 단계로 정리했다.</p>
+    </article>
+
+    <article class="reply nested-2 soft">
+      <div class="who"><b>@jinlamyeon</b><span class="met">· ‘48분 전’</span></div>
+      <p>최고세요..👍</p>
+    </article>
+
+    <article class="reply">
+      <div class="who"><b>@naver_blog.zip</b><span class="met">· ‘약 1시간 전’ · 답글 1</span></div>
+      <p>블로그가 빠를거야</p>
+      <p class="note">프로필: Job또리 (잡또리) · “현직 네이버 마케팅 실행사 1인 대표 · 블로그 전문 마케터 7년차 · 블로그 전문 대행(세무,회계,변호,병원,보험)” · 팔로워 1,282명</p>
+    </article>
+
+    <article class="reply nested soft">
+      <div class="who"><b>@misa_yumyum</b><span class="badge wr">작성자</span><span class="met">· ‘약 1시간 전’</span></div>
+      <p>블로그 추천이많네 하고는있는데 많이부족한거같어</p>
+    </article>
+
+    <article class="reply">
+      <div class="who"><b>@kimmeejeong6311</b><span class="met">· 확인 시각 기준 ‘약 12분 전’</span></div>
+      <p>부업하고 싶은데 뭐부터 해야 할지 막막하지?<br>
+      부업 시작 못 하는 진짜이유 1위는 뭘할지 몰라서가 아니라 완벽하게 시작하려고 해서래<br>
+      오늘 할일 관심 있는거 하나씩 검색해 보고 덜망하는 방법을 찾아야지...<br>
+      부업 무료로 풀어주는 사이트가 있어 유료강의 유혹 오기전에 해봐<br>
+      스레드 수익화 방법도 있어</p>
+      <p><span class="linkchip">airdbcpa.com/MjE2M…</span></p>
+      <p class="note">외부 링크. 대상 페이지는 확인하지 않았다. 06절 참고.</p>
+    </article>
+
+    <article class="reply">
+      <div class="who"><b>@kki.memo</b><span class="met">· ‘59분 전’ · 답글 1</span></div>
+      <p>스친아 쿠팡 파트너스는 해봣을때 반응 좀 어때??? 할만한거같아??</p>
+    </article>
+
+    <article class="reply nested">
+      <div class="who"><b>@misa_yumyum</b><span class="badge wr">작성자</span><span class="met">· ‘10분 전’ · 답글 1</span></div>
+      <p>잘 모르겠어ㅜㅜ하다가 말았어ㅜㅠ</p>
+    </article>
+
+    <article class="reply nested-2 soft">
+      <div class="who"><b>@kki.memo</b><span class="met">· ‘2분 전’</span></div>
+      <p>잉 그러쿠나 ㅠ 꾸준히 하는거 같길래 궁금햇는데 아숩다 🥺🥺</p>
+    </article>
+
+    <article class="reply spam">
+      <div class="who"><b>@oct.2_</b><span class="badge hid">숨김 처리된 답글</span><span class="met">· ‘약 1시간 전’</span></div>
+      <p>내 프로필로 카톡줘! 난 이미 내 월급90 넘고 안정적으로 파이프라인 만들고 있어! 처음엔 30 50 100도 감사할거 같았는데 정말 된다!!!</p>
+    </article>
+
+    <article class="reply spam">
+      <div class="who"><b>@iamthecook.dev</b><span class="badge hid">숨김 처리된 답글</span><span class="met">· ‘약 1시간 전’</span></div>
+      <p>50이라도 안정적이면 크죠</p>
+    </article>
+
+    <article class="reply spam">
+      <div class="who"><b>@seok2_97</b><span class="badge hid">숨김 처리된 답글</span><span class="met">· ‘50분 전’</span></div>
+      <p>이거하면 돼 진짜 설명도 필요없엌ㅋㅋ</p>
+      <p><span class="linkchip">ufssdf987-creator.github.io</span></p>
+    </article>
+  </div>
+
+  <p style="margin-top:20px;">답글에서 가장 값어치 있는 것은 질문자의 두 번째 질문입니다 — “블로그는 업체는 내가 알아보는 거야? 아니면 제안이 들어오나”. 여기에 대한 답이 05절의 다섯 단계로 이어집니다. 그리고 블로그 전문 마케터 @naver_blog.zip(7년차 · 1인 대표)은 한 줄로 “블로그가 빠를거야”라고 거들었습니다. 이미 블로그를 쓰고 있는 질문자에게는 두 조언이 같은 방향을 가리킵니다.</p>
+  <p>반대편에는 다른 풍경이 있습니다. 공개 댓글 하나(@kimmeejeong6311)는 “유료강의 유혹 오기전에”라며 외부 링크를 보냈고, 스레드가 숨김 처리한 답글 두 개(@oct.2_, @seok2_97)는 수익 인증 + 카톡 유도와 “이거하면 돼” 링크였습니다. 질문이 간절할수록 이런 답글이 붙는다는 것을, 이 스레드 화면이 그대로 보여 줍니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">09 — 원문 전문</span>
+    <h2>질문 한 편과 답글 두 편, 그대로</h2>
+    <p class="sub">줄바꿈과 표기(‘~’, ‘!!’, ‘;;’, ‘ㅠㅠ’, 띄어쓰기)는 화면 표기를 따랐습니다. 질문 원문에 섞여 있던 보이지 않는 구분 문자는 공백으로 정리했습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag" style="background:#F1EEE7;color:#5F6B78;">질문</span>
+    <p>인터넷으로 한 달 150에서 200 정도면 수익으로 벌고 싶은데 도대체 어떻게 해야 되는 걸까 내 목표야 꼭 이루어져서 스레드에 글을 쓰는 날이 오기를. . 아니 다시 생각해 보니까 150 에서 200만원이 아니라 50 100 이라도 안정적인 수익 하고 싶다 가장 현실적인 꿀팁 방법 알려 줄 수 있어?</p>
+    <footer><b>@misa_yumyum</b> · 2026-12-18 오전 · <a href="https://www.threads.com/@misa_yumyum/post/DhERUSrkkyN" target="_blank" rel="noopener" style="color:#8A2C1C">원문 링크</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">핵심 답변</span>
+    <p>어디서부터 어떻게 말해줘야할지 모르겠지만<br>
+    블로그 글 원고료 제품, 홍보 포스팅 3만원 매월 17개씩 하면 50<br>
+    블로그 대행 업체 1건당 매월 글 8~10개 쓰고 30 업체 2건 하면 월 60<br>
+    유튜브 쇼츠 짜집기 월 조회수 합산 400만회 기준 월 50 ~ 60<br>
+    유튜브 롱폼 짜집기 월 조회수 합산 40만회 기준 월 50 (조회수 rpm 낮은 채널 )<br>
+    인스타 키워서 광고받기 팔로워 1만 미만은 건당 5~10만원 팔로워 적어도 조회수 잘 터지는 채널은 50 ~<br>
+    자동화 어쩌구 많은데 기초 없으면 진입해도 재미보기 쉽지않아<br>
+    계정정지, 채널삭제 다양한 장벽이 기다리고 있으니,, 직접 뭐라도 해보면서 공부하는거 추천!!<br>
+    간절한 마음 때문에 혹하는 강의부터 지르진 말기ㅠㅠ</p>
+    <footer><b>@nnerryfree</b> · 2026-12-18 오전 · <a href="https://www.threads.com/@nnerryfree/post/DhEUPnxES0a" target="_blank" rel="noopener" style="color:#8A2C1C">답글 링크</a></footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">이어지는 답변 (질문자에게)</span>
+    <p>블로그 대행을 구하는 업체들은 대부분 시간이 없는 자영업자들이얌 자영업자들이 필요한 서비스가 무엇인지부터 파악하고 내가 제공할 수 있는 것과 블로그로 기대할 수 있는 효과, 나만의 역량, 경쟁력을 상품으로 만들어야해..<br>
+    이미 상품을 만들어서 파는 대행업체들을 참조할 만한 곳은 크몽, 숨고에서 볼 수 있어.<br>
+    나는 개인적으로 주변 사장님들, 지인들 중 블로그로 업장을 홍보하고 싶은 사람들에게 1:1 컨택해서 해도 충분하다고 보는 편이야.<br>
+    스친이가 전문적이지 않더라도 한번도 블로그를 안 해본 사람보단 잘할테니.. 최대한 다른 업체보다 포스팅 1개라도 더 해드리고 동네 키워드 잡아드리면 지속가능하겠지..?!<br>
+    근데 꼭 블로그여야만 하는지도 고민해보기!! 스친이가 잘하는게 분명 있을건데 다양하게 고민해보는거 추천행👍🏻</p>
+    <footer><b>@nnerryfree</b> · 2026-12-18 오전 · <a href="https://www.threads.com/@nnerryfree/post/DhEUPnxES0a" target="_blank" rel="noopener" style="color:#8A2C1C">답글 링크</a></footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문 (질문)</dt>
+    <dd><a href="https://www.threads.com/@misa_yumyum/post/DhERUSrkkyN" target="_blank" rel="noopener">threads.com/@misa_yumyum/post/DhERUSrkkyN</a> — 「인터넷으로 한 달 150에서 200 정도면…」 (2026-12-18 오전 · 09:55 확인 기준 ‘2시간 전’ 표시)</dd>
+    <dt>핵심 답변</dt>
+    <dd><a href="https://www.threads.com/@nnerryfree/post/DhEUPnxES0a" target="_blank" rel="noopener">threads.com/@nnerryfree/post/DhEUPnxES0a</a> — 위 질문 글에 달린 핵심 답글과, 질문자에게 이어지는 두 번째 답글</dd>
+    <dt>질문자</dt>
+    <dd>@misa_yumyum · 냠냠이 | 맛집.일상기록. 프로필 소개는 “나는 취미부자야 골프 운동 공예 먹방!! 먹는거 좋아하고 술 좋아하는데 살 뺄수있을까ㅋ 매일 평생 다이어트중인ㅋㅋ 같이 소통하자👋”, 팔로워 1,086명.</dd>
+    <dt>답변자</dt>
+    <dd>@nnerryfree · 메리의 자유 영수증 🪽 · 인증 계정. 프로필 소개는 “디지털 노가다 10년차 도비 free 연회비 10배 뽑아먹는 카드짠테크 …”, 팔로워 1.3만 명 · 최근 조회수 602.8만 회.</dd>
+    <dt>지표</dt>
+    <dd>질문: 조회 1.9천회 · 좋아요 15 · 답글 15 · 공유 1 · 리포스트 표시 없음. 답변: 조회 1.3천회 · 좋아요 18 · 답글 2 · 리포스트 5 · 공유 1. (2026-12-18 09:55~10:00 무렵 확인값, 이후 변동 가능)</dd>
+    <dt>정리</dt>
+    <dd>2026-12-18 · 콘텐츠 인사이트 아카이브 · 인사이트(#수익화·N잡, #마케팅·SNS)</dd>
+  </dl>
+  <p class="fine">원문과 답글의 문장은 화면 표기를 그대로 옮겼습니다. 03절 표의 ‘월 60만원 · 월 100만원’ 열, 1,000회당 단가, 대행 개당 단가, 04절의 두 도해(1,000회당·1건당 단가와 100만원 조합), 06절의 경계 구분과 07절의 해석은 원문에 없는 이 리포트의 계산·정리입니다. 원문은 다섯 방법의 우선순위·소요 시간·기간·성공 확률을 밝히지 않았고, 이 리포트는 이를 추정하지 않았습니다.</p>
+  <p class="fine">답글 15개 가운데 14개를 확인했습니다(공개 11, 숨김 3). 숨김 답글은 스레드의 ‘숨겨진 답글’ 화면에서 읽었으며, 화면에 “불쾌하거나 스팸일 수 있는 답글이 숨김 처리되었습니다”라는 안내가 붙어 있었습니다. 댓글에 있던 외부 링크(airdbcpa.com, ufssdf987-creator.github.io)는 대상 페이지를 열어 확인하지 않았습니다. 확인하지 못한 답글 1개는 화면에 표시되지 않았습니다.</p>
+  <p class="fine">원문 표기 그대로: “짜집기”, “스친이”, “rpm”. 질문 원문에 있던 보이지 않는 구분 문자(U+FFFC)는 공백으로 정리했습니다. 프로필 정보(팔로워 수·소개)는 2026-12-18 10:00 무렵 화면 표시값입니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-18</p>
+</footer>
+
+</div>
+</body>
+</html>

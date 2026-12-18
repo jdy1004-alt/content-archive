@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>AI 시대에 가장 유리한 세대는 30~40대가 아닐까 — @dhparkjp</title>
+<meta name="description" content="실무 경험과 도메인 지식이 AI 활용의 병목이라는 전제 위에 세 세대를 놓고 본 짧은 관찰. 세대별 비교표, 경험 × 도구 도해, 답글이 옮긴 초점, 원문이 스스로 단 사족까지 정리.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#A83824;
+    --accent-soft:#F7EAE6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:56px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 22px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,44px);line-height:1.24;letter-spacing:-0.035em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(18px,4.1vw,25px);
+    line-height:1.45;letter-spacing:-0.028em;color:var(--ink-2);margin-top:10px;
+  }
+  .rule{height:1px;background:var(--line);margin:26px 0 22px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 26px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EED8D2;color:#8A2C1C;}
+  .metabar li.hot span{color:#B87F6C;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover{background:#000;transform:translateY(-1px);}
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:34px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:30px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+    transition:background .12s,color .12s;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:64px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:44px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .grid{display:grid;gap:14px;}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px 18px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .stat .num{font-size:clamp(24px,5.4vw,30px);font-weight:800;letter-spacing:-0.045em;color:var(--accent);line-height:1.1;}
+  .stat .lbl{font-size:13px;color:var(--muted);line-height:1.55;margin-top:6px;}
+  .stat .src{font-size:11.5px;color:var(--muted-2);margin-top:9px;padding-top:9px;border-top:1px solid var(--line);line-height:1.5;}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;}
+  th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12.5px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.dash{color:var(--muted-2);}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote footer b{color:var(--accent);font-weight:700;font-family:var(--mono);letter-spacing:.02em;}
+
+  .callout{border-radius:14px;padding:20px 20px 6px;background:var(--amber-soft);border:1px solid #EAD9BC;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;color:#6E480E;display:flex;gap:8px;align-items:center;}
+  .callout p, .callout li{font-size:14.5px;color:#5E4415;line-height:1.68;}
+  .callout ul{margin:0;padding-left:18px;}
+  .callout li{margin-bottom:9px;}
+  .callout b{color:#4A340A;font-weight:700;}
+  .callout.teal{background:var(--teal-soft);border-color:#CFE3DE;}
+  .callout.teal h3{color:var(--teal);}
+  .callout.teal p{color:#1F4A44;}
+
+  .check{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 6px;box-shadow:var(--shadow);}
+  .check ul{list-style:none;margin:0;padding:0;}
+  .check li{border-bottom:1px solid var(--line);}
+  .check li:last-child{border-bottom:0;}
+  .check label{display:flex;gap:13px;align-items:flex-start;padding:14px 14px;cursor:pointer;border-radius:9px;transition:background .12s;}
+  .check label:hover{background:#FBFAF6;}
+  .check input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;
+    border:1.5px solid var(--line-strong);border-radius:6px;background:#fff;cursor:pointer;position:relative;
+    transition:background .12s,border-color .12s;
+  }
+  .check input:checked{background:var(--teal);border-color:var(--teal);}
+  .check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  .check input:checked + span{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--line-strong);}
+  .check span{font-size:14.8px;line-height:1.6;color:var(--ink-2);}
+  .check span b{color:var(--ink);font-weight:680;}
+  .check .who{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 6px;margin-right:7px;vertical-align:1px;}
+
+  .mind{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .mind + .mind{margin-top:14px;}
+  .mind-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:16px 20px 14px;background:#FBFAF6;border-bottom:1px solid var(--line);}
+  .mind-n{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);border:1px solid #EED8D2;background:var(--accent-soft);border-radius:6px;padding:2px 7px;}
+  .mind-h h3{margin:0;font-size:clamp(17px,4vw,19px);font-weight:800;letter-spacing:-0.025em;color:var(--ink);}
+  .mind-h h3 span{font-size:13px;font-weight:550;color:var(--muted);margin-left:8px;letter-spacing:-0.01em;}
+  .mind-q{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);letter-spacing:-0.01em;}
+  @media(max-width:560px){ .mind-q{margin-left:0;flex-basis:100%;font-size:13px;} }
+  .mind-b{padding:16px 20px 18px;}
+  .mind-b p{margin:0 0 14px;font-size:15px;line-height:1.72;color:var(--ink-2);}
+  .mind-b p strong{color:var(--ink);font-weight:680;}
+  .mind-grid{display:grid;gap:6px 22px;}
+  @media(min-width:620px){ .mind-grid{grid-template-columns:1.45fr 1fr;} }
+  .lab{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2);margin:0 0 7px;}
+  .qs{list-style:none;margin:0;padding:0;}
+  .qs li{position:relative;padding:0 0 8px 14px;font-size:14.2px;line-height:1.6;color:var(--ink-2);}
+  .qs li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#C2705A;}
+  .out{font-size:14px;color:var(--ink-2);line-height:1.6;margin:0 0 12px;}
+  .trap{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0;}
+
+  .vs th:first-child{width:96px;}
+  .vs thead th.plan{color:#8A2C1C;background:var(--accent-soft);}
+  .vs thead th.run{color:var(--teal);background:var(--teal-soft);}
+  .vs td.plan{background:#FDF8F6;}
+  .vs td.run{background:#F6FAF9;}
+
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+  .steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 62px;}
+  .steps li::before{
+    content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:9px;
+    background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:var(--mono);font-size:14px;font-weight:700;
+  }
+  .steps h4{margin:0 0 4px;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+  .steps p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;}
+
+  .foot{margin-top:72px;padding-top:26px;border-top:1px solid var(--line-strong);font-size:13px;color:var(--muted-2);line-height:1.75;}
+  .foot h4{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .foot dl{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;margin:0 0 20px;}
+  .foot dt{color:var(--muted-2);font-size:12.5px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:13px;}
+  .foot a{color:#8A2C1C;text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot a:hover{border-bottom-color:#8A2C1C;}
+  .foot .fine{font-size:12px;line-height:1.72;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:10px;}
+  .hr-orn{display:flex;align-items:center;gap:14px;margin:58px 0 0;color:var(--line-strong);}
+  .hr-orn::before,.hr-orn::after{content:"";height:1px;flex:1;background:var(--line);}
+  .hr-orn span{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted-2);}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .stat,.tldr,.steps li,.tbl-wrap,.check,blockquote,.callout,.mind,figure.art{box-shadow:none;}
+    section{margin-top:28pt;}
+    h2{break-after:avoid;}
+    .steps li,.stat,blockquote,.callout,.mind,figure.art,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+
+  .pull{
+    margin:30px 0;padding:26px 24px;background:#FFFFFF;border:1px solid var(--line);
+    border-left:4px solid var(--accent);border-radius:0 14px 14px 0;box-shadow:var(--shadow);
+  }
+  .pull p{margin:0;font-size:clamp(17px,4vw,20px);line-height:1.62;letter-spacing:-0.03em;font-weight:700;color:var(--ink);}
+  .pull cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;color:var(--muted-2);letter-spacing:.02em;}
+  .twocol{display:grid;gap:14px;margin:22px 0 8px;}
+  @media(min-width:640px){ .twocol{grid-template-columns:1fr 1fr;} }
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 6px;box-shadow:var(--shadow);}
+  .box h4{margin:0 0 8px;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;display:flex;gap:8px;align-items:center;}
+  .box .tagm{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--muted-2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;}
+  .box p, .box li{font-size:14.4px;line-height:1.66;color:var(--ink-2);}
+  .box ul{margin:0 0 12px;padding-left:17px;}
+  .box li{margin-bottom:6px;}
+  .box.neg{border-color:#EBD3C9;background:#FDF6F3;}
+  .box.neg h4{color:#8A2C1C;}
+  .box.pos{border-color:#CFE3DE;background:#F4FAF8;}
+  .box.pos h4{color:var(--teal);}
+  .small{font-size:13px;color:var(--muted-2);line-height:1.65;}
+  .num-list{list-style:none;margin:0 0 14px;padding:0;counter-reset:n;}
+  .num-list li{counter-increment:n;position:relative;padding:0 0 10px 30px;font-size:14.8px;line-height:1.66;color:var(--ink-2);}
+  .num-list li::before{content:counter(n);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;background:#EFEAE1;color:var(--muted);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;}
+  .quote-src{font-size:12px;color:var(--muted-2);margin:-6px 0 18px;}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <b>스레드 리포트</b><span class="dot"></span><span>커리어·조직</span><span class="dot"></span><span>2026-12-17</span>
+  </div>
+  <h1>AI 시대에 가장 유리한 세대는 30~40대가 아닐까 생각한다<span class="thin">세대론이 아니라 ‘경험 × 도구’론 — 실무 지식이 AI를 무기로 바꾸는 조건</span></h1>
+  <div class="rule"></div>
+  <p class="deck">AI를 업무에서 제대로 쓰려면 결국 <strong>실무 경험과 도메인 지식</strong>이 받쳐 줘야 효과가 극대화된다는 전제에서 출발한 짧은 글입니다. <strong>@dhparkjp</strong>는 20대의 도구 유연성, 50대 이상의 암묵지, 그 사이에 선 30~40대를 나란히 놓고 자기 관찰을 적었습니다. 마지막 문단에서 스스로 “케바케”라며 이 구분이 사라질 수도 있다고 선을 긋는 점이 이 글의 성격을 말해 줍니다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @dhparkjp · Donghyun Park</li>
+    <li><span>게시</span> 2026-12-17</li>
+    <li><span>조회</span> 301</li>
+    <li class="hot"><span>반응</span> 좋아요 11 · 답글 3</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@dhparkjp/post/DhB3vtwEoiD" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#table"><b>02</b>세대별 비교</a>
+    <a href="#map"><b>03</b>경험 × 도구 도해</a>
+    <a href="#why"><b>04</b>왜 30~40대인가</a>
+    <a href="#replies"><b>05</b>답글이 바꾼 초점</a>
+    <a href="#limits"><b>06</b>반론과 한계</a>
+    <a href="#text"><b>07</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>AI 활용의 병목은 도구가 아니라 ‘무엇을 시킬지 아는 것’</h2>
+  <ol>
+    <li><b>전제.</b> AI를 업무에서 제대로 활용하려면 실무 경험과 도메인 지식이 뒷받침되어야 하고, 그래야 효과가 극대화됩니다. 도구 숙련만으로는 결과가 나오지 않는다는 관점입니다.</li>
+    <li><b>세대별 배치.</b> 20대 주니어는 새 툴을 유연하게 다루지만 실무 경험이 부족하고, 50대 이상은 경험과 암묵지가 풍부하지만 새 툴에 거부감을 갖는 경향이 있어 조금씩 도태됩니다(같은 업무만 반복해 온 경우도 있다는 단서가 붙습니다).</li>
+    <li><b>30~40대의 위치.</b> 현장을 알 만큼 일해 봤고, 새 툴을 익히는 데도 비교적 거부감이 적은 ‘중간’입니다. 두 자산이 동시에 성립하는 구간이라는 것이 저자의 관찰입니다.</li>
+    <li><b>스스로 단 단서.</b> “물론 케바케다 나이보다 각자의 백그라운드가 더 중요할 수 있고, AI가 무서운 속도로 진화하고 있어 이런 구분 자체가 곧 사라지거나 바뀔 수도 있다.” 세대 분류보다 <em>경험과 도구의 조합</em>을 보라는 쪽으로 읽는 것이 안전합니다.</li>
+  </ol>
+</section>
+
+<section id="table">
+  <div class="sec-head">
+    <span class="sec-num">02 — 세대별 비교</span>
+    <h2>세 집단의 강점과 약점을 한 표로</h2>
+    <p class="sub">원문의 서술을 그대로 옮기고, ‘AI 활용 조건’은 그 서술에서 따라 나오는 조건을 리포트가 정리한 것입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구분</th><th>새 도구 다루기</th><th>실무 경험·도메인 지식</th><th>원문이 지적한 위험</th><th>AI 활용 조건</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="k">20대 주니어</td>
+          <td>유연하게 다룬다</td>
+          <td class="dash">아직 부족하다</td>
+          <td>도구는 빠르나 무엇을 시킬지가 얕아짐</td>
+          <td>경험 많은 사람의 판단을 옆에서 빌리기</td>
+        </tr>
+        <tr>
+          <td class="k">30~40대</td>
+          <td>거부감이 비교적 적다</td>
+          <td>현장을 알 만큼 일해 봤다</td>
+          <td class="dash">원문이 별도 위험을 적지 않음</td>
+          <td>두 자산을 한 사람 안에서 결합</td>
+        </tr>
+        <tr>
+          <td class="k">50대 이상 시니어</td>
+          <td>거부감을 갖는 경향</td>
+          <td>경험과 암묵지가 풍부<span class="note">단서 · 같은 업무만 반복해 온 경우도 있다</span></td>
+          <td>새 툴에서 멀어지며 조금씩 도태</td>
+          <td>경험을 말로 꺼내 도구가 읽게 만들기</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>표로 놓고 보면 이 글의 논리는 ‘세대’가 아니라 <strong>두 자산의 곱</strong>입니다. 도구를 잘 다루는 것만으로는 성과가 나지 않고, 경험만으로는 속도가 나지 않습니다. 저자가 30~40대를 지목한 이유는 그 나이가 특별해서가 아니라, 두 자산이 같은 사람 안에 함께 있기 쉬운 구간이기 때문입니다.</p>
+</section>
+
+<section id="map">
+  <div class="sec-head">
+    <span class="sec-num">03 — 경험 × 도구 도해</span>
+    <h2>두 축 위에 세 집단을 놓으면</h2>
+    <p class="sub">원문의 서술을 두 축(가로: 실무 경험·도메인 지식, 세로: 새 도구 수용)에 옮긴 그림입니다. 위치는 원문의 서술을 도식화한 것으로, 측정된 값이 아닙니다.</p>
+  </div>
+  <figure class="art">
+    <svg viewBox="0 0 360 404" role="img" aria-label="가로축은 실무 경험과 도메인 지식, 세로축은 새 도구 수용도. 왼쪽 아래에 20대 주니어, 오른쪽 위에 30~40대, 오른쪽 아래에 50대 이상 시니어가 놓인다. 두 축이 모두 높은 오른쪽 위 영역이 AI 효과가 극대화되는 구간.">
+      <text x="10" y="14" font-size="10" font-weight="700" fill="#5F6B78">새 도구 수용 ▲</text>
+      <text x="10" y="376" font-size="10" font-weight="700" fill="#5F6B78">거부감 ▼</text>
+      <text x="28" y="394" font-size="10" font-weight="700" fill="#5F6B78">◀ 실무 경험 얕음</text>
+      <text x="340" y="394" text-anchor="end" font-size="10" font-weight="700" fill="#5F6B78">경험·도메인 깊음 ▶</text>
+
+      <rect x="84" y="24" width="256" height="336" rx="12" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <line x1="84" y1="192" x2="340" y2="192" stroke="#E6E0D4"/>
+      <line x1="212" y1="24" x2="212" y2="360" stroke="#E6E0D4"/>
+
+      <ellipse cx="278" cy="110" rx="62" ry="62" fill="#E3F0EE" stroke="#CFE3DE"/>
+      <text x="278" y="92" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0E645B">AI 효과가</text>
+      <text x="278" y="105" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0E645B">극대화되는 구간</text>
+
+      <circle cx="98" cy="66" r="6" fill="#A83824"/>
+      <text x="112" y="63" font-size="11.5" font-weight="800" fill="#111820">20대 주니어</text>
+      <text x="112" y="79" font-size="9.8" fill="#5F6B78">툴은 유연 · 경험은 부족</text>
+
+      <circle cx="252" cy="134" r="6" fill="#0E645B"/>
+      <text x="266" y="131" font-size="11.5" font-weight="800" fill="#0E645B">30~40대</text>
+      <text x="266" y="146" font-size="9.2" fill="#1F4A44">현장을 알 만큼</text>
+      <text x="266" y="159" font-size="9.2" fill="#1F4A44">새 툴도 무리 없이</text>
+
+      <circle cx="318" cy="276" r="6" fill="#8A5A12"/>
+      <text x="332" y="273" text-anchor="end" font-size="11.5" font-weight="800" fill="#111820">50대 이상</text>
+      <text x="332" y="289" text-anchor="end" font-size="9.8" fill="#5F6B78">경험·암묵지 풍부 · 새 툴에 거부감</text>
+      <text x="332" y="304" text-anchor="end" font-size="9.8" fill="#8A939C">→ 조금씩 도태</text>
+
+      <rect x="12" y="196" width="66" height="52" rx="8" fill="#FFFFFF" stroke="#E6E0D4"/>
+      <text x="45" y="215" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5F6B78">둘 다 낮음</text>
+      <text x="45" y="230" text-anchor="middle" font-size="8.8" fill="#8A939C">도구를 배우는</text>
+      <text x="45" y="241" text-anchor="middle" font-size="8.8" fill="#8A939C">단계</text>
+
+      <rect x="12" y="24" width="66" height="52" rx="8" fill="#FFFFFF" stroke="#E6E0D4"/>
+      <text x="45" y="43" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5F6B78">경험 없이</text>
+      <text x="45" y="56" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5F6B78">도구만</text>
+      <text x="45" y="69" text-anchor="middle" font-size="8.8" fill="#8A939C">빠르지만 얕음</text>
+
+      <text x="92" y="210" font-size="9.2" fill="#8A939C">경험만 있고 도구가 없으면</text>
+      <text x="92" y="223" font-size="9.2" fill="#8A939C">속도가 나지 않는다</text>
+    </svg>
+    <figcaption><b>읽는 법.</b> 원문은 세 집단을 ‘중간/부족/풍부’라는 말로만 배치했습니다. 이 그림의 좌표와 ‘효과가 극대화되는 구간’이라는 표현은 원문의 전제(“실무 경험과 도메인 지식이 뒷받침되어야 효과도 극대화된다”)를 도식으로 옮긴 것이며, 저자가 제시한 측정값이 아닙니다.</figcaption>
+  </figure>
+</section>
+
+<section id="why">
+  <div class="sec-head">
+    <span class="sec-num">04 — 왜 30~40대인가</span>
+    <h2>‘중간’이 강점이 되는 세 가지 이유</h2>
+    <p class="sub">원문은 30~40대를 한 문장으로만 설명합니다. 그 한 문장이 왜 강점이 되는지, 글의 전제와 이어 붙여 풀어 봤습니다.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <h4>무엇을 시킬지 안다</h4>
+      <p>AI는 지시가 구체적일수록 결과가 좋아진다. 현장을 아는 사람은 “이 업무에서 무엇이 문제이고 좋은 결과는 어떤 모습인지”를 말로 만들 수 있다. 이것이 프롬프트의 절반이다.</p>
+    </li>
+    <li>
+      <h4>결과를 검수할 수 있다</h4>
+      <p>도구가 낸 답이 그럴듯한지 판단하려면 정답의 감각이 필요하다. 경험이 있는 사람은 틀린 부분을 빠르게 잡아내고, 그만큼 AI를 더 위험하게(더 많이) 쓸 수 있다.</p>
+    </li>
+    <li>
+      <h4>도구를 배우는 비용이 낮다</h4>
+      <p>새 툴을 익히는 데 거부감이 적다는 것은 학습에 드는 심리적 비용이 낮다는 뜻이다. 경험은 있지만 도구에서 멀어진 집단과 갈리는 지점이 여기다.</p>
+    </li>
+  </ol>
+
+  <p>세 이유를 겹쳐 보면 이 글의 진짜 주장은 “30~40대가 유리하다”보다 <strong>“실무 이해가 있는 사람이 도구를 쥐었을 때 결과가 달라진다”</strong>에 가깝습니다. 나이는 그 조건이 함께 성립하기 쉬운 대리 지표일 뿐입니다.</p>
+</section>
+
+<section id="replies">
+  <div class="sec-head">
+    <span class="sec-num">05 — 답글이 바꾼 초점</span>
+    <h2>댓글은 세대를 지우고 ‘실무’를 남겼다</h2>
+    <p class="sub">원문에 달린 답글 두 개는 글의 논지를 나이에서 실무 이해로 옮겨 놓습니다. 짧지만 원문의 결론과 같은 방향입니다.</p>
+  </div>
+
+  <div class="twocol">
+    <div class="box">
+      <h4><span class="tagm">@oishikapuramen</span> 무기가 된다</h4>
+      <p>“실무를 잘 아는 사람이 AI라는 툴을 쥐었을 때 무기가 됩니다.”</p>
+      <p class="small">도구 자체가 무기라는 말이 아니라, 실무를 아는 사람이 쥘 때 무기가 된다는 조건문. 원문의 ‘경험 × 도구’와 같은 구조입니다.</p>
+    </div>
+    <div class="box">
+      <h4><span class="tagm">@12sboy</span> 검수가 단단해진다</h4>
+      <p>“현장을 아는 사람이 툴을 잡을 때 결과 검수가 제일 단단하네요.”</p>
+      <p class="small">위의 ‘이유 2’와 정확히 겹칩니다. AI 결과물의 품질을 결정하는 마지막 단계는 생성이 아니라 검수라는 관점입니다.</p>
+    </div>
+  </div>
+
+  <div class="pull">
+    <p>“실무를 잘 아는 사람이 AI라는 툴을 쥐었을 때 무기가 됩니다.”</p>
+    <cite>답글 — @oishikapuramen</cite>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="sec-head">
+    <span class="sec-num">06 — 반론과 한계</span>
+    <h2>이 관찰이 흔들리는 지점</h2>
+    <p class="sub">원문 스스로 단서를 달았고, 세대론에는 원래 몇 가지 위험이 따릅니다. 읽을 때 함께 들고 가야 할 것들입니다.</p>
+  </div>
+
+  <div class="callout">
+    <h3>⚑ 원문이 직접 인정한 것</h3>
+    <ul>
+      <li><b>“케바케다.”</b> 나이보다 각자의 백그라운드가 더 중요할 수 있다고 저자가 먼저 말합니다.</li>
+      <li><b>“이런 구분 자체가 곧 사라지거나 바뀔 수도 있다.”</b> AI가 빠르게 진화하면 세대별 격차보다 도구 격차가 먼저 줄어들 수 있습니다.</li>
+      <li><b>시니어에 대한 단서.</b> “물론 같은 업무만 반복해 온 경우도 있다” — 경험의 양이 아니라 경험의 성격이 문제라는 뜻으로 읽힙니다.</li>
+    </ul>
+  </div>
+
+  <div class="twocol">
+    <div class="box neg">
+      <h4><span class="tagm">주의 1</span> 표본의 크기</h4>
+      <p>조회 301·좋아요 11·답글 3의 개인 관찰입니다. 통계가 아니라 현장 감각으로 읽어야 하며, ‘30~40대가 유리하다’를 사실로 인용하면 안 됩니다.</p>
+    </div>
+    <div class="box neg">
+      <h4><span class="tagm">주의 2</span> 세대론의 습관</h4>
+      <p>세대 이름은 개인차를 지웁니다. 같은 35세에도 도구에서 멀어진 사람과 매일 쓰는 사람이 있고, 55세에도 새 툴을 먼저 까는 사람이 있습니다.</p>
+    </div>
+    <div class="box pos">
+      <h4><span class="tagm">대신 볼 것</span> 세 가지 질문</h4>
+      <p>① 이 일의 좋은 결과를 말로 설명할 수 있나 ② 도구가 낸 답을 검수할 감각이 있나 ③ 새 도구를 배우는 데 드는 심리적 비용이 낮은가.</p>
+    </div>
+    <div class="box pos">
+      <h4><span class="tagm">실행</span> 나이 대신 자산</h4>
+      <p>내 경우 세 질문에 어떻게 답하는지 적어 두면, 세대 대신 ‘내가 가진 것’으로 같은 논의를 이어갈 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">07 — 원문 전문</span>
+    <h2>원문 그대로</h2>
+    <p class="sub">한 편짜리 스레드입니다. 줄바꿈과 표기는 원문을 따랐습니다.</p>
+  </div>
+
+  <blockquote>
+    <p>AI 시대에 가장 유리한 세대는 30~40대가 아닐까 생각한다.</p>
+    <p>AI를 업무에서 제대로 활용하려면 결국 실무 경험과 도메인 지식이 뒷받침되어야 한다 그래야 효과도 극대화된다.</p>
+    <p>20대 주니어는 새로운 툴을 유연하게 다룬다 다만 아직 실무 경험이 부족하다.</p>
+    <p>50대 이상 시니어는 경험과 암묵지가 풍부하다(물론 같은 업무만 반복해 온 경우도 있다) 다만 새로운 툴에 거부감을 갖는 경향이 있고 그러다 보면 조금씩 도태된다.</p>
+    <p>30~40대는 그 중간에 있다 현장을 알 만큼 일해봤고, 새로운 툴을 익히는 데도 비교적 거부감이 적다.</p>
+    <p>물론 케바케다 나이보다 각자의 백그라운드가 더 중요할 수 있고, AI가 무서운 속도로 진화하고 있어 이런 구분 자체가 곧 사라지거나 바뀔 수도 있다.</p>
+    <footer><b>DH</b> · <a href="https://www.threads.com/@dhparkjp/post/DhB3vtwEoiD" target="_blank" rel="noopener" style="color:#8A2C1C">원문</a></footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@dhparkjp/post/DhB3vtwEoiD" target="_blank" rel="noopener">@dhparkjp — AI 시대에 가장 유리한 세대는 30~40대가 아닐까 생각한다</a> (2026-12-17)</dd>
+    <dt>작성자</dt>
+    <dd>@dhparkjp · Donghyun Park</dd>
+    <dt>반응</dt>
+    <dd>조회 301 · 좋아요 11 · 답글 3 (수집 시점 기준)</dd>
+  </dl>
+  <p class="fine">이 리포트는 한 편의 개인 관찰을 학습·소재화 목적으로 정리한 2차 자료입니다. 세대별 비교표의 ‘AI 활용 조건’, 두 축 도해의 좌표, 30~40대의 세 가지 이유는 원문의 전제를 풀어 쓴 리포트의 해석이며, 원문이 제시한 데이터나 주장이 아닙니다. 수치(조회·좋아요·답글)는 수집 시점의 값으로 이후 달라질 수 있습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-17</p>
+</footer>
+</div>
+</body>
+</html>

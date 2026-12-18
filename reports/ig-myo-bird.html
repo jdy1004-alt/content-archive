@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>댓글 2,240개가 달린 카드뉴스 — @myo.saedek '버드 카드뉴스' 바이럴 5단 설계도</title>
+<meta name="description" content="@myo.saedek 인스타그램 6장 카드뉴스 해부. 12시간 만에 댓글 2,240개. 표지 밈 → 차단 공포 → 공식 대안 → 시연 → Q&A → 고정댓글 2중 참여 유도 구조와 복제 템플릿.">
+<style>
+  :root{
+    --ink:#0E1720;
+    --ink-2:#25313D;
+    --muted:#5E6A76;
+    --muted-2:#8A939C;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --line:#E5E0D6;
+    --line-strong:#D3CCBE;
+    --accent:#B3402A;
+    --accent-soft:#F6E9E4;
+    --teal:#0F6B62;
+    --teal-soft:#E4F0ED;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 22px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,42px);line-height:1.24;letter-spacing:-0.035em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.5;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:26px 0 22px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EFD6CE;color:#8E3320;}
+  .metabar li.hot span{color:#B87F6C;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  section{margin-top:52px;}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;font-family:var(--mono);
+    font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 10px;
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line);}
+  h2{
+    font-size:clamp(21px,4.6vw,27px);line-height:1.34;letter-spacing:-0.03em;
+    font-weight:780;color:var(--ink);margin:0 0 16px;text-wrap:balance;
+  }
+  h2 em{font-style:normal;color:var(--accent);}
+  h3{font-size:17px;line-height:1.45;letter-spacing:-0.022em;font-weight:730;color:var(--ink);margin:26px 0 10px;}
+  p{margin:0 0 14px;}
+  strong{color:var(--ink);font-weight:680;}
+  .lead{font-size:16.6px;color:var(--muted);}
+
+  .tldr{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 8px;box-shadow:var(--shadow);}
+  .tldr h2{font-size:18px;margin:0 0 4px;letter-spacing:-0.02em;}
+  .tldr .cap{font-size:12.6px;color:var(--muted-2);margin:0;}
+  .tldr ol{list-style:none;counter-reset:t;margin:16px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 16px 38px;
+    border-bottom:1px dashed var(--line);margin-bottom:16px;font-size:15.2px;line-height:1.7;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:6px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0 0;}
+  @media(min-width:660px){ .stats{grid-template-columns:repeat(4,1fr);} }
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 15px 14px;}
+  .stat .num{font-size:clamp(21px,4.8vw,27px);font-weight:800;letter-spacing:-0.045em;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums;}
+  .stat .num small{font-size:.5em;font-weight:700;letter-spacing:0;color:var(--muted-2);margin-left:2px;}
+  .stat .lbl{font-size:12.4px;color:var(--muted);line-height:1.55;margin-top:6px;}
+  .stat.t .num{color:var(--teal);}
+
+  figure.art{margin:20px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 14px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .pcs{display:grid;gap:14px;margin-top:20px;}
+  .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .pc-h{display:flex;align-items:flex-start;gap:13px;padding:16px 18px 13px;background:#FBFAF6;border-bottom:1px solid var(--line);}
+  .pc-n{
+    flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;margin-top:1px;
+  }
+  .pc.video .pc-n{background:var(--muted-2);}
+  .pc-t{min-width:0;flex:1;}
+  .pc-t h3{margin:0;font-size:16.5px;font-weight:750;letter-spacing:-0.025em;color:var(--ink);line-height:1.4;}
+  .pc-t p{margin:2px 0 0;font-size:12.5px;color:var(--muted-2);line-height:1.55;}
+  .pc-tag{
+    flex:0 0 auto;align-self:center;font-size:11px;font-weight:700;letter-spacing:.02em;
+    color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:4px 9px;white-space:nowrap;
+  }
+  @media(max-width:480px){ .pc-tag{display:none;} }
+  .pc-b{padding:15px 18px 17px;}
+  .say{
+    position:relative;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 11px 11px 0;padding:13px 15px 12px;margin:0 0 14px;
+  }
+  .say-lab{
+    display:block;font-family:var(--mono);font-size:10.3px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:6px;
+  }
+  .say p{margin:0;font-size:14.6px;line-height:1.72;color:var(--ink);letter-spacing:-0.015em;}
+  .say p + p{margin-top:8px;}
+  .say .small{font-size:12.8px;color:var(--muted);line-height:1.65;}
+  .pc-meta{display:grid;gap:9px;margin:0;}
+  .pc-meta > div{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;}
+  .pc-meta dt{font-size:10.6px;font-weight:700;letter-spacing:.05em;color:var(--muted-2);text-transform:uppercase;padding-top:3px;}
+  .pc-meta dd{margin:0;font-size:13.9px;line-height:1.66;color:var(--ink-2);}
+  .pc-meta dd b{color:var(--ink);font-weight:680;}
+
+  .reasons{display:grid;gap:12px;margin-top:18px;}
+  .reason{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;}
+  .reason .rn{font-family:var(--mono);font-size:15px;font-weight:700;color:#fff;background:var(--accent);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;}
+  .reason h4{margin:0 0 4px;font-size:15.6px;font-weight:730;letter-spacing:-0.02em;color:var(--ink);line-height:1.45;}
+  .reason p{margin:0;font-size:14.2px;color:var(--muted);line-height:1.68;}
+  .reason p b{color:var(--ink-2);font-weight:660;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch;margin-top:16px;}
+  table{border-collapse:collapse;width:100%;font-size:13.9px;}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent);font-weight:700;font-size:12.8px;}
+  td .note{display:block;font-size:12.3px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;}
+  .ok{color:var(--teal);font-weight:700;}
+  .no{color:var(--accent);font-weight:700;}
+  .unk{color:var(--amber);font-weight:700;}
+
+  .tpl{display:grid;gap:12px;margin-top:18px;}
+  .tplc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;}
+  .tplc h4{margin:0 0 8px;font-size:14.6px;font-weight:740;color:var(--ink);letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .tplc h4 .badge{font-family:var(--mono);font-size:10.4px;letter-spacing:.06em;background:var(--accent-soft);color:#8E3320;border-radius:999px;padding:2px 8px;font-weight:700;}
+  .tplc .line{font-size:14.6px;line-height:1.8;color:var(--ink);letter-spacing:-0.015em;}
+  .tplc .line + .line{margin-top:6px;}
+  .tplc .why{font-size:12.8px;color:var(--muted);line-height:1.62;margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line);}
+  .var{display:inline-block;font-family:var(--mono);font-size:11.6px;font-weight:600;color:#8E3320;background:var(--accent-soft);border:1px solid #EFD6CE;border-radius:5px;padding:0 5px;letter-spacing:0;}
+
+  blockquote{margin:18px 0 0;padding:18px 20px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0;font-size:15.4px;line-height:1.78;color:var(--ink);letter-spacing:-0.018em;}
+  blockquote footer{font-size:12.4px;color:var(--muted-2);margin-top:10px;}
+
+  .callout{border-radius:14px;padding:18px 19px 4px;background:var(--amber-soft);border:1px solid #EAD9BC;margin:18px 0 0;}
+  .callout h3{margin:0 0 8px;font-size:15.2px;color:#6E480E;}
+  .callout p,.callout li{font-size:14.3px;color:#5E4415;line-height:1.68;}
+  .callout ul{margin:0 0 12px;padding-left:18px;}
+  .callout li{margin-bottom:8px;}
+  .callout b{color:#4A340A;font-weight:700;}
+  .callout.teal{background:var(--teal-soft);border-color:#CFE3DE;}
+  .callout.teal h3{color:var(--teal);}
+  .callout.teal p,.callout.teal li{color:#1F4A44;}
+  .callout.teal b{color:#123F39;}
+
+  .foot{margin-top:64px;padding-top:24px;border-top:1px solid var(--line-strong);font-size:13px;color:var(--muted-2);line-height:1.75;}
+  .foot h4{font-size:11.4px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .foot dl{display:grid;grid-template-columns:68px 1fr;gap:6px 14px;margin:0 0 18px;}
+  .foot dt{color:var(--muted-2);font-size:12.4px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:12.9px;}
+  .foot a{color:#8E3320;text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot .fine{font-size:12px;line-height:1.72;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:9px;}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .stat,.tldr,.pc,.reason,.tbl-wrap,.tplc,blockquote,.callout,figure.art{box-shadow:none;break-inside:avoid;}
+    section{margin-top:28pt;}
+    h2{break-after:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <b>고반응 콘텐츠 분석 랩 · 1호</b><span class="dot"></span><span>인스타그램 카드뉴스</span><span class="dot"></span><span>2026-12-17</span>
+  </div>
+  <h1>댓글 2,240개가 달린 카드뉴스
+    <span class="thin">@myo.saedek '버드 카드뉴스' 6장 해부 — 밈 표지부터 고정댓글 2건까지, 터진 순서를 그대로 뜯었다</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck">게시 <strong>12시간</strong> 만에 댓글 <strong>2,240개</strong>, 리포스트 26개. 좋아요 수는 비공개인데 댓글만 유독 터졌습니다. 이유는 카드 안에 있습니다. <strong>표지에서 대상과 감정을 못 박고, 2장에서 차단 공포를 자극하고, 3장에서 공식 대안을 꺼내고, 4장에서 영상으로 증명하고, 5~6장에서 Q&amp;A로 반박을 선제 차단</strong>하는 6장 구성 — 그리고 댓글을 두 번 요구하는 고정댓글 2건.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @myo.saedek · 묘새댁 (인증 배지)</li>
+    <li><span>게시</span> 2026-12-16 · 12시간 경과</li>
+    <li><span>구성</span> 6장 (영상 1장 포함)</li>
+    <li class="hot"><span>반응</span> 댓글 2,240 · 🔁 26</li>
+  </ul>
+  <a class="cta" href="https://www.instagram.com/p/DhAg2IhE7kr/" target="_blank" rel="noopener">원본 게시물 열기 <span class="arw">↗</span></a>
+
+  <div class="stats">
+    <div class="stat"><div class="num">2,240</div><div class="lbl">댓글 (09:16 2,234 → 09:19 2,240, 3분간 +6)</div></div>
+    <div class="stat"><div class="num">12<small>시간</small></div><div class="lbl">게시 후 경과. 12/16 저녁 게시</div></div>
+    <div class="stat"><div class="num">26</div><div class="lbl">리포스트 — 요청하지 않은 행동</div></div>
+    <div class="stat t"><div class="num">86<small>:1</small></div><div class="lbl">댓글 ÷ 리포스트. 댓글에 설계가 몰려 있다</div></div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-label">TL;DR</div>
+  <div class="tldr">
+    <h2>3분 요약</h2>
+    <p class="cap">숫자보다 구조가 먼저다. 이 게시물에서 배울 것은 6장이 아니라 6장의 순서다.</p>
+    <ol>
+      <li><b>표지가 '누구에게 하는 말'인지 3초에 못 박는다.</b> 밈 이미지 위에 <em>"블로그 자동화 막혀서 답답했지"</em> — 대상(블로그 자동화 하던 사람)과 감정(답답)을 한 줄에 붙였다.</li>
+      <li><b>2장은 해결이 아니라 고통이다.</b> 네이버 로그인 차단 화면과 "피클로 쓴 글 통누락" 짤로 <em>공포와 공감</em>을 먼저 세운다. 여기서 댓글의 절반이 결정된다.</li>
+      <li><b>3장이 전환점.</b> "오늘 네이버 공식 AI 출시됨" + 연동 설정 화면 + <em>"다음 장에 버드가 직접 써준 글이 있어요"</em> — 스와이프를 끊지 않는 예고 장치.</li>
+      <li><b>5~6장은 Q&amp;A 형식으로 반박을 미리 막는다.</b> "자동 발행 되나요?" "사진도 자동으로 넣나요?"에 채팅 캡처로 답한다. 단점 하나("사진 업로드는 좀 느리긴 한데")를 스스로 공개해 신뢰를 산다.</li>
+      <li><b>댓글은 카드 밖에서 두 번 요구된다.</b> 고정댓글 ① 정답 퀴즈 ② 피클·뮤즈·버드 3자 비교 투표. <em>댓글이 콘텐츠 소비의 통화</em>가 되도록 설계된 구조다.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">설계도</div>
+  <h2>바이럴 5단 설계도 — 각 장이 <em>무엇을 요구하는지</em></h2>
+  <p class="lead">카드뉴스는 읽히는 콘텐츠가 아니라 넘기는 콘텐츠다. 이 게시물은 장마다 시청자에게 하나씩 다른 행동을 요구하고, 마지막에 요구를 두 갈래로 갈라 댓글을 두 번 받아낸다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 830" role="img" aria-label="표지 후킹에서 고정댓글 참여까지 이어지는 5단계 바이럴 구조도">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L8,4.5 L0,9 z" fill="#B3402A"/>
+        </marker>
+        <marker id="arT" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L8,4.5 L0,9 z" fill="#0F6B62"/>
+        </marker>
+      </defs>
+
+      <text x="20" y="26" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#8A939C">VIRAL STRUCTURE · @myo.saedek</text>
+
+      <!-- 1 -->
+      <rect x="20" y="44" width="462" height="86" rx="12" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <circle cx="46" cy="72" r="13" fill="#B3402A"/>
+      <text x="46" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="ui-monospace, monospace">1</text>
+      <text x="70" y="70" font-size="15" font-weight="700" fill="#0E1720">표지 · 밈 + 결핍 후킹</text>
+      <text x="70" y="91" font-size="12.4" fill="#5E6A76">개구리 밈 + "블로그 자동화 막혀서 답답했지"</text>
+      <text x="70" y="110" font-size="12.4" fill="#5E6A76">스포일러 배너로 "끝까지 볼 이유"까지 심음</text>
+      <rect x="496" y="60" width="204" height="52" rx="8" fill="#F6E9E4"/>
+      <text x="598" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8E3320">요구: 멈추기 + 넘기기</text>
+      <text x="598" y="99" text-anchor="middle" font-size="11" fill="#B87F6C">"내 얘기다" 3초 판정</text>
+
+      <path d="M251,132 L251,158" stroke="#B3402A" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <!-- 2 -->
+      <rect x="20" y="162" width="462" height="86" rx="12" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <circle cx="46" cy="190" r="13" fill="#B3402A"/>
+      <text x="46" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="ui-monospace, monospace">2</text>
+      <text x="70" y="188" font-size="15" font-weight="700" fill="#0E1720">2장 · 차단 공포 + 공감</text>
+      <text x="70" y="209" font-size="12.4" fill="#5E6A76">네이버 로그인 차단 화면 + "피클로 쓴 글 통누락" 짤</text>
+      <text x="70" y="228" font-size="12.4" fill="#5E6A76">해결책 없이 고통만 보여줌 → 댓글로 토로</text>
+      <rect x="496" y="178" width="204" height="52" rx="8" fill="#F6E9E4"/>
+      <text x="598" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8E3320">요구: 공감 ("나도 그래")</text>
+      <text x="598" y="217" text-anchor="middle" font-size="11" fill="#B87F6C">댓글 1차 발생 지점</text>
+
+      <path d="M251,250 L251,276" stroke="#B3402A" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <!-- 3 -->
+      <rect x="20" y="280" width="462" height="86" rx="12" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <circle cx="46" cy="308" r="13" fill="#B3402A"/>
+      <text x="46" y="313" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="ui-monospace, monospace">3</text>
+      <text x="70" y="306" font-size="15" font-weight="700" fill="#0E1720">3장 · 공식 대안 제시 (전환)</text>
+      <text x="70" y="327" font-size="12.4" fill="#5E6A76">"오늘 네이버 공식 AI 출시됨" + 버드 연동 화면 6개</text>
+      <text x="70" y="346" font-size="12.4" fill="#5E6A76">"다음 장에 버드가 써준 글 있어요 👉" 로 이탈 방지</text>
+      <rect x="496" y="296" width="204" height="52" rx="8" fill="#E4F0ED"/>
+      <text x="598" y="318" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F6B62">요구: 기대 + 저장</text>
+      <text x="598" y="335" text-anchor="middle" font-size="11" fill="#4A8B82">권위(공식)로 신뢰 확보</text>
+
+      <path d="M251,368 L251,394" stroke="#B3402A" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <!-- 4 -->
+      <rect x="20" y="398" width="462" height="72" rx="12" fill="#FAF9F5" stroke="#D3CCBE" stroke-dasharray="5 4"/>
+      <circle cx="46" cy="426" r="13" fill="#8A939C"/>
+      <text x="46" y="431" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="ui-monospace, monospace">4</text>
+      <text x="70" y="424" font-size="15" font-weight="700" fill="#0E1720">4장 · 시연 영상 (증거)</text>
+      <text x="70" y="445" font-size="12.4" fill="#5E6A76">말이 아니라 화면. "진짜 되네"를 만드는 유일한 장</text>
+      <rect x="496" y="412" width="204" height="44" rx="8" fill="#EFECE4"/>
+      <text x="598" y="430" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5E6A76">요구: 신뢰</text>
+      <text x="598" y="447" text-anchor="middle" font-size="11" fill="#8A939C">영상은 저장·재시청을 만든다</text>
+
+      <path d="M251,472 L251,498" stroke="#B3402A" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <!-- 5 -->
+      <rect x="20" y="502" width="462" height="86" rx="12" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <circle cx="46" cy="530" r="13" fill="#B3402A"/>
+      <text x="46" y="535" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="ui-monospace, monospace">5</text>
+      <text x="70" y="528" font-size="15" font-weight="700" fill="#0E1720">5~6장 · Q&amp;A로 반박 차단</text>
+      <text x="70" y="549" font-size="12.4" fill="#5E6A76">"자동 발행 되나요?" "사진도 넣나요?" 채팅 캡처로 답</text>
+      <text x="70" y="568" font-size="12.4" fill="#5E6A76">단점 1개 공개("사진 업로드 느림") → 신뢰 보정</text>
+      <rect x="496" y="518" width="204" height="52" rx="8" fill="#F6E9E4"/>
+      <text x="598" y="540" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8E3320">요구: 질문 댓글</text>
+      <text x="598" y="557" text-anchor="middle" font-size="11" fill="#B87F6C">"이건 되나요?" 2차 댓글</text>
+
+      <path d="M251,590 L251,614" stroke="#B3402A" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <!-- fixed comments -->
+      <rect x="20" y="618" width="680" height="96" rx="12" fill="#0E1720"/>
+      <text x="40" y="643" font-size="11" font-weight="700" letter-spacing="1.2" fill="#B87F6C" font-family="ui-monospace, monospace">PINNED × 2</text>
+      <text x="40" y="666" font-size="13.6" font-weight="700" fill="#F1EFEA">① "지난 썸네일에서 뭐가 달라졌을까요 🐸 정답 맞추는 분은…"</text>
+      <text x="40" y="686" font-size="13.6" font-weight="700" fill="#F1EFEA">② "피클, 뮤즈, 버드 다 써본 소감은… 아직까지는 피클 압승 🥹 여러분은?"</text>
+      <text x="40" y="705" font-size="11.6" fill="#B6BEC8">퀴즈(정답) + 투표(의견) — 성격이 다른 두 질문으로 댓글 층을 두 겹으로 넓힘</text>
+
+      <path d="M360,718 L360,742 L676,742 L676,690" stroke="#0F6B62" stroke-width="1.8" fill="none" marker-end="url(#arT)"/>
+      <rect x="20" y="756" width="680" height="54" rx="12" fill="#E4F0ED" stroke="#CFE3DE"/>
+      <text x="360" y="779" text-anchor="middle" font-size="13.6" font-weight="700" fill="#0F6B62">결과: 댓글 2,240 · 리포스트 26 (12시간)</text>
+      <text x="360" y="798" text-anchor="middle" font-size="11.6" fill="#4A8B82">리포스트를 요구하지 않았는데도 26 — 요구한 행동만 크게 터졌다</text>
+    </svg>
+    <figcaption><b>읽는 법</b> 왼쪽 번호가 카드 순서, 오른쪽 색 박스가 그 장이 요구하는 행동이다. 2장(공포)과 5~6장(질문)이 댓글을 만드는 지점이고, 고정댓글 2건이 그 위에 두 번째 요구를 얹는다. <b>요구하지 않은 리포스트는 26개에 그쳤다</b> — 반응은 설계한 곳에만 쌓인다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sec-label">장별 해부</div>
+  <h2>6장, 한 장씩 — <em>켜진 장치와 카피</em></h2>
+  <p class="lead">슬라이드는 직접 끝까지 넘겨 읽었습니다. 아래 인용은 화면에 적힌 문구 그대로입니다(맞춤법·이모지 포함).</p>
+
+  <div class="pcs">
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">1</div>
+        <div class="pc-t">
+          <h3>표지 — 이불 속 선글라스 개구리 + 스포일러 배너</h3>
+          <p>이미지 1장 · 표지</p>
+        </div>
+        <div class="pc-tag">밈·결핍</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>🚨 스포: 네이버 AI가 써준 블로그 글 뒤에 나와요</p>
+          <p>블로그 자동화 막혀서 답답했지<br>오늘 뜬 네이버 공식 AI 이건 그냥 대놓고 다 됨</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd><b>대상 특정 + 감정 명명.</b> "블로그 자동화 하던 사람"이라는 호명과 "답답했지"라는 감정 문장이 한 줄에 붙어, 스크롤을 멈춘 사람이 곧 표적이 된다.</dd></div>
+          <div><dt>왜 밈</dt><dd>선글라스 쓴 개구리 인형·노트북·아이스 아메리카노. 정보 카드인데 <b>정보 카드처럼 안 보이게</b> 만드는 장치다. 진지한 툴 소개로 시작하면 광고로 판정된다.</dd></div>
+          <div><dt>스포일러</dt><dd>"정답은 뒤에"라고 미리 말해 <b>끝까지 넘길 이유</b>를 심는다. 6장짜리 캐러셀에서 가장 비싼 이탈 지점(1→2장)을 막는 카피다.</dd></div>
+          <div><dt>주의</dt><dd>"오늘 뜬"이라는 시점 표현이 카드의 긴장을 만든다. 다만 하루만 지나도 사실과 어긋나 보이므로, 재사용할 땐 시점 표현을 빼거나 날짜로 바꾸는 편이 안전하다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">2</div>
+        <div class="pc-t">
+          <h3>2장 — 해결책 대신 차단 화면. 공포와 공감만</h3>
+          <p>이미지 1장 · 문제 제기</p>
+        </div>
+        <div class="pc-tag">공포·공감</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>블로그 자동화 하던 분들 요즘 어떻게 쓰고 있으신지….?</p>
+          <p class="small">네이버에서 외부 AI 에이전트 싹 다 막은 거 아시죠?<br>예전에 자동화로 올려둔 글도 다 누락되고 있음</p>
+          <p class="small">(화면 캡처) 이 환경에서는 로그인할 수 없어요 — 이용약관에서 허용하지 않는 방식이거나 안전하지 않은 환경으로 의심돼요.<br>(짤) 피클 완전 자동화로 블로그 썼다가 누락됐는데..😭😭 / 피클로 쓴 글 통누락 😭</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd><b>질문형 오프닝.</b> "요즘 어떻게 쓰고 계신지….?"로 시작해 답을 댓글로 유도한다. 정보 전달이 아니라 <b>수다의 말머리</b>를 던지는 방식.</dd></div>
+          <div><dt>증거</dt><dd>차단 문구를 <b>실제 화면 캡처</b>로 붙였다. 주장이 아니라 목격담이라 반박하기 어렵고, 같은 경험을 한 사람은 즉시 자기 이야기를 하고 싶어진다.</dd></div>
+          <div><dt>경쟁 도구</dt><dd>피클을 실명으로 부르되 <b>비난하지 않고 함께 울었다</b>("통누락 😭"). 피클 사용자에게 적이 되지 않으면서 그 사용자층을 이 카드로 끌어온다.</dd></div>
+          <div><dt>이식</dt><dd>내 콘텐츠에서는 "차단·실패 화면 캡처 1장 + 그때 기분 한 줄"이면 같은 효과가 난다. <b>실패 장면은 가장 강한 신뢰 자산</b>이다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">3</div>
+        <div class="pc-t">
+          <h3>3장 — 공식 대안 등장. 여기서 톤이 바뀐다</h3>
+          <p>이미지 1장 · 전환</p>
+        </div>
+        <div class="pc-tag">권위·전환</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>이제 다시 자동화 돌릴 타이밍임 WHY? 오늘 네이버 공식 AI 출시됨</p>
+          <p class="small">(버드 앱 아이콘) 안녕 난 버드 — 네이버에서 만든 공식 AI 에이전트<br>(연동 설정 화면) 네이버 · 네이버 메일 · 네이버 캘린더 · MYBOX · 네이버 지도 · 네이버페이 토글<br>네이버 계정 간편하게(?) 연동해서 쓸 수 있고 쇼핑, 페이 연동해서 최저가·가격 비교도 가능!<br>다음 장에 버드가 직접 써준 블로그 글 있어요 👉</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd><b>공식성.</b> "외부 툴이 막혔다 → 그 회사가 직접 만들었다"는 구도는 대안에 권위를 자동으로 붙인다. 차단의 주체가 곧 해결의 주체라는 서사.</dd></div>
+          <div><dt>화면</dt><dd>기능 설명 대신 <b>연동 토글 6개가 보이는 설정 화면</b>을 붙였다. "무엇을 할 수 있나"보다 "무엇이 연결돼 있나"가 강하게 읽힌다.</dd></div>
+          <div><dt>예고</dt><dd>"다음 장에 버드가 직접 써준 글 있어요 👉". 3장에서 <b>다음 장을 약속</b>하면 4장 이탈이 줄어든다. 캐러셀은 장 사이가 전부 이탈 지점이다.</dd></div>
+          <div><dt>주의</dt><dd>"간편하게(?)"의 물음표처럼, 카드도 <b>완전한 확신은 일부러 흘린다</b>. 과하게 확신하면 광고로 읽히고, 물음표 하나가 톤을 사람 쪽으로 당긴다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc video">
+      <div class="pc-h">
+        <div class="pc-n">4</div>
+        <div class="pc-t">
+          <h3>4장 — 영상. "진짜 되네"를 만드는 유일한 장</h3>
+          <p>동영상 1편 · 시연</p>
+        </div>
+        <div class="pc-tag">증거</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">화면</span>
+          <p class="small">정지 이미지가 아니라 재생되는 시연 클립. 캐러셀 안에서 유일하게 움직이는 장면이라, 넘기는 손이 여기서 한 번 멈춘다.</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>역할</dt><dd>앞 세 장이 <b>주장</b>이라면 이 장은 <b>증거</b>다. 캡처만 이어지면 "말로만"이 되고, 영상 한 편이 들어가면 신뢰의 무게가 달라진다.</dd></div>
+          <div><dt>효과</dt><dd>영상은 체류 시간과 재시청을 만들고, 캐러셀 완주율을 끌어올린다. 완주는 인스타그램이 다음 사람에게 보여주는 신호다.</dd></div>
+          <div><dt>이식</dt><dd>내 콘텐츠에서는 <b>3~10초 화면 녹화</b> 하나면 충분하다. 결과가 만들어지는 순간만 담아도 "진짜"가 전달된다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">5</div>
+        <div class="pc-t">
+          <h3>5장 — Q&amp;A 1. 예상 질문을 먼저 묻고 먼저 답한다</h3>
+          <p>이미지 1장 · 실용성</p>
+        </div>
+        <div class="pc-tag">Q&amp;A</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>귀찮아서 안 쓰던 사람들 잠깐만 와봐<br>주제만 주면 블로그 글쓰기 사진 넣는 것까지 한 번에 다 됩니다</p>
+          <p class="small">Q. 자동 발행 가능한가요?<br>A. 일단 버드 페스 가능하다고 함ㅇㅇ 그래도 혹시 모르니 임시저장까지만 시키셈.<br>(채팅 캡처) "네이버 공식 에이전트니까, 블로그 포스팅 자동화하는 것도 가능해?" → "네, 블로그 글을 작성하고 편집해 임시저장하거나, 요청하신 글의 발행까지 도울 수 있어요. 공개 발행 전에는 확인을 받아요."</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd><b>반박 선제 차단.</b> "자동 발행 되냐"는 가장 먼저 나올 의심이다. 그 의심을 카드가 먼저 꺼내고 답하면, 댓글은 의심이 아니라 <b>사용법 질문</b>으로 바뀐다.</dd></div>
+          <div><dt>톤</dt><dd>공식 스크린샷과 <b>자기 말투("일단 … 함ㅇㅇ")</b>를 겹쳤다. 공식 캡처만 있으면 보도자료가 되고, 자기 말투가 들어가면 경험담이 된다.</dd></div>
+          <div><dt>안전장치</dt><dd>"임시저장까지만 시키셈" — 자기 경험의 한계를 인정하는 문장이 하나 있으면 카드 전체의 신뢰가 올라간다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">6</div>
+        <div class="pc-t">
+          <h3>6장 — Q&amp;A 2. 단점을 스스로 말하고 끝낸다</h3>
+          <p>이미지 1장 · 마무리</p>
+        </div>
+        <div class="pc-tag">신뢰</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">카드에 적힌 문구</span>
+          <p>Q. 사진도 자동으로 넣어주나요?<br>A. 넵 됩니다. MYBOX 연동하고 폴더 알려주면 넣어줘요. 캡쳐에 직접 보내서 넣어달라고 해도 됨!</p>
+          <p class="small">(채팅 캡처) "네이버 mybox에서 블로그 글에 맞는 이미지 다운로드 받는 것도 가능해?" → "네, 마이박스에서 글에 맞는 이미지를 찾아 블로그에 넣는 일도 도와드릴 수 있어요. 원하시면 마이박스에서 찾아볼게요."<br>사진 업로드는 좀 느리긴 한데 잠도리하면 해줘요 ㅎㅎ</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>장치</dt><dd><b>마지막에 단점 하나.</b> "사진 업로드는 좀 느리긴 한데" — 완벽한 도구처럼 끝내지 않는다. 이 한 줄이 앞의 모든 주장을 경험담으로 만들어 준다.</dd></div>
+          <div><dt>구조</dt><dd>질문 두 개(발행·사진)를 5~6장에 나눠 담아 <b>Q&amp;A 자체가 다음 장을 넘길 이유</b>가 된다. 마지막 장까지 질문 형식을 유지한 것도 의도된 설계로 읽힌다.</dd></div>
+          <div><dt>끝맺음</dt><dd>마지막 장이 "끝"이 아니라 "이 정도면 됐지?"로 끝나, 댓글에서 이어질 대화(내 경우엔 되나)를 남긴다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">왜 댓글인가</div>
+  <h2>왜 하필 댓글 <em>2,240개</em>인가 — 다섯 가지 요인</h2>
+  <p class="lead">리포스트는 26개뿐입니다. 댓글이 리포스트의 86배. 이 정도로 벌어지려면 <b>댓글을 요구하는 장치</b>가 콘텐츠 밖에 있어야 합니다. 실제로 두 개가 있습니다.</p>
+
+  <div class="reasons">
+    <div class="reason">
+      <div class="rn">1</div>
+      <div>
+        <h4>고정댓글 2건이 성격이 다른 두 질문을 던진다</h4>
+        <p>① "지난 썸네일에서 뭐가 달라졌을까요 🐸 정답 맞추는 분은…" — <b>정답을 맞히는 참여</b>(좋아요 4, 답글 12). ② "암튼 피클, 뮤즈, 버드 다 써본 개인적인 소감은… 아직까지는 피클 압승 🥹 여러분은 어떠셨나요?" — <b>의견을 말하는 참여</b>(좋아요 9). 지식형과 취향형을 나눠 두면, 정답에 관심 없는 사람도 두 번째 질문에는 답할 수 있다.</p>
+      </div>
+    </div>
+    <div class="reason">
+      <div class="rn">2</div>
+      <div>
+        <h4>"결과물 받아가세요" — 리드마그넷이 댓글을 부른다</h4>
+        <p>캡션은 <b>"하루종일 삽질한 결과물 받아가세요 (눈물) ❤️"</b>로 끝난다. 카드뉴스 제작법·프롬프트를 얻어 가는 구조에서 받는 방법은 보통 댓글·DM이다. 정보를 다 줬는데도 <b>받아 가는 행위</b>가 하나 남아 있는 것이 댓글 수의 바닥을 만든다.</p>
+      </div>
+    </div>
+    <div class="reason">
+      <div class="rn">3</div>
+      <div>
+        <h4>도구 3자 비교 = 진영 논쟁</h4>
+        <p>피클·뮤즈·버드를 한 문장에 놓고 "아직까지는 피클 압승"이라고 편을 들었다. 도구를 써 본 사람은 <b>반박하거나 동의하려고</b> 댓글을 쓴다. 기능 소개는 저장을 만들고, <b>비교와 평가는 댓글</b>을 만든다.</p>
+      </div>
+    </div>
+    <div class="reason">
+      <div class="rn">4</div>
+      <div>
+        <h4>시의성 — 출시 다음 날에 올렸다</h4>
+        <p>버드 공식 출시는 <b>2026-12-16</b>, 게시도 12/16 저녁(12시간 전). 검색 수요가 가장 높은 24시간 안에 카드가 올라왔고, 카드의 첫 문장이 그 검색어("네이버 공식 AI")를 그대로 담았다. 시의성은 노출을 만들고, 노출은 댓글의 모수가 된다.</p>
+      </div>
+    </div>
+    <div class="reason">
+      <div class="rn">5</div>
+      <div>
+        <h4>계정의 반복 포맷 + 인증 배지</h4>
+        <p>이 계정은 카드뉴스를 계속 올려 온 계정이고(인증 배지 표시), 이 카드도 <b>"지난 썸네일"</b>을 언급해 시리즈의 한 편으로 읽힌다. 시리즈물은 기존 시청자에게 <b>"이번엔 뭐지"</b>를 만들고, 퀴즈 고정댓글도 그 맥락에서 자연스러워진다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>지표</th><th>값</th><th>해석</th></tr></thead>
+      <tbody>
+        <tr><td class="k">댓글</td><td class="num">2,240</td><td>요구한 행동. 3분 새 6개 증가(2,234 → 2,240)</td></tr>
+        <tr><td class="k">리포스트</td><td class="num">26</td><td>요구하지 않은 행동. 댓글의 1/86</td></tr>
+        <tr><td class="k">좋아요</td><td class="num">비공개</td><td>"hxxseul_님 외 여러 명"으로만 표시 — 수치 비노출</td></tr>
+        <tr><td class="k">고정댓글 반응</td><td class="num">4 · 9</td><td>고정댓글 자체의 좋아요는 낮고 답글은 12개 — 대화가 댓글로 흘러 들어간 형태</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">복제 템플릿</div>
+  <h2>내 콘텐츠에 그대로 옮기는 <em>카피 틀</em></h2>
+  <p class="lead">구조만 가져오고 문장은 새로 쓰면 됩니다. 대괄호는 내 상황에 맞게 채우는 자리입니다.</p>
+
+  <div class="tpl">
+    <div class="tplc">
+      <h4><span class="badge">표지 · 후킹</span> 3초에 대상과 감정을 못 박는 한 줄</h4>
+      <div class="line">[대상] 하던 사람 손 👋 <span class="var">[막힌 일]</span> 때문에 <span class="var">[감정]</span>했지</div>
+      <div class="line">오늘 뜬 <span class="var">[공식/새 소식]</span>, 이건 그냥 대놓고 다 됨</div>
+      <div class="line">🚨 스포: <span class="var">[보상]</span>은 맨 뒤에 나와요</div>
+      <p class="why">포인트: 첫 줄에 <b>사람</b>, 둘째 줄에 <b>감정</b>, 셋째 줄에 <b>보상 예고</b>. 셋 중 하나만 빠져도 표지가 약해진다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">2장 · 공감</span> 실패 화면 + 그때 기분</h4>
+      <div class="line">[대상] 분들 요즘 어떻게 하고 계신지….?</div>
+      <div class="line">(캡처) <span class="var">[차단·실패·누락 화면]</span></div>
+      <div class="line">이거 겪어본 사람만 아는 그 기분 😭</div>
+      <p class="why">포인트: 해결책을 여기서 주지 않는다. <b>질문 + 증거 캡처 + 감정</b>만. 해결은 3장 이후로 미뤄야 넘길 이유가 생긴다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">3장 · 전환</span> 공식 대안 + 다음 장 예고</h4>
+      <div class="line">이제 다시 <span class="var">[할 일]</span> 돌릴 타이밍임. WHY? <span class="var">[공식 발표]</span></div>
+      <div class="line">(설정 화면 캡처) <span class="var">[연결된 서비스 목록]</span></div>
+      <div class="line">다음 장에 <span class="var">[직접 결과물]</span> 있어요 👉</div>
+      <p class="why">포인트: 기능 설명 대신 <b>연결 화면</b>. 그리고 반드시 다음 장 예고로 끝낸다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">4장 · 증거</span> 3~10초 화면 녹화</h4>
+      <div class="line"><span class="var">[주제]</span> 하나 던졌더니 <span class="var">[결과]</span>까지 이렇게 나옴</div>
+      <p class="why">포인트: 편집하지 않아도 된다. <b>결과가 만들어지는 순간</b>만 담으면 증거로 충분하다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">5~6장 · Q&amp;A</span> 예상 반박을 내가 먼저 묻는다</h4>
+      <div class="line">Q. <span class="var">[가장 먼저 나올 의심]</span>?<br>A. 일단 <span class="var">[사실]</span>. 그래도 혹시 모르니 <span class="var">[안전한 방법]</span>까지만 하셈.</div>
+      <div class="line">Q. <span class="var">[두 번째 의심]</span>?<br>A. 넵 됩니다. 다만 <span class="var">[단점 한 가지]</span> ㅎㅎ</div>
+      <p class="why">포인트: <b>단점 하나를 반드시 남긴다.</b> 단점이 없는 소개는 광고로 읽힌다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">고정댓글 · 2종 세트</span> 성격이 다른 두 질문</h4>
+      <div class="line">① 정답형 — "지난 <span class="var">[콘텐츠]</span>에서 뭐가 달라졌을까요? 정답 맞추는 분은 <span class="var">[보상]</span> 드려요"</div>
+      <div class="line">② 투표형 — "A·B·C 다 써본 소감은… 아직까지는 <span class="var">[내 선택]</span> 압승. 여러분은 어떠셨나요?"</div>
+      <p class="why">포인트: 하나는 <b>지식</b>, 하나는 <b>취향</b>. 같은 질문 두 개를 붙이면 댓글 층이 겹치고, 하나만 있으면 절반이 그냥 지나간다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">캡션 · 리드마그넷</span> 받아 가는 행위를 하나 남긴다</h4>
+      <div class="line"><span class="var">[얼마나 걸렸는지]</span> 삽질한 결과물, 받아가세요 (눈물) ❤️</div>
+      <div class="line">#<span class="var">자동화</span> #<span class="var">ai</span> #<span class="var">버드</span> #<span class="var">피클</span> #<span class="var">블로그</span></div>
+      <p class="why">포인트: 해시태그 5개는 <b>주제어 + 도구명 + 수요어</b> 조합. 도구명 태그는 그 도구를 검색하는 사람을 직접 데려온다.</p>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <h3>내 콘텐츠에 적용한다면 (예시)</h3>
+    <ul>
+      <li><b>SNS 운영·기획 주제:</b> 표지 "인스타 카드뉴스 만들다 지친 사람 손 ✋ 6장씩 만드는 데 하루 다 갔지" → 2장 (내가 실패한 캡처) → 3장 (이번에 바뀐 방식) → 4장 (제작 화면 5초) → 5~6장 Q&amp;A → 고정댓글 "이번 표지, 지난번과 뭐가 달라졌게요?" + "챗GPT·클로드·제미나이 중 뭐가 낫던가요?"</li>
+      <li><b>블로그 자동화 주제:</b> 차단·누락 경험을 <b>내 계정의 실제 캡처</b>로. 남의 캡처보다 내 캡처가 훨씬 강하다.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">리스크</div>
+  <h2>그대로 베끼면 안 되는 <em>세 가지</em></h2>
+  <div class="callout">
+    <h3>⚠️ 따라 하기 전에</h3>
+    <ul>
+      <li><b>확인되지 않은 기능을 단정하지 않기.</b> 이 카드의 핵심 주장인 "블로그 글 자동 작성·발행"은 앱 대화 캡처에 근거한 것이고, 네이버 공식 자료의 연결 서비스 목록에는 블로그가 없습니다(아래 팩트체크). 내 카드에서 같은 주장을 하려면 <b>내 계정으로 직접 해본 화면</b>을 근거로 쓰는 편이 안전합니다.</li>
+      <li><b>자동 발행은 계정 리스크.</b> 카드도 "임시저장까지만"이라고 선을 그었습니다. 자동 발행을 권하는 카드는 플랫폼 약관과 계정 정지 리스크를 함께 떠안습니다.</li>
+      <li><b>숫자만 좇으면 저장·공유가 죽는다.</b> 이 게시물은 댓글은 크게 터졌지만 리포스트는 26개입니다. 댓글 유도형 콘텐츠는 <b>대화는 남기고 확산은 적게</b> 남는 경향이 있으니, 목적이 도달이라면 다른 구조가 필요합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">팩트체크</div>
+  <h2>카드의 주장 vs <em>확인된 사실</em></h2>
+  <p class="lead">카드는 "네이버 공식 AI"라는 권위에 기대고 있어, 그 부분을 특히 분리해 확인했습니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>카드의 주장</th><th>확인 결과</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">출시 시점</td>
+          <td>"오늘 네이버 공식 AI 출시됨"</td>
+          <td><span class="ok">대체로 일치</span> — 버드 공식 출시일은 <b>2026-12-16</b>(네이버 보도자료·연합뉴스). 게시도 12/16 저녁이므로 게시 시점 기준 "오늘"은 맞지만, 하루만 지나면 어긋나 보인다.</td>
+        </tr>
+        <tr>
+          <td class="k">네이버 서비스 연동</td>
+          <td>"네이버 계정 연동, 쇼핑·페이 연동해 최저가 비교 가능"</td>
+          <td><span class="ok">일치</span> — 쇼핑·예약·지도·캘린더·메일·MYBOX·네이버페이가 자체 API로 연동된다고 네이버가 발표. "쿠폰 적용 최대 할인가 비교"도 공식 문구.</td>
+        </tr>
+        <tr>
+          <td class="k">이용 조건</td>
+          <td>(카드에 없음) "이제 다시 자동화 돌릴 타이밍"</td>
+          <td><span class="unk">카드에서 빠진 조건</span> — 버드는 <b>만 19세 이상 실명 인증 + 초대 방식 순차 확대</b>. 지금 당장 누구나 쓸 수 있는 도구가 아니다. 이 조건이 빠지면 "나도 오늘부터"로 읽힌다.</td>
+        </tr>
+        <tr>
+          <td class="k">블로그 글 자동 작성·발행</td>
+          <td>Q&amp;A "발행까지 도울 수 있어요"</td>
+          <td><span class="no">공식 자료로 미확인</span> — 공식 보도자료·앱스토어 설명의 연결 서비스 목록에 <b>네이버 블로그가 없다</b>. 근거는 앱 대화 캡처(모델의 답변)뿐. 카드도 "임시저장까지만"이라고 단서를 붙였다.</td>
+        </tr>
+        <tr>
+          <td class="k">"8배 빠른 실행력"</td>
+          <td>(카드에 없음) 관련 보도에서 자주 인용</td>
+          <td><span class="unk">조건부</span> — 네이버 자체 측정치이며 비교 대상·조건은 비공개("측정 당시 기준").</td>
+        </tr>
+        <tr>
+          <td class="k">반응 수치</td>
+          <td>—</td>
+          <td><span class="ok">확인</span> — 2026-12-17 09:16 댓글 2,234 → 09:19 <b>2,240</b>, 리포스트 <b>26</b>, 좋아요 수 비표시. 12시간 경과 표시.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <blockquote>
+    <p>이 카드가 잘한 것은 기능을 정확히 설명한 것이 아니라, <b>막힌 사람의 기분을 먼저 맞힌 것</b>이다. 그래서 기능의 정확도가 조금 어긋나도 댓글이 붙는다. 반대로 말하면, 내가 이 구조를 쓸 때 <b>틀린 기능을 단정하면 댓글이 아니라 지적이 붙는다.</b></p>
+    <footer>— 분석 메모</footer>
+  </blockquote>
+</section>
+
+<footer class="foot">
+  <h4>출처와 확인 방법</h4>
+  <dl>
+    <dt>원본</dt>
+    <dd><a href="https://www.instagram.com/p/DhAg2IhE7kr/" target="_blank" rel="noopener">instagram.com/p/DhAg2IhE7kr/</a> · @myo.saedek (묘새댁 | 결혼준비, 재테크, 체험단 · 인증)</dd>
+    <dt>확인</dt>
+    <dd>슬라이드 6장 직접 열람(영상 1편 포함), 캡션·고정댓글 2건·반응 수치 2026-12-17 09:16~09:19 확인</dd>
+    <dt>외부 근거</dt>
+    <dd>네이버 보도자료 "AI 일상 에이전트 버드 출시"(2026-12-16), 연합뉴스·ZDNet 보도, 버드 앱스토어 설명</dd>
+    <dt>보관</dt>
+    <dd>콘텐츠 인사이트 아카이브 › 🔥 고반응 레퍼런스 · 마스터 인덱스 #고반응·바이럴</dd>
+  </dl>
+  <p class="fine">이 리포트는 게시물을 대신 읽고 구조를 분해한 분석물입니다. 인용문은 화면에 적힌 그대로이며, 카드가 주장하는 기능의 진위는 위 팩트체크에 적은 범위까지만 확인했습니다.</p>
+  <p class="fine">댓글 수는 확인 시점 값이며 이후에도 변합니다. 좋아요 수는 작성자가 비공개로 둔 상태라 이 리포트에 수치로 담지 않았습니다.</p>
+</footer>
+
+</div>
+</body>
+</html>

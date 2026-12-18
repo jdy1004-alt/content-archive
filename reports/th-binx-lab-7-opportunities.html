@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>사업 기회는 어디서 보이는가 — 「사업 기회를 포착하는 7가지 원칙」 (@binx_lab)</title>
+<meta name="description" content="스레드 8부작 중 2/8~8/8 캡처를 바탕으로, 창업가가 사업 기회를 찾는 일곱 항목(일상의 불편함·비효율·기술 변화·행동 변화·초기 시장·반복 수요·장기 흐름)을 발견·포착·검증·거시 네 단계로 정리한 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#A83824;
+    --accent-soft:#F7EAE6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D9CF;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:56px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 22px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(28px,6.6vw,45px);line-height:1.22;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,24px);
+    line-height:1.46;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:26px 0 22px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 26px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:#EED8D2;color:#8A2C1C;}
+  .metabar li.hot span{color:#B87F6C;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover{background:#000;transform:translateY(-1px);}
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:34px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:30px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+    transition:background .12s,color .12s;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:64px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:44px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  /* 3부작 구조 */
+  .series{display:grid;gap:10px;margin:0 0 26px;}
+  @media(min-width:600px){ .series{grid-template-columns:repeat(3,1fr);} }
+  .series .ep{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;
+    box-shadow:0 1px 2px rgba(16,23,32,.03);
+  }
+  .series .ep.on{border-color:#E3C9C0;background:#FDF8F5;}
+  .series .ep .n{
+    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);
+    display:block;margin-bottom:4px;
+  }
+  .series .ep.on .n{color:var(--accent);}
+  .series .ep b{display:block;font-size:14.5px;color:var(--ink);letter-spacing:-0.02em;line-height:1.45;}
+  .series .ep span.d{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px;}
+
+  /* 숫자 스트립 */
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(20px,5vw,25px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .num small{font-size:.55em;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0;}
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;}
+  th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12.5px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote footer b{color:var(--accent);font-weight:700;font-family:var(--mono);letter-spacing:.02em;}
+
+  .callout{border-radius:14px;padding:20px 20px 6px;background:var(--amber-soft);border:1px solid #EAD9BC;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;color:#6E480E;display:flex;gap:8px;align-items:center;}
+  .callout p, .callout li{font-size:14.5px;color:#5E4415;line-height:1.68;}
+  .callout ul, .callout ol{margin:0;padding-left:18px;}
+  .callout li{margin-bottom:9px;}
+  .callout b{color:#4A340A;font-weight:700;}
+  .callout.teal{background:var(--teal-soft);border-color:#CFE3DE;}
+  .callout.teal h3{color:var(--teal);}
+  .callout.teal p, .callout.teal li{color:#1F4A44;}
+  .callout.teal b{color:#0B4A43;}
+
+  .pull{
+    margin:30px 0;padding:26px 24px;background:#FFFFFF;border:1px solid var(--line);
+    border-left:4px solid var(--accent);border-radius:0 14px 14px 0;box-shadow:var(--shadow);
+  }
+  .pull p{margin:0;font-size:clamp(17px,4vw,20px);line-height:1.62;letter-spacing:-0.03em;font-weight:700;color:var(--ink);}
+  .pull cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;color:var(--muted-2);letter-spacing:.02em;}
+
+  /* 습관 카드 */
+  .habits{display:grid;gap:14px;margin:20px 0 8px;}
+  .habit{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 6px;box-shadow:var(--shadow);position:relative;
+  }
+  .habit-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+  .hnum{
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.04em;
+    color:var(--accent);background:var(--accent-soft);border:1px solid #EED8D2;border-radius:7px;padding:2px 7px;
+  }
+  .habit.v .hnum{color:var(--teal);background:var(--teal-soft);border-color:#CFE3DE;}
+  .habit.a .hnum{color:#6E480E;background:var(--amber-soft);border-color:#EAD9BC;}
+  .habit-head h3{margin:0;font-size:17px;letter-spacing:-0.026em;}
+  .hstage{
+    margin-left:auto;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;
+    color:var(--muted-2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;text-transform:uppercase;
+  }
+  @media(max-width:520px){ .hstage{margin-left:0;flex-basis:100%;display:inline-block;width:fit-content;} }
+  .hq{
+    margin:0 0 14px;padding:13px 15px;background:#FBFAF6;border:1px solid var(--line);
+    border-left:2px solid var(--accent);border-radius:0 10px 10px 0;
+    font-size:14.8px;line-height:1.66;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .habit.v .hq{border-left-color:var(--teal);}
+  .habit.a .hq{border-left-color:var(--amber);}
+  .hq .lb{
+    font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted-2);
+    display:block;margin-bottom:5px;
+  }
+  .hrow{display:grid;gap:2px 14px;grid-template-columns:62px 1fr;padding:10px 0;border-top:1px dashed var(--line);}
+  .hrow:first-of-type{border-top:0;}
+  .hrow .hlab{
+    font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--muted-2);
+    padding-top:2px;
+  }
+  .hrow p{margin:0;font-size:14.4px;line-height:1.68;color:var(--ink-2);}
+  .hrow p b{color:var(--ink);font-weight:700;}
+  .hrow:last-child p{padding-bottom:4px;}
+  @media(max-width:520px){ .hrow{grid-template-columns:1fr;gap:2px;} }
+
+  .twocol{display:grid;gap:14px;margin:22px 0 8px;}
+  @media(min-width:640px){ .twocol{grid-template-columns:1fr 1fr;} }
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 6px;box-shadow:var(--shadow);}
+  .box h4{margin:0 0 8px;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;display:flex;gap:8px;align-items:center;}
+  .box p, .box li{font-size:14.4px;line-height:1.66;color:var(--ink-2);}
+  .box ul{margin:0 0 12px;padding-left:17px;}
+  .box li{margin-bottom:6px;}
+  .small{font-size:13px;color:var(--muted-2);line-height:1.65;}
+
+  .say{margin:14px 0 0;padding:0;list-style:none;counter-reset:s;}
+  .say li{
+    counter-increment:s;position:relative;margin:0 0 10px;padding:13px 16px 13px 44px;
+    background:#FFFFFF;border:1px solid var(--line);border-radius:11px;
+    font-size:14.2px;line-height:1.62;color:var(--ink);
+  }
+  .say li::before{
+    content:counter(s);position:absolute;left:15px;top:12px;
+    font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--muted-2);
+  }
+  .say li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .foot{margin-top:72px;padding-top:26px;border-top:1px solid var(--line-strong);font-size:13px;color:var(--muted-2);line-height:1.75;}
+  .foot h4{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .foot dl{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;margin:0 0 20px;}
+  .foot dt{color:var(--muted-2);font-size:12.5px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:13px;}
+  .foot a{color:#8A2C1C;text-decoration:none;border-bottom:1px solid #E3C9C0;}
+  .foot a:hover{border-bottom-color:#8A2C1C;}
+  .foot .fine{font-size:12px;line-height:1.72;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:10px;}
+  .hr-orn{display:flex;align-items:center;gap:14px;margin:58px 0 0;color:var(--line-strong);}
+  .hr-orn::before,.hr-orn::after{content:"";height:1px;flex:1;background:var(--line);}
+  .hr-orn span{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted-2);}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.habit,.metric,.series .ep{box-shadow:none;}
+    section{margin-top:28pt;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,.habit{break-inside:avoid;}
+    a{color:inherit;}
+  }
+
+  /* 캡처 리포트 전용 */
+  .parts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 24px;}
+  @media(min-width:620px){ .parts{grid-template-columns:repeat(4,1fr);} }
+  .part{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px 10px;box-shadow:0 1px 2px rgba(16,23,32,.03);}
+  .part .n{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);display:block;margin-bottom:3px;}
+  .part b{display:block;font-size:13px;color:var(--ink);letter-spacing:-0.02em;line-height:1.4;font-weight:660;}
+  .part span.d{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45;}
+  .part.miss{background:#FBFAF6;border-style:dashed;box-shadow:none;}
+  .part.miss .n{color:#B08A6A;}
+  .part.miss b{color:var(--muted);}
+  #table table{min-width:620px;}
+  #table td.k{white-space:normal;}
+  .habit.k .hnum{color:#28323D;background:#F1EEE7;border-color:#D9D1C0;}
+  .habit.k .hq{border-left-color:#28323D;}
+  .habit .hrow p em{font-style:normal;color:var(--accent);font-weight:700;}
+  .habit.v .hrow p em{color:var(--teal);}
+  .habit.a .hrow p em{color:var(--amber);}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <b>캡처 리포트</b><span class="dot"></span><span>비즈니스·수익화</span><span class="dot"></span><span>스레드 8부작 중 2/8~8/8</span>
+  </div>
+  <h1>사업 기회는 어디서 보이는가<span class="thin">@binx_lab의 「사업 기회를 포착하는 7가지 원칙」 — 일상의 불편함에서 장기 흐름까지, 일곱 항목을 발견·포착·검증·거시 네 단계로 다시 놓아 봄</span></h1>
+  <div class="rule"></div>
+  <p class="deck">창업가가 기회를 찾는 자리는 번뜩이는 아이디어가 아니라 <strong>이미 존재하는 마찰</strong>이라는 글입니다. 일상의 불편함, 비효율, 기술 변화가 만드는 수요, 소비자의 행동 변화, 초기 시장의 성장성, 반복되는 수요, 그리고 산업·사회의 장기 흐름. 캡처에 담긴 <strong>일곱 편의 원문을 그대로 옮기고</strong>, 일곱 개를 한 장의 그림과 표로 묶었습니다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @binx_lab · 인증 계정</li>
+    <li><span>형식</span> 스레드 8부작</li>
+    <li><span>캡처 범위</span> 2/8 ~ 8/8 (7편)</li>
+    <li><span>반응</span> 좋아요 3~5 · 답글 1 (편당)</li>
+    <li class="hot"><span>원문 링크</span> 확인하지 않음 — 캡처 본문만</li>
+  </ul>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#scope"><b>02</b>캡처의 범위</a>
+    <a href="#diagram"><b>03</b>네 단계 도해</a>
+    <a href="#rules"><b>04</b>일곱 원칙</a>
+    <a href="#table"><b>05</b>한눈에 표</a>
+    <a href="#apply"><b>06</b>실전 적용</a>
+    <a href="#text"><b>07</b>원문 정리</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>기회는 찾는 것이 아니라, 이미 겪고 있는 것을 알아보는 것</h2>
+  <ol>
+    <li><b>무엇을 말하나.</b> 사업 기회는 특별한 착상이 아니라 <em>해결되지 않은 채 남아 있는 마찰</em>에서 발견된다는 일곱 항목입니다 — 일상의 불편함(1), 비효율적인 과정(2), 기술 변화가 만드는 수요(3), 소비자의 행동 변화(4), 초기 시장의 성장 가능성(5), 반복되는 수요(6), 산업과 사회의 장기 흐름(7).</li>
+    <li><b>어떻게 배열되나.</b> 앞의 넷은 <em>보는 눈</em>, 뒤의 셋은 <em>거르는 기준</em>에 가깝습니다. 이 리포트는 이를 <b>발견(1·2) → 포착(3·4) → 검증(5·6) → 거시(7)</b> 네 단계로 다시 놓았습니다. 이 묶음은 캡처에 적힌 구분이 아니라 읽고 나서 만든 구조입니다.</li>
+    <li><b>각 편의 모양.</b> 일곱 편 모두 같은 형식입니다 — 제목 한 줄, 본문 두세 문장, 그리고 <em>“핵심 요약:”</em> 한 줄. 2/8에는 번호가 없고 3/8부터 “2.”가 붙으므로, 2/8이 첫 번째 원칙입니다.</li>
+    <li><b>캡처의 한계.</b> 8부작 중 <em>1/8(표지·도입)이 캡처에 없습니다.</em> 전체 제목의 원 표기와 도입부, 첫 항목의 번호 표기는 확인하지 못했습니다. 그래서 이 리포트는 캡처에 보이는 본문만 근거로 하고, 원문 링크·계정 정보는 찾지 않았습니다.</li>
+  </ol>
+</section>
+
+<section id="scope">
+  <div class="sec-head">
+    <span class="sec-num">02 — 캡처의 범위</span>
+    <h2>여덟 편 중 일곱 편이 왔다</h2>
+    <p class="sub">캡처는 한 화면에 일곱 개의 글이 세로로 이어진 모습입니다. 각 글 끝에 2/8, 3/8 … 8/8 표시가 붙어 있어 8부작임을 알 수 있고, 맨 앞의 1/8은 잘려 있습니다.</p>
+  </div>
+
+  <div class="parts">
+    <div class="part miss">
+      <span class="n">1 / 8</span>
+      <b>표지 · 도입</b>
+      <span class="d">캡처에 없음</span>
+    </div>
+    <div class="part">
+      <span class="n">2 / 8</span>
+      <b>일상의 불편함</b>
+      <span class="d">문제 속 기회</span>
+    </div>
+    <div class="part">
+      <span class="n">3 / 8</span>
+      <b>비효율적인 과정</b>
+      <span class="d">개선의 여지</span>
+    </div>
+    <div class="part">
+      <span class="n">4 / 8</span>
+      <b>기술 변화의 수요</b>
+      <span class="d">새 시장의 발생</span>
+    </div>
+    <div class="part">
+      <span class="n">5 / 8</span>
+      <b>소비자 행동 변화</b>
+      <span class="d">시장 변화의 신호</span>
+    </div>
+    <div class="part">
+      <span class="n">6 / 8</span>
+      <b>초기 시장 성장성</b>
+      <span class="d">작은 시장의 기울기</span>
+    </div>
+    <div class="part">
+      <span class="n">7 / 8</span>
+      <b>반복되는 수요</b>
+      <span class="d">사업성의 조건</span>
+    </div>
+    <div class="part">
+      <span class="n">8 / 8</span>
+      <b>장기 흐름</b>
+      <span class="d">단기 유행 너머</span>
+    </div>
+  </div>
+
+  <p>일곱 편을 나란히 놓고 보면 이 글이 <strong>한 줄씩 늘어놓은 목록</strong>이라는 점이 먼저 보입니다. 각 편은 서로를 참조하지 않고, 앞 항목의 결론을 받아 이어 가지도 않습니다. 본문도 두세 문장으로 짧고, 마지막 줄의 “핵심 요약:”이 그 편의 결론을 대신합니다. 창업 서사에서 자주 인용되는 관찰들을 <strong>암기하기 좋은 형태</strong>로 다듬은 글이라고 읽힙니다.</p>
+
+  <p>캡처에 함께 찍힌 반응은 편당 좋아요 3~5개, 답글 1개 수준입니다. 널리 퍼진 글이라기보다 <strong>정리 노트</strong>에 가깝고, 그래서 이 리포트도 “주장을 검증하는 글”이 아니라 <strong>“일곱 항목을 내 일에 어떻게 쓸 것인가”</strong> 쪽으로 정리했습니다.</p>
+
+  <div class="callout teal" style="margin-top:22px;">
+    <h3>◎ 이 리포트가 근거로 삼은 것</h3>
+    <p>이 리포트가 근거로 삼은 것은 캡처 이미지 <b>한 장</b>이 전부입니다. 화면에는 작성자 표시(<b>@binx_lab</b>, 인증 배지), 게시 시각(<b>6시간 전</b>), 일곱 편의 본문과 “핵심 요약”, 편당 좋아요·답글 수가 보입니다. <b>원문 링크와 계정 주소는 찾지 않았습니다</b> — “출처나 링크는 안 찾아도 된다”고 하셔서, 캡처 밖의 정보는 확인하지 않고 비워 두었습니다. 본문 인용은 캡처에 보이는 줄바꿈과 문장을 그대로 옮겼습니다.</p>
+  </div>
+</section>
+
+<section id="diagram">
+  <div class="sec-head">
+    <span class="sec-num">03 — 네 단계 도해</span>
+    <h2>일곱 항목은 같은 종류의 일이 아니다</h2>
+    <p class="sub">일곱 개를 그대로 나열하면 체크리스트가 되지만, 성격이 다른 항목이 섞여 있다는 것이 보이지 않습니다. 이 리포트는 <b>무엇을 하는 단계인가</b>를 기준으로 넷으로 묶었습니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 360 560" role="img" aria-label="일곱 원칙을 네 단계로 묶은 세로 흐름도. 1단계 발견은 원칙 1 일상의 불편함과 2 비효율, 2단계 포착은 원칙 3 기술 변화와 4 행동 변화, 3단계 검증은 원칙 5 초기 시장 성장성과 6 반복 수요, 4단계 거시는 원칙 7 장기 흐름.">
+      <text x="14" y="19" font-size="11" font-weight="800" fill="#111820">일곱 원칙 → 발견 · 포착 · 검증 · 거시</text>
+      <rect x="12" y="30" width="336" height="516" rx="14" fill="#FFFFFF" stroke="#E6E0D4"/>
+
+      <!-- 1단계 -->
+      <rect x="28" y="48" width="304" height="88" rx="11" fill="#FDF8F5" stroke="#E8CFC7"/>
+      <text x="320" y="66" text-anchor="end" font-size="7.6" font-weight="700" letter-spacing="0.6" fill="#B87F6C">원칙 1 · 2</text>
+      <circle cx="52" cy="78" r="13" fill="#F7EAE6" stroke="#A83824"/>
+      <text x="52" y="81.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#8A2C1C">1</text>
+      <text x="76" y="67" font-size="8.2" font-weight="700" letter-spacing="0.4" fill="#A83824">발견 — 이미 있는 마찰</text>
+      <text x="76" y="85" font-size="10.4" font-weight="700" fill="#111820">해결 안 된 문제를 알아본다</text>
+      <text x="76" y="101" font-size="8.2" fill="#8A5544">① 일상의 불편함 · ② 비효율적인 과정</text>
+      <text x="76" y="115" font-size="7.8" fill="#A87A67">“왜 이렇게 불편하지”가 나온 자리</text>
+
+      <line x1="180" y1="138" x2="180" y2="152" stroke="#D9D1C0" stroke-width="1.4"/>
+      <path d="M176 150 L180 157 L184 150 Z" fill="#D9D1C0"/>
+
+      <!-- 2단계 -->
+      <rect x="28" y="160" width="304" height="88" rx="11" fill="#F4FAF8" stroke="#CFE3DE"/>
+      <text x="320" y="178" text-anchor="end" font-size="7.6" font-weight="700" letter-spacing="0.6" fill="#5C9490">원칙 3 · 4</text>
+      <circle cx="52" cy="190" r="13" fill="#E3F0EE" stroke="#0E645B"/>
+      <text x="52" y="193.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0B4A43">2</text>
+      <text x="76" y="179" font-size="8.2" font-weight="700" letter-spacing="0.4" fill="#0E645B">포착 — 변화가 만드는 틈</text>
+      <text x="76" y="197" font-size="10.4" font-weight="700" fill="#111820">움직임이 새 수요를 만드는지 본다</text>
+      <text x="76" y="213" font-size="8.2" fill="#1F4A44">③ 기술 변화 · ④ 소비자 행동 변화</text>
+      <text x="76" y="227" font-size="7.8" fill="#4A7A74">기술 자체가 아니라 그 뒤의 수요</text>
+
+      <line x1="180" y1="250" x2="180" y2="264" stroke="#D9D1C0" stroke-width="1.4"/>
+      <path d="M176 262 L180 269 L184 262 Z" fill="#D9D1C0"/>
+
+      <!-- 3단계 -->
+      <rect x="28" y="272" width="304" height="88" rx="11" fill="#FBF6EC" stroke="#EAD9BC"/>
+      <text x="320" y="290" text-anchor="end" font-size="7.6" font-weight="700" letter-spacing="0.6" fill="#A8823F">원칙 5 · 6</text>
+      <circle cx="52" cy="302" r="13" fill="#F8EEDF" stroke="#8A5A12"/>
+      <text x="52" y="305.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#6E480E">3</text>
+      <text x="76" y="291" font-size="8.2" font-weight="700" letter-spacing="0.4" fill="#8A5A12">검증 — 사업성이 되는가</text>
+      <text x="76" y="309" font-size="10.4" font-weight="700" fill="#111820">작고, 다시 오는 수요인지 따진다</text>
+      <text x="76" y="325" font-size="8.2" fill="#5E4415">⑤ 초기 시장 성장성 · ⑥ 반복 수요</text>
+      <text x="76" y="339" font-size="7.8" fill="#8A7040">규모보다 기울기, 관심보다 습관</text>
+
+      <line x1="180" y1="362" x2="180" y2="376" stroke="#D9D1C0" stroke-width="1.4"/>
+      <path d="M176 374 L180 381 L184 374 Z" fill="#D9D1C0"/>
+
+      <!-- 4단계 -->
+      <rect x="28" y="384" width="304" height="88" rx="11" fill="#F6F5F2" stroke="#DDD8CD"/>
+      <text x="320" y="402" text-anchor="end" font-size="7.6" font-weight="700" letter-spacing="0.6" fill="#7E858F">원칙 7</text>
+      <circle cx="52" cy="414" r="13" fill="#EFECE5" stroke="#28323D"/>
+      <text x="52" y="417.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#28323D">4</text>
+      <text x="76" y="403" font-size="8.2" font-weight="700" letter-spacing="0.4" fill="#28323D">거시 — 오래 가는가</text>
+      <text x="76" y="421" font-size="10.4" font-weight="700" fill="#111820">큰 흐름이 순풍인지 역풍인지</text>
+      <text x="76" y="437" font-size="8.2" fill="#3B4753">⑦ 인구 · 기술 · 규제 · 산업 구조</text>
+      <text x="76" y="451" font-size="7.8" fill="#6E7783">단기 유행보다 장기 변화</text>
+
+      <line x1="28" y1="480" x2="332" y2="480" stroke="#E6E0D4"/>
+      <text x="28" y="494" font-size="8" font-weight="700" fill="#5F6B78">읽는 법 — 1·2는 관찰, 3·4는 변화 추적, 5·6은 판정, 7은 시간 축</text>
+      <text x="28" y="508" font-size="7.6" fill="#8A939C">앞은 “무엇이 보이는가”, 뒤는 “그것이 남는가”를 묻습니다.</text>
+      <text x="28" y="522" font-size="7.6" fill="#8A939C">네 단계 구분은 캡처에 없는, 이 리포트의 묶음입니다.</text>
+      <text x="28" y="536" font-size="7.6" fill="#8A939C">원문은 일곱 항목을 나열할 뿐 서로의 관계를 설명하지 않습니다.</text>
+    </svg>
+    <figcaption><b>읽는 법.</b> 왼쪽 숫자는 단계, 오른쪽 위의 작은 글씨는 그 단계에 묶인 원칙 번호입니다. 단계 이름(발견·포착·검증·거시)과 각 단계의 한 줄 설명은 이 리포트의 정리이고, 항목의 제목과 순서는 캡처 그대로입니다. 원문이 일곱 개를 <b>같은 무게로 나열</b>한 데 비해, 이 그림은 <b>앞의 넷은 보는 눈, 뒤의 셋은 거르는 기준</b>이라는 차이를 드러냅니다.</figcaption>
+  </figure>
+
+  <p>이 묶음이 유용한 이유는 <strong>“몇 개를 알고 있나”가 아니라 “어느 칸이 비어 있나”</strong>를 볼 수 있게 하기 때문입니다. 기회를 점검할 때 흔히 하는 실수는 1·2(불편함과 비효율)만 늘어놓고 5·6(성장성과 반복 수요)을 건너뛰는 것입니다. 그러면 “확실히 불편한데 돈은 안 되는” 아이템이 남습니다. 반대로 5·6만 보면 “시장은 큰데 내가 풀 문제가 없는” 쪽으로 갑니다.</p>
+
+  <p>3·4는 앞의 두 단계와 성격이 다릅니다. 1·2가 <strong>지금 있는 것</strong>을 보는 일이라면, 3·4는 <strong>지금 움직이는 것</strong>을 보는 일입니다. 원문도 이 두 항목에서만 “변화”라는 단어를 씁니다 — 기술 변화(3), 행동 변화(4), 그리고 그 변화가 시장 변화의 신호인지 살피라는 5/8의 문장입니다. 7은 다시 층이 다릅니다. 1~6이 사업 하나의 수명 안에서 판단할 수 있는 것이라면, 7은 그 사업이 놓인 <strong>바깥 조건</strong>입니다.</p>
+</section>
+
+<section id="rules">
+  <div class="sec-head">
+    <span class="sec-num">04 — 일곱 원칙</span>
+    <h2>하나씩 풀면 이렇게 된다</h2>
+    <p class="sub">각 카드의 ‘원문’은 캡처에 찍힌 본문을 그대로 옮긴 것이고, ‘핵심 요약’은 원문이 직접 붙인 한 줄입니다. ‘옮기면’은 그 항목을 실제 판단에 쓸 때 무엇을 확인하게 되는지 이 리포트가 정리한 부분입니다.</p>
+  </div>
+
+  <div class="habits">
+
+    <article class="habit">
+      <div class="habit-head">
+        <span class="hnum">01</span>
+        <h3>일상의 불편함에서 시작한다</h3>
+        <span class="hstage">발견 · 2/8</span>
+      </div>
+      <div class="hq"><span class="lb">원문</span>많은 기업은 사람들이 일상에서 겪는 불편함을 해결하는 과정에서 시작됐다. 창업가들은 해결되지 않은 문제에서 사업 기회를 발견한다.</div>
+      <div class="hrow"><span class="hlab">핵심 요약</span><p>문제 속에서 기회를 찾는다</p></div>
+      <div class="hrow"><span class="hlab">옮기면</span><p>기회 목록의 첫 칸은 <b>내가 겪은 일</b>로 채웁니다. 하루에 한 번, “이건 왜 이렇게 불편하지”가 나온 순간을 적어 두면 그것이 후보 목록이 됩니다. 남이 겪는 불편은 인터뷰해야 보이지만, 내가 겪는 불편은 이미 기록되어 있습니다.</p></div>
+    </article>
+
+    <article class="habit">
+      <div class="habit-head">
+        <span class="hnum">02</span>
+        <h3>비효율적인 과정을 발견한다</h3>
+        <span class="hstage">발견 · 3/8</span>
+      </div>
+      <div class="hq"><span class="lb">원문</span>시간과 비용이 과도하게 들거나 복잡하게 운영되는 과정은 개선의 여지가 크다. 많은 기업은 기존 산업의 비효율을 줄이며 새로운 가치를 만들었다.</div>
+      <div class="hrow"><span class="hlab">핵심 요약</span><p>비효율은 개선의 기회가 된다</p></div>
+      <div class="hrow"><span class="hlab">옮기면</span><p>비효율은 감이 아니라 <b>숫자</b>로 찾습니다 — 걸리는 시간, 반복 횟수, 끼어드는 사람 수, 오가는 문서 수. 같은 일을 두 번 이상 손으로 하고 있다면 그 자리가 후보입니다. 다만 바깥에서 보이는 낭비가 안에서는 책임·규정·안전 때문에 생긴 절차인 경우가 많으므로, <b>“왜 이 절차가 생겼나”</b>를 먼저 확인해야 합니다.</p></div>
+    </article>
+
+    <article class="habit v">
+      <div class="habit-head">
+        <span class="hnum">03</span>
+        <h3>기술 변화가 만드는 새로운 수요를 본다</h3>
+        <span class="hstage">포착 · 4/8</span>
+      </div>
+      <div class="hq"><span class="lb">원문</span>새로운 기술은 기존에 없던 시장과 수요를 만들어낼 수 있다. 창업가들은 기술 자체보다 그 변화가 가져올 수요에 주목한다.</div>
+      <div class="hrow"><span class="hlab">핵심 요약</span><p>기술 변화가 새로운 수요를 만든다</p></div>
+      <div class="hrow"><span class="hlab">옮기면</span><p>질문을 하나 바꿔 봅니다. “이 기술로 무엇을 할 수 있나”가 아니라 <b>“이 기술 때문에 무엇이 처음으로 남는 장사가 됐나”</b>. 기술은 대개 무언가의 단가를 떨어뜨리고, 그 단가가 떨어지면 그동안 비용 때문에 포기했던 일이 시장이 됩니다. 기술 이름보다 <b>싸진 것의 목록</b>을 적는 편이 낫습니다.</p></div>
+    </article>
+
+    <article class="habit v">
+      <div class="habit-head">
+        <span class="hnum">04</span>
+        <h3>소비자의 행동 변화를 관찰한다</h3>
+        <span class="hstage">포착 · 5/8</span>
+      </div>
+      <div class="hq"><span class="lb">원문</span>사람들의 소비 방식과 정보 이용 방식은 지속적으로 변한다. 창업가들은 이러한 변화가 새로운 시장으로 이어질 수 있는지 살펴본다.</div>
+      <div class="hrow"><span class="hlab">핵심 요약</span><p>행동 변화는 시장 변화의 신호다</p></div>
+      <div class="hrow"><span class="hlab">옮기면</span><p>사람들이 <b>사는 경로</b>와 <b>정보를 얻는 경로</b>가 어디로 옮겨갔는지 봅니다. 한 사람의 취향 변화가 아니라 같은 방향으로 움직이는 무리인지가 중요합니다. 개인의 변덕은 시장이 되지 않고, 무리의 이동은 유통 구조를 바꿉니다.</p></div>
+    </article>
+
+    <article class="habit a">
+      <div class="habit-head">
+        <span class="hnum">05</span>
+        <h3>초기 시장의 성장 가능성을 본다</h3>
+        <span class="hstage">검증 · 6/8</span>
+      </div>
+      <div class="hq"><span class="lb">원문</span>현재 규모는 작더라도 앞으로 빠르게 성장할 가능성이 있는 시장이 존재한다. 많은 기업은 이러한 초기 시장에서 기회를 발견하고 성장했다.</div>
+      <div class="hrow"><span class="hlab">핵심 요약</span><p>작은 시장 속 성장 가능성을 본다</p></div>
+      <div class="hrow"><span class="hlab">옮기면</span><p>규모가 아니라 <b>기울기</b>를 봅니다. 확인할 것은 세 가지 — 최근 1~2년의 성장률, 새로 들어오는 사업자 수, 같은 문제를 푸는 대체재의 등장. 작은 시장이 매력적인 이유는 점유가 쉽기 때문이고, 그 시장이 자라면 같은 노력이 더 큰 결과가 됩니다.</p></div>
+    </article>
+
+    <article class="habit a">
+      <div class="habit-head">
+        <span class="hnum">06</span>
+        <h3>수요가 반복되는지 확인한다</h3>
+        <span class="hstage">검증 · 7/8</span>
+      </div>
+      <div class="hq"><span class="lb">원문</span>일시적인 관심과 지속적인 수요는 다르다. 창업가들은 특정 문제나 필요가 반복적으로 나타나는지 확인하며 사업성을 판단한다.</div>
+      <div class="hrow"><span class="hlab">핵심 요약</span><p>반복되는 수요가 사업성을 만든다</p></div>
+      <div class="hrow"><span class="hlab">옮기면</span><p>한 번 사고 마는 것과 매달 다시 오는 것을 가릅니다. 근거는 재구매율·구독 유지율·계절 주기 같은 반복의 흔적입니다. 유행이 만든 수요는 유행이 꺼지면 같이 꺼지므로, 반복의 근거가 <b>습관</b>인지 <b>광고</b>인지 구분해서 봐야 합니다.</p></div>
+    </article>
+
+    <article class="habit k">
+      <div class="habit-head">
+        <span class="hnum">07</span>
+        <h3>산업과 사회의 장기 흐름을 읽는다</h3>
+        <span class="hstage">거시 · 8/8</span>
+      </div>
+      <div class="hq"><span class="lb">원문</span>인구 구조, 기술 발전, 규제 변화, 산업 구조 변화는 새로운 시장을 만들어낼 수 있다. 창업가들은 단기 유행보다 장기적인 변화가 만들 기회에 주목한다.</div>
+      <div class="hrow"><span class="hlab">핵심 요약</span><p>장기적인 변화에서 기회를 찾는다</p></div>
+      <div class="hrow"><span class="hlab">옮기면</span><p>원문이 든 네 축 — <b>인구·기술·규제·산업 구조</b> — 으로 10년 뒤를 그려 보고, 그중 내 아이템에 걸리는 것이 <b>순풍인지 역풍인지</b> 표시합니다. 단기 유행과 장기 흐름이 같은 방향을 가리킬 때 가장 튼튼하고, 반대일 때는 유행이 꺼지면서 같이 무너집니다.</p></div>
+    </article>
+
+  </div>
+</section>
+
+<section id="table">
+  <div class="sec-head">
+    <span class="sec-num">05 — 한눈에 표</span>
+    <h2>일곱 줄로 줄이면</h2>
+    <p class="sub">원문의 제목과 ‘핵심 요약’은 캡처 그대로, ‘보는 대상’과 ‘단계’는 이 리포트가 정리한 칸입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>원칙</th><th>보는 대상</th><th>원문의 핵심 요약</th><th>단계</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="k">일상의 불편함</td>
+          <td>내가 겪는 해결되지 않은 문제</td>
+          <td>문제 속에서 기회를 찾는다</td>
+          <td>발견</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="k">비효율적인 과정</td>
+          <td>과도한 시간·비용, 복잡한 운영</td>
+          <td>비효율은 개선의 기회가 된다</td>
+          <td>발견</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="k">기술 변화의 수요</td>
+          <td>새 기술이 만든 시장과 수요</td>
+          <td>기술 변화가 새로운 수요를 만든다</td>
+          <td>포착</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="k">소비자 행동 변화</td>
+          <td>소비 방식과 정보 이용 방식의 이동</td>
+          <td>행동 변화는 시장 변화의 신호다</td>
+          <td>포착</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="k">초기 시장의 성장성</td>
+          <td>작지만 빠르게 자라는 시장</td>
+          <td>작은 시장 속 성장 가능성을 본다</td>
+          <td>검증</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="k">반복되는 수요</td>
+          <td>일시적 관심과 지속적 필요의 차이</td>
+          <td>반복되는 수요가 사업성을 만든다</td>
+          <td>검증</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="k">산업·사회의 장기 흐름</td>
+          <td>인구·기술·규제·산업 구조의 변화</td>
+          <td>장기적인 변화에서 기회를 찾는다</td>
+          <td>거시</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:12px;">‘보는 대상’은 원문 본문의 표현을 요약한 것이고, ‘단계’ 열은 이 리포트의 묶음(3절 도해)을 그대로 옮긴 것입니다. 원문에는 단계 구분이 없습니다.</p>
+</section>
+
+<section id="apply">
+  <div class="sec-head">
+    <span class="sec-num">06 — 실전 적용</span>
+    <h2>기획·컨설팅·BM 구상에 옮기면</h2>
+    <p class="sub">아래는 원문의 주장이 아니라, 일곱 항목을 실제 일에 쓰는 방식에 대한 이 리포트의 정리입니다.</p>
+  </div>
+
+  <p>일곱 항목을 <strong>한 장의 판으로 쓰는 것</strong>이 가장 실용적입니다. 표를 그려 놓고 칸마다 근거를 한 줄씩 채웁니다. 다 채워지지 않는 칸이 그 아이템의 약점이고, 대개 5·6(성장성·반복 수요)이 비어 있습니다. 이때 “아직 모른다”와 “확인했더니 아니다”를 구분해 적는 것이 핵심입니다.</p>
+
+  <div class="twocol">
+    <div class="box">
+      <h4>기획자로 쓸 때</h4>
+      <ul>
+        <li>기회 목록을 <b>네 단계 칸</b>으로 나눠 적는다 — 발견 / 포착 / 검증 / 거시</li>
+        <li>각 칸은 “내가 겪었나 · 숫자로 확인했나 · 변화인가 · 오래 가나”로 채운다</li>
+        <li>기획서 첫 장에 이 표를 붙이면, 아이디어 회의가 <b>근거 회의</b>로 바뀐다</li>
+      </ul>
+      <p class="small">1·2는 혼자서 채울 수 있지만 3·4는 관찰이, 5·6은 데이터가 필요합니다. 어느 칸에 무엇이 필요한지 먼저 정해 두면 조사 순서가 잡힙니다.</p>
+    </div>
+    <div class="box">
+      <h4>컨설턴트로 쓸 때</h4>
+      <ul>
+        <li>고객사의 신사업 안건을 <b>일곱 항목에 대보는 진단</b>으로 쓴다</li>
+        <li>“몇 개 항목에서 근거를 댈 수 있는가”를 점수처럼 본다</li>
+        <li>비효율(2)은 프로세스 진단에, 장기 흐름(7)은 환경 분석에 그대로 붙는다</li>
+      </ul>
+      <p class="small">항목이 서로 다른 층이라 진단이 겹치지 않습니다. 5·6이 약한 안건은 “시장은 있으나 사업은 아직”이라는 진단이 되고, 3·4가 약하면 “기술은 있으나 수요가 확인되지 않음”이 됩니다.</p>
+    </div>
+  </div>
+
+  <div class="twocol">
+    <div class="box">
+      <h4>BM을 구상할 때</h4>
+      <ul>
+        <li>처음부터 1~7을 다 만족하는 아이템은 드물다 — <b>어느 칸을 나중에 채울지</b> 정한다</li>
+        <li>5(작은 시장)와 6(반복 수요)은 나중에 고치기 어려운 칸이다</li>
+        <li>7(장기 흐름)은 내가 바꿀 수 없는 조건이므로 <b>투자 전에</b> 확인한다</li>
+      </ul>
+      <p class="small">순서를 뒤집으면 흔한 실수가 됩니다. 1·2(불편함·비효율)에 확신이 있어 제품을 먼저 만들고, 나중에 5·6을 확인하려다 “반복되지 않는 수요”를 발견하는 경우입니다.</p>
+    </div>
+    <div class="box">
+      <h4>콘텐츠로 쓸 때</h4>
+      <ul>
+        <li>일곱 항목을 <b>하나씩 떼어 한 편씩</b> — 사례 하나 + 내 경험 하나의 구조</li>
+        <li>가장 반응이 좋은 자리는 <b>2(비효율)와 6(반복 수요)</b> — 독자가 자기 일을 대입하기 쉽다</li>
+        <li>7(장기 흐름)은 전망형 글로, 숫자·제도 변화 하나를 붙이면 설득력이 생긴다</li>
+      </ul>
+      <p class="small">원문이 편당 짧은 형식인 것도 이 방식에 맞습니다. 일곱 개를 한 편에 몰아넣으면 목록이 되고, 하나씩 떼면 각각이 독립된 글감이 됩니다.</p>
+    </div>
+  </div>
+
+  <h3>내 아이템에 대보는 일곱 질문</h3>
+  <p>아이템 하나를 놓고 스스로에게 던질 질문으로 옮기면 이렇게 됩니다. 원문의 항목을 <b>질문 형태</b>로 바꾼 것이고, 질문 문장은 이 리포트가 만든 것입니다.</p>
+  <ul class="say">
+    <li>“내가 최근 <em>실제로 겪은</em> 불편은 무엇이었나. 그때 어떻게 해결했나.”</li>
+    <li>“같은 일을 <em>두 번 이상</em> 손으로 하고 있는 곳은 어디인가. 시간은 얼마나 걸리나.”</li>
+    <li>“새로 싸진 기술 때문에 <em>처음으로 남는 장사가 된 일</em>은 무엇인가.”</li>
+    <li>“사람들이 사거나 정보를 얻는 경로가 <em>어디로 옮겨갔나</em>. 그 이동이 계속되고 있나.”</li>
+    <li>“이 시장은 <em>지난 2년간</em> 얼마나 자랐나. 새로 들어온 사업자는 몇인가.”</li>
+    <li>“이 수요는 <em>이번 달에도, 내년에도</em> 다시 오는가. 근거는 습관인가 광고인가.”</li>
+    <li>“10년 뒤 인구·기술·규제·산업 구조는 이 아이템에 <em>순풍인가 역풍인가</em>.”</li>
+  </ul>
+
+  <div class="callout" style="margin-top:22px;">
+    <h3>◆ 이 글을 읽을 때 남는 단서</h3>
+    <ul>
+      <li><b>일곱 항목은 서로 배타적이지 않습니다.</b> 한 아이템이 1과 4에 동시에 걸릴 수 있고, 5와 6은 사실상 한 쌍(작은 시장 + 반복 수요)으로 판정됩니다. 목록을 체크리스트로 쓰되, 칸이 겹치는 것은 문제가 아닙니다.</li>
+      <li><b>“창업가들은 ~한다”는 관찰의 요약입니다.</b> 원문은 성공한 기업의 공통점을 서술할 뿐, 각 항목이 실제로 성과를 예측하는지에 대한 근거는 붙이지 않습니다. 항목은 <b>질문을 빠뜨리지 않게 하는 장치</b>로 쓰는 편이 안전합니다.</li>
+      <li><b>7번은 판단이 아니라 조건입니다.</b> 앞의 여섯 개는 내가 확인하고 고칠 수 있는 것이지만, 7은 내가 바꿀 수 없는 환경입니다. 그래서 7은 “기회인가”보다 <b>“내 계획이 이 흐름과 같은 방향인가”</b>로 묻는 편이 맞습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">07 — 원문 정리</span>
+    <h2>일곱 편, 캡처에 찍힌 그대로</h2>
+    <p class="sub">줄바꿈과 문장을 캡처에 보이는 대로 옮겼습니다. 2/8에는 번호가 없고, 3/8부터 “2.”로 시작합니다.</p>
+  </div>
+
+  <h3>2 / 8 — 일상의 불편함</h3>
+  <blockquote>
+    <p>많은 기업은 사람들이 일상에서 겪는 불편함을 해결하는 과정에서 시작됐다.<br>창업가들은 해결되지 않은 문제에서 사업 기회를 발견한다.</p>
+    <p>핵심 요약: 문제 속에서 기회를 찾는다</p>
+    <footer><b>2 / 8</b> · @binx_lab · 캡처</footer>
+  </blockquote>
+
+  <h3>3 / 8 — 비효율적인 과정을 발견한다</h3>
+  <blockquote>
+    <p>2. 비효율적인 과정을 발견한다</p>
+    <p>시간과 비용이 과도하게 들거나 복잡하게 운영되는 과정은 개선의 여지가 크다.<br>많은 기업은 기존 산업의 비효율을 줄이며 새로운 가치를 만들었다.</p>
+    <p>핵심 요약: 비효율은 개선의 기회가 된다</p>
+    <footer><b>3 / 8</b> · @binx_lab · 캡처</footer>
+  </blockquote>
+
+  <h3>4 / 8 — 기술 변화가 만드는 새로운 수요를 본다</h3>
+  <blockquote>
+    <p>3. 기술 변화가 만드는 새로운 수요를 본다</p>
+    <p>새로운 기술은 기존에 없던 시장과 수요를 만들어낼 수 있다.<br>창업가들은 기술 자체보다 그 변화가 가져올 수요에 주목한다.</p>
+    <p>핵심 요약: 기술 변화가 새로운 수요를 만든다</p>
+    <footer><b>4 / 8</b> · @binx_lab · 캡처</footer>
+  </blockquote>
+
+  <h3>5 / 8 — 소비자의 행동 변화를 관찰한다</h3>
+  <blockquote>
+    <p>4. 소비자의 행동 변화를 관찰한다</p>
+    <p>사람들의 소비 방식과 정보 이용 방식은 지속적으로 변한다.<br>창업가들은 이러한 변화가 새로운 시장으로 이어질 수 있는지 살펴본다.</p>
+    <p>핵심 요약: 행동 변화는 시장 변화의 신호다</p>
+    <footer><b>5 / 8</b> · @binx_lab · 캡처</footer>
+  </blockquote>
+
+  <h3>6 / 8 — 초기 시장의 성장 가능성을 본다</h3>
+  <blockquote>
+    <p>5. 초기 시장의 성장 가능성을 본다</p>
+    <p>현재 규모는 작더라도 앞으로 빠르게 성장할 가능성이 있는 시장이 존재한다.<br>많은 기업은 이러한 초기 시장에서 기회를 발견하고 성장했다.</p>
+    <p>핵심 요약: 작은 시장 속 성장 가능성을 본다</p>
+    <footer><b>6 / 8</b> · @binx_lab · 캡처</footer>
+  </blockquote>
+
+  <h3>7 / 8 — 수요가 반복되는지 확인한다</h3>
+  <blockquote>
+    <p>6. 수요가 반복되는지 확인한다</p>
+    <p>일시적인 관심과 지속적인 수요는 다르다.<br>창업가들은 특정 문제나 필요가 반복적으로 나타나는지 확인하며 사업성을 판단한다.</p>
+    <p>핵심 요약: 반복되는 수요가 사업성을 만든다</p>
+    <footer><b>7 / 8</b> · @binx_lab · 캡처</footer>
+  </blockquote>
+
+  <h3>8 / 8 — 산업과 사회의 장기 흐름을 읽는다</h3>
+  <blockquote>
+    <p>7. 산업과 사회의 장기 흐름을 읽는다</p>
+    <p>인구 구조, 기술 발전, 규제 변화, 산업 구조 변화는 새로운 시장을 만들어낼 수 있다.</p>
+    <p>창업가들은 단기 유행보다 장기적인 변화가 만들 기회에 주목한다.</p>
+    <p>핵심 요약: 장기적인 변화에서 기회를 찾는다</p>
+    <footer><b>8 / 8</b> · @binx_lab · 캡처</footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>근거</dt>
+    <dd>2026-12-17에 받은 캡처 이미지 1장 — 스레드 화면 일곱 개를 세로로 이어 찍은 것 (파일명 <code>20260612_125350…jpg</code>)</dd>
+    <dt>작성자</dt>
+    <dd>@binx_lab — 인증 배지 표시. 캡처에 보이는 범위 밖의 프로필 정보는 확인하지 않았습니다.</dd>
+    <dt>구성</dt>
+    <dd>8부작 중 2/8 ~ 8/8 (7편). 1/8은 캡처에 없습니다.</dd>
+    <dt>반응</dt>
+    <dd>편당 좋아요 3~5 · 답글 1 (캡처 시점). 전체 조회수·리포스트는 화면에 보이지 않습니다.</dd>
+    <dt>원문 링크</dt>
+    <dd>찾지 않음 — “출처나 링크는 안 찾아도 된다”는 요청에 따라 비워 두었습니다.</dd>
+    <dt>정리</dt>
+    <dd>2026-12-17 · 콘텐츠 인사이트 아카이브</dd>
+  </dl>
+  <p class="fine">본문 인용은 캡처에 보이는 줄바꿈과 문장을 그대로 옮겼습니다. 1/8이 없어 표지 제목의 원 표기와 도입부는 확인하지 못했고, 2/8에 번호가 없어 “첫 번째 항목”으로 다루었습니다. 3/8부터 “2.”가 붙는 것으로 그 순서를 판단했습니다.</p>
+  <p class="fine">캡처 이미지 파일명에는 2026-06-12 12:53:50이 찍혀 있지만, 화면 자체에 날짜가 보이지 않아 촬영 시각으로 단정하지 않았습니다. 게시 시각도 “6시간 전”으로만 보입니다.</p>
+  <p class="fine">3절의 네 단계 묶음(발견·포착·검증·거시)과 도해, 4절 카드의 ‘옮기면’, 5절 표의 ‘보는 대상·단계’ 열, 6절의 적용·일곱 질문·단서는 캡처에 없는 2차 정리입니다. 원문은 일곱 항목을 나열하고 각각에 “핵심 요약” 한 줄을 붙일 뿐, 항목 사이의 관계나 적용 순서, 성과와의 관계를 설명하지 않습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-17</p>
+</footer>
+</div>
+</body>
+</html>

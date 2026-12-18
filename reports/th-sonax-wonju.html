@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>팔로워 42명 계정이 조회 1만 — @sonax_dankye 원주 세차집 4문장</title>
+<meta name="description" content="@sonax_dankye 스레드 첫 글 해부. 부모님 가게, 2년, 비 와서 조용함, 원주면 연락줘 — 4문장이 조회 1만·답글 31·견적 문의를 만든 구조와 복제 템플릿.">
+<style>
+  :root{
+    --ink:#0E1720;
+    --ink-2:#25313D;
+    --muted:#5E6A76;
+    --muted-2:#8A939C;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --line:#E5E0D6;
+    --line-strong:#D3CCBE;
+    --accent:#B3402A;
+    --accent-soft:#F6E9E4;
+    --teal:#0F6B62;
+    --teal-soft:#E4F0ED;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#D9E8E4;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 22px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--teal);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.5vw,43px);line-height:1.22;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:640;font-size:clamp(17px,4vw,23px);
+    line-height:1.5;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:3px;background:var(--ink);margin:26px 0 22px;border-radius:2px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--teal-soft);border-color:#CFE3DE;color:#0F6B62;}
+  .metabar li.hot span{color:#4A8B82;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  section{margin-top:52px;}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;font-family:var(--mono);
+    font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--teal);margin:0 0 10px;
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line);}
+  h2{
+    font-size:clamp(21px,4.6vw,27px);line-height:1.34;letter-spacing:-0.03em;
+    font-weight:780;color:var(--ink);margin:0 0 16px;text-wrap:balance;
+  }
+  h2 em{font-style:normal;color:var(--teal);}
+  h3{font-size:17px;line-height:1.45;letter-spacing:-0.022em;font-weight:730;color:var(--ink);margin:26px 0 10px;}
+  p{margin:0 0 14px;}
+  strong{color:var(--ink);font-weight:680;}
+  .lead{font-size:16.6px;color:var(--muted);}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0 0;}
+  @media(min-width:660px){ .stats{grid-template-columns:repeat(4,1fr);} }
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 15px 14px;}
+  .stat .num{font-size:clamp(21px,4.8vw,27px);font-weight:800;letter-spacing:-0.045em;color:var(--teal);line-height:1.1;font-variant-numeric:tabular-nums;}
+  .stat .num small{font-size:.5em;font-weight:700;letter-spacing:0;color:var(--muted-2);margin-left:2px;}
+  .stat .lbl{font-size:12.4px;color:var(--muted);line-height:1.55;margin-top:6px;}
+  .stat.a .num{color:var(--accent);}
+
+  figure.art{margin:20px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 14px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  /* 본문 4문장 해부 */
+  .linecut{display:grid;gap:0;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  .linecut .lc{padding:18px 18px 16px;border-bottom:1px solid var(--line);}
+  .linecut .lc:last-child{border-bottom:0;}
+  .lc-top{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+  .lc-n{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--teal);border-radius:5px;padding:2px 7px;}
+  .lc-fn{font-size:12.2px;font-weight:700;color:var(--teal);letter-spacing:-0.005em;}
+  .lc-q{margin:0 0 10px;font-size:17.5px;line-height:1.72;letter-spacing:-0.022em;color:var(--ink);font-weight:600;}
+  .lc-q .hl{background:linear-gradient(transparent 62%, #D9E8E4 62%);}
+  .lc-why{margin:0;font-size:14.2px;color:var(--muted);line-height:1.7;}
+  .lc-why b{color:var(--ink-2);font-weight:660;}
+
+  .pcs{display:grid;gap:14px;margin-top:20px;}
+  .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .pc-h{display:flex;align-items:flex-start;gap:13px;padding:16px 18px 13px;background:#FBFAF6;border-bottom:1px solid var(--line);}
+  .pc-n{
+    flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;font-weight:700;margin-top:1px;
+  }
+  .pc-t{min-width:0;flex:1;}
+  .pc-t h3{margin:0;font-size:16.5px;font-weight:750;letter-spacing:-0.025em;color:var(--ink);line-height:1.4;}
+  .pc-t p{margin:2px 0 0;font-size:12.5px;color:var(--muted-2);line-height:1.55;}
+  .pc-tag{
+    flex:0 0 auto;align-self:center;font-size:11px;font-weight:700;
+    color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:4px 9px;white-space:nowrap;
+  }
+  @media(max-width:480px){ .pc-tag{display:none;} }
+  .pc-b{padding:15px 18px 17px;}
+  .say{
+    position:relative;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--teal);
+    border-radius:0 11px 11px 0;padding:13px 15px 12px;margin:0 0 14px;
+  }
+  .say-lab{
+    display:block;font-family:var(--mono);font-size:10.3px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--teal);margin-bottom:6px;
+  }
+  .say p{margin:0;font-size:14.6px;line-height:1.75;color:var(--ink);letter-spacing:-0.015em;}
+  .say p + p{margin-top:8px;}
+  .say .small{font-size:12.8px;color:var(--muted);line-height:1.65;}
+  .pc-meta{display:grid;gap:9px;margin:0;}
+  .pc-meta > div{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;}
+  .pc-meta dt{font-size:10.6px;font-weight:700;letter-spacing:.05em;color:var(--muted-2);text-transform:uppercase;padding-top:3px;}
+  .pc-meta dd{margin:0;font-size:13.9px;line-height:1.66;color:var(--ink-2);}
+  .pc-meta dd b{color:var(--ink);font-weight:680;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch;margin-top:16px;}
+  table{border-collapse:collapse;width:100%;font-size:13.9px;}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--teal);font-weight:700;font-size:12.8px;}
+  td .note{display:block;font-size:12.3px;color:var(--muted-2);line-height:1.55;margin-top:2px;font-weight:400;}
+  .ok{color:var(--teal);font-weight:700;}
+  .no{color:var(--accent);font-weight:700;}
+  .unk{color:var(--amber);font-weight:700;}
+
+  .tpl{display:grid;gap:12px;margin-top:18px;}
+  .tplc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;}
+  .tplc h4{margin:0 0 8px;font-size:14.6px;font-weight:740;color:var(--ink);letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .tplc h4 .badge{font-family:var(--mono);font-size:10.4px;letter-spacing:.06em;background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:2px 8px;font-weight:700;}
+  .tplc .line{font-size:14.8px;line-height:1.85;color:var(--ink);letter-spacing:-0.015em;}
+  .tplc .line + .line{margin-top:4px;}
+  .tplc .why{font-size:12.8px;color:var(--muted);line-height:1.62;margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line);}
+  .var{display:inline-block;font-family:var(--mono);font-size:11.6px;font-weight:600;color:#123F39;background:var(--teal-soft);border:1px solid #CFE3DE;border-radius:5px;padding:0 5px;letter-spacing:0;}
+
+  blockquote{margin:18px 0 0;padding:20px 21px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0;font-size:15.6px;line-height:1.8;color:var(--ink);letter-spacing:-0.018em;}
+  blockquote footer{font-size:12.4px;color:var(--muted-2);margin-top:11px;}
+
+  .callout{border-radius:14px;padding:18px 19px 4px;background:var(--amber-soft);border:1px solid #EAD9BC;margin:18px 0 0;}
+  .callout h3{margin:0 0 8px;font-size:15.2px;color:#6E480E;}
+  .callout p,.callout li{font-size:14.3px;color:#5E4415;line-height:1.68;}
+  .callout ul{margin:0 0 12px;padding-left:18px;}
+  .callout li{margin-bottom:8px;}
+  .callout b{color:#4A340A;font-weight:700;}
+  .callout.teal{background:var(--teal-soft);border-color:#CFE3DE;}
+  .callout.teal h3{color:var(--teal);}
+  .callout.teal p,.callout.teal li{color:#1F4A44;}
+  .callout.teal b{color:#123F39;}
+
+  .foot{margin-top:64px;padding-top:24px;border-top:1px solid var(--line-strong);font-size:13px;color:var(--muted-2);line-height:1.75;}
+  .foot h4{font-size:11.4px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .foot dl{display:grid;grid-template-columns:68px 1fr;gap:6px 14px;margin:0 0 18px;}
+  .foot dt{color:var(--muted-2);font-size:12.4px;}
+  .foot dd{margin:0;color:var(--ink-2);font-size:12.9px;}
+  .foot a{color:#0F6B62;text-decoration:none;border-bottom:1px solid #BFD8D3;}
+  .foot .fine{font-size:12px;line-height:1.72;color:var(--muted-2);max-width:66ch;}
+  .foot .fine + .fine{margin-top:9px;}
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .stat,.pc,.tbl-wrap,.tplc,.linecut,blockquote,.callout,figure.art{box-shadow:none;break-inside:avoid;}
+    section{margin-top:28pt;}
+    h2{break-after:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <b>고반응 콘텐츠 분석 랩 · 2호</b><span class="dot"></span><span>스레드 첫 글</span><span class="dot"></span><span>2026-12-17</span>
+  </div>
+  <h1>팔로워 42명 세차집 계정이 조회 1만
+    <span class="thin">@sonax_dankye 원주 디테일링샵 딸의 4문장 — 서사·지역·얼굴·댓글 전환이 실제 문의를 만든 방법</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck">부모님이 하시는 가게에서 일한 지 2년, 요즘 비가 와서 조용함, <strong>원주에서 세차·광택·코팅 할 일 있으면 연락 달라</strong>. 안내문도 가격표도 없이 이 네 문장과 셀피 영상 하나로 <strong>조회 1만 회 · 답글 31개</strong>가 붙었고, 댓글은 인사가 아니라 <strong>위치·저장·견적 문의</strong>로 이어졌다. 팔로워보다 <em>지역 명사</em>가 강한 글의 표본이다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @sonax_dankye · 소낙스 원주 단계점</li>
+    <li><span>계정</span> 팔로워 42명</li>
+    <li><span>게시</span> 2026-12-16 · 16시간 경과</li>
+    <li class="hot"><span>반응</span> 조회 1만 · ❤️ 86 · 💬 31 · 🔁 3 · ↗ 12</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@sonax_dankye/post/DhAHlcQEhb_" target="_blank" rel="noopener">원본 스레드 열기 <span class="arw">↗</span></a>
+
+  <div class="stats">
+    <div class="stat"><div class="num">1만<small>회</small></div><div class="lbl">조회 (스레드 표시값, 만 단위 반올림)</div></div>
+    <div class="stat"><div class="num">42<small>명</small></div><div class="lbl">작성자 팔로워</div></div>
+    <div class="stat a"><div class="num">238<small>배</small></div><div class="lbl">조회 ÷ 팔로워 — 팔로워로 설명되지 않는 도달</div></div>
+    <div class="stat"><div class="num">31</div><div class="lbl">답글 — 좋아요 86 대비 36%</div></div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-label">관찰 노트</div>
+  <h2>이 글을 <em>내 눈으로</em> 본 기록</h2>
+  <blockquote>
+    <p>“스레드 첫 글인데 딸이 부모님 디테일링점이라고 동영상 셀피랑 올렸어. 이쁘고 하니까 조회수도 나왔고, 원주 사람인 나에게도 보였으니까 가볼까 하는 마음도 생기면서 기억도 하게 되네. 스레드 할 때 참고하게.”</p>
+    <footer>— 2026-12-17 샘플 등록 시</footer>
+  </blockquote>
+  <p class="lead" style="margin-top:18px;">이 한 문장에 이 글의 메커니즘이 다 들어 있습니다. <strong>① 사람이 나온다(이쁘고 하니까) ② 지역이 맞는다(원주 사람인 나에게도 보였다) ③ 그래서 행동이 생긴다(가볼까) ④ 그리고 기억에 남는다.</strong> 아래 분석은 이 네 가지를 숫자와 댓글로 확인한 것입니다.</p>
+</section>
+
+<section>
+  <div class="sec-label">구조도</div>
+  <h2>4축이 한 바퀴 도는 구조 — <em>노출에서 매출까지</em></h2>
+  <p class="lead">이 글은 "잘 쓴 광고"가 아니라 <b>사람 → 지역 → 대화 → 문의</b>가 순서대로 이어지는 짧은 회로다. 네 축 중 하나만 빠져도 댓글은 인사로 끝난다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 640" role="img" aria-label="지역 타깃, 첫 글 서사, 셀피 비주얼, 댓글 전환이 순환하는 4축 구조도">
+      <defs>
+        <marker id="t1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#0F6B62"/></marker>
+        <marker id="t2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#8A939C"/></marker>
+      </defs>
+
+      <text x="20" y="26" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#8A939C">MECHANISM · @sonax_dankye</text>
+
+      <!-- 1 지역 -->
+      <rect x="20" y="48" width="330" height="112" rx="13" fill="#E4F0ED" stroke="#CFE3DE"/>
+      <text x="38" y="74" font-size="10.6" font-weight="700" letter-spacing="1.1" fill="#0F6B62" font-family="ui-monospace, monospace">AXIS 1 · 지역 타깃</text>
+      <text x="38" y="100" font-size="15.4" font-weight="700" fill="#0E1720">"원주"를 세 번 쓴다</text>
+      <text x="38" y="122" font-size="12.4" fill="#1F4A44">토픽 태그 · 첫 문장 · 마지막 요청</text>
+      <text x="38" y="142" font-size="12.4" fill="#1F4A44">원주 사람에게만 꽂히는 글이 되고,</text>
+      <text x="38" y="158" font-size="11.4" fill="#4A8B82">→ 조회 1만 회 (팔로워 42명의 238배)</text>
+
+      <!-- 2 서사 -->
+      <rect x="370" y="48" width="330" height="112" rx="13" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <text x="388" y="74" font-size="10.6" font-weight="700" letter-spacing="1.1" fill="#8A939C" font-family="ui-monospace, monospace">AXIS 2 · 첫 글 서사</text>
+      <text x="388" y="100" font-size="15.4" font-weight="700" fill="#0E1720">딸 · 2년 · 부모님 가게</text>
+      <text x="388" y="122" font-size="12.4" fill="#5E6A76">"타지에서 올라와" · "2년이나 됐어 🥹"</text>
+      <text x="388" y="142" font-size="12.4" fill="#5E6A76">판매 문장이 아니라 사람 소개</text>
+      <text x="388" y="158" font-size="11.4" fill="#8A939C">→ 광고로 읽히지 않는 신뢰의 시작점</text>
+
+      <!-- 3 비주얼 -->
+      <rect x="370" y="208" width="330" height="112" rx="13" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <text x="388" y="234" font-size="10.6" font-weight="700" letter-spacing="1.1" fill="#8A939C" font-family="ui-monospace, monospace">AXIS 3 · 비주얼</text>
+      <text x="388" y="260" font-size="15.4" font-weight="700" fill="#0E1720">얼굴 나오는 셀피 영상 + 작업 사진</text>
+      <text x="388" y="282" font-size="12.4" fill="#5E6A76">스레드는 영상이 작게 재생된다 —</text>
+      <text x="388" y="302" font-size="12.4" fill="#5E6A76">작아도 사람이 움직이면 눈이 멈춘다</text>
+      <text x="388" y="318" font-size="11.4" fill="#8A939C">→ 체류 시간 · 완독 · 프로필 방문</text>
+
+      <!-- 4 댓글 -->
+      <rect x="20" y="208" width="330" height="112" rx="13" fill="#F8EEDF" stroke="#EAD9BC"/>
+      <text x="38" y="234" font-size="10.6" font-weight="700" letter-spacing="1.1" fill="#8A5A12" font-family="ui-monospace, monospace">AXIS 4 · 댓글 전환</text>
+      <text x="38" y="260" font-size="15.4" font-weight="700" fill="#0E1720">질문 3종에만 답한다</text>
+      <text x="38" y="282" font-size="12.4" fill="#5E4415">위치 · 저장 · 견적 — 각각 답이 다르다</text>
+      <text x="38" y="302" font-size="12.4" fill="#5E4415">"장미공원 도보 5분" · 견적은 채널 안내</text>
+      <text x="38" y="318" font-size="11.4" fill="#8A5A12">→ 답글 31 · 확인된 실문의 3건</text>
+
+      <!-- arrows -->
+      <path d="M350,104 L366,104" stroke="#0F6B62" stroke-width="1.8" marker-end="url(#t1)"/>
+      <path d="M535,164 L535,204" stroke="#8A939C" stroke-width="1.8" marker-end="url(#t2)"/>
+      <path d="M366,264 L354,264" stroke="#8A939C" stroke-width="1.8" marker-end="url(#t2)"/>
+      <path d="M185,204 L185,164" stroke="#0F6B62" stroke-width="1.8" marker-end="url(#t1)"/>
+
+      <!-- 결과 -->
+      <rect x="20" y="352" width="680" height="66" rx="12" fill="#0E1720"/>
+      <text x="360" y="378" text-anchor="middle" font-size="13.4" font-weight="700" fill="#F1EFEA">결과: 조회 1만 회 · 좋아요 86 · 답글 31 · 리포스트 3 · 공유 12 (16시간)</text>
+      <text x="360" y="400" text-anchor="middle" font-size="11.6" fill="#B6BEC8">팔로워 밖에서 온 도달(238배) 위에, 지역 대화 5쌍과 견적 문의가 붙었다</text>
+
+      <!-- what it is not -->
+      <rect x="20" y="440" width="680" height="176" rx="12" fill="#FFFFFF" stroke="#E5E0D6"/>
+      <text x="38" y="466" font-size="10.6" font-weight="700" letter-spacing="1.1" fill="#B3402A" font-family="ui-monospace, monospace">왜 이 구조가 '첫 글'에서도 작동했나</text>
+      <text x="38" y="492" font-size="12.4" fill="#25313D">· 팔로워가 없어도 <tspan font-weight="700">토픽 태그(#원주)</tspan>가 지역 사람에게 먼저 배달된다.</text>
+      <text x="38" y="514" font-size="12.4" fill="#25313D">· 광고 문법(가격·할인·예약)을 쓰지 않았다. 대신 <tspan font-weight="700">사람과 사정</tspan>을 썼다.</text>
+      <text x="38" y="536" font-size="12.4" fill="#25313D">· 요청은 마지막 한 줄뿐. 앞 세 줄이 그 요청을 <tspan font-weight="700">부탁</tspan>으로 만든다.</text>
+      <text x="38" y="558" font-size="12.4" fill="#25313D">· 위치는 <tspan font-weight="700">주소 대신 랜드마크+도보 시간</tspan>으로 답했다 — 검색보다 빠른 안내.</text>
+      <text x="38" y="586" font-size="11.6" fill="#8A939C">이 네 가지는 팔로워 수와 무관하게 복제할 수 있는 요소다.</text>
+    </svg>
+    <figcaption><b>읽는 법</b> 왼쪽 위(지역)에서 시작해 오른쪽(서사) → 오른쪽 아래(비주얼) → 왼쪽 아래(댓글)로 돌아오는 회로다. 각 축은 다음 축의 재료가 된다. <b>지역이 없으면 서사는 그냥 가게 소개</b>이고, 얼굴이 없으면 서사는 남의 이야기다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sec-label">본문 해부</div>
+  <h2>네 문장, <em>줄마다 하는 일이 다르다</em></h2>
+
+  <div class="linecut">
+    <div class="lc">
+      <div class="lc-top"><span class="lc-n">L1</span><span class="lc-fn">관계와 이동 — "누구인지"</span></div>
+      <p class="lc-q">타지에서 올라와 <span class="hl">부모님이하시는</span> 디테일링샵에서</p>
+      <p class="lc-why"><b>타지 → 원주로 올라왔다</b>는 이동 한 마디가 이 글의 배경을 다 설명한다. 그리고 "부모님이하시는"은 <b>가게가 아니라 가족</b>을 먼저 보여준다. 사장님이 아니라 딸로 말하는 순간, 독자는 광고를 읽는 게 아니라 사연을 읽는다.</p>
+    </div>
+    <div class="lc">
+      <div class="lc-top"><span class="lc-n">L2</span><span class="lc-fn">시간 — "얼마나 해왔는지"</span></div>
+      <p class="lc-q">일한지 벌써 <span class="hl">2년</span>이나 됐어 .. 🥹</p>
+      <p class="lc-why">경력 증명서 대신 <b>시간</b>을 썼다. "2년"은 실력의 근거이면서 동시에 정(情)의 근거다. 🥹 하나가 문장 전체를 사람 말투로 바꾼다.</p>
+    </div>
+    <div class="lc">
+      <div class="lc-top"><span class="lc-n">L3</span><span class="lc-fn">상황 — "지금 왜 필요한지"</span></div>
+      <p class="lc-q">요즘 비가 많이와서 매장이 <span class="hl">조용한거같아</span></p>
+      <p class="lc-why"><b>가장 강한 문장.</b> "조용하다"는 매출이 줄었다는 말인데, <b>한 번도 손님을 달라고 하지 않는다.</b> 약점을 숨기지 않고 담담히 말하는 이 한 줄이, 다음 줄의 부탁을 <b>광고가 아닌 부탁</b>으로 만든다.</p>
+    </div>
+    <div class="lc">
+      <div class="lc-top"><span class="lc-n">L4</span><span class="lc-fn">요청 — "무엇을, 어디서, 어떻게"</span></div>
+      <p class="lc-q"><span class="hl">원주</span>에서 세차 광택 코팅 할 일 있으면 편하게 연락줘 치니들 !!!!</p>
+      <p class="lc-why">지역(원주) · 서비스(세차·광택·코팅) · 행동(연락)이 한 줄에 다 있다. "치니들"이라는 애칭과 !!!!가 <b>부탁의 톤</b>을 만든다. 이 줄이 첫 줄과 같은 지역 명사를 반복해, 위의 세 줄과 하나로 묶인다.</p>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <h3>이 4문장 공식의 뼈대</h3>
+    <p><b>누구인지(관계) → 얼마나 했는지(시간) → 지금 어떤 상황인지(사정) → 어디서 무엇을 어떻게(요청)</b>. 넷 중 셋만 있으면 광고가 되거나, 사연이 되거나, 안내문이 된다. 네 개가 다 있어야 <b>사연이면서 안내문</b>이 된다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">숫자 해부</div>
+  <h2>1만 회는 <em>팔로워로 설명되지 않는다</em></h2>
+  <p class="lead">이 글의 숫자는 서로 모순처럼 보입니다. 그 모순이 곧 진단입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>지표</th><th>값</th><th>읽히는 것</th></tr></thead>
+      <tbody>
+        <tr><td class="k">조회 ÷ 팔로워</td><td class="num">238배</td><td>1만 ÷ 42. 팔로워 타임라인이 아니라 <b>추천·토픽 배포</b>로 간 글이다. 지역 태그가 사실상의 유통 채널이었다.</td></tr>
+        <tr><td class="k">답글 ÷ 좋아요</td><td class="num">36%</td><td>31 ÷ 86. 가볍게 눌리는 좋아요 대비 답글이 매우 높다. <b>읽고 할 말이 생긴 글</b>이라는 뜻 — 이 글의 핵심 성과는 댓글이다.</td></tr>
+        <tr><td class="k">좋아요 ÷ 조회</td><td class="num">0.86%</td><td>86 ÷ 1만. 낮은 편이다. 감동해서 좋아요를 누른 글이 아니라, <b>해당 지역 사람만 반응하는 글</b>이라는 신호. 대신 반응한 사람의 밀도가 높다.</td></tr>
+        <tr><td class="k">공유 ÷ 리포스트</td><td class="num">12 ÷ 3</td><td>공유가 리포스트의 4배. 이 글은 <b>퍼블릭 확산보다 DM 전달</b>("여기 원주에 이런 데 있다")로 움직였다. 지역 추천의 실제 경로다.</td></tr>
+        <tr><td class="k">실문의</td><td class="num">3건</td><td>댓글에서 확인된 단골 후기 1 · 위치/저장 2 · 견적 문의 1. 조회 1만이 <b>실제 영업 접점</b>으로 내려온 사례.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h3>⚠️ 숫자를 읽을 때의 한계</h3>
+    <p>스레드의 조회는 <b>"1만회"처럼 만 단위로 반올림</b>되어 표시되고, 노출 기준도 공개돼 있지 않습니다. 238배는 반올림 값으로 계산한 <b>대략치</b>입니다. 또 "계정 첫 글"이라는 점은 함께 전달받은 내용이고, 프로필 화면은 로그인 없이 열리지 않아 이 리포트에서 독립적으로 확인하지는 못했습니다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">댓글 전환</div>
+  <h2>댓글 31개가 <em>인사로 끝나지 않은 이유</em></h2>
+  <p class="lead">확인된 대화 다섯 쌍을 그대로 옮겼습니다. 답글마다 <b>답의 형태가 다르다</b>는 것이 핵심입니다.</p>
+
+  <div class="pcs">
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">01</div>
+        <div class="pc-t">
+          <h3>단골 후기 — 이미 다녀간 사람이 먼저 증언했다</h3>
+          <p>@ahn_e_ · 15시간 전</p>
+        </div>
+        <div class="pc-tag">신뢰</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">댓글 → 답글</span>
+          <p>"7월달에 유리막 했는데 사장님 내외분 너무 친절하시고, 물론 작업도 너무 잘해주셔서 조만간에 또 방문 드릴예정 !!!!!"</p>
+          <p class="small">↳ 작성자: "헐 방문 주셨던 고객님이구나 … 이런 따듯한 후기 너무 좋다 ㅠㅠ !! ,, 오시기전에 미리 연락주면 더더 신경써서 시공할께 😊"</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>효과</dt><dd>첫 글에 <b>실사용 후기</b>가 붙으면 그 아래 댓글의 성격이 바뀐다. 광고 문의가 아니라 <b>검증된 가게</b>에 대한 질문이 된다.</dd></div>
+          <div><dt>복제</dt><dd>첫 글을 올릴 때 <b>기존 단골 한 명에게 미리 알려</b> 한 줄만 남겨 달라고 하면 이 자리가 만들어진다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">02</div>
+        <div class="pc-t">
+          <h3>위치 문의 — 주소 대신 "걸어서 5분"</h3>
+          <p>@a41077642 · 14시간 전</p>
+        </div>
+        <div class="pc-tag">방문</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">댓글 → 답글</span>
+          <p>"여기 원주 어디?"</p>
+          <p class="small">↳ 작성자: "원주 단계동 kfc 대로변 쪽에 있어 !! 장미공원 도보 5분거리야 😄"</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>효과</dt><dd>도로명 주소보다 <b>랜드마크 + 도보 시간</b>이 지역 주민에게 즉시 이해된다. 그리고 이 답글은 나중에 같은 질문을 할 사람에게 <b>공개된 안내판</b>이 된다.</dd></div>
+          <div><dt>복제</dt><dd>위치 답변 문장을 <b>미리 하나 정해 두기</b>("○○ 사거리에서 도보 N분"). 매번 다르게 답하면 정보가 흩어진다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">03</div>
+        <div class="pc-t">
+          <h3>저장 — "저장해둬야지"에 고마움으로 답했다</h3>
+          <p>@kokostar99 · 16시간 전</p>
+        </div>
+        <div class="pc-tag">재방문</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">댓글 → 답글</span>
+          <p>"저장해둬야지"</p>
+          <p class="small">↳ 작성자: "우와 진짜 ? 고마워 ☺️ .."</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>효과</dt><dd>저장 의사를 말로 남긴 사람은 <b>가장 가까운 잠재 고객</b>이다. 이 짧은 답글이 그 사람에게 알림을 보내고, 글을 한 번 더 열게 만든다.</dd></div>
+          <div><dt>복제</dt><dd>짧은 댓글에도 <b>답글을 다는 것</b>이 이 글의 기본값이다. 댓글 31에 답글이 붙으면 대화가 두 배로 보인다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">04</div>
+        <div class="pc-t">
+          <h3>견적 문의 — 공개 답글 + 연락 채널 안내</h3>
+          <p>@yu_sonsa · 15시간 전</p>
+        </div>
+        <div class="pc-tag">매출</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">댓글 → 답글</span>
+          <p>"조금 오래된 자식같은 녀셕의 외관을 일부 복원하며 광택을 내고 싶은데 가능할까 ❓️"</p>
+          <p class="small">↳ 작성자: "당연하지 !! (연락처) 여기로 편한시간에 전화든 문자 줘 😆 우리 여사님이 견적 봐드릴꺼야 ㅎㅎ"</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>효과</dt><dd>가능 여부를 <b>공개 답글로 먼저</b> 긍정하고, 견적은 <b>채널을 옮겨</b> 받는다. 다른 사람이 이 대화를 봐도 "여기는 상담이 된다"는 것만 남는다.</dd></div>
+          <div><dt>주의</dt><dd>개인 연락처는 공개 글에 그대로 남는다. 이 리포트에는 옮기지 않았다. 대신 프로필·고정 안내로 채널을 두는 편이 관리하기 쉽다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="pc-h">
+        <div class="pc-n">05</div>
+        <div class="pc-t">
+          <h3>지역 인사 — "원주!!"에 동네 이야기로 답했다</h3>
+          <p>@g_xun00 · 16시간 전</p>
+        </div>
+        <div class="pc-tag">친밀</div>
+      </div>
+      <div class="pc-b">
+        <div class="say">
+          <span class="say-lab">댓글 → 답글</span>
+          <p>"원주!!"</p>
+          <p class="small">↳ 작성자: "원주는 사람들도 좋고 살기좋은도시인거같애 !"</p>
+        </div>
+        <dl class="pc-meta">
+          <div><dt>효과</dt><dd>구매 의사가 없는 댓글에도 <b>지역 자부심으로</b> 답했다. 이런 답글이 쌓이면 글이 <b>동네 게시판</b>처럼 읽히고, 다음 글의 댓글 참여 문턱이 낮아진다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">복제 템플릿</div>
+  <h2>내 스레드에 옮기는 <em>첫 글 공식</em></h2>
+  <p class="lead">내 콘텐츠는 지역과 전문 영역(기획·마케팅·SNS 운영)이 겹치는 자리가 강점입니다. 이 공식은 그 자리를 그대로 씁니다.</p>
+
+  <div class="tpl">
+    <div class="tplc">
+      <h4><span class="badge">첫 글 · 4문장</span> 사람 → 시간 → 사정 → 요청</h4>
+      <div class="line"><span class="var">관계</span>에서 <span class="var">지역</span>으로 올라와 <span class="var">무엇을</span> 해온 지 <span class="var">N년</span>이 됐어</div>
+      <div class="line">요즘 <span class="var">요즘 상황</span>이라 <span class="var">솔직한 상태</span></div>
+      <div class="line"><span class="var">지역</span>에서 <span class="var">서비스·주제</span> 필요하면 편하게 연락줘 <span class="var">호칭</span>들 !!!!</div>
+      <p class="why">포인트: <b>요청은 마지막 한 줄에만.</b> 앞 세 줄이 사정이고 마지막이 부탁이면 광고가 아니라 사람 말이 된다. "조용한거같아" 같은 <b>담담한 약점 한 줄</b>이 이 공식의 심장이다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">지역</span> 지역 명사를 세 번, 같은 단어로</h4>
+      <div class="line">토픽 태그 <span class="var">#원주</span> · 첫 문장 <span class="var">원주</span> · 마지막 요청 <span class="var">원주에서</span></div>
+      <p class="why">포인트: 동네 이름은 <b>알고리즘의 표적 지정</b>이자 독자의 자기 확인이다. "원주 사람인 나에게도 보였으니까"가 바로 이 효과다. 다른 지역어("강원도", "중부권")로 흐리면 표적이 흐려진다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">비주얼</span> 얼굴이 나오는 셀피 영상 + 실제 결과물 1장</h4>
+      <div class="line">셀피 영상(3~8초, 말 한두 마디) + 작업·결과 사진 1장</div>
+      <p class="why">포인트: 스레드에서 영상은 작게 재생되지만 <b>사람이 움직이면 눈이 멈춘다</b>. 얼굴은 신뢰, 결과물 사진은 증거. 둘을 나눠 담는다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">답글</span> 세 가지 질문에 미리 답을 정해 둔다</h4>
+      <div class="line">위치 — "<span class="var">랜드마크</span> 대로변, <span class="var">공원·역</span> 도보 <span class="var">N분</span>"</div>
+      <div class="line">저장·관심 — "고마워 ☺️ 다음에 편할 때 들러"</div>
+      <div class="line">견적·상담 — "당연하지, <span class="var">채널</span>로 편한 시간에 줘"</div>
+      <p class="why">포인트: <b>답을 미리 정해 두면 빠르고 일관된다.</b> 답글이 붙은 댓글은 대화가 되고, 대화는 다음 사람의 질문을 부른다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">후속 글</span> 이 글 뒤에 이어 붙일 3개</h4>
+      <div class="line">① 첫 글에 달린 후기를 <b>인용 리포스트</b>로 다시 올리기 ("이런 말 들었어")</div>
+      <div class="line">② 작업 전·후 사진 한 쌍 + 한 줄 ("오늘 이 차")</div>
+      <div class="line">③ "[지역]에서 ○○ 할 때 사람들이 제일 많이 묻는 3가지" — 질문을 콘텐츠로</div>
+      <p class="why">포인트: 첫 글은 <b>문을 여는 글</b>이고, 후속 글은 그 문으로 들어온 사람을 붙잡는 글이다. 댓글에서 나온 질문은 그대로 다음 글의 제목이 된다.</p>
+    </div>
+
+    <div class="tplc">
+      <h4><span class="badge">적용 예</span> 내 콘텐츠로 바꾸면</h4>
+      <div class="line">"<span class="var">지역</span>에서 <span class="var">SNS·블로그 운영</span> 도와드리는 일을 <span class="var">N년</span>째 하고 있어. 요즘 <span class="var">경기·플랫폼 변화</span>로 <span class="var">문의가 뚝 끊긴 달</span>이 있었어. <span class="var">지역</span>에서 <span class="var">매장·브랜드 SNS</span> 막막하면 편하게 연락줘 사장님들 !!!!"</div>
+      <p class="why">같은 공식이 <b>서비스업·1인 사업 전부</b>에 적용된다. 요청 대상만 바꾸면 된다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">팩트체크</div>
+  <h2>확인된 것과 <em>확인 못 한 것</em></h2>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>내용</th><th>확인 결과</th></tr></thead>
+      <tbody>
+        <tr><td class="k">반응 수치</td><td>조회 1만 · 좋아요 86 · 답글 31 · 리포스트 3 · 공유 12</td><td><span class="ok">확인</span> — 2026-12-17 09:2x 게시물 화면에서 직접 확인. 작성자 본인 외에 <b>본문 인용 5건 + 작성자 답글</b>도 확인.</td></tr>
+        <tr><td class="k">팔로워</td><td>42명</td><td><span class="ok">확인</span> — 프로필 카드에 "팔로워 42명" 표시.</td></tr>
+        <tr><td class="k">게시 시점</td><td>16시간 전, 12/15 사진</td><td><span class="ok">확인</span> — 게시물 16시간 전 표시, 첨부 사진 메타는 "on December 15, 2026". 토픽 태그 <b>원주</b> 확인.</td></tr>
+        <tr><td class="k">'첫 글' 여부</td><td>계정 첫 게시물</td><td><span class="unk">미확인</span> — 함께 전해 받은 내용. 프로필 페이지가 로그인 없이 열리지 않아 게시물 수를 독립 확인하지 못했다.</td></tr>
+        <tr><td class="k">가족·경력</td><td>부모님 가게, 2년 근무</td><td><span class="unk">본인 진술</span> — 글에 적힌 대로. 외부에서 검증할 수 없는 개인 서사이며, 그 자체가 이 글의 설계다.</td></tr>
+        <tr><td class="k">실문의</td><td>단골 후기 1 · 위치/저장 2 · 견적 1</td><td><span class="ok">확인</span> — 댓글 스레드에서 확인. 견적 댓글에 작성자가 연락처를 공개 답글로 안내(이 리포트에는 옮기지 않음).</td></tr>
+        <tr><td class="k">"조회 1만"의 성격</td><td>—</td><td><span class="unk">한계</span> — 만 단위 반올림 표시. 238배는 반올림 값 기준 대략치이며, 스레드 조회의 산정 기준은 공개되지 않았다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <blockquote>
+    <p>이 글의 성과를 "딸이 이뻐서"로만 설명하면 복제할 것이 남지 않는다. 실제로 복제 가능한 것은 <b>지역 명사를 세 번 쓰는 규칙, 사정을 먼저 말하는 4문장 순서, 질문 3종에 미리 정해 둔 답</b>이다. 얼굴은 그 위에 얹히는 가속 장치다.</p>
+    <footer>— 분석 메모</footer>
+  </blockquote>
+</section>
+
+<footer class="foot">
+  <h4>출처와 확인 방법</h4>
+  <dl>
+    <dt>원본</dt>
+    <dd><a href="https://www.threads.com/@sonax_dankye/post/DhAHlcQEhb_" target="_blank" rel="noopener">threads.com/@sonax_dankye/post/DhAHlcQEhb_</a> · 소낙스 원주 단계점 (@sonax_dankye)</dd>
+    <dt>확인</dt>
+    <dd>본문·미디어·반응 수치·댓글 스레드 2026-12-17 09:2x 직접 열람 (공유 링크 threads.com/share/If3L-aF2w)</dd>
+    <dt>기록</dt>
+    <dd>관찰 노트 2026-12-17 샘플 등록 시 / 콘텐츠 인사이트 아카이브 › 🔥 고반응 레퍼런스 · 마스터 인덱스 #고반응·바이럴</dd>
+  </dl>
+  <p class="fine">이 리포트는 게시물을 대신 읽고 구조를 분해한 분석물입니다. 댓글 인용은 화면에 적힌 그대로이며, 개인 연락처는 옮기지 않았습니다. 수치는 확인 시점 값입니다.</p>
+</footer>
+
+</div>
+</body>
+</html>

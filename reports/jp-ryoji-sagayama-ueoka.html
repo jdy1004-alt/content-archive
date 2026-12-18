@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>‘당신은 나의 태양이었습니다’ — 은퇴한 전설이 원고 없이 한 5분</title>
+<meta name="description" content="@ryoji_sagayama 스레드에서 다시 돈 2007년 우에오카 류타로의 추도사 — 요코야마 녹크를 보낸 ‘헌배의 인사’ 5분을 3막 구조·수사·일본어 표현 立て板に水로 해부하고, 일본 계정용 각색 포인트 3가지를 정리했습니다.">
+<style>
+:root{
+  --paper:#F7F5F0; --paper2:#EFEBE2; --card:#FFFFFF;
+  --slate:#0E1720; --slate2:#1B2733; --slate-ink:#E9E6DE; --slate-muted:#9AA3AE;
+  --ink:#17202A; --ink2:#39424C; --muted:#69707A; --muted2:#8C939C;
+  --line:#E2DCD0; --line2:#CFC7B7;
+  --indigo:#3E4C7C; --indigo-soft:#E7E9F2; --indigo-lit:#A9B4DC;
+  --sun:#B4622A; --sun-soft:#F8EDE2; --sun-line:#EBD3BC;
+  --rust:#B3402A; --rust-soft:#F8E9E4;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink2);
+  font-family:var(--sans);font-size:16.4px;line-height:1.78;letter-spacing:-.011em;
+  -webkit-font-smoothing:antialiased}
+.shell{max-width:860px;margin:0 auto;padding:0 22px 96px}
+a{color:var(--indigo)}
+img{max-width:100%;height:auto;display:block}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:22px 0 14px;border-bottom:2px solid var(--slate);font-family:var(--mono);
+  font-size:10.8px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2)}
+.mast b{color:var(--indigo);font-weight:700}
+.mast span:last-child{font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{padding:42px 0 0}
+.kicker{display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center;font-family:var(--mono);
+  font-size:11.2px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted2);margin:0 0 18px}
+.kicker b{color:var(--sun)}
+h1{font-family:var(--serif);font-size:clamp(26px,5.9vw,38px);line-height:1.34;
+  letter-spacing:-.035em;font-weight:700;color:var(--ink);margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--indigo)}
+.rule{height:1px;background:var(--line2);margin:22px 0 18px}
+.deck{font-size:clamp(15.6px,3.6vw,17.2px);color:var(--muted);margin:0 0 20px;max-width:64ch}
+.deck strong{color:var(--ink);font-weight:680}
+.metabar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;padding:0;list-style:none}
+.metabar li{font-size:12.4px;color:var(--muted);background:var(--card);
+  border:1px solid var(--line);padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums}
+.metabar li span{color:var(--muted2);font-size:10.6px;letter-spacing:.04em;margin-right:5px}
+.metabar li.hot{background:var(--sun-soft);border-color:var(--sun-line);color:var(--sun)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+a.cta{display:inline-flex;align-items:center;gap:9px;background:var(--slate);color:#FBFAF6;
+  text-decoration:none;font-size:14px;font-weight:650;padding:12px 19px;border-radius:11px;
+  transition:transform .15s ease,background .15s ease}
+a.cta:hover{background:#16222E;transform:translateY(-1px)}
+.ghost{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--muted);
+  border:1px solid var(--line2);border-radius:11px;padding:11px 15px;font-size:13.2px;
+  font-family:var(--sans);cursor:pointer;text-decoration:none}
+.ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:24px 0 0}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 14px 13px}
+.stat .num{font-family:var(--mono);font-size:clamp(19px,4.3vw,24px);font-weight:700;
+  letter-spacing:-.045em;color:var(--indigo);font-variant-numeric:tabular-nums}
+.stat .num small{font-size:.52em;margin-left:2px;color:var(--muted2);letter-spacing:0}
+.stat .lbl{font-size:11.9px;color:var(--muted);line-height:1.55;margin-top:6px}
+.stat.sun .num{color:var(--sun)}
+
+/* figure */
+figure{margin:26px auto 0;max-width:430px}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;
+  box-shadow:0 1px 2px rgba(23,32,42,.05),0 18px 40px -28px rgba(23,32,42,.4)}
+.frame img{border-radius:9px;width:100%;margin:0 auto}
+figcaption{font-size:12.6px;color:var(--muted2);line-height:1.7;margin:11px 4px 0}
+figcaption b{color:var(--muted)}
+
+/* sections */
+section{margin-top:52px}
+.sec-label{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.6px;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 10px}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-family:var(--serif);font-size:clamp(21px,4.6vw,28px);line-height:1.4;
+  letter-spacing:-.03em;font-weight:700;color:var(--ink);margin:0 0 14px;text-wrap:balance}
+h2 em{font-style:normal;color:var(--indigo)}
+h3{font-size:16.4px;line-height:1.48;font-weight:730;color:var(--ink);margin:26px 0 8px;letter-spacing:-.02em}
+p{margin:0 0 14px}
+h1,h2,h3,p,li,figcaption,.stat .lbl,.q .ko,.cut .ko,.def p,.angle p{word-break:keep-all;overflow-wrap:anywhere}
+strong{color:var(--ink);font-weight:680}
+.small{font-size:13.6px;color:var(--muted);line-height:1.72}
+
+/* dark panel */
+.dark{background:var(--slate);color:var(--slate-ink);border-radius:20px;padding:28px 24px 20px;margin-top:52px}
+.dark .sec-label{color:#E0B48C}
+.dark .sec-label::after{background:rgba(255,255,255,.14)}
+.dark h2{color:#FBFAF6}
+.dark h2 em{color:var(--indigo-lit)}
+.dark p{color:#C9CDD4}
+.dark strong{color:#FBFAF6}
+.dark .small{color:var(--slate-muted)}
+.cuts{list-style:none;margin:22px 0 8px;padding:0;display:grid;gap:12px}
+.cut{background:var(--slate2);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:15px 16px}
+.cut .jp{font-family:var(--serif);font-size:17px;line-height:1.6;color:#FBFAF6;letter-spacing:.01em}
+.cut .ko{font-size:14.4px;color:#B9C0C9;margin:6px 0 0}
+.cut .tag{font-family:var(--mono);font-size:10.4px;letter-spacing:.12em;text-transform:uppercase;
+  color:#E0B48C;display:block;margin-bottom:7px}
+
+/* timeline */
+.tl{margin:22px 0 0;padding:0;list-style:none;position:relative}
+.tl::before{content:"";position:absolute;left:78px;top:8px;bottom:8px;width:1px;background:var(--line2)}
+.tl li{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:0 0 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:74px;top:9px;width:9px;height:9px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--line2)}
+.tl .y{font-family:var(--mono);font-size:11.6px;font-weight:700;color:var(--muted2);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right;padding-top:2px;line-height:1.5}
+.tl .c{font-size:14.6px;line-height:1.72;color:var(--ink2)}
+.tl .c b{color:var(--ink)}
+.tl li.key::before{background:var(--sun);border-color:var(--sun);box-shadow:0 0 0 4px var(--sun-soft)}
+.tl li.key .y{color:var(--sun)}
+.tl li.key .c{color:var(--ink)}
+.tl li.nock::before{background:var(--indigo);border-color:var(--indigo)}
+.tl li.nock .y{color:var(--indigo)}
+
+/* quote */
+.quotes{display:grid;gap:10px;margin:18px 0 0}
+.q{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--indigo);
+  border-radius:0 12px 12px 0;padding:13px 16px}
+.q.sun{border-left-color:var(--sun)}
+.q .jp{font-family:var(--serif);font-size:15.4px;color:var(--ink);line-height:1.66}
+.q .ko{font-size:13.8px;color:var(--muted);margin-top:4px}
+.q .n{float:right;font-family:var(--mono);font-size:11.2px;color:var(--muted2);
+  font-variant-numeric:tabular-nums;margin-left:10px}
+
+/* definition */
+.duo{display:grid;gap:12px;margin:20px 0 0}
+@media(min-width:660px){.duo{grid-template-columns:1fr 1fr}}
+.def{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 18px 13px}
+.def .term{font-family:var(--serif);font-size:23px;color:var(--ink);letter-spacing:-.01em}
+.def .read{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--sun);margin:2px 0 8px}
+.def p{font-size:14.4px;line-height:1.74;margin:0 0 8px;color:var(--ink2)}
+.def.anti{border-color:var(--line2);background:var(--paper2)}
+.def.anti .read{color:var(--muted2)}
+
+/* callout */
+.callout{background:var(--indigo-soft);border:1px solid #D5D9E8;border-radius:14px;
+  padding:17px 19px 6px;margin:22px 0 0}
+.callout h3{margin:0 0 8px;color:var(--indigo);font-size:15px}
+.callout p{font-size:14.4px;line-height:1.76;color:var(--ink2)}
+.callout.warn{background:var(--rust-soft);border-color:#EBD3CB}
+.callout.warn h3{color:var(--rust)}
+.callout.sun{background:var(--sun-soft);border-color:var(--sun-line)}
+.callout.sun h3{color:var(--sun)}
+
+/* svg wrap */
+.fig-svg{margin:20px 0 0;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:16px 12px 8px}
+.fig-svg svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+.fig-svg .cap{font-size:12.2px;color:var(--muted2);line-height:1.65;margin:8px 6px 6px;text-align:center}
+
+/* angle cards */
+.angle{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px 19px 15px;
+  margin:13px 0 0;box-shadow:0 1px 2px rgba(23,32,42,.04),0 12px 28px -22px rgba(23,32,42,.3)}
+.angle .n{font-family:var(--mono);font-size:10.6px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--sun);display:block;margin-bottom:7px}
+.angle h3{margin:0 0 8px;font-size:17px}
+.angle p{margin:0 0 8px;font-size:14.8px;line-height:1.76}
+.angle .lab{font-family:var(--mono);font-size:10.6px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted2);display:block;margin:10px 0 2px}
+.angle .hook{font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--ink)}
+
+/* card news plan */
+.plan{counter-reset:cn;margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.plan li{counter-increment:cn;background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:12px 15px 11px 48px;position:relative;font-size:14.2px;line-height:1.7}
+.plan li::before{content:counter(cn,decimal-leading-zero);position:absolute;left:15px;top:12px;
+  font-family:var(--mono);font-size:11.4px;font-weight:700;color:var(--sun);letter-spacing:.04em}
+.plan b{color:var(--ink)}
+
+/* sources */
+.src{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.src li a{display:inline-block;font-size:12.8px;text-decoration:none;background:var(--card);
+  border:1px solid var(--line2);border-radius:999px;padding:6px 13px;color:var(--ink2)}
+.src li a:hover{border-color:var(--indigo);color:var(--indigo)}
+
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line2);
+  font-size:12.7px;color:var(--muted2);line-height:1.78}
+.foot b{color:var(--muted)}
+@media print{body{background:#fff;font-size:10.6pt}.shell{max-width:none;padding:0}
+  .cta,.ghost,.tools{display:none}.dark{background:#0E1720;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tl li,.angle,.def,.cut{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="mast"><span>일본 글감 · <b>IDEA-05</b></span><span>2026.12.18</span></div>
+
+<header class="hero">
+  <div class="kicker"><b>일본 글감</b><span>·</span><span>스레드</span><span>·</span><span>수집 2026.12.18 09:01</span></div>
+  <h1>7년 만에 다시 마이크 앞에 선 사람<br><em>— 「당신은 나의 태양이었습니다」</em></h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>2007년 6월 7일, 오사카.</strong> 2000년에 “내 예술은 20세기까지”라며 은퇴한 만담가 우에오카 류타로가 옛 파트너 요코야마 녹크를 보내러 나왔다. 대본도 메모도 없이 4~5분. 웃고, 울고, 박수로 끝났다. 19년 뒤 부산에 사는 한일 부부의 스레드가 이 장면을 다시 꺼내 들었다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> @ryoji_sagayama (嵯峨山 亮二 · 역한일 부부)</li>
+    <li class="hot"><span>반응</span> 조회 3천 · 좋아요 63 · 리포스트 8 · 공유 13</li>
+    <li>#문화·라이프</li><li>#명언·문구</li><li>#밈·호기심</li>
+  </ul>
+  <div class="tools">
+    <a class="cta" href="https://www.threads.com/@ryoji_sagayama/post/DhDrAH_gZbG" target="_blank" rel="noopener">원문 스레드 열기 ↗</a>
+    <button class="ghost" id="cp" type="button">리포트 링크 복사</button>
+    <button class="ghost" id="pr" type="button">PDF로 저장</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat sun"><div class="num">5<small>분</small></div><div class="lbl">연설 길이 — 산케이 "약 5분"</div></div>
+    <div class="stat"><div class="num">0<small>장</small></div><div class="lbl">원고·메모 — 대본도 메모도 없이</div></div>
+    <div class="stat"><div class="num">25<small>회</small></div><div class="lbl">“노크さん” 호칭 (방송 전문 1,154자)</div></div>
+    <div class="stat"><div class="num">46<small>년</small></div><div class="lbl">처음 만난 1960.8.5 ~ 마지막 2006.4.4</div></div>
+  </div>
+
+  <figure>
+    <div class="frame"><img src="data:image/jpeg;base64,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" alt="2007년 요코야마 녹크 송별회에서 마이크 앞에 선 우에오카 류타로. 화면 오른쪽 위에 ‘上岡龍太郎から横山ノックへ 「あなたは僕の太陽でした」’ 자막, 왼쪽 위에 고인 사진이 작게 떠 있다."></div>
+    <figcaption><b>방송 화면 캡처.</b> 검은 정장에 왼쪽 가슴에 흰 꽃. 마이크 하나, 원고 없음. 화면 오른쪽 위 자막이 <strong>上岡龍太郎から横山ノックへ 「あなたは僕の太陽でした」</strong> — "우에오카 류타로에서 요코야마 녹크에게, '당신은 나의 태양이었습니다'". 왼쪽 위 작은 사진이 생전의 고인이다.</figcaption>
+  </figure>
+</header>
+
+<div class="dark">
+  <div class="sec-label">01 · 장면</div>
+  <h2>그날 그는 <em>7년 전에 반납한 이름</em>으로 돌아와 있었다</h2>
+  <p>2007년 5월 3일, 요코야마 녹크가 75세로 숨졌다. 중인두암이었다. 만담가에서 참의원 의원(4선), 오사카 부지사까지 올랐다가 성추행 사건으로 자리에서 내려온 사람. 장례는 가족과 가까운 이들로 치렀고, 한 달 뒤인 <strong>6월 7일 오사카 리가로열호텔</strong>에서 일반 조문객까지 모인 <strong>‘요코야마 녹크를 천국으로 보내는 모임(横山ノックを天国へ送る会)’</strong>이 열렸다. 회비를 낸 일반 참석자까지 1,000명이 넘어, 18시 30분 시작 예정이 19시를 넘겨서야 시작됐다.</p>
+  <ul class="cuts">
+    <li class="cut"><span class="tag">명의</span><div class="jp">横山パンチ</div><div class="ko">그날 우에오카는 발기인 중 한 명으로, <strong>1968년에 반납했던 옛 예명 ‘요코야마 펀치’</strong>로 참석했다. 파트너였던 시절의 이름으로 돌아가, 파트너를 보낸 것이다.</div></li>
+    <li class="cut"><span class="tag">형식</span><div class="jp">献杯の挨拶</div><div class="ko">그가 한 것은 ‘추도사’라기보다 <strong>헌배의 인사</strong> — 잔을 들기 전에 고인을 이야기하는 자리다. 원문 스레드가 ‘장례식의 추도사’라고 적은 것은 이 자리를 가리킨다.</div></li>
+    <li class="cut"><span class="tag">방식</span><div class="jp">台本もメモも見ずに</div><div class="ko">대본도, 메모도 없이. 三谷幸喜는 훗날 방송에서 “<strong>어떤 대본도, 메모도 보지 않고</strong>”라고 이 장면을 특정해 말했다. 은퇴 후 좀처럼 모습을 드러내지 않던 사람이 오랜만에 나온 자리였다.</div></li>
+  </ul>
+  <p class="small">그래서 이 장면은 ‘웃긴 연설’이 아니라 <strong>관계의 마지막 정리</strong>에 가깝다. 상대는 1999년에 성추행 혐의로 기소돼 유죄 판결을 받고, 방송에서도 사실상 사라진 사람이었다. 그를 웃음으로, 그러나 감추지 않고 보내는 일 — 그게 이 5분의 난제였다.</p>
+</div>
+
+<section>
+  <div class="sec-label">02 · 두 사람</div>
+  <h2>한 트리오에서 갈라져, <em>한 사람의 마지막 날</em>에 다시 만난다</h2>
+  <p>이 연설이 세게 박히는 이유는 문장보다 앞에 있는 <strong>46년</strong> 때문이다. 두 사람은 1960년에 만화트리오(漫画トリオ)로 데뷔해 8년을 함께 했고, 한 사람이 정치로, 한 사람이 진행자로 갈라진 뒤에도 서로의 이름을 계속 언급했다.</p>
+
+  <ol class="tl">
+    <li class="nock"><div class="y">1932.1</div><div class="c"><b>요코야마 녹크</b>(본명 야마다 이사무), 홋카이도 삿포로에서 태어나 고베에서 자란다. 미군 시설 통역, 다카라즈카 신게이자, 만담 콤비를 거친다.</div></li>
+    <li><div class="y">1942.3</div><div class="c"><b>우에오카 류타로</b>(본명 고바야시 류타로), 교토에서 태어난다. 아버지는 변호사 — 집안이 원한 길은 따로 있었지만 고등학교 때 록카빌리에 빠져 무대 쪽으로 간다.</div></li>
+    <li class="key"><div class="y">1960</div><div class="c">녹크의 권유로 <b>‘요코야마 펀치’</b>라는 예명으로 만화트리오 결성. “팡파카팡, 이번 주의 하이라이트”가 유행어가 되고, 시사 네타(時事ネタ) 트리오 만담으로 간사이를 휩쓴다.</div></li>
+    <li class="key"><div class="y">1968</div><div class="c">녹크가 참의원 선거에 출마하며 트리오 활동 중단. 만담을 그만두니 ‘요코야마’를 반납해야 했다 — 이때부터 <b>우에오카 류타로</b>.</div></li>
+    <li><div class="y">1987–88</div><div class="c">『쓰루베·우에오카 파페포TV』, 그리고 <b>『탐정! 나이트스쿠프』 초대 국장</b>. ‘우에오카 절(上岡節)’이라 불리는 유창한 화술로 전국에 알려진다.</div></li>
+    <li class="nock"><div class="y">1995</div><div class="c">녹크, 무소속으로 <b>오사카 부지사</b> 당선. 1999년 재선에서는 235만 표로 당시 오사카 신기록.</div></li>
+    <li class="nock"><div class="y">1999.12</div><div class="c">선거 운동원 강제추행 사건으로 기소, 지사직 사임. 2000년 8월 <b>징역 1년 6개월·집행유예 3년</b> 확정. 그를 ‘피고인’이라 부를 수 있게 된 사건이다.</div></li>
+    <li><div class="y">2000.4</div><div class="c">우에오카, 데뷔 40주년 공연을 끝으로 <b>은퇴</b>. “내 예술은 20세기까지”라던 예고 그대로였다.</div></li>
+    <li class="nock"><div class="y">2007.5.3</div><div class="c">녹크, 중인두암으로 사망. 75세.</div></li>
+    <li class="key"><div class="y">2007.6.7</div><div class="c">‘요코야마 녹크를 천국으로 보내는 모임’. <b>우에오카, ‘요코야마 펀치’ 명의로 5분</b> — 이 리포트의 장면.</div></li>
+    <li><div class="y">2023.5.19</div><div class="c">우에오카, 폐암·간질성 폐렴으로 사망. 81세. 가족만의 밀장으로 치렀고, 고별식은 본인의 뜻에 따라 열지 않았다.</div></li>
+    <li class="key"><div class="y">2023.6.3</div><div class="c">TBS 『N캐스』가 16년 전 그 5분을 다시 내보내고, 三谷幸喜가 “<b>모든 스피치 중 가장 뛰어난 스피치</b>”라고 말한다. 장면이 한 번 더 유통된다.</div></li>
+    <li><div class="y">2026.12.18</div><div class="c">부산에 사는 한일 부부의 계정(@ryoji_sagayama)이 한국어로 소개. 조회 3천 — 이 리포트가 만들어진 시점.</div></li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-label">03 · 설계</div>
+  <h2>웃고 나서 운다 — <em>34문장</em>으로 짜인 5분</h2>
+  <p>방송에 나온 (거의) 전문은 <strong>1,154자, 34문장</strong>. 한 문장이 평균 34자다. 길게 흐르는 문장이 아니라 <strong>짧은 문장을 쌓아 올리는</strong> 구성이다. 그 안에서 같은 장치가 세 번 반복된다.</p>
+
+  <div class="fig-svg">
+    <svg viewBox="0 0 380 322" role="img" aria-label="추도사의 3막 구조 도식: 1막에서 태양을 세 번 부르며 범위를 넓히고, 2막에서 차·집·직함·아내 같은 고유명사 목록으로 웃음을 만들고, 3막에서 세 번 작별한 뒤 눈물을 말리며 박수를 청한다.">
+      <title>5분의 설계 — 3막</title>
+      <text x="10" y="16" font-family="sans-serif" font-size="10.4" fill="#8C939C">0:00 ───────────────────────────── 5:00</text>
+
+      <rect x="8" y="26" width="364" height="76" rx="10" fill="#E7E9F2" stroke="#3E4C7C" stroke-width="1.2"/>
+      <text x="22" y="46" font-family="sans-serif" font-size="12" font-weight="bold" fill="#3E4C7C">1막 · 태양을 세 번 부른다</text>
+      <text x="22" y="66" font-family="serif" font-size="10.8" fill="#17202A">「나의 태양」 → 「모두의 태양」 → 「큰 태양」</text>
+      <text x="22" y="83" font-family="sans-serif" font-size="9.8" fill="#69707A">범위를 넓히는 같은 문장의 반복. 마지막에 “당신 앞에서 내가 작음을 알았다”는</text>
+      <text x="22" y="96" font-family="sans-serif" font-size="9.8" fill="#69707A">자기 낮춤으로 착지한다.</text>
+
+      <rect x="8" y="110" width="364" height="92" rx="10" fill="#0E1720"/>
+      <text x="22" y="130" font-family="sans-serif" font-size="12" font-weight="bold" fill="#FBFAF6">2막 · 고유명사로 웃긴다</text>
+      <text x="22" y="150" font-family="serif" font-size="10.8" fill="#E9E6DE">차 → 집 → 직함 → 아내</text>
+      <text x="22" y="167" font-family="sans-serif" font-size="9.8" fill="#9AA3AE">블루버드 · 세드릭 · 알파로메오 · 닷지 / 아비코초 · 사와노초 · 니시노미야 · 아시야</text>
+      <text x="22" y="181" font-family="sans-serif" font-size="9.8" fill="#9AA3AE">“직함은 ‘피고인’까지, 아내만은 평생 그대로” — 여기서 회장이 터진다.</text>
+      <text x="22" y="195" font-family="sans-serif" font-size="9.8" fill="#9AA3AE">이어서 좋아하는 것 ↔ 서툰 것의 대구(對句)가 짧은 문장으로 몰아친다.</text>
+
+      <rect x="8" y="208" width="364" height="82" rx="10" fill="#F8EDE2" stroke="#EBD3BC" stroke-width="1.2"/>
+      <text x="22" y="228" font-family="sans-serif" font-size="12" font-weight="bold" fill="#B4622A">3막 · 세 번 작별하고, 박수를 청한다</text>
+      <text x="22" y="248" font-family="serif" font-size="10.8" fill="#17202A">「감사했습니다」 「수고하셨습니다」 「안녕히」</text>
+      <text x="22" y="265" font-family="sans-serif" font-size="9.8" fill="#69707A">목소리가 젖는 순간, 그는 눈물을 말리며 말한다 — “장의(葬儀) 인사에 눈물은</text>
+      <text x="22" y="279" font-family="sans-serif" font-size="9.8" fill="#69707A">어울리지 않습니다. 웃음과 박수로 보내주십시오.” 회장이 박수로 답한다.</text>
+
+      <path d="M8,304 L370,304" stroke="#CFC7B7" stroke-width="1"/>
+      <text x="8" y="318" font-family="sans-serif" font-size="9.4" fill="#8C939C">선언</text>
+      <text x="128" y="318" font-family="sans-serif" font-size="9.4" fill="#8C939C">웃음의 정점</text>
+      <text x="250" y="318" font-family="sans-serif" font-size="9.4" fill="#8C939C">눈물 → 박수</text>
+    </svg>
+    <div class="cap">웃음으로 시작해 웃음으로 끝내고, <b>눈물은 가운데</b>에 둔다.</div>
+  </div>
+
+  <h3>① 같은 문장, 넓어지는 대상</h3>
+  <div class="quotes">
+    <div class="q sun"><span class="n">1막</span><div class="jp">ノックさん、あなたは僕の太陽でした。あなたの熱と光のおかげで僕は育ちました。</div><div class="ko">“녹크さん, 당신은 나의 태양이었습니다. 당신의 열과 빛 덕분에 제가 자랐습니다.”</div></div>
+    <div class="q sun"><span class="n">1막</span><div class="jp">ノックさん、あなたはみんなの太陽でした。／ノックさん、あなたは大きな太陽でした。</div><div class="ko">“녹크さん, 당신은 모두의 태양이었습니다. / 녹크さん, 당신은 큰 태양이었습니다.” — 나 → 모두 → 큰. 같은 문장을 세 번, 범위만 키운다.</div></div>
+  </div>
+  <p>이 대목의 진짜 기술은 마지막 한 줄이다. 태양을 세 번 띄운 뒤, 그는 <strong>“당신 앞에 서면 내가 얼마나 작은 사람인지 알게 됐다”</strong>고 말한다. 칭찬을 자기 이야기로 닫으면서, 동시에 고인을 더 크게 만든다. 추도사에서 흔히 실패하는 지점 — 화자가 주인공이 되는 것 — 을 정면으로 피하는 문장이다.</p>
+
+  <h3>② 웃음은 추상이 아니라 고유명사에서 온다</h3>
+  <p>2막의 목록은 무려 <strong>차 이름, 동네 이름, 직함</strong>으로 채워져 있다. 블루버드 팬시 디럭스가 도난당하고, 세드릭에서 알파로메오, 줄리아 스프린트 벨로체, 기사가 딸린 닷지 다트로 갈아탄 사람. 아비코초에서 사와노초, 니시노미야키타구치에서 센리쓰쿠모다이, 모모야마다이 저택에서 아시야로 옮겨 다닌 사람. 여기에 한 줄이 얹힌다.</p>
+  <div class="quotes">
+    <div class="q"><span class="n">2막</span><div class="jp">相方は車や住まいや肩書きはコロコロと変えたけど、奥さんだけは生涯変えなかったノックさん。</div><div class="ko">“차와 집과 직함은 데굴데굴 바꿨지만, 아내만은 평생 바꾸지 않았던 녹크さん.” — 그리고 바로 다음 문장이 <strong>“만담가에서 참의원 의원, 오사카 부지사에서 마지막엔 피고인까지”</strong>. 회장이 여기서 터진다.</div></div>
+    <div class="q"><span class="n">2막</span><div class="jp">麻雀がへたくそだったノックさん。女性を口説くのが上手かったノックさん。お酒は弱かったノックさん。麻雀も弱かったノックさん。女性にも弱かったノックさん。</div><div class="ko">“마작을 못 두던 녹크さん. 여자를 꼬시는 데 능했던 녹크さん. 술에 약했던 녹크さん. 마작에도 약했던 녹크さん. 여자에게도 약했던 녹크さん.” — ‘약하다’의 두 뜻을 겹쳐 돌리는 언어유희. 조문객이 웃으면서도 고개를 끄덕이는 구간이다.</div></div>
+  </div>
+
+  <h3>③ 마지막에 눈물을 말리는 한 문장</h3>
+  <div class="quotes">
+    <div class="q sun"><span class="n">3막</span><div class="jp">ノックさん、本当にありがとうございました。ノックさん、本当にお疲れ様でした。そして、ノックさん、本当にさようなら。</div><div class="ko">“녹크さん, 정말 감사했습니다. 녹크さん, 정말 수고하셨습니다. 그리고 녹크さん, 정말 안녕히.” — ‘정말’을 세 번, 호칭을 세 번. 여기서 목소리가 젖는다.</div></div>
+    <div class="q sun"><span class="n">3막</span><div class="jp">芸人を送るのに、涙は似つかわしくありません。…笑顔と拍手で天国へ送ってやってください。</div><div class="ko">“예능인을 보내는 데 눈물은 어울리지 않습니다. …웃음과 박수로 천국에 보내 주십시오.” — 울면서 하는 이 요청이 회장의 박수를 끌어낸다. 연설은 웃음으로 시작해 웃음으로 끝나고, 눈물은 가운데 남는다.</div></div>
+  </div>
+
+  <div class="callout">
+    <h3>말고삐를 쥔 숫자</h3>
+    <p>· <strong>1,154자 / 34문장</strong> — 방송에 나온 (거의) 전문 기준. 한 문장 평균 34자로, 짧게 끊어 리듬을 만든다.<br>
+    · <strong>「ノックさん」 25회</strong> — 5분 안에 25번. 같은 호칭을 반복해 <em>이야기의 축</em>을 고정한다.<br>
+    · <strong>「太陽」 4회</strong> — 3연 선언 + “내 가슴속엔 지금도 한여름의 태양 같은 당신이”.<br>
+    · <strong>처음과 마지막 날짜</strong> — 1960년 8월 5일과 2006년 4월 4일을 정확히 말한다. 기억력이 곧 애도의 형식이다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">04 · 언어</div>
+  <h2>이 사람을 설명하는 한 단어, <em>立て板に水</em></h2>
+  <p>원문 스레드가 이 장면에 붙인 일본어 표현이 <strong>立て板に水(다테이타니 미즈)</strong>다. 직역하면 “세워 둔 판에 물”. 물을 세워 둔 판 위에 붓면 어디에도 고이지 않고 판을 타고 한 번에 흘러내린다. 그 장면을 말솜씨에 옮긴 말이다.</p>
+
+  <div class="duo">
+    <div class="def"><div class="term">立て板に水</div><div class="read">たていたにみず · 다테이타니 미즈</div><p>말이 걸림없이 술술 흘러나오는 모양. 막힘도, 더듬음도 없이 이어지는 화술을 가리킨다.</p><p class="small">사전 뜻: “よどみなく、すらすらと話すことのたとえ.”</p></div>
+    <div class="def anti"><div class="term">横板に雨垂れ</div><div class="read">よこいたにあまだれ · 요코이타니 아마다레</div><p>반대편 표현. 판을 눕혀 두면 빗물이 뚝, 뚝 끊겨 떨어진다. 말이 자꾸 막히고 더듬는 모양.</p><p class="small">“판을 세우느냐 눕히느냐” — 같은 재료로 정반대를 그린 비유다.</p></div>
+  </div>
+
+  <h3>세 가지만 알아 두면 되는 배경</h3>
+  <p><strong>① 처음 뜻은 물살이었다.</strong> 14세기 『헤이케·겐페이 성쇠기(源平盛衰記)』에 강물이 빠른 모양을 “세운 판에 물을 붓는 듯(立板に水を懸くるに似たり)”이라고 적은 것이 이른 예다. 말솜씨를 뜻하는 용례로 굳어진 것은 무로마치~에도의 교겐 「이로하(伊呂波)」를 거치면서, 그리고 에도 상방의 이로하 카루타 ‘た’ 자에 채택되면서다.</p>
+  <p><strong>② 빠른 말과는 다르다.</strong> 핵심은 속도가 아니라 ‘걸리지 않음’. 천천히 말해도 한 번도 막히지 않으면 立て板に水이고, 빨라도 자꾸 더듬으면 아니다.</p>
+  <p><strong>③ 칭찬이자 비꼼이다.</strong> 너무 유창하면 “말만 번지르르하다”는 뉘앙스가 붙는다. 실제로 사전 예문에도 “유창한 사람을 보면 대단하다 싶으면서도 어딘가 수상하다고 느낀다”는 식의 쓰임이 있다. 그래서 이 표현을 쓸 때는 <strong>무엇을 유창하게 했는지</strong>를 반드시 붙여야 한다.</p>
+
+  <div class="callout sun">
+    <h3>타고난 게 아니라 지워서 얻은 유창함</h3>
+    <p>데뷔 초, 우에오카가 진행하던 라디오 한 시간 분 테이프를 당시 디렉터가 편집해 보내왔다. <strong>“아아~”, “에~토”만 모아 놓은 테이프</strong>였다. “한 시간짜리 방송에서 이만큼 나오면 청취자가 안 따라온다”는 말을 듣고, 그는 대화 중에 “에~”를 말하지 않기로 결심한다. 대신 잘 쓰는 상투구, 속담, 와카로 문장을 시작했다. 어려운 말로 시작하면 듣는 쪽도 생각을 하게 되고, 그 침묵이 오히려 사람을 붙든다는 계산이었다.<br>
+    닛칸스포츠가 전한 습관도 같은 결이다. 라디오에 온 엽서를 <em>미리 읽지 않고</em> 立て板に水처럼 읽어냈고, 제작진이 사전 협의를 청하면 “대본은 이미 머리에 들어 있습니다. 협의는 필요 없습니다”라고 했다. <strong>이 추도사가 ‘원고 없이’ 가능했던 이유가 여기 있다.</strong></p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">05 · 반응</div>
+  <h2>한국 스레드에서 <em>“대본인 줄 알았다”</em>는 말이 나온 이유</h2>
+  <p>원문 스레드의 댓글·인용은 대체로 세 갈래다. <strong>연기설(설마 대본이겠지)</strong>, <strong>인생 성공론(저런 친구를 둔 것만으로)</strong>, <strong>두뇌·휴머니즘 감탄</strong>. 반응의 크기는 크지 않지만(조회 3천·좋아요 63), 결이 한 방향으로 모인다 — 이건 웃기려고 만든 게 아니라 <strong>사람을 정확히 알고 쓰인 글</strong>이라는 것.</p>
+  <div class="quotes">
+    <div class="q"><span class="n">@yiquanowl · 인용</span><div class="ko">“영화 대본을 가지고 연기하는 걸 찍은 거라 해도 믿을 정도네.” — 가장 많이 인용된 반응. 대본이 있었다면 오히려 칭찬이다.</div></div>
+    <div class="q"><span class="n">@caseball_blassical</span><div class="ko">“이렇게 마음을 움직이는 추도사를 준비해 온 친구를 둔 것만으로도 성공한 인생.” — 화자보다 고인을 향한 반응.</div></div>
+    <div class="q"><span class="n">@chuckpagum</span><div class="ko">“근본적으로 두뇌가 비상하고 기저의 휴머니즘과 감수성이 탁월하네.”</div></div>
+    <div class="q"><span class="n">@myeong_seong_dang</span><div class="jp">「芸は一流、人気は二流、ギャラは三流」</div><div class="ko">“예술은 일류, 인기는 이류, 개런티는 삼류.” — 댓글은 이를 그의 자기소개 일화로 소개한다. <strong>사실이다.</strong> 그는 진행하는 프로그램마다 “예술은 일류, 인기는 이류, 개런티는 삼류, 팔리지 않은 천재, 접니다, 우에오카 류타로입니다”로 자신을 소개했다.</div></div>
+  </div>
+
+  <div class="callout">
+    <h3>일본 쪽에 남은 평가 — 방송이 두 번 살린 장면</h3>
+    <p>· 三谷幸喜(각본가), 2023년 TBS 방송: “<strong>모든 스피치 가운데 가장 뛰어난 스피치</strong>라고 생각합니다. 대본도 메모도 일절 보지 않고, 구성이 대단했고, 웃기고 울리고 감동적이었습니다. (…) 저 연설을 들으면 다들 녹크さん을 좋아하게 됩니다. 거기까지 계산해서 만든 연설입니다.”<br>
+    · 산케이신문(2023, 추도 기사): “운율과 어감까지 <strong>계산을 다한 약 5분</strong>의 인사는, 분명 그가 예전에 들려주던 ‘라디오 예술’ 그 자체였다.”<br>
+    · 2007년 당시 보도: 장내가 만원이 되어 시작이 늦어졌고, 그는 “오늘은 눈물이 어울리지 않는다. 웃음과 박수로 천국에 보내자”며 헌배를 청했다.</p>
+  </div>
+  <p class="small">참고로 이 장면은 2007년에 한 번, 2023년 우에오카의 부고와 함께 방송으로 한 번 더 유통됐다. 19년이 지나 한국어 스레드에서 다시 도는 것은 세 번째 유통이다. “일본 방송 역사에 남을 명장면”이라는 원문의 표현은 과장이 아니다.</p>
+</section>
+
+<section>
+  <div class="sec-label">06 · 각색</div>
+  <h2>일본 콘텐츠 계정용 <em>세 가지 각도</em></h2>
+
+  <div class="angle">
+    <span class="n">앵글 01 · 말의 기술</span>
+    <h3>“웃다가 운다 — 5분 추도사를 3막으로 해부하면 배울 게 나온다”</h3>
+    <p>1막에서 태양을 세 번 부르며 범위를 넓히고, 2막에서 차·집·직함이라는 고유명사로 웃기고, 3막에서 눈물을 말리며 박수를 청한다. 스피치·발표·자기소개 콘텐츠에 그대로 옮길 수 있는 구조다. 마지막 문장이 ‘박수 요청’이라는 점도 짚으면 좋다 — 연설의 끝은 감동이 아니라 <strong>행동</strong>이다.</p>
+    <span class="lab">후킹 한 줄</span>
+    <p class="hook">“대본 없이 5분, 웃기고 울린 연설 — 구조는 딱 세 덩어리였다.”</p>
+  </div>
+
+  <div class="angle">
+    <span class="n">앵글 02 · 관용구 시리즈</span>
+    <h3>「立て板に水」와 「横板に雨垂れ」를 세트로</h3>
+    <p>일본어 관용구 카드뉴스·쇼츠 시리즈로 쓰기 좋다. 판을 세우면 물이 술술, 눕히면 빗물이 뚝뚝 — 같은 재료로 유창함과 더듬음을 대비시키는 그림이 강하다. 마지막에 “칭찬이자 비꼼”이라는 반전을 붙이면 ‘아는 척’ 콘텐츠가 아니라 <strong>쓸 수 있는 표현</strong>이 된다. 이번 추도사 장면은 예시로 딱 한 장.</p>
+    <span class="lab">후킹 한 줄</span>
+    <p class="hook">“일본어로 ‘말 잘한다’는 물에 비유한다 — 판을 세우면 술술, 눕히면 뚝뚝.”</p>
+  </div>
+
+  <div class="angle">
+    <span class="n">앵글 03 · 인물 서사</span>
+    <h3>“은퇴한 사람이 7년 만에, 반납했던 이름으로 돌아온 날”</h3>
+    <p>1968년에 ‘요코야마 펀치’를 반납하고 ‘우에오카 류타로’가 된 사람이, 2007년 파트너의 송별회에서 다시 ‘요코야마 펀치’로 서명했다. 이 디테일 하나로 글이 전부 달라진다. 은퇴·관계·마지막 인사 — 30~40대 독자층에 바로 닿는 서사이고, “내 예술은 20세기까지”라는 은퇴 선언과 붙이면 ‘끝맺음’이라는 주제로 확장된다.</p>
+    <span class="lab">후킹 한 줄</span>
+    <p class="hook">“버린 이름을, 마지막 날에만 다시 꺼낸 사람.”</p>
+  </div>
+
+  <h3>카드뉴스 5장 구성안</h3>
+  <ol class="plan">
+    <li><b>표지</b> — 「당신은 나의 태양이었습니다」 / 원고 0장, 5분, 2007년 오사카</li>
+    <li><b>누가</b> — 2000년 “내 예술은 20세기까지”라며 은퇴한 만담가. 7년 만의 마이크</li>
+    <li><b>1막</b> — 태양을 세 번: 나의 → 모두의 → 큰. 마지막은 자기 낮춤</li>
+    <li><b>2막</b> — 차·집·직함·아내. “직함은 피고인까지 갔지만 아내만은”에서 회장 폭소</li>
+    <li><b>3막</b> — “눈물은 어울리지 않습니다. 웃음과 박수로” + 立て板に水 한 줄 해설</li>
+  </ol>
+
+  <div class="callout warn">
+    <h3>쓸 때 주의 — 네 가지</h3>
+    <p>① <strong>‘장례식’이라고 단정하지 말 것.</strong> 장례는 가족·가까운 이들로 치렀고, 이 인사는 한 달 뒤 열린 ‘송별회’의 헌배 인사다. ‘장례식 추도사’로 쓰면 사실과 어긋난다.<br>
+    ② <strong>고인을 미화하지 말 것.</strong> 녹크는 1999년 성추행 사건으로 지사직에서 물러나 유죄 판결을 받았다. ‘피고인’ 농담은 그 사실 위에서만 작동한다. 빼면 웃음이 사라지고, 덮으면 글이 위험해진다.<br>
+    ③ <strong>立て板に水를 ‘빠른 말’로 번역하지 말 것.</strong> 핵심은 걸리지 않음이다. ‘칭찬이자 비꼼’이라는 뉘앙스도 한 줄 붙인다.<br>
+    ④ <strong>표기 주의.</strong> 정답은 立て板(세울 립). 縦板·建て板은 오기로 본다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">07 · 출처</div>
+  <h2>근거 자료</h2>
+  <ul class="src">
+    <li><a href="https://www.threads.com/@ryoji_sagayama/post/DhDrAH_gZbG" target="_blank" rel="noopener">원문 스레드 @ryoji_sagayama ↗</a></li>
+    <li><a href="https://www.oricon.co.jp/news/2281621/full/" target="_blank" rel="noopener">오리콘 — 인사 전문 (2023.6.3) ↗</a></li>
+    <li><a href="https://www.oricon.co.jp/news/45306/full/" target="_blank" rel="noopener">오리콘 — 녹크 송별회 보도 (2007.6.7) ↗</a></li>
+    <li><a href="https://www.nikkansports.com/entertainment/news/202306030001831.html" target="_blank" rel="noopener">닛칸스포츠 — 三谷幸喜 발언 (2023) ↗</a></li>
+    <li><a href="https://www.nikkansports.com/entertainment/news/202306020001263.html" target="_blank" rel="noopener">닛칸스포츠 — 우에오카 추도 (2023) ↗</a></li>
+    <li><a href="https://www.sankei.com/article/20230602-ZVW4ORW4CNIITPWJLSR6SJ5E5Q/" target="_blank" rel="noopener">산케이 — “약 5분, 운율까지 계산” (2023) ↗</a></li>
+    <li><a href="https://www.asahi.com/articles/ASR624FQJR62UCVL029.html" target="_blank" rel="noopener">아사히 — 우에오카 부고 (2023) ↗</a></li>
+    <li><a href="https://ja.wikipedia.org/wiki/%E4%B8%8A%E5%B2%A1%E9%BE%8D%E5%A4%AA%E9%83%8E" target="_blank" rel="noopener">위키백과 — 上岡龍太郎 ↗</a></li>
+    <li><a href="https://ja.wikipedia.org/wiki/%E6%A8%AA%E5%B1%B1%E3%83%8E%E3%83%83%E3%82%AF" target="_blank" rel="noopener">위키백과 — 横山ノック ↗</a></li>
+    <li><a href="https://kotobank.jp/word/%E7%AB%8B%E3%81%A6%E6%9D%BF%E3%81%AB%E6%B0%B4-561514" target="_blank" rel="noopener">코토방크 — 立て板に水 ↗</a></li>
+  </ul>
+</section>
+
+<div class="foot">
+  <b>편집 노트</b> — 일본 글감 IDEA-05 · 스레드 · 2026-12-18 09:01 수집. 조회·좋아요·리포스트는 조회 시점 값이라 이후 변동될 수 있습니다(조회 3천 · 좋아요 63/5 · 답글 6 · 리포스트 8 · 공유 13 · 인용 1). 인용한 인사 문장은 TBS 방송에 나온 ‘거의 전문’(오리콘 게재)에서 그대로 옮겼고, 문자·문장·호칭 횟수는 그 전문을 기준으로 센 값입니다. 연설 길이는 산케이의 “약 5분” 표기를 따랐습니다. 원문 스레드가 ‘장례식 추도사’라고 표현한 부분은 실제 ‘송별회의 헌배 인사’와 구분해 본문에 밝혔습니다. 사건 관련 서술은 공개 보도와 판결 보도 기준이며, 각색 포인트는 콘텐츠로 옮길 때의 제안입니다.
+</div>
+
+</div>
+<script>
+(function(){
+  var cp=document.getElementById('cp'), pr=document.getElementById('pr');
+  if(cp) cp.addEventListener('click',function(){
+    var t=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);}
+    cp.textContent='링크 복사됨';setTimeout(function(){cp.textContent='리포트 링크 복사';},1800);
+  });
+  if(pr) pr.addEventListener('click',function(){window.print();});
+})();
+</script>
+</body>
+</html>

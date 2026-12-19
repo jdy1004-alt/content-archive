@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F5F0">
+<title>크롭·확대·짧은 클립, 비공개 업로드 — Content ID는 어디까지 잡아내는가</title>
+<meta name="description" content="YouTube Content ID가 비공개·일부공개 업로드와 크롭·확대·짧은 클립을 어떻게 검사하고 클레임으로 연결하는지, 권리자·원작자 개인에게 어떻게 전달되는지, 그리고 '안 걸렸다'가 사용 허락이 아닌 이유를 공식 도움말을 바탕으로 정리한 매거진형 해설 리포트.">
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --paper:#F7F5F0;
+    --paper-2:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --accent:#1E5F5B;
+    --accent-soft:#E4EFED;
+    --teal:#0F6B62;
+    --teal-soft:#E3F0EE;
+    --warn:#B3402A;
+    --warn-soft:#F7EAE6;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --serif:"Hahmlet", "Noto Serif KR", Georgia, "Times New Roman", serif;
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+    --shadow:0 2px 6px rgba(17,24,32,.04), 0 12px 28px -14px rgba(17,24,32,.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.82;
+    letter-spacing:-0.012em;-webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:860px;margin:0 auto;padding:0 24px 96px;}
+  @media(max-width:560px){ .page{padding:0 18px 72px;} }
+
+  /* Magazine Masthead & Hero */
+  .masthead{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+    padding:24px 0 14px;border-bottom:2px solid var(--ink);
+    font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+  .masthead .issue{color:var(--accent);}
+  .hero{padding:36px 0 30px;border-bottom:1px solid var(--line);}
+  .kicker{
+    display:inline-block;font-size:12px;font-weight:750;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:4px;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--serif);font-size:clamp(27px,5.2vw,42px);line-height:1.28;
+    letter-spacing:-0.03em;font-weight:800;color:var(--ink);margin:0 0 14px;
+  }
+  .lead{font-size:17.5px;color:var(--muted);line-height:1.72;margin:0 0 22px;max-width:760px;}
+  .lead strong{color:var(--ink);}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .meta-chip{
+    font-size:12.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);
+    padding:4px 11px;border-radius:999px;
+  }
+  .meta-chip b{color:var(--ink);}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    background:var(--ink);color:#fff;font-size:14px;font-weight:650;
+    padding:10px 18px;border-radius:999px;
+  }
+  .btn-primary:hover{background:var(--accent);}
+  .btn-secondary{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    background:var(--card);color:var(--ink);border:1px solid var(--ink);
+    font-size:14px;font-weight:650;padding:10px 18px;border-radius:999px;
+  }
+  .btn-secondary:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+
+  /* Sticky Nav */
+  .toc{
+    position:sticky;top:0;z-index:20;background:rgba(247,245,240,.95);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    margin:0 -24px 36px;padding:10px 24px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  }
+  .toc::-webkit-scrollbar{display:none;}
+  @media(max-width:560px){ .toc{margin:0 -18px 28px;padding:10px 18px;} }
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:650;color:var(--muted);
+    padding:5px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .toc a:hover{color:var(--ink);background:var(--card);box-shadow:0 0 0 1px var(--line);}
+
+  /* Editorial Typography */
+  section{margin:0 0 54px;scroll-margin-top:64px;}
+  .sec-label{
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);margin-bottom:6px;display:block;
+  }
+  h2{
+    font-family:var(--serif);font-size:clamp(21px,4vw,27px);line-height:1.34;
+    color:var(--ink);margin:0 0 18px;font-weight:800;letter-spacing:-0.025em;
+  }
+  h3{font-size:17.5px;color:var(--ink);margin:28px 0 10px;font-weight:750;letter-spacing:-0.02em;}
+  p{margin:0 0 15px;}
+  p code, li code{
+    font-family:var(--mono);font-size:.88em;background:#EFECE4;color:var(--ink);
+    padding:1px 6px;border-radius:5px;
+  }
+  .pullquote{
+    margin:22px 0;padding:20px 24px;background:var(--card);
+    border-left:4px solid var(--accent);border-radius:0 14px 14px 0;
+    box-shadow:var(--shadow);font-family:var(--serif);font-size:18px;line-height:1.68;color:var(--ink);
+  }
+  .pullquote footer{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55;}
+
+  .insight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0;}
+  @media(max-width:660px){ .insight-grid{grid-template-columns:1fr;} }
+  .insight-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+    box-shadow:var(--shadow);
+  }
+  .insight-card .num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--teal);}
+  .insight-card h4{margin:6px 0 8px;font-size:16px;color:var(--ink);}
+  .insight-card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;}
+
+  .takeaway{
+    background:var(--accent);color:#fff;border-radius:16px;padding:20px 24px;margin:20px 0 0;
+    box-shadow:var(--shadow);
+  }
+  .takeaway .take-label{
+    font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#BFE3DD;
+  }
+  .takeaway p{
+    margin:6px 0 0;font-family:var(--serif);font-size:19px;line-height:1.6;color:#fff;
+  }
+  .takeaway strong{color:#fff;text-decoration:underline;text-decoration-color:#8CC7BF;text-underline-offset:4px;}
+
+  .callout{
+    background:var(--teal-soft);border-left:4px solid var(--teal);
+    border-radius:0 14px 14px 0;padding:18px 20px;margin:18px 0;
+  }
+  .callout.warn{background:var(--warn-soft);border-left-color:var(--warn);}
+  .callout.amber{background:var(--amber-soft);border-left-color:var(--amber);}
+  .callout strong{color:var(--ink);}
+  .callout p:last-child{margin-bottom:0;}
+  .callout ul{margin:8px 0 0;padding-left:18px;}
+  .callout li{margin-bottom:6px;}
+
+  .vs-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+  @media(max-width:600px){ .vs-wrap{grid-template-columns:1fr;} }
+  .vs-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+  .vs-box.bad{border-top:3px solid var(--warn);}
+  .vs-box.good{border-top:3px solid var(--teal);}
+  .vs-box h4{margin:0 0 10px;font-size:15.5px;color:var(--ink);}
+  .vs-box ul{margin:0;padding-left:18px;font-size:14.5px;}
+  .vs-box li{margin-bottom:7px;}
+
+  .diagram-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px;margin:20px 0;box-shadow:var(--shadow);
+  }
+  .diagram-card svg{display:block;width:100%;height:auto;}
+  .diagram-cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:16px 0;box-shadow:var(--shadow);}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:600px;}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#F2EEE5;color:var(--ink);font-weight:750;font-size:13px;}
+  tr:last-child td{border-bottom:none;}
+  td strong{color:var(--ink);}
+
+  .principle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0;}
+  @media(max-width:660px){ .principle-grid{grid-template-columns:1fr;} }
+  .principle-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
+    box-shadow:var(--shadow);
+  }
+  .principle-card.wide{grid-column:1 / -1;}
+  .principle-card .num{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--accent);}
+  .principle-card h4{margin:6px 0 8px;font-size:16px;color:var(--ink);line-height:1.45;}
+  .principle-card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.68;}
+
+  .sources-list{padding-left:18px;font-size:13.8px;color:var(--muted);}
+  .sources-list li{margin-bottom:8px;line-height:1.62;}
+  .sources-list a{color:var(--teal);word-break:break-all;}
+  .disclaimer{font-size:12.8px;color:var(--muted);margin-top:18px;padding-top:14px;border-top:1px solid var(--line);line-height:1.65;}
+
+  .colophon{
+    margin-top:40px;padding-top:16px;border-top:2px solid var(--ink);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;
+  }
+
+  @media print{
+    html,body{background:#fff !important;color:#111820;font-size:11pt;}
+    .page{max-width:none;padding:0 0 24px;}
+    .toc,.btn-row{display:none !important;}
+    .hero{padding-top:12px;}
+    section{margin-bottom:28px;}
+    .insight-card,.pullquote,.tbl-wrap,.vs-box,.diagram-card,.principle-card,.takeaway,.callout{box-shadow:none;break-inside:avoid;}
+    .tbl-wrap{overflow:visible;}
+    table{min-width:0;}
+    a{color:inherit;text-decoration:none;}
+    .sources-list a{color:#111820;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <span>INSIGHT MAGAZINE · EXPLAINER BRIEF</span>
+    <span class="issue">YOUTUBE COPYRIGHT &amp; CONTENT ID</span>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">CONTENT ID · SHORT CLIPS · PRIVATE UPLOADS</span>
+    <h1>크롭·확대·짧은 클립, 비공개 업로드<br>Content ID는 어디까지 잡아내는가</h1>
+    <p class="lead">
+      크롭하고 확대해 짧게 써도 원작자 측에 알려질 수 있고, 비공개로 올린 영상도 Content ID 검사를 받습니다.
+      다만 모든 일치가 원작자 개인에게 알림으로 가는 것은 아니며, 짧은 크롭 영상이 반드시 검출되는 것도 아닙니다.
+      그리고 검출되지 않았다는 사실은 <strong>사용 허락</strong>이 아닙니다.
+      YouTube 고객센터 공식 도움말을 바탕으로 검사 구조·매칭 한계·클레임 전달 경로·실무 리스크를 한 번에 정리했습니다.
+    </p>
+    <div class="meta-row">
+      <span class="meta-chip">주제 <b>YouTube Content ID</b></span>
+      <span class="meta-chip">공식 출처 <b>YouTube 고객센터 도움말 3종</b></span>
+      <span class="meta-chip">핵심 키워드 <b>비공개 업로드 · 짧은 클립 · 클레임 정책 · 저작권 리스크</b></span>
+    </div>
+    <div class="btn-row">
+      <a class="btn-primary" href="#summary">↓ 30초 핵심 요약 보기</a>
+      <a class="btn-secondary" href="https://support.google.com/youtube/answer/2797370?hl=ko" target="_blank" rel="noopener">① Content ID의 원리 ↗</a>
+      <a class="btn-secondary" href="https://support.google.com/youtube/answer/3244015?hl=ko" target="_blank" rel="noopener">② Content ID 사용 ↗</a>
+      <a class="btn-secondary" href="https://support.google.com/youtube/answer/15269184?hl=ko" target="_blank" rel="noopener">③ Copyright Match Tool ↗</a>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="아티클 목차">
+    <a href="#summary">30초 요약</a>
+    <a href="#private">01 비공개 업로드</a>
+    <a href="#matching">02 크롭·짧은 클립</a>
+    <a href="#claims">03 클레임과 알림</a>
+    <a href="#myth">04 "안 걸렸다"의 함정</a>
+    <a href="#principles">05 실무 원칙</a>
+    <a href="#sources">출처</a>
+  </nav>
+
+  <!-- 30-SECOND SUMMARY -->
+  <section id="summary">
+    <span class="sec-label">00 · 30-SECOND SUMMARY</span>
+    <h2>30초 핵심 요약</h2>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <span class="num">POINT 01</span>
+        <h4>업로드하는 순간 검사 대상</h4>
+        <p>YouTube에 업로드한 동영상은 Content ID를 통해 자동으로 검사됩니다. 공개·일부공개·비공개를 가리지 않습니다.</p>
+      </div>
+      <div class="insight-card">
+        <span class="num">POINT 02</span>
+        <h4>일치하면 자동으로 클레임</h4>
+        <p>참조 파일과 일부라도 일치하면 자동으로 소유권 주장이 생성될 수 있습니다. 다만 짧은 클립은 빠질 수 있고, "몇 초 이하는 안전하다"는 공식 기준은 없습니다.</p>
+      </div>
+      <div class="insight-card">
+        <span class="num">POINT 03</span>
+        <h4>조치는 권리자가 미리 정한다</h4>
+        <p>클레임이 생기면 권리자의 Content ID 설정에 따라 추적·수익 창출·차단이 적용됩니다. 지역별로 다를 수 있습니다.</p>
+      </div>
+      <div class="insight-card">
+        <span class="num">POINT 04</span>
+        <h4>알림이 '원작자 개인'에게 가는 보장은 없다</h4>
+        <p>클레임은 Content ID 파트너(콘텐츠 소유자)의 Content Manager에서 관리됩니다. 모든 일치가 원작자 개인에게 알림으로 전달된다는 공식 안내는 확인되지 않습니다.</p>
+      </div>
+    </div>
+    <div class="takeaway">
+      <span class="take-label">ONE-LINE TAKEAWAY</span>
+      <p>검출되지 않았다는 것은 허락받았다는 뜻이 아니라, <strong>이번 검사에서 걸리지 않았다</strong>는 뜻일 뿐입니다.</p>
+    </div>
+  </section>
+
+  <!-- 01 PRIVATE / UNLISTED -->
+  <section id="private">
+    <span class="sec-label">01 · PRIVATE &amp; UNLISTED UPLOADS</span>
+    <h2>비공개·일부공개 업로드도 Content ID 검사를 받는다</h2>
+    <p>
+      YouTube 고객센터의 <strong>&lt;Content ID의 원리&gt;</strong>는 이렇게 시작합니다.
+      "YouTube에 업로드한 동영상은 Content ID를 통해 자동으로 검사됩니다."
+      여기에는 '공개된 동영상'이라는 단서가 없습니다. 공개 여부와 관계없이, 업로드 자체가 검사의 출발점입니다.
+    </p>
+    <p>
+      <strong>&lt;Content ID 사용&gt;</strong>은 그다음 단계를 더 구체적으로 설명합니다.
+      Content ID는 신규 업로드 동영상을 참조 파일과 지속적으로 비교하고, 일치하는 동영상이 있으면 자동으로 소유권을 주장하며,
+      권리자가 지정한 일치 정책을 <strong>"동영상이 YouTube에 게시되기 전에"</strong> 적용합니다.
+      즉, 게시 버튼을 누르기 전의 파일도 이미 Content ID의 비교 대상입니다.
+    </p>
+    <p>
+      왜 비공개 영상까지 검사할까요? YouTube 팀은 공식 도움말 커뮤니티 Q&amp;A에서 이유를 밝혔습니다.
+      비공개 동영상도 공유될 수 있기 때문에 자동화된 Content ID 기술로 검사할 의무가 있다는 것입니다.
+      동시에 이는 크리에이터에게도 이점입니다. 비공개나 일부공개로 먼저 업로드해, 게시 전에 자동 클레임 여부를 미리 확인할 수 있기 때문입니다.
+    </p>
+
+    <blockquote class="pullquote">
+      "비공개 동영상도 공유될 수 있기 때문에, 우리는 자동화된 Content ID 기술로 검사할 의무가 있습니다. … 비공개나 일부공개로 업로드해 게시 전에 자동 클레임 여부를 미리 확인할 수 있기 때문입니다."
+      <footer>— YouTube 팀(TeamYouTube), 도움말 커뮤니티 공식 답변(2019) · 원문: "Because private videos can be shared, we have an obligation to scan them with our automated Content ID technology…"</footer>
+    </blockquote>
+
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="업로드부터 클레임 처리까지의 Content ID 흐름도">
+        <title>업로드부터 클레임 처리까지의 Content ID 흐름</title>
+        <defs>
+          <marker id="arrowT" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#0F6B62"/>
+          </marker>
+        </defs>
+
+        <!-- Step 1 -->
+        <rect x="16" y="24" width="168" height="88" rx="12" fill="#F9F7F2" stroke="#0F6B62" stroke-width="1.6"/>
+        <text x="100" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#111820">① 업로드</text>
+        <text x="100" y="72" text-anchor="middle" font-size="11.5" fill="#28323D">공개 · 일부공개 · 비공개</text>
+        <text x="100" y="93" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F6B62">모든 업로드가 대상</text>
+
+        <!-- Step 2 -->
+        <rect x="202" y="24" width="168" height="88" rx="12" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.4"/>
+        <text x="286" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#111820">② 자동 스캔</text>
+        <text x="286" y="72" text-anchor="middle" font-size="11.5" fill="#28323D">참조 파일 DB와 비교</text>
+        <text x="286" y="93" text-anchor="middle" font-size="11.5" fill="#5F6B78">신규 업로드 지속 스캔</text>
+
+        <!-- Step 3 -->
+        <rect x="388" y="24" width="168" height="88" rx="12" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.4"/>
+        <text x="472" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#111820">③ 일치 판정</text>
+        <text x="472" y="72" text-anchor="middle" font-size="11.5" fill="#28323D">동영상·세그먼트 단위</text>
+        <text x="472" y="93" text-anchor="middle" font-size="11.5" fill="#5F6B78">오디오 / 영상 / 둘 다</text>
+
+        <!-- Step 4 -->
+        <rect x="574" y="24" width="168" height="88" rx="12" fill="#E3F0EE" stroke="#0F6B62" stroke-width="1.6"/>
+        <text x="658" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#111820">④ 자동 클레임</text>
+        <text x="658" y="72" text-anchor="middle" font-size="11.5" fill="#28323D">게시 전 권리자 정책 적용</text>
+        <text x="658" y="93" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F6B62">추적 · 수익 창출 · 차단</text>
+
+        <!-- Arrows between steps -->
+        <line x1="186" y1="68" x2="200" y2="68" stroke="#0F6B62" stroke-width="2" marker-end="url(#arrowT)"/>
+        <line x1="372" y1="68" x2="386" y2="68" stroke="#0F6B62" stroke-width="2" marker-end="url(#arrowT)"/>
+        <line x1="558" y1="68" x2="572" y2="68" stroke="#0F6B62" stroke-width="2" marker-end="url(#arrowT)"/>
+
+        <!-- Header for step 4 -->
+        <text x="658" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#5F6B78">게시(publish) 전에 정책 적용</text>
+
+        <!-- Connectors to panels -->
+        <path d="M658 112 V136 H192 V168" fill="none" stroke="#0F6B62" stroke-width="2" marker-end="url(#arrowT)"/>
+        <path d="M658 112 V148 H568 V168" fill="none" stroke="#0F6B62" stroke-width="2" marker-end="url(#arrowT)"/>
+
+        <!-- Left panel: rights holder -->
+        <rect x="16" y="170" width="352" height="126" rx="12" fill="#FFFFFF" stroke="#1E5F5B" stroke-width="1.4"/>
+        <text x="34" y="196" font-size="13" font-weight="800" fill="#1E5F5B">권리자 · 콘텐츠 소유자 (Content Manager)</text>
+        <text x="34" y="220" font-size="12" fill="#28323D">• 일치 영상이 자동 클레임으로 쌓임</text>
+        <text x="34" y="242" font-size="12" fill="#28323D">• 할 일(To Dos): 클레임 검토·소유권 충돌 해결</text>
+        <text x="34" y="264" font-size="12" fill="#28323D">• 정책 집행(추적·수익 창출·차단), 수익·통계 확인</text>
+        <text x="34" y="286" font-size="12" fill="#28323D">• '이전 동영상 스캔'으로 과거 업로드도 탐지</text>
+
+        <!-- Right panel: uploader -->
+        <rect x="392" y="170" width="352" height="126" rx="12" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.4"/>
+        <text x="410" y="196" font-size="13" font-weight="800" fill="#111820">업로더 · 나 (YouTube Studio)</text>
+        <text x="410" y="220" font-size="12" fill="#28323D">• 클레임 발생 시 YouTube가 이메일 발송</text>
+        <text x="410" y="242" font-size="12" fill="#28323D">• Studio 콘텐츠 목록에서 클레임·신고자 확인</text>
+        <text x="410" y="264" font-size="12" fill="#28323D">• 필요 시 세그먼트 자르기·음소거·교체</text>
+        <text x="410" y="286" font-size="12" fill="#28323D">• 정당한 권리가 있으면 이의 제기 절차 진행</text>
+
+        <text x="380" y="330" text-anchor="middle" font-size="12.5" fill="#5F6B78">비공개·일부공개도 같은 경로를 탄다 — 공개 범위는 '누가 보는지'를 바꿀 뿐, 검사 여부를 바꾸지 않는다.</text>
+      </svg>
+      <div class="diagram-cap">업로드부터 클레임 처리까지 — 공개 범위와 무관한 Content ID 검사 경로</div>
+    </div>
+
+    <h3>비공개 설정이 바꾸는 것, 바꾸지 않는 것</h3>
+    <div class="vs-wrap">
+      <div class="vs-box good">
+        <h4>비공개 설정이 바꾸는 것</h4>
+        <ul>
+          <li>누가 영상을 볼 수 있는지 (본인·초대된 사람, 또는 링크를 가진 사람만)</li>
+          <li>공개 전에 클레임을 발견하고 편집·교체할 시간</li>
+          <li>게시 전 사전 점검 기회 — YouTube 팀이 권장하는 활용법</li>
+        </ul>
+      </div>
+      <div class="vs-box bad">
+        <h4>비공개 설정이 바꾸지 않는 것</h4>
+        <ul>
+          <li>Content ID 자동 검사 대상 여부</li>
+          <li>권리자의 클레임 생성 및 정책 적용 가능성</li>
+          <li>저작권 침해 여부에 대한 판단</li>
+          <li>권리자의 저작권 삭제 요청 가능성</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>정리:</strong> 비공개는 '관객'을 제한하는 설정이지, '저작권'을 면제하는 설정이 아닙니다.
+      비공개·일부공개 업로드가 사전 점검으로 유용한 이유는 바로 이 검사 구조 — 공개 전에 클레임을 미리 확인할 수 있다는 점 — 때문입니다.
+      다만 YouTube 팀은 "클레임은 언제든 발생할 수 있다"고도 덧붙입니다.
+    </div>
+  </section>
+
+  <!-- 02 MATCHING -->
+  <section id="matching">
+    <span class="sec-label">02 · CROP, ZOOM &amp; SHORT CLIPS</span>
+    <h2>크롭·확대·짧은 클립: 무엇이 걸리고, 왜 걸리지 않을 수 있나</h2>
+    <p>
+      Content ID는 저작권 소유자가 제출한 <strong>오디오·영상 파일의 데이터베이스</strong>를 사용해 일치 항목을 식별합니다.
+      <strong>&lt;Content ID를 사용할 수 있는 콘텐츠&gt;</strong> 항목은 한발 더 나아가,
+      "다른 사용자가 업로드한 콘텐츠가 내가 제공한 참조 파일과 <strong>일부라도 일치</strong>할 경우 YouTube에서 자동으로 소유권 주장을 생성한다"고 설명합니다.
+      클레임은 동영상 전체가 아니라 <strong>일치한 세그먼트</strong> 단위로도 붙습니다.
+    </p>
+
+    <h3>① 매칭은 어떤 기준으로 작동하나</h3>
+    <p>
+      권리자는 참조 파일마다 <strong>맞춤 동영상 일치 관련 정책</strong>을 설정할 수 있습니다.
+      YouTube 고객센터의 &lt;참조 권장사항&gt;이 제시하는 기준은 세 가지입니다.
+      <strong>사용자 동영상 일치도</strong>(업로드된 영상에서 참조 파일과 일치하는 부분의 길이 또는 비율),
+      <strong>참조 일치도</strong>(참조 파일에서 업로드 영상과 일치하는 부분의 길이 또는 비율),
+      <strong>일치 유형</strong>(오디오만·동영상만·오디오와 동영상 모두)입니다.
+      같은 클립이라도 어떤 참조 파일에, 어떤 유형으로, 얼마나 일치하는지에 따라 결과가 달라지는 이유입니다.
+    </p>
+    <p>
+      여기서 실무적으로 중요한 해석이 하나 있습니다. 크롭과 확대는 <strong>화면 구도</strong>를 바꾸지만,
+      <strong>오디오 트랙</strong>은 그대로 남는 경우가 많습니다.
+      일치 유형에 '오디오만'이 포함되어 있으므로, 화면을 잘라내고 확대해도 원본의 소리 — 대사·음악·배경음 — 가 남아 있다면 여전히 비교 대상이 될 수 있습니다.
+      반대로 소리를 완전히 새로 입혔다 해도, 시각적 일치 유형이 설정된 참조라면 화면은 별도로 비교될 수 있습니다.
+      <em>(공식 도움말의 일치 유형 설명에서 도출한 해석입니다.)</em>
+    </p>
+
+    <h3>② 짧은 클립의 한계 — 공식 문서가 말하는 것</h3>
+    <p>
+      먼저 구분할 도구가 있습니다. 세 번째 공식 링크인 <strong>&lt;Copyright Match Tool 자세히 알아보기&gt;</strong>는
+      Content ID가 아니라 <strong>Copyright Match Tool</strong>에 관한 문서입니다.
+      이 도구는 "동영상과 완전히 일치하거나 거의 일치하는 동영상을 검색"하는 데 초점이 있으며,
+      "내 동영상의 <strong>짧은 클립을 사용한 경우 표시되지 않을 수 있습니다</strong>"라고 명시합니다.
+      전체 재업로드에 비해 짧은 클립은 자동 감지에서 빠질 가능성이 있다는 뜻입니다.
+    </p>
+    <p>
+      Content ID 쪽에도 길이의 벽은 있습니다. 권리자가 참조 파일에 Content ID 일치를 켤 때, 파일이 너무 짧으면
+      <code>Video is too short for Content ID matching</code>이라는 안내가 나타납니다.
+      또 권리자가 최소 일치량(길이·비율)을 정할 수 있으므로, 클립이 짧을수록 정책 기준 아래로 떨어지기 쉬워집니다.
+    </p>
+    <p>
+      그렇다고 "짧은 클립은 절대 검출되지 않는다"는 뜻은 아닙니다.
+      YouTube의 <strong>&lt;저작권에 대한 일반적인 오해&gt;</strong>는
+      "단 몇 초일지라도 저작권 소유자의 허가 없이 저작권 보호 콘텐츠를 사용하면 저작권 문제가 발생할 수 있습니다"라고 안내하고,
+      <strong>&lt;YouTube 공정 사용 정책&gt;</strong>은
+      "인기곡을 짧게 삽입하는 등 단 몇 초만 사용해도 동영상의 수익 창출이 불가능해집니다"라고 말합니다.
+      몇 초 이하는 안전하다는 공식 기준선은 어디에도 없습니다.
+    </p>
+    <p>
+      또 하나, Content ID가 가려내지 못한 영상도 권리자가 <strong>직접 소유권 주장</strong> 도구로 타임스탬프를 지정해 주장할 수 있습니다.
+      자동 매칭을 빠져나갔다고 해서 권리자의 손이 닿지 않는 것은 아닙니다.
+    </p>
+
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Content ID 매칭 결정 3단계 도식">
+        <title>Content ID 매칭 결정 3단계</title>
+        <defs>
+          <marker id="arrowT2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#0F6B62"/>
+          </marker>
+        </defs>
+
+        <rect x="16" y="16" width="728" height="92" rx="14" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.4"/>
+        <text x="34" y="42" font-size="11.5" font-weight="800" font-family="ui-monospace, Menlo, monospace" fill="#1E5F5B">STEP 1 · 참조 등록</text>
+        <text x="34" y="65" font-size="13.5" font-weight="750" fill="#111820">권리자가 Content ID 참조 파일(오디오·영상·시청각)을 등록했는가?</text>
+        <text x="34" y="88" font-size="12.5" fill="#B3402A">아니오 → Content ID 자동 매칭 대상이 아님. 단, 직접 소유권 주장·저작권 삭제 요청은 가능.</text>
+
+        <line x1="380" y1="108" x2="380" y2="130" stroke="#0F6B62" stroke-width="2" marker-end="url(#arrowT2)"/>
+
+        <rect x="16" y="132" width="728" height="92" rx="14" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.4"/>
+        <text x="34" y="158" font-size="11.5" font-weight="800" font-family="ui-monospace, Menlo, monospace" fill="#1E5F5B">STEP 2 · 일치량과 정책</text>
+        <text x="34" y="181" font-size="13.5" font-weight="750" fill="#111820">일치 구간이 권리자가 설정한 기준(길이·비율·일치 유형)을 넘는가?</text>
+        <text x="34" y="204" font-size="12.5" fill="#B3402A">아니오 → 클레임 생성 안 됨(짧은 클립이 빠질 수 있는 지점). 단, 직접 소유권 주장은 가능.</text>
+
+        <line x1="380" y1="224" x2="380" y2="246" stroke="#0F6B62" stroke-width="2" marker-end="url(#arrowT2)"/>
+
+        <rect x="16" y="248" width="728" height="92" rx="14" fill="#E3F0EE" stroke="#0F6B62" stroke-width="1.6"/>
+        <text x="34" y="274" font-size="11.5" font-weight="800" font-family="ui-monospace, Menlo, monospace" fill="#0F6B62">STEP 3 · 클레임 생성과 정책 적용</text>
+        <text x="34" y="297" font-size="13.5" font-weight="750" fill="#111820">자동 소유권 주장 → 권리자 정책 적용: 추적 / 수익 창출 / 차단 (지역별 가능)</text>
+        <text x="34" y="320" font-size="12.5" fill="#28323D">업로더에게는 이메일·Studio 알림, 권리자에게는 Content Manager에 표시.</text>
+
+        <rect x="16" y="358" width="728" height="42" rx="10" fill="#F7EAE6" stroke="#B3402A" stroke-width="1.2"/>
+        <text x="380" y="384" text-anchor="middle" font-size="12.5" font-weight="750" fill="#B3402A">검출되지 않음 ≠ 허락됨 — 매칭은 등록·기준 충족·일치의 결과일 뿐, 사용 권리를 만들지 않는다.</text>
+      </svg>
+      <div class="diagram-cap">매칭은 세 단계 관문을 통과해야 클레임이 된다 — 빠지는 지점이 있어도, 그것이 허락은 아니다</div>
+    </div>
+
+    <div class="vs-wrap">
+      <div class="vs-box bad">
+        <h4>검출로 이어지기 쉬운 조건 <span style="font-weight:500;color:#5F6B78;">(보장 아님)</span></h4>
+        <ul>
+          <li>참조 DB에 해당 콘텐츠가 등록되어 있음</li>
+          <li>오디오나 화면이 참조와 상당 부분 겹침 — 크롭·확대만으로는 오디오가 사라지지 않음</li>
+          <li>일치량이 권리자 정책의 최소 기준(길이·비율)을 넘음</li>
+          <li>권리자가 Content ID가 놓친 영상을 직접 소유권 주장으로 검토</li>
+        </ul>
+      </div>
+      <div class="vs-box good">
+        <h4>검출되지 않을 수 있는 조건 <span style="font-weight:500;color:#5F6B78;">(역시 보장 아님)</span></h4>
+        <ul>
+          <li>클립이 아주 짧아 일치량이 정책 기준 아래로 떨어짐</li>
+          <li>크롭·확대·편집으로 시각적 일치가 약해짐 (단, 오디오가 남으면 오디오 매칭은 별개)</li>
+          <li>해당 콘텐츠가 참조 DB에 등록되어 있지 않음</li>
+          <li>권리자가 추적·수익 창출 정책을 쓰거나 별도 조치를 하지 않음</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <strong>두 목록 모두 '보장'이 아닙니다.</strong>
+      공식 문서가 제공하는 것은 "검출될 수도, 되지 않을 수도 있다"는 원리이지,
+      안전한 초 수나 안전한 편집 기법이 아닙니다. 짧게 크롭한 클립이 빠질 수 있는 것은 매칭 구조 때문이지, 허용 규칙 때문이 아닙니다.
+    </div>
+
+    <blockquote class="pullquote">
+      "단 몇 초일지라도 저작권 소유자의 허가 없이 저작권 보호 콘텐츠를 사용하면 저작권 문제가 발생할 수 있습니다."
+      <footer>— YouTube 고객센터, &lt;저작권에 대한 일반적인 오해&gt;</footer>
+    </blockquote>
+  </section>
+
+  <!-- 03 CLAIMS & NOTIFICATIONS -->
+  <section id="claims">
+    <span class="sec-label">03 · CLAIMS &amp; NOTIFICATIONS</span>
+    <h2>검출된 다음: 권리자는 무엇을 보고, 무엇을 할 수 있나</h2>
+    <p>
+      Content ID는 누구나 쓰는 도구가 아닙니다. YouTube는 "YouTube 사용자 커뮤니티에서 자주 업로드하는 원본 자료의 상당 부분에 대해 독점권을 보유한" 저작권 소유자에게만,
+      그것도 승인을 거쳐 부여합니다. YouTube의 &lt;Copyright tools&gt; 페이지는 Content ID를
+      "가장 복잡한 권리 관리가 필요하고, 저작권 침해 재업로드가 많은 권리자 — 영화 스튜디오와 음반사 같은 — 를 위한 것"이라고 소개합니다.
+    </p>
+
+    <h3>① 권리자 쪽의 처리 흐름</h3>
+    <p>
+      승인된 권리자는 <strong>콘텐츠 소유자(Content Owner)</strong> 계정을 만들고, 오디오·영상·시청각 참조 파일과 권리 지역 메타데이터를 YouTube에 전송합니다.
+      Content ID는 신규 업로드뿐 아니라 참조가 생기기 전에 올라온 동영상까지 <strong>'이전 동영상 스캔'</strong>으로 찾아냅니다.
+      일치하는 동영상은 자동으로 소유권 주장이 제기되고, 권리자가 지정한 정책이 적용됩니다.
+      권리자는 Content Manager의 <strong>할 일(To Dos) 목록</strong>에서 클레임을 검토하고 소유권 충돌을 해결하며, 통계·수익 보고서를 확인합니다.
+    </p>
+
+    <h3>② 클레임이 생기면 적용되는 세 가지 조치</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">정책</th>
+            <th style="width:42%;">영상에 일어나는 일</th>
+            <th>확인할 점</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>추적<br>(Track)</strong></td>
+            <td>영상은 그대로 시청 가능하고, 권리자가 시청률 통계를 볼 수 있습니다.</td>
+            <td>3분을 초과하는 동영상은 추적 상태에서도 계속 시청 가능합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>수익 창출<br>(Monetize)</strong></td>
+            <td>영상에 광고가 게재되고, 권리자가 수익을 가져갑니다(경우에 따라 업로더와 수익 공유).</td>
+            <td>음악 클레임에서 가장 흔한 정책입니다. 업로더는 해당 영상으로 수익을 낼 수 없습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>차단<br>(Block)</strong></td>
+            <td>영상을 시청할 수 없습니다. 전 세계 또는 일부 국가/지역에만 적용될 수 있습니다.</td>
+            <td>지역별로 조치가 다를 수 있습니다. 예: 한 국가에서는 수익 창출, 다른 국가에서는 차단 또는 추적.</td>
+          </tr>
+          <tr>
+            <td><strong>Shorts 1~3분<br>(별도 규칙)</strong></td>
+            <td>활성 클레임이 있으면 정책과 관계없이 차단됩니다.</td>
+            <td>클레임 자체로 저작권 위반 경고가 주어지지는 않습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:14px;color:var(--muted);">
+      Content ID 클레임은 저작권 삭제 요청이나 저작권 위반 경고와 다릅니다.
+      공식 도움말은 "저작권 침해 신고는 동영상에 영향을 미치지만 일반적으로 채널이나 계정에는 영향을 주지 않는다"고 안내합니다.
+      또 "대부분의 저작권 신고자는 동영상을 차단하지 않고 추적하거나 수익을 창출하는 조치를 선택한다"고 밝힙니다.
+    </p>
+
+    <h3>③ 알림은 누구에게 가는가 — 업로더 / 권리자 / 원작자 개인</h3>
+    <p>
+      클레임은 '개인에게 보내는 편지'라기보다 <strong>시스템 안의 상태</strong>에 가깝습니다.
+      YouTube는 2024년 한 해에만 20억 건이 넘는 Content ID 클레임이 생성됐다고 밝히고 있습니다.
+      이 규모의 클레임이 모두 개인별 알림으로 처리된다고 보기는 어렵습니다. 공식 문서가 설명하는 경로는 다음과 같습니다.
+    </p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">주체</th>
+            <th>무엇을 보게 되는가</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>업로더<br>(영상 주인)</strong></td>
+            <td>내 동영상에 클레임이 제기되면 <strong>YouTube가 이메일을 보내고</strong>, YouTube Studio의 콘텐츠 목록에서 '소유권 주장' 상태와 <strong>신고자(Claimant)</strong>를 확인할 수 있습니다. 필요하면 세그먼트 자르기·노래 삭제·노래 교체 또는 이의 제기를 할 수 있습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>Content ID 권리자<br>(콘텐츠 소유자)</strong></td>
+            <td>일치 영상이 <strong>Content Manager에 자동 클레임으로 쌓이고</strong>, 지정한 정책이 자동 적용됩니다. 할 일(To Dos) 목록에서 클레임을 검토하고 소유권 충돌을 해결하며, 통계·수익 보고서를 봅니다.</td>
+          </tr>
+          <tr>
+            <td><strong>원작자 개인</strong></td>
+            <td><strong>개인에게 별도 알림이 간다는 공식 안내는 확인되지 않습니다.</strong> 저작권은 음반사·퍼블리셔·집중관리단체·대행사 등 제3자가 관리할 수 있고, 이 경우 클레임은 그 관리 주체의 콘텐츠 소유자 계정에서 처리됩니다. 원작자 본인이 Content ID 파트너라면 자기 Content Manager에서 보게 됩니다.</td>
+          </tr>
+          <tr>
+            <td><strong>Copyright Match Tool<br>사용 크리에이터</strong></td>
+            <td>내 영상과 <strong>'완전히 일치하거나 거의 일치'하는 재업로드</strong>가 발견되면 알림을 받고 검토합니다. Content ID와 별개 도구이며, 짧은 클립은 표시되지 않을 수 있습니다. YPP(YouTube 파트너 프로그램) 채널이거나, 유효한 저작권 삭제 요청 또는 양식을 제출한 채널에서 사용할 수 있습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout amber">
+      <strong>"원작자 측에 알려졌다"의 의미를 정확히 하면</strong>
+      <ul>
+        <li>클레임이 생성됐다는 것은 <strong>참조 저작물을 등록한 콘텐츠 소유자 계정에 그 클레임이 보인다</strong>는 뜻입니다.</li>
+        <li>그 주체가 원작자 <em>개인</em>이 아닐 수 있습니다. YouTube 팀은 "저작권은 사고팔리고 전 세계 여러 제3자가 관리한다"며 "아티스트 본인도 음반사나 퍼블리셔가 사용하는 서비스 업체를 모르는 경우가 있다"고 설명합니다.</li>
+        <li>따라서 "모든 일치에서 원작자 개인에게 알림이 간다"고 단정할 근거는 공식 문서에 없습니다. <strong>확인되는 것</strong>은 권리자 쪽 Content Manager에 클레임이 생기고, 업로더에게는 YouTube가 이메일로 알린다는 점입니다.</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <strong>신고자 이름이 낯설어도 클레임이 무효라는 뜻은 아닙니다.</strong>
+      YouTube는 "저작권은 사고팔리고 전 세계 여러 제3자가 관리하며, 일부 국가에는 음악 권리를 집중 관리하는 단체(집중관리단체)가 있다"고 안내합니다.
+      반대로 신고자가 원작자 본인이라고 단정할 수도 없습니다. 클레임 화면의 신고자 표시는 <em>권리를 관리하는 주체</em>를 보여 줄 뿐입니다.
+    </div>
+  </section>
+
+  <!-- 04 NOT DETECTED != PERMITTED -->
+  <section id="myth">
+    <span class="sec-label">04 · NOT DETECTED ≠ PERMITTED</span>
+    <h2>"안 걸렸다 = 써도 된다"가 아닌 이유</h2>
+    <p>
+      가장 흔한 착각은 Content ID를 '허가 검사기'로 이해하는 것입니다.
+      Content ID는 저작권 소유자가 제출한 참조와 일치하는지를 보는 <strong>매칭 시스템</strong>입니다.
+      걸리지 않았다는 것은 여러 이유 중 하나일 뿐이고, 사용 권한을 확인해 주는 절차가 아닙니다.
+    </p>
+
+    <h3>① 검출에는 조건이 있고, 그 조건은 내가 정하지 않는다</h3>
+    <p>
+      검출은 (1) 참조가 등록되어 있는지, (2) 일치량이 권리자 정책 기준을 넘는지, (3) 어떤 일치 유형이 설정됐는지에 따라 달라집니다.
+      짧게 크롭한 클립이 빠질 수 있는 건 이 구조 때문이지, '짧게 쓰면 허용된다'는 규칙 때문이 아닙니다.
+    </p>
+
+    <h3>② 클레임은 나중에도 붙을 수 있다</h3>
+    <p>
+      Content ID는 계속 작동하며, 참조가 새로 등록되면 그 전에 업로드된 영상도 '이전 동영상 스캔'으로 다시 비교됩니다.
+      YouTube 팀은 "항상 동영상을 먼저 비공개 또는 일부공개로 업로드하라"고 권하면서도
+      <strong>"클레임은 언제든 발생할 수 있다"</strong>고 안내합니다. 오늘 안 걸린 영상이 내일 클레임을 받을 수 있습니다.
+    </p>
+
+    <h3>③ Content ID 밖의 경로가 있다</h3>
+    <p>
+      Content ID가 가려내지 못한 영상은 권리자가 <strong>직접 소유권 주장</strong>으로 타임스탬프를 지정해 주장하거나,
+      <strong>저작권 삭제 요청(게시 중단)</strong>을 제출할 수 있습니다.
+      삭제 요청이 유효하면 영상은 삭제되고 채널에 <strong>저작권 위반 경고</strong>가 적용됩니다.
+      90일 이내에 경고를 3회 받으면 채널이 폐쇄될 수 있습니다.
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:19%;">구분</th>
+            <th style="width:26%;">무엇인가</th>
+            <th style="width:28%;">영상에 미치는 영향</th>
+            <th>채널에 미치는 영향</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Content ID 클레임</strong></td>
+            <td>업로드 영상이 Content ID 참조와 일치해 자동으로 생성되는 소유권 주장</td>
+            <td>권리자 정책에 따라 추적·수익 창출·차단 (지역별 가능). 1~3분 Shorts는 차단.</td>
+            <td>일반적으로 채널·계정에 영향 없음. 저작권 위반 경고가 아님.</td>
+          </tr>
+          <tr>
+            <td><strong>직접 소유권 주장<br>(Manual claim)</strong></td>
+            <td>Content ID가 가려내지 못한 영상을 권리자가 정확한 타임스탬프를 지정해 주장</td>
+            <td>Content ID 클레임과 같은 정책이 적용됩니다.</td>
+            <td>Content ID 클레임과 같습니다(경고 아님).</td>
+          </tr>
+          <tr>
+            <td><strong>저작권 삭제 요청<br>(게시 중단)</strong></td>
+            <td>권리자가 저작권법에 따라 제출하는 법적 삭제 요청</td>
+            <td>영상이 삭제됩니다.</td>
+            <td>저작권 위반 경고가 적용됩니다. 90일 내 3회면 채널 폐쇄 가능.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>④ 권리는 '허락'에서 온다</h3>
+    <p>
+      YouTube는 업로드 전에 "콘텐츠의 모든 저작권 보호 요소에 대해 필요한 권리를 모두 확보했는지 확인"하라고 안내합니다.
+      출처 표기, '비영리·교육 목적' 표시, '침해 의도 없음' 면책 문구는 사용 권한을 만들지 않습니다.
+      패러디·커버·번역처럼 변형한 결과물도 일반적으로 권리자의 허가가 필요합니다.
+    </p>
+    <div class="vs-wrap">
+      <div class="vs-box bad">
+        <h4>사용 허락이 아닌 것</h4>
+        <ul>
+          <li>Content ID에서 검출되지 않음</li>
+          <li>짧게 잘라 썼음 (몇 초 이하 안전선은 없음)</li>
+          <li>출처·원작자를 표기함</li>
+          <li>'비영리', '교육용', '침해 의도 없음' 문구를 넣음</li>
+          <li>크롭·확대·편집·리믹스로 변형함</li>
+        </ul>
+      </div>
+      <div class="vs-box good">
+        <h4>권리를 확보하는 방법</h4>
+        <ul>
+          <li>직접 촬영·제작한 콘텐츠 사용</li>
+          <li>권리자의 명시적 허락·라이선스 확인</li>
+          <li>YouTube 오디오 보관함 등 사용 조건이 명시된 소스</li>
+          <li>공정 사용 등 법적 예외는 법원이 사안별로 판단 (자동 시스템은 판단 불가)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>⑤ 공정 사용은 자동으로 판단되지 않는다</h3>
+    <p>
+      YouTube의 &lt;공정 사용 정책&gt;은 "공정 사용은 법정에서만 사례별로 판결할 수 있는 주관적 결정 사항이므로
+      Content ID와 같은 자동화 시스템에서는 확인할 수 없다"고 말합니다.
+      논평·비평·교육 목적이라도 클레임이 먼저 붙을 수 있고, 그때는 이의 제기 절차를 통해 다퉈야 합니다.
+      다만 타당한 이유 없이 이의를 제기하면 권리자가 삭제 요청을 할 수 있고, 이는 채널 경고로 이어질 수 있습니다.
+    </p>
+
+    <blockquote class="pullquote">
+      "항상 동영상을 먼저 비공개 또는 일부공개로 업로드하세요. 이렇게 하면 게시하기 전에 Content ID가 발견한 저작권 문제를 해결할 수 있습니다. 하지만 클레임은 언제든 발생할 수 있습니다."
+      <footer>— YouTube 팀(TeamYouTube), 도움말 커뮤니티 공식 답변 · 원문: "However, copyright claims can happen at any time."</footer>
+    </blockquote>
+  </section>
+
+  <!-- 05 PRINCIPLES -->
+  <section id="principles">
+    <span class="sec-label">05 · PRACTICAL PRINCIPLES</span>
+    <h2>실무 원칙: 검출 여부가 아니라 '권리'를 기준으로 판단하기</h2>
+    <p>
+      Content ID를 피하는 요령을 찾기보다, 사용 권리가 있는지부터 확인하는 편이 훨씬 안전합니다.
+      아래 다섯 가지는 공식 도움말에서 바로 도출되는 실무 원칙입니다.
+    </p>
+    <div class="principle-grid">
+      <div class="principle-card">
+        <span class="num">PRINCIPLE 01</span>
+        <h4>쓰기 전에 권리부터 확인한다</h4>
+        <p>내가 직접 만든 것인지, 허락·라이선스가 있는지, 사용 조건이 무엇인지 먼저 봅니다. "어차피 걸릴지도 모른다"는 이유로 권리 확인을 건너뛰지 않습니다.</p>
+      </div>
+      <div class="principle-card">
+        <span class="num">PRINCIPLE 02</span>
+        <h4>'짧게 쓰기'를 안전장치로 삼지 않는다</h4>
+        <p>몇 초라도 클레임·수익 창출 제한·차단이 가능하고, 짧은 클립이 검출되지 않는다는 보장도 없습니다. 공식 기준선은 '초'가 아니라 '권리'입니다.</p>
+      </div>
+      <div class="principle-card">
+        <span class="num">PRINCIPLE 03</span>
+        <h4>비공개·일부공개는 사전 점검용으로 활용한다</h4>
+        <p>게시 전에 업로드해 클레임 여부를 먼저 확인하면 편집·교체할 시간을 벌 수 있습니다. 단, 검사를 통과해도 나중에 클레임이 붙을 수 있습니다.</p>
+      </div>
+      <div class="principle-card">
+        <span class="num">PRINCIPLE 04</span>
+        <h4>클레임을 받으면 내용부터 확인한다</h4>
+        <p>Studio에서 어떤 콘텐츠가 어디에 걸렸는지 확인하고, 불필요한 부분은 자르기·음소거·교체로 해결합니다. 정당한 권리가 있으면 이의 제기 절차를 이해한 뒤 진행합니다.</p>
+      </div>
+      <div class="principle-card wide">
+        <span class="num">PRINCIPLE 05</span>
+        <h4>1~3분 Shorts와 3분 초과 영상은 규칙이 다르다</h4>
+        <p>3분을 초과하는 동영상은 추적·수익 창출 클레임 상태에서도 시청이 가능하지만, 1~3분 길이의 Shorts는 활성 클레임이 있으면 정책과 무관하게 차단됩니다. 짧은 세로 영상이라고 기준이 느슨한 것이 아닙니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <span class="sec-label">06 · REFERENCES</span>
+    <h2>참고 출처 및 원문 자료</h2>
+    <ol class="sources-list">
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/2797370?hl=ko" target="_blank" rel="noopener">Content ID의 원리</a> — 원문: <a href="https://support.google.com/youtube/answer/2797370?hl=en-EN" target="_blank" rel="noopener">How Content ID works</a></li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/3244015?hl=ko" target="_blank" rel="noopener">Content ID 사용</a> — 원문: <a href="https://support.google.com/youtube/answer/3244015?hl=en-71" target="_blank" rel="noopener">Using Content ID</a></li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/15269184?hl=ko" target="_blank" rel="noopener">Copyright Match Tool 자세히 알아보기</a> — 원문: <a href="https://support.google.com/youtube/answer/15269184?hl=en-premium" target="_blank" rel="noopener">Learn about the Copyright Match Tool</a></li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/6013276?hl=ko" target="_blank" rel="noopener">저작권 침해 신고 자세히 알아보기</a> — 클레임 정책·Shorts·직접 소유권 주장·이의 제기</li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/2797449?hl=ko" target="_blank" rel="noopener">저작권에 대한 일반적인 오해</a></li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/2605065?hl=ko" target="_blank" rel="noopener">Content ID를 사용할 수 있는 콘텐츠</a></li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/107008?hl=ko" target="_blank" rel="noopener">참조 권장사항</a> — 맞춤 동영상 일치 관련 정책 기준</li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/112085?hl=ko" target="_blank" rel="noopener">Upload and claim your videos</a> — "Video is too short for Content ID matching" 안내</li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/7002106?hl=ko" target="_blank" rel="noopener">소유권 주장이란?</a></li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/6396261?hl=ko" target="_blank" rel="noopener">YouTube 공정 사용 정책</a></li>
+      <li>YouTube 고객센터, <a href="https://support.google.com/youtube/answer/2814000?hl=ko" target="_blank" rel="noopener">저작권 위반 경고 이해하기</a></li>
+      <li>YouTube 고객센터 커뮤니티, <a href="https://support.google.com/youtube/thread/1281991" target="_blank" rel="noopener">Answers to common questions about Copyright claims on YouTube</a> — 비공개 영상 검사·클레임 발생 시점</li>
+      <li>YouTube, <a href="https://www.youtube.com/howyoutubeworks/policies/copyright/" target="_blank" rel="noopener">Copyright tools: Rightsholders and creators</a></li>
+    </ol>
+    <p class="disclaimer">
+      본 리포트는 위 공개 도움말을 바탕으로 정리한 해설이며 법률 자문이 아닙니다.
+      실제 분쟁이나 저작권 침해 여부 판단은 사안과 관할에 따라 달라질 수 있으므로 전문가의 조언을 받으시기 바랍니다.
+      도움말 내용은 YouTube의 정책 변경에 따라 달라질 수 있습니다.
+    </p>
+  </section>
+
+  <div class="colophon">
+    <span>INSIGHT MAGAZINE · EXPLAINER BRIEF</span>
+    <span>YOUTUBE CONTENT ID — OFFICIAL HELP SYNTHESIS</span>
+  </div>
+
+</div>
+</body>
+</html>

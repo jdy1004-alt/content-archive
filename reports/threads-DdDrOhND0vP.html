@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>AI 영상 제작, 진짜 견적은 얼마인가 — 30초 TVCF 3천~5천만 원·유튜브 바이럴 300~1,000만 원 (@pixelbutter.studio)</title>
+<meta name="description" content="@pixelbutter.studio(Pixelbutter)가 2026-09-09 스레드에 올린 AI 영상 제작 현장 견적 — TVCF·대행사 30초~1분 단가표(연출료·AI제작비·편집·2D·DI), 유튜브 바이럴 15초~1분 견적, 고정 답글로 보충한 사운드 비용, '1억 레퍼런스에 100만 원' 논쟁을 정리한 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  tr.total td{background:#F7FBF9;font-weight:700;color:var(--ink);border-top:1px solid var(--accent-line);}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  ul.quotes{list-style:none;margin:16px 0 0;padding:0;}
+  ul.quotes li{position:relative;padding:0 0 14px 18px;margin-bottom:14px;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.7;}
+  ul.quotes li:last-child{border-bottom:0;margin-bottom:0;}
+  ul.quotes li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent-line);}
+  ul.quotes .who{display:block;font-size:12px;color:var(--muted-2);margin-top:4px;letter-spacing:.01em;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@pixelbutter.studio</b><span class="dot"></span>
+    <span>2026-12-20</span>
+  </div>
+  <h1>AI 영상 제작, 진짜 견적은<br>얼마인가
+    <span class="thin">30초~1분 TVCF·대행사는 3천~5천만 원, 유튜브 바이럴은 300~1,000만 원 — 현직 제작자가 공개한 항목별 단가와 &lsquo;15초 5만 원&rsquo; 논쟁</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@pixelbutter.studio</strong>(Pixelbutter)가 2026-09-09 스레드에 올린 글은 &ldquo;AI영상 제작 말들이 많은데&rdquo;로 시작합니다. TVCF·이름 있는 대행사·클라이언트와 일할 때의 <strong>30초~1분 견적</strong>을 연출료·AI제작비·편집비·2D·DI로 나눠 적고, 이어지는 답글에서 <strong>유튜브 바이럴(15초~1분)</strong>과 <strong>사운드</strong> 비용을 보충합니다. 고정 답글에는 사운드, 그리고 &lsquo;1억 짜리 레퍼런스 보여주면서 100만 원에 해달라&rsquo;는 요청에 대한 답이 붙어 있습니다. 2026-12-20 기준 조회 2만 회, 좋아요 198, 리포스트 57을 기록했습니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 2만</li>
+    <li><span>좋아요</span> 198</li>
+    <li><span>댓글</span> 42</li>
+    <li><span>리포스트</span> 57</li>
+    <li><span>공유</span> 62</li>
+    <li class="hot"><span>확인</span> 2026-12-20 16:05 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@pixelbutter.studio/post/DdDrOhND0vP" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#tvcf"><b>02</b>TVCF·대행사 견적</a>
+    <a href="#viral"><b>03</b>유튜브 바이럴</a>
+    <a href="#sound"><b>04</b>사운드</a>
+    <a href="#diagram"><b>05</b>도해</a>
+    <a href="#price"><b>06</b>5만 원과 1억 레퍼런스</a>
+    <a href="#budget"><b>07</b>예산이 흔들리는 곳</a>
+    <a href="#reaction"><b>08</b>반응과 댓글</a>
+    <a href="#text"><b>09</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>항목별로 나눈 견적표 하나 — &lsquo;영상도 돈 쓴 만큼 나와요&rsquo;</h2>
+  <ol>
+    <li><b>① TVCF·대행사, 30초~1분(컷 수에 따라).</b> 연출료 <em>500만~1,500만</em>(감독에 따라), AI제작비 <em>500만~2,000만</em>, 편집비 <em>300만</em>, 2D <em>700만~1,000만</em>, 3D는 &lsquo;?&rsquo;, DI <em>300만~700만</em>. 작성자는 &ldquo;제작 컨셉에 따라 덜 들 수도 있고 더 들 수도&rdquo; 있다며 &ldquo;보통 3천~5천 정도의 일이 가장 많다(프로덕션 비용 포함)&rdquo;고 적었습니다. 3D를 뺀 항목별 최소 합은 2,300만, 최대 합은 5,500만 원입니다(리포트 단순 합산).</li>
+    <li><b>② 유튜브 바이럴, 15초~1분.</b> 연출료는 위와 같으나 &ldquo;감독 없이 작업하면 0원&rdquo;. AI제작·후보정·2D·DI를 한 번에 묶어 <em>300만~1천만 원</em>. &ldquo;위 금액이 제일 많아요&rdquo;라고 덧붙입니다.</li>
+    <li><b>③ 고정 답글로 보충한 사운드.</b> &ldquo;사운드가 빠졌네요&rdquo;라며 성우료 <em>60만부터</em>(A급 성우·A급 녹음실), 사운드 디자인 <em>30초 60만 원 고정</em>, BGM 제작비 <em>200만~2천만</em>, 라이브러리 <em>400만~800만</em>, 아트리스트 <em>30만~100만</em>, 수노는 &ldquo;모름(대충 30만 원 정도부터)&rdquo;. 직접 하면 비용은 안 들지만 <em>저작권 책임은 본인</em>이 진다고 씁니다.</li>
+    <li><b>④ &lsquo;1억 레퍼런스에 100만 원&rsquo;과 &lsquo;쇼츠·릴스 편당 5만~10만 원&rsquo;.</b> &ldquo;그게 본인의 눈 높이예요&rdquo;, &ldquo;영상도 돈 쓴 만큼 나와요&rdquo;라며 레퍼런스 수준의 예산을 요구합니다. &ldquo;15초 5만 원&rdquo;이라는 가격은 &ldquo;제 주위에는 본 적이 없어서&rdquo; 현실감이 떨어진다고 말합니다.</li>
+    <li><b>⑤ 예산이 가장 크게 흔들리는 단계는 제작비·2D·3D.</b> &ldquo;그냥 생성이 아니라 컴포지팅이나 매치무브&rdquo;가 들어가거나 모션 그래픽이 빡세지는 경우입니다. 3D는 코로나 때 <em>초당 100만 원</em>에 외주가 많았다는 경험담과, 댓글의 &ldquo;게임 시네마틱(풀 3D) 10초 기준 500부터&rdquo;가 이어집니다.</li>
+  </ol>
+</section>
+
+<section id="tvcf">
+  <div class="sec-head">
+    <span class="sec-num">02 — 본문 1 · TVCF·대행사</span>
+    <h2>30초~1분, 항목을 나눠 보면 — 최소 2,300만에서 최대 5,500만 원</h2>
+    <p class="sub">메인 글 하나에 TVCF·대행사 트랙의 견적이 항목별로 들어 있습니다. 작성자는 &ldquo;소규모 제작이나 짜치는 영상들 말고&rdquo;라고 전제를 붙입니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 1 / 4 · 메인</span>
+    <p>AI영상 제작 말들이 많은데 소규모 제작이나 짜치는 영상들 말고</p>
+    <p>1. tvcf나 그래도 이름 있는 대행사와 클라이언트와 작업할 경우<br>30초-1분 기준(컷 수에 따라)</p>
+    <p>pre production 비용과 production 에서 가져가는건 알아서.<br>연출료 : 감독에 따라 500만 - 1500만<br>AI제작비 : 500만 - 2,000만<br>편집비 : 300만<br>2D : 700만 - 1000만<br>3D : ?<br>DI : 300만 - 700만</p>
+    <p>물론 제작 컨셉에 따라 덜 들 수도 있고 더 들 수도 있습니다.<br>보통 3천-5천 정도의 일이 가장 많습니다.(프로덕션 비용 포함)</p>
+    <footer>@pixelbutter.studio · 2026-09-09 16:00 KST · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDrOhND0vP" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <p class="lead">견적의 뼈대는 여섯 항목입니다. <strong>연출료</strong>는 감독에 따라 500만~1,500만 원, <strong>AI제작비</strong>는 500만~2,000만 원, <strong>편집비</strong>는 300만 원, <strong>2D</strong>는 700만~1,000만 원, <strong>DI</strong>는 300만~700만 원. <strong>3D</strong>만 &ldquo;?&rdquo;로 비워 두었습니다. 작성자는 금액 앞에 &ldquo;pre production 비용과 production에서 가져가는 건 알아서&rdquo;라고 한 줄을 붙여, 이 표가 그 두 단계의 몫까지 포함한 최종 견적이 아니라는 전제를 둡니다(리포트 해석).</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th class="num">최소</th><th class="num">최대</th><th>작성자 메모</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">연출료</td><td class="num">500만</td><td class="num">1,500만</td><td>감독에 따라</td></tr>
+        <tr><td class="k">AI제작비</td><td class="num">500만</td><td class="num">2,000만</td><td>—</td></tr>
+        <tr><td class="k">편집비</td><td class="num">300만</td><td class="num">300만</td><td>—</td></tr>
+        <tr><td class="k">2D</td><td class="num">700만</td><td class="num">1,000만</td><td>—</td></tr>
+        <tr><td class="k">3D</td><td class="num">?</td><td class="num">?</td><td>원문에 금액 없음</td></tr>
+        <tr><td class="k">DI</td><td class="num">300만</td><td class="num">700만</td><td>—</td></tr>
+        <tr class="total"><td class="k">합계(3D 제외)</td><td class="num">2,300만</td><td class="num">5,500만</td><td>원문 &ldquo;보통 3천~5천&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">합계는 리포트가 원문 숫자를 단순 합산한 값입니다. 작성자는 &ldquo;제작 컨셉에 따라 덜 들 수도 있고 더 들 수도 있고&rdquo;, &ldquo;보통 3천-5천 정도의 일이 가장 많다(프로덕션 비용 포함)&rdquo;고 밝혔습니다. 3D와 pre-production·production 비용은 합계에 들어 있지 않습니다.</p>
+
+  <div class="callout teal">
+    <h3>합산해 보면 — &lsquo;보통 3천~5천&rsquo;과 견적표가 만나는 지점</h3>
+    <p>3D를 뺀 다섯 항목의 최소 합은 <strong>2,300만 원</strong>, 최대 합은 <strong>5,500만 원</strong>이고, 중간값을 단순 평균하면 3,900만 원입니다. 작성자가 &ldquo;가장 많다&rdquo;고 한 <strong>3천~5천만 원</strong> 구간 안에 들어옵니다. 항목이 조금씩 내려가거나 올라가는 폭이 합계의 폭을 만든다는 것을 이 표만으로 읽을 수 있습니다.</p>
+    <p class="small">합산·평균과 이 해석은 리포트가 붙인 정리입니다. 원문은 항목별 범위와 &ldquo;보통 3천~5천&rdquo;이라는 문장만 적고 있습니다.</p>
+  </div>
+</section>
+
+<section id="viral">
+  <div class="sec-head">
+    <span class="sec-num">03 — 본문 2 · 유튜브 바이럴</span>
+    <h2>15초~1분 바이럴은 300만~1,000만 원 — 감독이 없으면 연출료 0원</h2>
+    <p class="sub">메인 글 5초 뒤에 이어진 작성자 답글입니다. 같은 표를 한 줄로 압축하면서 서너 항목을 하나로 묶었습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 2 / 4 · 작성자 이어쓰기</span>
+    <p>2. 유튜브 바이럴 15초-1분 사이.<br>연출료: 위와 동일하나 감독 없이 작업하면 0원<br>AI제작-후보정-2D-DI 한번에 다 묶어서 : 300만-1천만<br>역시 제작 컨셉에 따라 비용은 다를수 있고요.<br>위 금액이 제일 많아요.</p>
+    <footer>@pixelbutter.studio · 2026-09-09 16:00 KST · 좋아요 9 · 댓글 1 · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDrPJyjx4s" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <p class="lead">구조는 TVCF 트랙과 같지만 두 가지가 달라집니다. 첫째, <strong>연출료가 감독 유무로 갈립니다</strong> — 감독 없이 작업하면 0원입니다. 둘째, <strong>AI제작·후보정·2D·DI를 하나로 묶어</strong> 300만~1천만 원입니다. 별도로 계산하지 않고 한 값으로 제시합니다.</p>
+
+  <p>앞의 표와 나란히 놓으면 규모 차이가 분명해집니다. 30초~1분 TVCF·대행사 트랙이 &lsquo;보통 3천~5천만 원&rsquo;이고, 유튜브 바이럴 15초~1분이 300만~1,000만 원입니다. 두 번째 글에서도 작성자는 &ldquo;위 금액이 제일 많아요&rdquo;라며 이 구간이 가장 흔하다고 덧붙입니다(리포트 해석: 바이럴 트랙의 &lsquo;가장 많다&rsquo;는 금액대).</p>
+
+  <div class="cols">
+    <div class="col-card old">
+      <span class="tagl">TVCF · 대행사 · 30초~1분</span>
+      <h3>항목별로 쪼갠 견적</h3>
+      <ul>
+        <li>연출료 500만~1,500만(감독에 따라)</li>
+        <li>AI제작비 500만~2,000만</li>
+        <li>편집비 300만 / 2D 700만~1,000만 / DI 300만~700만</li>
+        <li>3D는 &lsquo;?&rsquo;, 보통 3천~5천만 원</li>
+      </ul>
+    </div>
+    <div class="col-card next">
+      <span class="tagl">유튜브 바이럴 · 15초~1분</span>
+      <h3>묶음 한 줄 견적</h3>
+      <ul>
+        <li>연출료는 위와 같으나 감독 없으면 0원</li>
+        <li>AI제작·후보정·2D·DI 묶어서 300만~1천만</li>
+        <li>&ldquo;제작 컨셉에 따라 비용은 다를 수 있고&rdquo;</li>
+        <li>&ldquo;위 금액이 제일 많아요&rdquo;</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sound">
+  <div class="sec-head">
+    <span class="sec-num">04 — 본문 3 · 고정 답글</span>
+    <h2>&ldquo;사운드가 빠졌네요&rdquo; — 따로 떼어 고정한 마지막 한 칸</h2>
+    <p class="sub">작성자는 메인 글과 이어쓰기 두 편 뒤에 사운드 항목을 붙이고, 이 답글을 고정했습니다. 견적에서 빠지기 쉬운 자리를 표시해 둔 셈입니다.</p>
+  </div>
+
+  <blockquote class="answer">
+    <span class="tag">본문 3 / 4 · 고정 답글</span>
+    <p>사운드가 빠졌네요.<br>보통 A급 성우와 A급 녹음실 비용은<br>성우료 60부터 시작, 사운드 디자인 30초 60만원 고정<br>BGM<br>제작비 : 200만 - 2천만<br>라이브러리 : 400만 - 800만<br>아트리스트 : 30만 - 100만<br>수노 : 모름( 전 대충 30만원 정도 부터 부릅니다 )</p>
+    <p>이 비용이 아깝다면 직접 주면 비용 안 듭니다.<br>하지만 저작권에 대한것도 본인이 직접 책임을 져야 합니다.</p>
+    <footer>@pixelbutter.studio · 2026-09-09 16:26 KST · 고정됨 · 좋아요 12 · 댓글 1 · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDuLa_D3md" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <p class="lead">사운드에도 여러 갈래가 있습니다. <strong>성우료</strong>는 60만 원부터, <strong>사운드 디자인</strong>은 30초 기준 60만 원 고정입니다. <strong>BGM</strong>은 제작비 200만~2천만 원, 라이브러리 400만~800만 원, 아트리스트 30만~100만 원으로 적었습니다. AI 음악 생성 도구 <strong>수노(Suno)</strong>는 &ldquo;모름&rdquo;이라며 &ldquo;대충 30만 원 정도부터 부릅니다&rdquo;라고 괄호로 덧붙입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>사운드 항목</th><th class="num">금액</th><th>원문 메모</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">성우료</td><td class="num">60만~</td><td>&ldquo;A급 성우와 A급 녹음실&rdquo; 기준</td></tr>
+        <tr><td class="k">사운드 디자인</td><td class="num">60만</td><td>30초 고정</td></tr>
+        <tr><td class="k">BGM 제작비</td><td class="num">200만~2,000만</td><td>—</td></tr>
+        <tr><td class="k">BGM 라이브러리</td><td class="num">400만~800만</td><td>—</td></tr>
+        <tr><td class="k">아트리스트</td><td class="num">30만~100만</td><td>—</td></tr>
+        <tr><td class="k">수노(Suno)</td><td class="num">약 30만~</td><td>&ldquo;모름(전 대충 30만원 정도 부터 부릅니다)&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">금액은 모두 작성자가 적은 범위 그대로입니다. &lsquo;아트리스트&rsquo; 등 고유 표기는 원문 표기를 따랐습니다.</p>
+
+  <div class="callout amber">
+    <h3>&lsquo;직접 하면 0원&rsquo;이지만 — 저작권은 따라온다</h3>
+    <p>작성자는 &ldquo;이 비용이 아깝다면 직접 주면 비용 안 듭니다&rdquo;라고 먼저 말한 뒤, 곧바로 &ldquo;하지만 저작권에 대한것도 본인이 직접 책임을 져야 합니다&rdquo;라고 덧붙입니다. 비용을 아끼는 선택과 권리 처리의 책임을 한 문단 안에 나란히 놓은 문장입니다.</p>
+  </div>
+</section>
+
+<section id="diagram">
+  <div class="sec-head">
+    <span class="sec-num">05 — 도해</span>
+    <h2>한 장으로 보는 견적 구조 — 두 개의 트랙과 사운드, 그리고 &lsquo;눈높이&rsquo; 논쟁</h2>
+    <p class="sub">위에서부터 TVCF·대행사 30초~1분의 항목별 범위, 유튜브 바이럴 15초~1분, 사운드, 마지막은 레퍼런스와 가격을 둘러싼 문장입니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 360 944" role="img" aria-label="네 패널 도해. ① TVCF·대행사 30초~1분: 연출료 500만~1500만, AI제작비 500만~2000만, 편집비 300만, 2D 700만~1000만, 3D ?, DI 300만~700만. 3D 제외 합계 최소 2300만, 최대 5500만, 보통 3천~5천만. ② 유튜브 바이럴 15초~1분: 연출료는 같으나 감독 없으면 0원, AI제작·후보정·2D·DI 묶어 300만~1000만. ③ 사운드: 성우료 60부터, 사운드 디자인 30초 60만 고정, BGM 제작 200만~2000만, 라이브러리 400만~800만, 아트리스트 30만~100만, 수노 약 30만부터. ④ 1억짜리 레퍼런스에 100만 원, 쇼츠·릴스 편당 5만~10만 원, 영상도 돈 쓴 만큼 나와요.">
+      <!-- Panel 1 -->
+      <text x="12" y="14" font-size="10.6" font-weight="800" fill="#111820">① TVCF·대행사 — 30초~1분 (컷 수에 따라) · 단위: 만 원</text>
+      <rect x="8" y="22" width="344" height="266" rx="12" fill="#FFFFFF" stroke="#E6E0D4"/>
+
+      <!-- grid -->
+      <g stroke="#EDE8DD" stroke-width="0.7">
+        <line x1="112" y1="36" x2="112" y2="164"/>
+        <line x1="170" y1="36" x2="170" y2="164"/>
+        <line x1="228" y1="36" x2="228" y2="164"/>
+        <line x1="286" y1="36" x2="286" y2="164"/>
+        <line x1="344" y1="36" x2="344" y2="164"/>
+      </g>
+      <!-- rows: label right-aligned at 104; scale 0..2000 over 112..344 => .116 px/만 -->
+      <!-- 연출료 500-1500: x 170 .. 286 -->
+      <text x="104" y="50" text-anchor="end" font-size="7.6" fill="#28323D">연출료</text>
+      <rect x="170" y="41" width="116" height="11" rx="4" fill="#1E5F5B"/>
+      <text x="291" y="50" font-size="6.9" fill="#5F6B78">500~1,500</text>
+      <!-- AI제작비 500-2000: 170 .. 344 -->
+      <text x="104" y="70" text-anchor="end" font-size="7.6" fill="#28323D">AI제작비</text>
+      <rect x="170" y="61" width="174" height="11" rx="4" fill="#1E5F5B"/>
+      <text x="291" y="70" font-size="6.9" fill="#5F6B78">500~2,000</text>
+      <!-- 편집비 300: 112..147 -->
+      <text x="104" y="90" text-anchor="end" font-size="7.6" fill="#28323D">편집비</text>
+      <rect x="112" y="81" width="35" height="11" rx="4" fill="#2F7A74"/>
+      <text x="151" y="90" font-size="6.9" fill="#5F6B78">300</text>
+      <!-- 2D 700-1000: 193..228 -->
+      <text x="104" y="110" text-anchor="end" font-size="7.6" fill="#28323D">2D</text>
+      <rect x="193" y="101" width="35" height="11" rx="4" fill="#1E5F5B"/>
+      <text x="232" y="110" font-size="6.9" fill="#5F6B78">700~1,000</text>
+      <!-- 3D ? -->
+      <text x="104" y="130" text-anchor="end" font-size="7.6" fill="#28323D">3D</text>
+      <rect x="112" y="121" width="232" height="11" rx="4" fill="#FBFAF6" stroke="#C9C0AE" stroke-dasharray="3 3"/>
+      <text x="222" y="129.5" text-anchor="middle" font-size="7.2" fill="#8A939C">? — 원문에 금액 없음</text>
+      <!-- DI 300-700: 147..193 -->
+      <text x="104" y="150" text-anchor="end" font-size="7.6" fill="#28323D">DI</text>
+      <rect x="147" y="141" width="46" height="11" rx="4" fill="#1E5F5B"/>
+      <text x="197" y="150" font-size="6.9" fill="#5F6B78">300~700</text>
+      <!-- axis labels -->
+      <text x="112" y="176" text-anchor="middle" font-size="6.3" fill="#8A939C">0</text>
+      <text x="170" y="176" text-anchor="middle" font-size="6.3" fill="#8A939C">500</text>
+      <text x="228" y="176" text-anchor="middle" font-size="6.3" fill="#8A939C">1,000</text>
+      <text x="286" y="176" text-anchor="middle" font-size="6.3" fill="#8A939C">1,500</text>
+      <text x="344" y="176" text-anchor="middle" font-size="6.3" fill="#8A939C">2,000</text>
+
+      <!-- total box -->
+      <rect x="18" y="186" width="324" height="52" rx="9" fill="#E3EFEC" stroke="#CFE3DE"/>
+      <text x="28" y="202" font-size="7.8" font-weight="800" fill="#0B4A43">3D 제외 항목별 합계 — 최소 2,300만 ~ 최대 5,500만 원</text>
+      <text x="28" y="216" font-size="7.4" fill="#28323D">작성자: “보통 3천-5천 정도의 일이 가장 많습니다.(프로덕션 비용 포함)”</text>
+      <text x="28" y="229" font-size="6.8" fill="#5F6B78">“제작 컨셉에 따라 덜 들 수도 있고 더 들 수도 있습니다”</text>
+
+      <text x="18" y="255" font-size="6.8" fill="#8A939C">‘pre production 비용과 production에서 가져가는 건 알아서’ — 원문 그대로</text>
+      <text x="18" y="269" font-size="6.8" fill="#8A939C">합계·평균은 리포트 계산이며 3D와 pre-production·production 비용은 빠져 있음</text>
+      <text x="18" y="282" font-size="6.8" fill="#8A939C">중간값 단순 평균 3,900만 원 — 원문의 ‘보통 3천~5천’ 구간 안</text>
+
+      <!-- Panel 2 -->
+      <text x="12" y="312" font-size="10.6" font-weight="800" fill="#111820">② 유튜브 바이럴 — 15초~1분 사이</text>
+      <rect x="8" y="320" width="344" height="128" rx="12" fill="#FFFFFF" stroke="#E6E0D4"/>
+
+      <text x="18" y="340" font-size="7.8" font-weight="700" fill="#28323D">연출료</text>
+      <rect x="112" y="331" width="232" height="13" rx="4" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <rect x="112" y="331" width="42" height="13" rx="4" fill="#CFE3DE"/>
+      <text x="158" y="340.5" font-size="6.9" fill="#5F6B78">감독 없으면 0원 · 있으면 500~1,500만</text>
+
+      <text x="18" y="366" font-size="7.8" font-weight="700" fill="#28323D">묶음 견적</text>
+      <rect x="112" y="357" width="232" height="13" rx="4" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <!-- scale 0..1500 over 232 => .1547 px/만 ; 300 -> 46.4, 1000 -> 154.7 -->
+      <rect x="112" y="357" width="155" height="13" rx="4" fill="#1E5F5B"/>
+      <text x="272" y="366.5" font-size="6.9" fill="#5F6B78">AI제작·후보정·2D·DI</text>
+
+      <rect x="18" y="382" width="324" height="40" rx="8" fill="#E3EFEC" stroke="#CFE3DE"/>
+      <text x="28" y="397" font-size="7.8" font-weight="800" fill="#0B4A43">300만 ~ 1,000만 원 — “AI제작-후보정-2D-DI 한번에 다 묶어서”</text>
+      <text x="28" y="411" font-size="6.9" fill="#28323D">“역시 제작 컨셉에 따라 비용은 다를수 있고요. 위 금액이 제일 많아요.”</text>
+      <text x="18" y="436" font-size="6.8" fill="#8A939C">TVCF·대행사 트랙과 같은 항목을 묶음 하나로 제시한 점이 다름</text>
+
+      <!-- Panel 3 -->
+      <text x="12" y="470" font-size="10.6" font-weight="800" fill="#111820">③ 사운드 — 고정 답글로 보충한 항목</text>
+      <rect x="8" y="478" width="344" height="214" rx="12" fill="#FFFFFF" stroke="#E6E0D4"/>
+
+      <rect x="18" y="490" width="324" height="24" rx="7" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <text x="28" y="505.5" font-size="7.8" fill="#28323D">성우료</text>
+      <text x="334" y="505.5" text-anchor="end" font-size="7.8" font-weight="700" fill="#1E5F5B">60만부터 (A급 성우·A급 녹음실)</text>
+
+      <rect x="18" y="520" width="324" height="24" rx="7" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <text x="28" y="535.5" font-size="7.8" fill="#28323D">사운드 디자인</text>
+      <text x="334" y="535.5" text-anchor="end" font-size="7.8" font-weight="700" fill="#1E5F5B">60만 원 고정 (30초)</text>
+
+      <rect x="18" y="550" width="324" height="24" rx="7" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <text x="28" y="565.5" font-size="7.8" fill="#28323D">BGM 제작비</text>
+      <text x="334" y="565.5" text-anchor="end" font-size="7.8" font-weight="700" fill="#1E5F5B">200만 ~ 2,000만</text>
+
+      <rect x="18" y="580" width="324" height="24" rx="7" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <text x="28" y="595.5" font-size="7.8" fill="#28323D">BGM 라이브러리</text>
+      <text x="334" y="595.5" text-anchor="end" font-size="7.8" font-weight="700" fill="#1E5F5B">400만 ~ 800만</text>
+
+      <rect x="18" y="610" width="324" height="24" rx="7" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <text x="28" y="625.5" font-size="7.8" fill="#28323D">아트리스트</text>
+      <text x="334" y="625.5" text-anchor="end" font-size="7.8" font-weight="700" fill="#1E5F5B">30만 ~ 100만</text>
+
+      <rect x="18" y="640" width="324" height="24" rx="7" fill="#FBFAF6" stroke="#E6E0D4"/>
+      <text x="28" y="655.5" font-size="7.8" fill="#28323D">수노 (Suno)</text>
+      <text x="334" y="655.5" text-anchor="end" font-size="7.8" font-weight="700" fill="#1E5F5B">모름 — 대충 30만 원 정도부터</text>
+
+      <rect x="18" y="668" width="324" height="18" rx="6" fill="#FDF9F1" stroke="#EEDFC4"/>
+      <text x="28" y="680" font-size="6.9" fill="#6E470D">“이 비용이 아깝다면 직접 주면 비용 안 듭니다. 하지만 저작권에 대한것도 본인이 직접 책임을 져야 합니다.”</text>
+
+      <!-- Panel 4 -->
+      <text x="12" y="716" font-size="10.6" font-weight="800" fill="#111820">④ 레퍼런스의 눈높이 vs 가격 — 두 문장</text>
+      <rect x="8" y="724" width="344" height="206" rx="12" fill="#FFFFFF" stroke="#E6E0D4"/>
+
+      <rect x="18" y="736" width="158" height="80" rx="9" fill="#FDF8F5" stroke="#EEDCD5"/>
+      <text x="27" y="752" font-size="8.2" font-weight="800" fill="#8A2C1C">요청하는 쪽</text>
+      <text x="27" y="766" font-size="7.6" fill="#28323D">“1억 짜리 레퍼런스 보여주면서</text>
+      <text x="27" y="778" font-size="7.6" fill="#28323D">100만원에 해달라는 분들께”</text>
+      <text x="27" y="796" font-size="7.6" fill="#28323D">“쇼츠니 릴스니 편당</text>
+      <text x="27" y="808" font-size="7.6" fill="#28323D">5만-10만에 만들거면…”</text>
+
+      <rect x="184" y="736" width="158" height="80" rx="9" fill="#E3EFEC" stroke="#CFE3DE"/>
+      <text x="193" y="752" font-size="8.2" font-weight="800" fill="#0B4A43">작성자의 답</text>
+      <text x="193" y="766" font-size="7.6" fill="#28323D">“그게 본인의 눈 높이예요”</text>
+      <text x="193" y="778" font-size="7.6" fill="#28323D">“영상도 돈 쓴 만큼 나와요.”</text>
+      <text x="193" y="796" font-size="7.6" fill="#28323D">“하면 본인이 직접하시죠 왜.”</text>
+      <text x="193" y="808" font-size="7.6" fill="#28323D">“15초 5만원 … 제 주위에는</text>
+      <text x="193" y="820" font-size="7.6" fill="#28323D">본적이 없어서…”</text>
+
+      <rect x="18" y="824" width="324" height="46" rx="9" fill="#111820"/>
+      <text x="28" y="842" font-size="8.4" font-weight="700" fill="#FFFFFF">“15초 짜리에 천만원짜리 모션그래픽 들어 있는거 가지고 와서</text>
+      <text x="28" y="856" font-size="8.4" font-weight="700" fill="#FFFFFF">보여주면서 10만원에 만들어 달라고 하면서 AI로 되는거 아닌가요?”</text>
+
+      <text x="18" y="888" font-size="6.9" fill="#5F6B78">반응: 조회 2만 · 좋아요 198 · 댓글 42 · 리포스트 57 · 공유 62 (2026-12-20 확인)</text>
+      <text x="18" y="902" font-size="6.9" fill="#5F6B78">작성자 팔로워 218명 · 영상제작·영상편집·Compositing·VFX·작곡가·미디편곡</text>
+      <text x="18" y="916" font-size="6.9" fill="#8A939C">패널 제목·화살표·합계 계산은 리포트 정리, 인용 문장은 원문 그대로</text>
+    </svg>
+    <figcaption><b>읽는 법</b> — ①의 막대는 각 항목의 최소~최대 범위이고, 0~2,000만 원 눈금에 맞춰 그렸습니다(3D는 금액이 없어 점선 상자로 표시). ③의 금액과 ④의 인용문은 모두 원문 그대로입니다. 합계·평균, 패널 제목, 마지막 세 줄의 계정 정보·설명은 리포트가 붙인 정리입니다.</figcaption>
+  </figure>
+</section>
+
+<section id="price">
+  <div class="sec-head">
+    <span class="sec-num">06 — 본문 4 · 가격 논쟁</span>
+    <h2>&ldquo;1억짜리 레퍼런스에 100만 원&rdquo; — 눈높이와 예산이 어긋나는 자리</h2>
+    <p class="sub">메인 글 4초 뒤에 올라온 작성자 이어쓰기입니다. 그리고 여기서 &lsquo;쇼츠·릴스 편당 5만~10만 원&rsquo;이라는 시장의 다른 가격대가 등장합니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 4 / 4 · 작성자 이어쓰기</span>
+    <p>1억 짜리 레퍼런스 보여주면서 100만원에 해달라는 분들께<br>1억 짜리 레퍼런스가 마음에 드시죠? 그게 본인의 눈 높이예요<br>그 정도의 퀄리티를 요구하실거면 1억을 들고와야죠.<br>레퍼런스는 십 억 짜리 보여주면서 저런 퀄리티를 몇백으로 만들 생각을 합니까. 무슨 황금알 낳는 거위인줄 아시나요.</p>
+    <p>영상도 돈 쓴 만큼 나와요.<br>쇼츠니 릴스니 편당 5만-10만에 만들거면 그 정도 레퍼런스 가지고와서 해달라고 하셔야죠. 15초 짜리에 천만원짜리 모션그래픽 들어 있는거 가지고 와서 보여주면서 10만원에 만들어 달라고 하면서 AI로 되는거 아닌가요? 하면 본인이 직접하시죠 왜.</p>
+    <footer>@pixelbutter.studio · 2026-09-09 16:00 KST · 좋아요 26 · 댓글 2 · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDrPqDD3dd" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <p class="lead">논리는 단순합니다. <strong>레퍼런스의 퀄리티가 곧 요구하는 눈높이</strong>라면, 그 눈높이에 맞는 예산이 함께 와야 한다는 것입니다. &ldquo;1억 짜리 레퍼런스&rdquo;를 보여주면서 &ldquo;100만 원&rdquo;에 해달라거나, &ldquo;십 억 짜리&rdquo; 레퍼런스에 &ldquo;몇백&rdquo;을 생각하는 요청을 &ldquo;황금알 낳는 거위&rdquo;에 비유합니다. 핵심 문장은 &ldquo;<strong>영상도 돈 쓴 만큼 나와요</strong>&rdquo;입니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;15초 짜리에 천만원짜리 모션그래픽 들어 있는거 가지고 와서 보여주면서 10만원에 만들어 달라고 하면서 AI로 되는거 아닌가요? 하면 본인이 직접하시죠 왜.&rdquo;</p>
+    <cite>본문 4/4 · 작성자 이어쓰기</cite>
+  </div>
+
+  <p>이어지는 답글 셋은 &lsquo;AI로 다 되지 않느냐&rsquo;는 질문에 대한 작성자의 대답입니다. 한 댓글(&ldquo;정확하시네요.... 가격&rdquo;)에는 &ldquo;이쪽 일 제대로 하시는 분들이면 다 뻔한 거니까요&rdquo;라며, <strong>&ldquo;15초 5만원&rdquo;이라는 가격은 &ldquo;어디서 튀어나온 건지 알 수 없고&rdquo; 주변에서는 본 적이 없어 현실감이 떨어진다</strong>고 말합니다. &ldquo;그걸 스레드에 해주겠다고 올리는 사람들도 보면 초짜들 부업이나 하는 수준&rdquo;이라고 덧붙입니다.</p>
+
+  <blockquote class="answer">
+    <span class="tag">작성자 답글 · @kaysers_lee</span>
+    <p>그렇죠 뭐...이쪽 일 제대로 하시는 분들이면 다 뻔한 거니까요. 15초 5만원이라는 가격이 어디서 튀어 나온 건지 알 수 없지만 제 주위에는 본적이 없어서 사실 현실감은 떨어지고, 그걸 스레드에 해주겠다고 올리는 사람들도 보면 초짜들 부업이나 하는 수준일건데...</p>
+    <footer>2026-09-09 16:54 KST · 좋아요 5 · 댓글 1 · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDxZTxD3DW" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">작성자 답글 · @meho_director</span>
+    <p>원래 영상 하지도 않던 사람들이 AI나오고 좀 깔짝 거리니까, AI감독이니 뭐니 타이틀 달아 놓고 만들어 놓은거 보면...감독이라면서 감독눈에 뭐가 잘못된건지 보이지도 않는지. 그런거 만들어 팔면서 AI에 대한 환상만 심어 놓으니 요새 별 말같지도 않는 문의가 들어와서 죽겠습니다.</p>
+    <footer>2026-09-09 16:17 KST · 좋아요 8 · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDtMv0D9Gj" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <div class="callout soft">
+    <h3>&lsquo;AI 감독&rsquo;이라는 타이틀</h3>
+    <p>작성자는 영상 일을 하지 않던 사람들이 AI를 계기로 &lsquo;AI 감독&rsquo;이라는 타이틀을 달고 만든 결과물을 보면서, &ldquo;감독이라면서 감독 눈에 뭐가 잘못된 건지 보이지도 않는다&rdquo;고 씁니다. 그런 결과물이 &ldquo;AI에 대한 환상만 심어 놓아&rdquo; 문의가 이상하게 들어온다는 것입니다. 여기서 &lsquo;감독의 눈&rsquo;은 단순히 영상을 만들 수 있느냐가 아니라, 무엇이 잘못됐는지 판별하는 능력을 가리키는 말로 읽힙니다(리포트 해석).</p>
+  </div>
+</section>
+
+<section id="budget">
+  <div class="sec-head">
+    <span class="sec-num">07 — 예산이 흔들리는 곳</span>
+    <h2>영상 생성 &lsquo;한 번&rsquo;이 아니라 — 컴포지팅·매치무브·모션 그래픽, 그리고 3D</h2>
+    <p class="sub">댓글에서 &ldquo;어느 단계에서 예산 변동이 제일 크냐&rdquo;는 질문이 나왔고, 작성자가 바로 답했습니다.</p>
+  </div>
+
+  <blockquote class="answer">
+    <span class="tag">작성자 답글 · @arcade_min</span>
+    <p>제작비랑 2D, 3D가 가장 크긴 해요.<br>그냥 생성이 아니라 컴포지팅이나 매치무브가 들어가야 하는 상황도 생기고, 모션 그래픽이 빡세질수 도 있고요.</p>
+    <footer>2026-09-09 18:09 KST · 좋아요 2 · <a href="https://www.threads.com/@pixelbutter.studio/post/DdD5-fQD_LC" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <p class="lead">작성자는 예산이 크게 움직이는 곳으로 <strong>제작비와 2D, 3D</strong>를 꼽습니다. 이유는 &ldquo;그냥 생성&rdquo;이 끝이 아닌 작업이 들어가기 때문입니다 — <strong>컴포지팅(합성)</strong>, <strong>매치무브</strong>, 그리고 강도가 높아지는 <strong>모션 그래픽</strong>입니다. 견적표에서 AI제작비·2D·3D가 굵은 항목이었던 것과 같은 맥락입니다.</p>
+
+  <h3>3D는 &lsquo;?&rsquo;로 남았지만 — 초당 100만·10초 기준 500부터</h3>
+  <p>견적표에서 3D만 금액이 비어 있습니다. 대신 작성자는 3D에 대한 경험을 댓글로 남겼습니다. &ldquo;코로나 때부터 3d 일이 너무 많아서&rdquo; 외주 스케줄이 밀렸고 <strong>가격은 초당 100만</strong>이었으며, &ldquo;그때부터 마야를 공부한 것 같다&rdquo;고 합니다. &ldquo;지금도 외주 줍니다&rdquo;라고 덧붙입니다.</p>
+
+  <blockquote class="follow">
+    <span class="tag">작성자 답글 · @tyyeeon</span>
+    <p>코로나 때 부터 3d 일 너무 많아서 일 맞겨도 스케줄이 너무 밀리고 ㅠㅠ 가격도 초당 100만. 그때부터 마야 공부한거 같아요. 근데 지금도 외주 줍니다 ㅎㅎ</p>
+    <footer>2026-09-11 07:25 KST · 좋아요 1 · 댓글 1 · <a href="https://www.threads.com/@pixelbutter.studio/post/DdH55CrE5xz" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">댓글 · @tyyeeon</span>
+    <p>Post : Game cinematic (Full 3D 기준) 10초 기준 캐릭터 갯수 배경 퀄리티에 따라 500부터</p>
+    <p>사실 돈 많이 주면 영상 잘나오죠 ㅠㅠ</p>
+    <footer>2026-09-10 21:23 KST · 좋아요 1 · 댓글 1 · <a href="https://www.threads.com/@tyyeeon/post/DdG1CI5k7ma" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <p>&lsquo;초당 100만 원&rsquo;은 작성자가 3D 외주 단가로 든 숫자이고, 댓글의 &lsquo;10초 기준 500부터&rsquo;는 게임 시네마틱(풀 3D) 기준으로 캐릭터 수·배경 퀄리티에 따라 달라진다는 다른 제작자의 수치입니다. 같은 3D라도 &lsquo;초&rsquo;와 &lsquo;10초 클립&rsquo;, &lsquo;풀 3D&rsquo;라는 기준이 달라 두 숫자를 바로 비교하기는 어렵습니다.</p>
+
+  <div class="callout teal">
+    <h3>계정 맥락 — Pixelbutter · @pixelbutter.studio</h3>
+    <p>표시 이름은 <strong>Pixelbutter</strong>, 팔로워는 218명입니다. 프로필 소개는 &ldquo;매일 매일 조금 더 나아지기 위한 몸부림&rdquo;이고 <code>pixelbutter.co.kr</code>·<code>pixelbutter.myportfolio.com</code> 두 링크가 붙어 있습니다. 프로필 주제는 영상제작, 영상편집, Compositing, vfx, 작곡가, 미디편곡 등입니다. 최근 글(2026-12-07)에서는 &ldquo;클로드같은 ai편집 아닙니다. 한땀한땀 수작업 에펙, 프리미어, 누크, 블렌더, 마야, 언리얼 사용합니다&rdquo;라며 편집 작업의 범위를 4단계로 나눠 안내하고 있습니다.</p>
+    <p class="small">프로필은 로그아웃 상태에서 보이는 범위만 확인했습니다. 매우 최근에 올린 플러그인 테스트 글과 영상 편집 안내 글 등 일부만 노출되었습니다.</p>
+  </div>
+</section>
+
+<section id="reaction">
+  <div class="sec-head">
+    <span class="sec-num">08 — 반응과 댓글</span>
+    <h2>&ldquo;정확하시네요&rdquo;, &ldquo;저희도 이렇습니다&rdquo; — 업계 안팎의 반응</h2>
+    <p class="sub">2026-12-20 16:05 KST 확인 기준 메인 글은 조회 2만 회, 좋아요 198, 댓글 42, 리포스트 57, 공유 62입니다. 작성자 팔로워가 218명이니, 팔로워 규모의 약 90배에 달하는 조회수가 기록됐습니다(리포트 계산).</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><span class="num">2만</span><span class="lab">조회 (화면 표시)</span></div>
+    <div class="metric hl"><span class="num">198</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">42</span><span class="lab">댓글</span></div>
+    <div class="metric"><span class="num">57</span><span class="lab">리포스트</span></div>
+    <div class="metric"><span class="num">62</span><span class="lab">공유</span></div>
+  </div>
+
+  <p class="lead">댓글의 다수는 같은 업의 사람들로 보입니다. &ldquo;정확하시네요&rdquo;, &ldquo;저희도 이렇습니다&rdquo;, &ldquo;상당히 정확함&rdquo;처럼 견적표에 공감하는 반응이 이어집니다. 동시에 &ldquo;대체되는 게 아닌 대안&rdquo;이라는 반론, &ldquo;툴값보다 기획·연출·수정 커뮤니케이션이 비용을 결정한다&rdquo;는 보충도 붙습니다.</p>
+
+  <h3>확인된 답글·댓글 지표 (2026-12-20 16:05 KST)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>글</th><th>작성자</th><th class="num">좋아요</th><th class="num">댓글</th><th class="num">리포스트</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">메인</td><td>@pixelbutter.studio</td><td class="num">198</td><td class="num">42</td><td class="num">57</td></tr>
+        <tr><td class="k">이어쓰기 2 (1억 레퍼런스)</td><td>@pixelbutter.studio</td><td class="num">26</td><td class="num">2</td><td class="num">1</td></tr>
+        <tr><td class="k">고정 답글 (사운드)</td><td>@pixelbutter.studio</td><td class="num">12</td><td class="num">1</td><td class="num">—</td></tr>
+        <tr><td class="k">이어쓰기 1 (유튜브 바이럴)</td><td>@pixelbutter.studio</td><td class="num">9</td><td class="num">1</td><td class="num">—</td></tr>
+        <tr><td class="k">“월 23000원짜리로 딸깍…”</td><td>@project_cho</td><td class="num">13</td><td class="num">1</td><td class="num">—</td></tr>
+        <tr><td class="k">“정확하시네요.... 가격”</td><td>@kaysers_lee</td><td class="num">3</td><td class="num">1</td><td class="num">—</td></tr>
+        <tr><td class="k">“컷·후반작업·DI까지…” 질문</td><td>@arcade_min</td><td class="num">3</td><td class="num">1</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">메인·이어쓰기의 공유 수는 메인 62, 고정 답글 1이며 나머지 항목은 표시가 없거나 0입니다. 수치는 확인 시점 값이며 이후 변동될 수 있습니다.</p>
+
+  <ol class="theses">
+    <li><b>같은 업의 사람들 — &ldquo;정확하시네요&rdquo;, &ldquo;저희도 이렇습니다&rdquo;</b>
+      <p>@kaysers_lee는 &ldquo;정확하시네요.... 가격&rdquo;이라고 짧게 받았고, 이어 &ldquo;사실 제대로 된 업계 종사자라면 5만원 껌값이죠... 크레딧 값도 안 나오죠. 그런데 그런 가격보고 전문가들한테 그 가격에 해달라는거 보면 기도 안 차요&rdquo;라고 썼습니다. @project_cho의 &ldquo;월 23000원짜리로 딸깍 가능하다는 괴상한 이야기 듣다 현실 견적 보고 속이 시원함(&hellip;)&rdquo;에는 좋아요 13개가 붙었습니다. @oodlwldusoo는 &ldquo;정확하네요 ㅋㅋㅋㅋ 저희도 이렇습니다&rdquo;, @temny.art는 &ldquo;상당히 정확함&rdquo;, @korea_aidrama는 &ldquo;개공감 영상하나 띡 나오니까 뽕이찬 애들 못봐주겠어요 ㅋㅋ&rdquo;라고 남겼습니다.</p></li>
+    <li><b>보충과 다른 각도 — 사진, 툴값, &lsquo;대안&rsquo;</b>
+      <p>@ju_hyuk_yi는 &ldquo;사진판도 똑같습니다ㅋㅋㅋ 오히려 영상보다 더 심하죠&rdquo;라고 했고, 작성자는 &ldquo;맞아요. 사진도 그냥 구도 잡고 셔터만 눌러서 나오면 되는줄 아는 초짜들이 꺼드럭대고 심각하죠&rdquo;라고 답했습니다. @sherpa_studi0은 &ldquo;실제 제작에서는 툴값보다 기획·연출·수정 커뮤니케이션이 비용을 결정한다는 점이 특히 공감돼요! 컷 수가 늘수록 프리프로덕션 기준을 먼저 합의하는 게 정말 중요하더라고요&rdquo;라고 보탰습니다. 반면 @piecemin은 &ldquo;대체되는게 아닌 대안인걸 아직 모르는군요&rdquo;, @khantop7683은 &ldquo;10년전이나 지금이나 큰 변화가 없군..&rdquo;이라고 다른 각도를 남겼습니다.</p></li>
+    <li><b>3D 이야기 — 마야, 누크, 그리고 &lsquo;500부터&rsquo;</b>
+      <p>@tyyeeon은 &ldquo;Game cinematic (Full 3D 기준) 10초 기준 캐릭터 갯수 배경 퀄리티에 따라 500부터&rdquo;라며 &ldquo;사실 돈 많이 주면 영상 잘나오죠 ㅠㅠ&rdquo;라고 썼고, &ldquo;3d는 마야랑 마무리는 또 Nuke쓰고 ㅠㅠㅠ 쉽지않죠..&rdquo;라고 덧붙였습니다. 작성자는 &ldquo;코로나 때 부터 3d 일 너무 많아서&hellip; 가격도 초당 100만&rdquo;이라고 답하며 3D 단가의 다른 기준을 보여 줬습니다.</p></li>
+  </ol>
+
+  <h3>작성자의 리플레이 — &ldquo;그들만의 리그&rdquo;</h3>
+  <p>작성자는 상당수 댓글에 답을 달았습니다. &ldquo;월 23000원&rdquo;이라는 말을 꺼낸 댓글에는 &ldquo;그들만의 리그가 있나봐요. 현실에서는 한 번도 못봤지만 인터넷에만오면 그런사람들이 넘쳐나네요&rdquo;라고 답했습니다. 예산 변동을 묻는 질문에는 &ldquo;제작비랑 2D, 3D&rdquo;라고 짧게 받았고, 사진 업계 이야기에는 동의를 보탰습니다. 2026-09-10 이후로도 3D 댓글에 이어 답하며 스레드를 길게 유지했습니다.</p>
+
+  <div class="callout soft">
+    <h3>확인 한계</h3>
+    <p>① 메인 화면의 댓글 카운터는 42이지만, 로그아웃 상태에서 실제로 로드된 항목은 메인 1 + 작성자 이어쓰기·답글 9 + 다른 사람 댓글 15개, 모두 25개입니다. 나머지 댓글(약 17개)은 로그인 없이 불러오지 못해 확인하지 못했습니다. ② 조회수는 화면에 &ldquo;2만회&rdquo;로 반올림되어 표시됩니다. ③ 좋아요·댓글·리포스트·공유 수는 2026-12-20 16:05 KST 확인값이며 계속 변동됩니다. ④ 프로필은 로그아웃 상태에서 최근 글 일부만 노출되어 전체 글 목록을 확인하지 못했습니다. ⑤ 본문에 적힌 견적·단가·경험담은 작성자와 댓글 작성자의 진술이며, 별도의 외부 검증을 거치지 않았습니다.</p>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">09 — 원문 전문</span>
+    <h2>메인 글과 작성자 이어쓰기·답글, 그리고 주요 댓글</h2>
+    <p class="sub">원문 표기와 줄바꿈을 그대로 옮겼습니다(맞춤법·띄어쓰기 포함).</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 1 / 4 · 메인</span>
+    <p>AI영상 제작 말들이 많은데 소규모 제작이나 짜치는 영상들 말고</p>
+    <p>1. tvcf나 그래도 이름 있는 대행사와 클라이언트와 작업할 경우<br>30초-1분 기준(컷 수에 따라)</p>
+    <p>pre production 비용과 production 에서 가져가는건 알아서.<br>연출료 : 감독에 따라 500만 - 1500만<br>AI제작비 : 500만 - 2,000만<br>편집비 : 300만<br>2D : 700만 - 1000만<br>3D : ?<br>DI : 300만 - 700만</p>
+    <p>물론 제작 컨셉에 따라 덜 들 수도 있고 더 들 수도 있습니다.<br>보통 3천-5천 정도의 일이 가장 많습니다.(프로덕션 비용 포함)</p>
+    <footer>@pixelbutter.studio · 2026-09-09 16:00 KST · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDrOhND0vP" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">본문 2 / 4 · 작성자 이어쓰기</span>
+    <p>2. 유튜브 바이럴 15초-1분 사이.<br>연출료: 위와 동일하나 감독 없이 작업하면 0원<br>AI제작-후보정-2D-DI 한번에 다 묶어서 : 300만-1천만<br>역시 제작 컨셉에 따라 비용은 다를수 있고요.<br>위 금액이 제일 많아요.</p>
+    <footer>@pixelbutter.studio · 2026-09-09 16:00 KST · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDrPJyjx4s" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">본문 3 / 4 · 고정 답글</span>
+    <p>사운드가 빠졌네요.<br>보통 A급 성우와 A급 녹음실 비용은<br>성우료 60부터 시작, 사운드 디자인 30초 60만원 고정<br>BGM<br>제작비 : 200만 - 2천만<br>라이브러리 : 400만 - 800만<br>아트리스트 : 30만 - 100만<br>수노 : 모름( 전 대충 30만원 정도 부터 부릅니다 )</p>
+    <p>이 비용이 아깝다면 직접 주면 비용 안 듭니다.<br>하지만 저작권에 대한것도 본인이 직접 책임을 져야 합니다.</p>
+    <footer>@pixelbutter.studio · 2026-09-09 16:26 KST · 고정됨 · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDuLa_D3md" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">본문 4 / 4 · 작성자 이어쓰기</span>
+    <p>1억 짜리 레퍼런스 보여주면서 100만원에 해달라는 분들께<br>1억 짜리 레퍼런스가 마음에 드시죠? 그게 본인의 눈 높이예요<br>그 정도의 퀄리티를 요구하실거면 1억을 들고와야죠.<br>레퍼런스는 십 억 짜리 보여주면서 저런 퀄리티를 몇백으로 만들 생각을 합니까. 무슨 황금알 낳는 거위인줄 아시나요.</p>
+    <p>영상도 돈 쓴 만큼 나와요.<br>쇼츠니 릴스니 편당 5만-10만에 만들거면 그 정도 레퍼런스 가지고와서 해달라고 하셔야죠. 15초 짜리에 천만원짜리 모션그래픽 들어 있는거 가지고 와서 보여주면서 10만원에 만들어 달라고 하면서 AI로 되는거 아닌가요? 하면 본인이 직접하시죠 왜.</p>
+    <footer>@pixelbutter.studio · 2026-09-09 16:00 KST · <a href="https://www.threads.com/@pixelbutter.studio/post/DdDrPqDD3dd" target="_blank" rel="noopener" style="color:#0B4A43">원문</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">작성자 답글 모음 — 원문 표기 그대로</span>
+    <p><strong>@meho_director에게</strong><br>원래 영상 하지도 않던 사람들이 AI나오고 좀 깔짝 거리니까, AI감독이니 뭐니 타이틀 달아 놓고 만들어 놓은거 보면...감독이라면서 감독눈에 뭐가 잘못된건지 보이지도 않는지. 그런거 만들어 팔면서 AI에 대한 환상만 심어 놓으니 요새 별 말같지도 않는 문의가 들어와서 죽겠습니다.</p>
+    <p><strong>@kaysers_lee에게</strong><br>그렇죠 뭐...이쪽 일 제대로 하시는 분들이면 다 뻔한 거니까요. 15초 5만원이라는 가격이 어디서 튀어 나온 건지 알 수 없지만 제 주위에는 본적이 없어서 사실 현실감은 떨어지고, 그걸 스레드에 해주겠다고 올리는 사람들도 보면 초짜들 부업이나 하는 수준일건데...</p>
+    <p><strong>@ju_hyuk_yi에게</strong><br>맞아요. 사진도 그냥 구도 잡고 셔터만 눌러서 나오면 되는줄 아는 초짜들이 꺼드럭대고 심각하죠</p>
+    <p><strong>@arcade_min에게</strong><br>제작비랑 2D, 3D가 가장 크긴 해요.<br>그냥 생성이 아니라 컴포지팅이나 매치무브가 들어가야 하는 상황도 생기고, 모션 그래픽이 빡세질수 도 있고요.</p>
+    <p><strong>@project_cho에게</strong><br>그들만의 리그가 있나봐요. 현실에서는 한 번도 못봤지만 인터넷에만오면 그런사람들이 넘쳐나네요</p>
+    <p><strong>@tyyeeon에게</strong><br>코로나 때 부터 3d 일 너무 많아서 일 맞겨도 스케줄이 너무 밀리고 ㅠㅠ 가격도 초당 100만. 그때부터 마야 공부한거 같아요. 근데 지금도 외주 줍니다 ㅎㅎ</p>
+    <footer>@pixelbutter.studio · 2026-09-09~09-11 · 각 답글 원문은 06·07절의 링크 참고</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">댓글에서 — 원문 표기 그대로</span>
+    <p>&ldquo;얼마전에도 들었던 그런이야기균요 ㅎㅎㅎㅎ&rdquo; — @meho_director</p>
+    <p>&ldquo;정확하시네요.... 가격&rdquo; — @kaysers_lee</p>
+    <p>&ldquo;사실 제대로 된 업계 종사자라면 5만원 껌값이죠... 크레딧 값도 안 나오죠. 그런데 그런 가격보고 전문가들한테 그 가격에 해달라는거 보면 기도 안 차요&rdquo; — @kaysers_lee</p>
+    <p>&ldquo;컷·후반작업·DI까지 비용을 나눠 적어주신 게 현장 기준이라 좋네요. 실제로는 어느 단계에서 예산 변동이 제일 커지나요?&rdquo; — @arcade_min</p>
+    <p>&ldquo;월 23000원짜리로 딸깍 가능하다는 괴상한 이야기 듣다 현실 견적 보고 속이 시원함(&hellip;)&rdquo; — @project_cho</p>
+    <p>&ldquo;사진판도 똑같습니다ㅋㅋㅋ 오히려 영상보다 더 심하죠&rdquo; — @ju_hyuk_yi</p>
+    <p>&ldquo;10년전이나 지금이나 큰 변화가 없군..&rdquo; — @khantop7683</p>
+    <p>&ldquo;상당히 정확함&rdquo; — @temny.art</p>
+    <p>&ldquo;개공감 영상하나 띡 나오니까 뽕이찬 애들 못봐주겠어요 ㅋㅋ&rdquo; — @korea_aidrama</p>
+    <p>&ldquo;정확하네요 ㅋㅋㅋㅋ 저희도 이렇습니다&rdquo; — @oodlwldusoo</p>
+    <p>&ldquo;대체되는게 아닌 대안인걸 아직 모르는군요&rdquo; — @piecemin</p>
+    <p>&ldquo;Post : Game cinematic (Full 3D 기준) 10초 기준 캐릭터 갯수 배경 퀄리티에 따라 500부터&rdquo; / &ldquo;3d는 마야랑 마무리는 또 Nuke쓰고 ㅠㅠㅠ 쉽지않죠..&rdquo; — @tyyeeon</p>
+    <p>&ldquo;실제 제작에서는 툴값보다 기획·연출·수정 커뮤니케이션이 비용을 결정한다는 점이 특히 공감돼요! 컷 수가 늘수록 프리프로덕션 기준을 먼저 합의하는 게 정말 중요하더라고요.&rdquo; — @sherpa_studi0</p>
+    <p>&ldquo;👍&rdquo; — @s_tiger00</p>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@pixelbutter.studio/post/DdDrOhND0vP" target="_blank" rel="noopener">threads.com/@pixelbutter.studio/post/DdDrOhND0vP</a> — 공유 링크 threads.com/share/D77O3OiPN에서 리디렉션 (2026-12-20 16:03 KST 확인). 게시 2026-09-09 16:00 KST. 이어쓰기 2편(DdDrPJyjx4s·DdDrPqDD3dd), 고정 답글(DdDuLa_D3md), 댓글 답글 8편 포함</dd>
+    <dt>작성자</dt>
+    <dd>@pixelbutter.studio (Pixelbutter) · 팔로워 218명 · 프로필 소개 &ldquo;매일 매일 조금 더 나아지기 위한 몸부림&rdquo; · pixelbutter.co.kr / pixelbutter.myportfolio.com</dd>
+    <dt>지표</dt>
+    <dd>메인 조회 2만(화면 표시) · 좋아요 198 · 댓글 42 · 리포스트 57 · 공유 62 (2026-12-20 16:05 KST 확인값, 이후 변동 가능)</dd>
+    <dt>정리</dt>
+    <dd>2026-12-20 · 콘텐츠 인사이트 아카이브 · 인사이트 (#AI 활용, #마케팅·숏폼, #수익화·N잡)</dd>
+  </dl>
+  <p class="fine">본문과 댓글 인용은 원문 표기를 그대로 옮겼습니다(맞춤법·띄어쓰기·오타 포함). 2절의 항목별 합계(2,300만~5,500만 원)와 중간값 평균(3,900만 원), 5절 도해의 패널 제목·합계, 각 절의 &lsquo;리포트 해석&rsquo; 표시가 붙은 문단은 원문에 없는 2차 정리입니다. 원문에 적힌 견적·단가·경험담은 작성자와 댓글 작성자의 진술이며 외부 검증을 거치지 않았습니다.</p>
+  <p class="fine">로그아웃 상태에서 메인 화면의 댓글 카운터 42개 중 실제로 로드된 항목은 메인 1 + 작성자 이어쓰기·답글 9 + 다른 사람 댓글 15개, 모두 25개였습니다. 나머지 약 17개는 확인하지 못했습니다. 조회수는 &ldquo;2만회&rdquo;로 반올림 표시되며, 프로필은 최근 글 일부만 노출됩니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-20</p>
+</footer>
+
+</div>
+</body>
+</html>

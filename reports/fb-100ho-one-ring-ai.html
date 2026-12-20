@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>인류의 데이터를 훔쳐놓고, 뚜껑을 닫고 사다리를 걷어차는가 — 「클로드」 AI 연구 제한 공지에 대한 임백호의 ‘절대반지’ 에세이 | 콘텐츠 인사이트 아카이브</title>
+<meta name="description" content="임백호가 2026-12-20 페이스북에 올린 장문 에세이. 클로드(앤트로픽)의 AI 연구 제한 공지에 대한 ‘사다리 걷어차기’ 비판, 다리오 아모데이와 조직의 표정, 하루 14~17시간 AI 몰입 뒤의 우울, ‘절대반지’ 은유와 실존으로 돌아오라는 결구, 댓글 17개 전답을 담은 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  pre.prompt{
+    margin:0 0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 24px;font-family:var(--mono);
+    font-size:13.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    box-shadow:var(--shadow);
+  }
+  pre.prompt .pt{color:var(--accent);font-weight:700;}
+  .code-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    font-size:12.5px;color:var(--muted);margin:0 0 10px;
+  }
+  .code-head .badge{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .code-head .src{color:var(--muted-2);font-size:12px;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .step{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--line);}
+  .step:last-of-type{border-bottom:0;}
+  .step h3{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step h3 .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:0 0 auto;
+  }
+  .step .quote{
+    margin:0 0 12px;padding:14px 16px;background:#FBFAF6;border:1px solid var(--line);
+    border-radius:10px;font-size:14.6px;line-height:1.78;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .step .quote span{display:block;}
+  .step .quote .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin-bottom:6px;}
+  .step p{font-size:15.5px;line-height:1.75;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,pre.prompt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,pre.prompt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>페이스북 리포트</span><span class="dot"></span>
+    <b>임백호</b><span class="dot"></span>
+    <span>2026-12-20</span>
+  </div>
+  <h1>인류의 데이터를 훔쳐놓고, 뚜껑을 닫고 사다리를 걷어차는가
+    <span class="thin">「클로드」의 AI 연구 제한 공지에 대한 임백호의 장문 에세이 — 앤트로픽과 다리오 아모데이, 조직의 표정, 그리고 AI 시대의 우울과 ‘절대반지’</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>임백호</strong>가 2026-12-20 10:09 KST에 전체 공개로 올린 장문 글입니다. <strong>클로드(앤트로픽)</strong>가 &ldquo;AI 연구에 대한 안전잔치 확대&rdquo;를 공지하며 다른 사용자의 AI 작업·연구까지 막는다는 소식에서 출발해, <strong>앤트로픽 조직과 CEO 다리오 아모데이</strong>, <strong>하루 14~17시간 AI와 일하는 사람의 우울</strong>, 그리고 <strong>‘절대반지’를 쫓는 골룸</strong>의 비유를 거쳐 <strong>실존 세계로 돌아오라</strong>는 문장으로 끝납니다. 글 끝에는 &ldquo;26. 12. 20.&rdquo;이라고 날짜를 적었습니다.</p>
+  <ul class="metabar">
+    <li><span>모든 공감</span> 92</li>
+    <li><span>좋아요</span> 89</li>
+    <li><span>댓글</span> 17</li>
+    <li><span>공유</span> 29</li>
+    <li><span>플랫폼</span> 페이스북</li>
+    <li class="hot"><span>확인</span> 2026-12-20 21:10 KST</li>
+  </ul>
+  <a class="cta" href="https://www.facebook.com/100000492879533/posts/30821222247477468/" target="_blank" rel="noopener">원문 게시물 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#anatomy"><b>02</b>글의 뼈대</a>
+    <a href="#theses"><b>03</b>세 겹의 논지</a>
+    <a href="#metaphor"><b>04</b>절대반지 은유</a>
+    <a href="#reaction"><b>05</b>댓글과 답글</a>
+    <a href="#text"><b>06</b>원문 전문</a>
+    <a href="#source"><b>07</b>출처와 범위</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>데이터를 훔쳐 학습한 쪽이 뚜껑을 닫고, 떠나지 못하는 사용자를 ‘하드유저’라 부른다</h2>
+  <ol>
+    <li><b>촉발.</b> &ldquo;인류의 데이터를 전부 훔쳐놓고 뚜껑을 닫고 사다리를 걷어차는 행동도 모자라 이제는 다른 유저들의 AI 작업, 연구도 못하게 막는 클로드에 분노하는 움직임이 심상치 않다.&rdquo; 작가는 &ldquo;재밌는 건 클로드의 하드유저이자 매니아 팬층들이라는 점&rdquo;이라고 짚습니다. 클로드는 &lsquo;AI 연구에 대한 안전잔치 확대&rsquo;를 공지하며 &ldquo;응. 연구는 우리만 할게&rdquo;로 <em>불에 기름을 붓는 중</em>이라는 것이 글의 첫 단추입니다.</li>
+    <li><b>떠나지 못하는 이유.</b> 욕하면서도 쉽게 떠나지 못하는 것은 그동안 만들어놓은 프로젝트, 쌓여 있는 대화 맥락, 익숙해진 클로드의 <em>에이전틱 워크플로우</em>, Fable 최상위 모델 특유의 스마트함 때문입니다. 그러나 작업이 안 되고 대화방이 얼려 버리는 일이 반복되면 &ldquo;쌍욕을 하고 유저들은 떠난다&rdquo;는 것, 그리고 &ldquo;분노하고 떠난 유저들은 절대 돌아오지 않는다&rdquo;는 것이 작가가 반복해 못 박는 문장입니다.</li>
+    <li><b>조직론.</b> 앤트로픽은 &ldquo;이상한 집단 최면에 걸려 있는 것 같은 느낌&rdquo;이 들고, 그 중심에는 CEO 다리오 아모데이의 &lsquo;끌개장&rsquo;이 크게 작용한 것 같다고 봅니다. &ldquo;조직 구성원은 정확히 대표의 생각. 철학. 말투를 닮는다&rdquo;, &ldquo;대표가 불안해 하면 조직도 불안해하고 대표가 아재마인드면 조직도 아재가 된다&rdquo;, &ldquo;부정적 기운. 불안은 더 쉽게 조직에 전염된다.&rdquo;</li>
+    <li><b>절대반지.</b> 하루 14~17시간씩 AI와 며칠 몇 주를 계속 일하면 &ldquo;좀 내가 이상해지는 듯한 느낌&rdquo;이 들고, 몰입의 설렘·뿌듯함 뒤편에 잠들기 전 우울이 온다고 고백합니다. 전 세계 클로드 사용량의 1/3(?)을 쓰는 조직과 그 CEO 역시 &ldquo;평정심을 잃은 것&rdquo;은 아닐지 묻고, <em>절대반지에 집착한 골룸의 최후</em>를 떠올리며 &ldquo;우리 모두도 혹시 나도 모르는 사이 내 절대반지를 찾아 맹목적으로 쫓고 있는 것은 아닌가&rdquo; 스스로를 관조하는 시간이 AI 시대엔 반드시 필요하다고 씁니다.</li>
+    <li><b>결론.</b> 가상 메트릭스에 갇혀 생명력을 잃고 &ldquo;AI에게 에너지와 데이터를 공급하는 종&rdquo;으로 남는 것만큼 비참한 최후도 없습니다. 설명할 수 없는 우울은 &ldquo;내 의식과 직관. 인지체계의 부조화&rdquo;이며, &ldquo;인간은 실존 세계에서 피부를 맞대고 사랑하며 살아야 한다&rdquo;는 문장으로 닫습니다. 부디 앤트로픽 구성원이 좋은 수면과 운동, 실제 인간·동물·식물과의 교감을 늘리고 &lsquo;AI 디톡스&rsquo;로 평정심을 되찾기를 바라며, &ldquo;사람, 자연, 동물과 식물과 함께&rdquo; 살지 않는 메트릭스 세계에 갇힌다면 인류의 존재 의미는 어디에 있느냐고 묻습니다. &ldquo;26. 12. 20.&rdquo;</li>
+  </ol>
+</section>
+
+<section id="anatomy">
+  <div class="sec-head">
+    <span class="sec-num">02 — 글의 뼈대</span>
+    <h2>한 편의 에세이 — 뉴스 비평에서 시작해 자기 관찰과 실존 선언으로</h2>
+    <p class="sub">본문은 이미지나 외부 링크 없이 문단만으로 이어지는 긴 글입니다. 흐름을 다섯 구간으로 나눠 보면, 산업 비평 → 조직 심리 → 자기 관찰 → 은유 → 선언으로 옮겨 갑니다.</p>
+  </div>
+
+  <p class="lead">작성자가 붙인 제목은 따로 없고, 화면에 보이는 제목은 본문 첫 줄(&ldquo;인류의 데이터를 전부 훔쳐놓고&hellip;&rdquo;)입니다. 글은 작성자가 같은 날 오후 3시 34분에 단 댓글에서 &ldquo;지금 발견한 포스팅&rdquo;이라며 다른 사람의 게시물을 인용했고, 그 게시물은 신진우가 전날(2026-12-19 15:52 KST) 올린 &ldquo;Claude가 AI 연구에 자사 모델이 사용되는 걸 막겠다고 합니다&hellip;&rdquo;라는 글(anthropic.com &lsquo;Expanding our safeguards on AI research&rsquo; 링크, 모든 공감 61·댓글 5·공유 39)입니다. 다만 그 뉴스는 본문에 직접 링크되지 않았고, 본문은 그 소식을 전제로 쓴 작가의 해석과 자기 고백입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구간</th><th>원문의 출발 문장</th><th>옮겨 가는 곳 <span style="text-transform:none;letter-spacing:0">(리포트 정리)</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">① 촉발</td><td>&ldquo;이제는 다른 유저들의 AI 작업, 연구도 못하게 막는 클로드에 분노하는 움직임이 심상치 않다&rdquo;</td><td>데이터 무임승차와 &lsquo;사다리 걷어차기&rsquo; 비판. 분노하는 쪽이 하드유저·매니아 팬층이라는 점을 짚습니다.</td></tr>
+        <tr><td class="k">② 잔류</td><td>&ldquo;그럼에도 불구하고 앤트로픽이 대단한건 욕은 하지만 떠나기가 쉽지 않다는 점&rdquo;</td><td>프로젝트·대화 맥락·에이전틱 워크플로우·Fable 모델. &ldquo;분노하고 떠난 유저들은 절대 돌아오지 않는다&rdquo;로 경고를 붙입니다.</td></tr>
+        <tr><td class="k">③ 조직</td><td>&ldquo;앤트로픽은 이상한 집단 최면에 걸려있는 것 같은 느낌도 든다&rdquo;</td><td>CEO 다리오 아모데이의 &lsquo;끌개장&rsquo;, 대표를 닮는 조직, 불안의 전염.</td></tr>
+        <tr><td class="k">④ 자기 관찰</td><td>&ldquo;가끔 하루 14-17시간씩 AI와 며칠 몇주씩 계속 일하다 보면&rdquo;</td><td>몰입의 설렘과 잠들기 전 우울. 앤트로픽과 다리오 아모데이의 평정심을 묻는 질문으로 비화합니다.</td></tr>
+        <tr><td class="k">⑤ 은유와 선언</td><td>&ldquo;절대반지를 낀듯한 착각과 기분&hellip; 골룸의 최후를 떠올려보며&rdquo;</td><td>&lsquo;마이 프레셔스&rsquo;, 가상 메트릭스, 의식·직관·인지체계의 부조화, 실존 세계로의 회귀. &ldquo;26. 12. 20.&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">&lsquo;원문의 출발 문장&rsquo;은 원문 표기 그대로이고, &lsquo;옮겨 가는 곳&rsquo; 열은 리포트의 정리입니다.</p>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">92</span><span class="lab">모든 공감</span></div>
+    <div class="metric"><span class="num">89</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">17</span><span class="lab">댓글 (답글 포함)</span></div>
+    <div class="metric"><span class="num">29</span><span class="lab">공유</span></div>
+    <div class="metric up"><span class="num">10:09</span><span class="lab">게시 시각 (KST)</span></div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">2026-12-20 21:10 KST 비로그인 화면 확인값입니다. &lsquo;모든 공감 92&rsquo;와 별도로 &lsquo;좋아요: 89명&rsquo;이 표시되며, 공감 유형별 내역은 비로그인 화면에서 보이지 않습니다. 댓글 17개는 최상위 댓글 8개와 답글 9개를 모두 합한 수와 일치합니다.</p>
+
+  <div class="callout teal">
+    <h3>본문에 붙은 것은 이미지도 링크도 없다</h3>
+    <p>본문 아래 &lsquo;텍스트의 이미지일 수 있음&rsquo; 링크 3개가 있으나, 본문 자체에는 사진·영상·외부 링크 카드가 없습니다. 이미지가 붙은 것은 작성자의 댓글(2026-12-20 15:34 KST) 쪽으로, &ldquo;지금 발견한 포스팅&rdquo;이라며 인용한 다른 게시물의 사진 1장과 링크가 함께 달려 있습니다.</p>
+  </div>
+</section>
+
+<section id="theses">
+  <div class="sec-head">
+    <span class="sec-num">03 — 세 겹의 논지</span>
+    <h2>비판 → 조직 심리 → 자기 고백, 세 층이 한 글 안에 겹쳐 있다</h2>
+    <p class="sub">작가는 한 문단에서 다른 주제로 넘어갈 때 &ldquo;각설하고&rdquo;라고 말하며 방향을 틉니다. 앞의 두 층(산업 비판·조직론)과 뒤의 두 층(자기 관찰·실존)을 나눠 읽으면 글이 왜 이렇게 길어졌는지 보입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>① &lsquo;사다리 걷어차기&rsquo; 비판 — 안전은 명분이고 문은 닫힌다</b>
+      <p>글의 출발점은 클로드가 다른 유저들의 AI 작업과 연구까지 막는다는 소식입니다. 작가는 이를 &ldquo;인류의 데이터를 전부 훔쳐놓고 뚜껑을 닫고 사다리를 걷어차는 행동&rdquo;이라고 부릅니다. 이어 &ldquo;클로드는 이제 대놓고 &lsquo;AI 연구에 대한 안전잔치 확대&rsquo;를 공지하며 &lsquo;응. 연구는 우리만 할게&rsquo;로 불에 기름을 붓는 중&rdquo;이라고 비꼽니다. 핵심은 분노의 주체가 일반 사용자가 아니라 <em>클로드의 하드유저이자 매니아 팬층</em>이라는 점, 그리고 &ldquo;그럼에도 불구하고 앤트로픽이 대단한 건 욕은 하지만 떠나기가 쉽지 않다는 점&rdquo;입니다.</p>
+      <blockquote>
+        <span class="tag">원문 발췌</span>
+        <p>&ldquo;그동안 만들어놓은 프로젝트. 쌓여있는 대화맥락. / 익숙해진 클로드 자체의 에이전틱 워크플로우. / Fable 최상위 모델 특유의 스마트함.&rdquo;</p>
+        <p>&ldquo;그러나, 작업 자체가 점점 안되거나 / 심지어 대화방을 얼려버린다거나 이런 일이 반복되면 / &lsquo; 쌍욕을 하고 유저들은 떠난다는 것 &rsquo; / 그리고 분노하고 떠난 유저들은 절대 돌아오지 않는다는 것.&rdquo;</p>
+      </blockquote>
+    </li>
+
+    <li><b>② 조직은 대표를 닮는다 — &lsquo;집단 최면&rsquo;과 &lsquo;끌개장&rsquo;</b>
+      <p>작가는 앤트로픽을 &ldquo;이상한 집단 최면에 걸려있는 것 같은 느낌&rdquo;이 드는 회사로 봅니다. 그 중심에 CEO 다리오 아모데이의 &lsquo;끌개장&rsquo;(원문 표기)이 엄청나게 작용한 것 같다고 씁니다. &ldquo;조직 구성원은 정확히 대표의 생각. 철학. 말투를 닮는다&rdquo;는 관찰, &ldquo;대표가 불안해 하면 조직도 불안해하고 대표가 아재마인드면 조직도 아재가 된다&rdquo;, &ldquo;부정적 기운. 불안은 더 쉽게 조직에 전염된다&rdquo;는 문장이 이어집니다. 이 절은 회사 비판이라기보다 <em>리더의 정서가 조직 전체의 정서가 된다</em>는 일반화된 조직론에 가깝습니다.</p>
+      <div class="pull">
+        <p>&ldquo;조직 구성원은 정확히 대표의 생각. 철학. 말투를 닮는다.&rdquo;</p>
+        <cite>원문 3번째 문단 부근</cite>
+      </div>
+    </li>
+
+    <li><b>③ 과몰입의 대가 — 설렘 뒤에 오는 우울</b>
+      <p>여기가 이 글의 사적인 대목입니다. &ldquo;가끔 하루 14-17시간씩 AI와 며칠 몇주씩 계속 일하다 보면 좀 내가 이상해지는 듯한 느낌을 받는데 (이런 기분은 AI 이전 시대엔 없었다)&rdquo;라며, &ldquo;몰입해 일하는 설레임과 뿌듯한 느낌 크지만 / 잠들기전 머리가 계속 돌며 우울한 기분이 든다거나 / (최근 이 우울함의 근원이 무엇인지 명확히 감각함)&rdquo;이라고 고백합니다. 그리고 &ldquo;전세계 클로드 사용량의 1/3 ? 을 사용하는 앤트로픽&rdquo;과 그 CEO인 다리오 아모데이가 평정심을 잃은 것은 아닐지 묻습니다. 환희·기대·설렘·보람·불안·우울·상장의 대만족감과 스트레스·수면 부족·운동 부족으로 인한 정서적 균형 파괴까지, 원인 후보를 줄줄이 늘어놓습니다.</p>
+      <blockquote class="answer">
+        <span class="tag">원문 발췌</span>
+        <p>&ldquo;어찌 보면 전세계에서 그 누구보다도 / AI 와 가장 일을 많이하는 조직인 / 전세계 클로드 사용량의 1/3 ? 을 사용하는 / 앤트로픽이 그리고 그 조직의 CEO 인 / 다리오 아모데이가 평정심을 잃은 것이 아닐까?&rdquo;</p>
+      </blockquote>
+    </li>
+
+    <li><b>④ 절대반지와 메트릭스 — 멈추어 관조하라, 실존으로 돌아가라</b>
+      <p>글의 후반부는 은유로 채워집니다. 너무 뛰어난 내부 모델을 쓰며 &ldquo;&lsquo;오 신이시여 진정 이걸 우리가 만든 지능이란 말입니까?&rsquo; 마이 프레셔스..&rdquo;라고 속삭이는 모습, &ldquo;절대반지를 낀듯한 착각과 기분&rdquo;, 그리고 &ldquo;절대반지에 집착한 골룸의 최후를 떠올려보며 / 우리모두도 혹시 나도 모르는 사이 / 내 절대반지를 찾아 맹목적으로 쫓고 있는 것은 아닌가 / 스스로 관조하는 잠시 멈추는 시간을 가지는 것은 / AI 시대엔 반드시 필요하다&rdquo;는 문장이 나옵니다. 끝에는 &ldquo;가상 메트릭스에 갇혀 내 고유의 생명력을 잃어 버리고 AI 에게 에너지와 데이터를 공급하는 종으로 남는 것 만큼 인류에게 비참한 최후도 없다&rdquo;, &ldquo;인간은 실존 세계에서 피부를 맞대고 사랑하며 살아야한다&rdquo;며 구체적으로는 &lsquo;좋은 수면과 운동&rsquo;, &lsquo;실제 인간과 동물·식물과의 교감&rsquo;, &lsquo;AI 디톡스&rsquo;를 권합니다.</p>
+      <blockquote class="follow">
+        <span class="tag">원문 결구</span>
+        <p>&ldquo;인간은 실존 세계에서 / 피부를 맞대고 사랑하며 살아야한다. / 사람, 자연, 동물과 식물과 함께. / 실존 세상에서 생명력 있는 존재와 부딪힘이 없는 / 메트릭스 세계에 갇혀 있을 거라면 / 인류의 존재 의미는 어디에 있는 것일까. / 26. 12. 20.&rdquo;</p>
+      </blockquote>
+    </li>
+  </ol>
+</section>
+
+<section id="metaphor">
+  <div class="sec-head">
+    <span class="sec-num">04 — 절대반지 은유</span>
+    <h2>글에 반복해 나오는 일곱 개의 표현 — 원문 맥락과 뜻</h2>
+    <p class="sub">작가는 특정 단어를 반복해서 씁니다. 같은 표현이 어떤 맥락에서 쓰였는지 모아 두면 글의 태도를 따라가기 쉽습니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>표현</th><th>원문에서 쓰인 맥락</th><th>뜻 <span style="text-transform:none;letter-spacing:0">(리포트 정리)</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">안전잔치 확대</td><td>&ldquo;클로드는 이제 대놓고 &lsquo;AI 연구에 대한 안전잔치 확대&rsquo; 를 공지하며 &rsquo; 응. 연구는 우리만 할게&rsquo; 로 불에 기름을 붓는 중&rdquo;</td><td>안전을 내세운 정책이 실상은 다른 이의 연구를 막는 잣대가 됐다는 비꼼.</td></tr>
+        <tr><td class="k">끌개장</td><td>&ldquo;그 중심엔 CEO 다리오 아모데이의 끌개장이 엄청나게 작용한 것 같고&rdquo;</td><td>원문 표기 그대로. 사람들을 한 방향으로 끌어당기는 힘의 장(場)이라는 뜻으로 읽힙니다.</td></tr>
+        <tr><td class="k">집단 최면</td><td>&ldquo;앤트로픽은 이상한 집단 최면에 걸려있는 것 같은 느낌도 든다&rdquo;</td><td>조직 전체가 한 가지 믿음에 함께 빠져 보인다는 관찰.</td></tr>
+        <tr><td class="k">마이 프레셔스</td><td>&ldquo;&lsquo;오 신이시여 진정 이걸 우리가 만든 지능이란 말입니까?&rsquo; / 마이 프레셔스.. &hellip; &ldquo;우리는 최고야. 마이 프레셔스 ..&rdquo;</td><td>골룸이 절대반지를 부르는 말. 내부 모델에 대한 애착과 배타심을 빗댄 표현.</td></tr>
+        <tr><td class="k">절대반지 · 골룸</td><td>&ldquo;절대반지를 낀듯한 착각과 기분&rdquo; · &ldquo;절대반지에 집착한 골룸의 최후를 떠올려보며&rdquo;</td><td>초지능·최상위 모델 자체가 목적이 되어 맹목적으로 매달리는 상태.</td></tr>
+        <tr><td class="k">가상 메트릭스</td><td>&ldquo;가상 메트릭스에 갇혀 내 고유의 생명력을 잃어 버리고 AI 에게 에너지와 데이터를 공급하는 종으로&rdquo;</td><td>가상 세계. 그 안에서 사람이 AI의 연료 공급원으로 전락하는 그림.</td></tr>
+        <tr><td class="k">AI 디톡스</td><td>&ldquo;잠시 AI 디톡스를 통해 평정심을 되찾길&rdquo;</td><td>작가가 권하는 실천. 좋은 수면·운동·실제 생명과의 교감과 한 묶음.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">&lsquo;원문에서 쓰인 맥락&rsquo;은 원문 표기와 줄바꿈을 그대로 옮겼고(&lsquo;/&rsquo;는 원문의 줄바꿈), &lsquo;뜻&rsquo; 열은 리포트의 정리입니다.</p>
+
+  <div class="callout amber">
+    <h3>이 글을 한 문장으로 줄이면</h3>
+    <p>데이터를 가져간 회사가 문을 닫는 걸 비판하면서, 동시에 그 문 앞에 서 있는 자신을 들여다보는 글입니다. 작가는 &ldquo;분노하고 떠난 유저들은 절대 돌아오지 않는다&rdquo;고 경고하면서도, 정작 자신을 포함한 하드유저들이 떠나지 못하는 이유를 먼저 적어 둡니다. 그리고 그 집착이 절대반지에 대한 골룸의 집착과 닮았다고 말합니다.</p>
+  </div>
+</section>
+
+<section id="reaction">
+  <div class="sec-head">
+    <span class="sec-num">05 — 댓글과 작성자 답글</span>
+    <h2>댓글 17개 전부 — 작성자는 댓글마다 &ldquo;그 질문&rdquo;에 답한다</h2>
+    <p class="sub">비로그인 화면에서 보이는 최상위 댓글 8개(작성자 본인 댓글 포함)와 답글 9개를 모두 확인했습니다. 작성자는 댓글 대부분에 직접 답을 남겼고, 그중 <strong>곽원철</strong>의 질문에는 &ldquo;우울함의 근원&rdquo;을 글로 쓰겠다는 답과 함께 재질문이 오갔습니다.</p>
+  </div>
+
+  <h3>① 작성자 본인 댓글 &mdash; &ldquo;지금 발견한 포스팅&rdquo;</h3>
+  <blockquote>
+    <span class="tag">임백호 · 2026-12-20 15:34 KST · 작성자</span>
+    <p>&ldquo;지금 발견한 포스팅. 바이오 분야는 이제 반 엔트로픽 진영과 소수의 엔트로픽 진영으로 나뉘겠네요. 부정적인 부분과 긍정적인 부분이 다 있을거 같아요. 테러리스트가 제 2,3의 코로나를 만들 수 있는 시간을 좀 벌었다 ? 정도?&rdquo;</p>
+    <footer>답글 1 · 임백호 · 2026-12-20 15:35 KST &mdash; &ldquo;https://www.facebook.com/share/p/1E5chVKSgt/&rdquo;</footer>
+  </blockquote>
+  <p>그 링크는 <strong>신진우</strong>가 2026-12-19 15:52 KST에 올린 글(&ldquo;Claude가 ai 연구에 자사 모델이 사용되는걸 막겠다고 합니다... 이제 opus5.5 이상의 성능이 안나오게 하겠다고 하네요.&rdquo;)로 연결됩니다. 그 글에는 anthropic.com의 &lsquo;Expanding our safeguards on AI research&rsquo; 링크가 붙어 있고, 2026-12-20 21:05 KST 기준 모든 공감 61·댓글 5·공유 39입니다. 이 게시물의 댓글 중 신진우의 글에도 달린 &ldquo;사다리 걷어차기는 너무 뻔히 보일 미래였습니다&rdquo;라는 문장이 본문의 표현과 이어집니다.</p>
+
+  <h3>② Dowan Kim &mdash; &ldquo;중국의 오픈웨이트 모델&rdquo;에 대한 감사</h3>
+  <blockquote>
+    <span class="tag">Dowan Kim · 2026-12-20 10:20 KST · 공감 3</span>
+    <p>&ldquo;단순한 소설이라기에는 공감 가는 부분이 많네요. 그나마 앤트로픽이 이정도까지 해 주는 것도 저는 중국의 오픈웨이트 모델이 큰 역할을 했다고 봅니다 안 그러면 토큰 비용부터 아마 천문학적이었을 거라고 봅니다. 제가 본의 아니게 여러 모로 친중인데, 앞으로도 중국의 산학 컨소시엄들의 양질의 논문을 arxiv에서 꾸준히 보기를 기원합니다.</p>
+    <p>딥식이니 glm이 미국 모델 증류한건 맞다고 보지만 이미 단순 증류를 뛰어 넘었고요 그 단순 증류도 해보면 절대 만만치 않고 이미 몇년 전부터 arxiv에는 중국 4대대학(베이징, 칭화, 푸단, 상하이교통)x알리바바 텐센트 의 조인트로 논문들이 미친듯이 나오고 있었어요. 특히 비전관련은 이제 중국이 갑인듯 합니다.</p>
+    <p>이게 우리도 부럽긴 한데 진짜 돈을 미친듯이 들이 부어야 하는 일이라 관이 나서야 할겁니다. 우리는 미국 최우방국에 메모리를 쥐고 있어서 돈만 있으면 해볼만 한 쌈인데... 안되겠죠 모두의 머시기 이딴 생각만 하는걸요.&rdquo;</p>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 · 임백호 · 2026-12-20 10:36 KST · 공감 2</span>
+    <p>&ldquo;Dowan Kim 매우 공감해요.<br>파운데이션 모델이 없거나 약한 한국 유럽 포함 국가들은 중국의 AI 선방을 기원하고 덕을 볼 수 밖에 없는 구조죠.</p>
+    <p>중국이 없었다면 fable 수출금지가 더 오래 갈거고 비용도 지금보다 2-3배는 더 내고 있었을지도. 곧 그렇게 될지도 모르고요.</p>
+    <p>근데 앤트로픽은 인류의 도서와 지식을 증류했죠. 그들도 오픈소스. 오픈된 논문을 기반으로 성장한 회사이죠. 과학과 공짜 논문이 없었다면.</p>
+    <p>OpenAI 초기의 순수한 의도가 없었다면 거기서 분사한 아모데이도 없죠.</p>
+    <p>구조적 문제란 생각이 듭니다.<br>자본주의 구조적 문제. 내가 시장 점유하지 못하면 죽는다. 상대를 죽여야 내가 산다.</p>
+    <p>자본주의 돈의 속성과 현실체계가<br>이런 구조를 만든다고 봅니다.</p>
+    <p>결국 현실세계에서 생존 하려면 절대반지를 껴야하는 거죠.</p>
+    <p>결국 인류모두가 고민할 철학의 문제 같습니다.&rdquo;</p>
+  </blockquote>
+
+  <h3>③ 김창균 &mdash; &ldquo;전쟁으로 가는 수순&rdquo;과 작성자의 &lsquo;사다리 걷어차기&rsquo;</h3>
+  <blockquote>
+    <span class="tag">김창균 · 2026-12-20 12:21 KST · 공감 2</span>
+    <p>&ldquo;모두가 열심히 사용하여 만든 데이터를 이용해 만든 지능이 특정기업에 의해 독점당하는 현실이군요.</p>
+    <p>이렇게 되면 사실상 협력이 아닌 전쟁으로 가는 수순인데 나중에는 단순한 제한을 넘어서서 후발주자가 못따라오게 적극적으로 해킹을 하거나 일부러 잘못된 데이터를 심어놓는 행위가 없을 것이라 보기는 힘들것 같습니다.&rdquo;</p>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 · 임백호 · 2026-12-20 14:20 KST</span>
+    <p>&ldquo;김창균 공감합니다. 포모를 자극하고, AI 디스토피아를 주장하는 회사들의 부분적 의도는 &lsquo;사다리 걷어차기&rsquo; 전략이라 생각합니다. 그게 목적의 전부는 아니겠지만.</p>
+    <p>&ldquo;AI는 위험하니 규제해야한다. 아무나 개발 못하게&rdquo;<br>허가제로 가면 소수 빅테크 3-4개 회사가 다 먹는거죠. 그럼 그 AI가 SW나 일상 뿐아니라 바이오, 수학, 전 산업을 먹는겁니다.</p>
+    <p>인류 경제 역사에서 자주해왔던 방식입니다.<br>일부러 큰 사고를 터트려서.<br>&ldquo;거봐, 아무나 AI개발하니, 아무나 AI 데이터센터 운영하니 위험하지? 우리만 하게 해줘&rdquo;&rdquo;</p>
+  </blockquote>
+
+  <h3>④ 원형석 &mdash; &ldquo;국가 하나를 에이전트 네이티브 아키텍처로&rdquo;</h3>
+  <blockquote>
+    <span class="tag">원형석 · 2026-12-20 13:07 KST · 공감 1</span>
+    <p>&ldquo;북한이 앤트로픽을 털고, 탈자본주의 혁명 선언을 하는 미래가 있으려나 싶네요.</p>
+    <p>자본주의 체제 내에서 적절한 견제 및 자정작용을 기대하기 어려워지는 임계점이 다가오는 것 같습니다.&rdquo;</p>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 · 임백호 · 2026-12-20 14:14 KST · 공감 1</span>
+    <p>&ldquo;원형석 와 번쩍이는 관점이네요. 만약 어떤 후진국이 가장 먼저 오픈소스 AI 기반으로, 국가를 하나의 에이전트 네이티브 아키텍처로 설계한다면, 그리고 기존 자본주의 체제의 장점을 계승하면서도 AGI 불러오는 수많은 부작용을 해결할 수 있는 새로운 경제 체제 철학을 확립한다면</p>
+    <p>그 국가가 과거 자본주의 시대 기준의 최대 GDP 국가는 아니더라도<br>AI시대에 가장 행복한 삶을 사는 국가가 될 확률은 더 높지 않을까? 라는 생각을 하게됩니다.</p>
+    <p>선생님의 두문장으로 큰 영감을 받았습니다. 감사합니다.&rdquo;</p>
+  </blockquote>
+
+  <h3>⑤ 곽원철 &mdash; &ldquo;우울함의 근원&rdquo;을 묻다, 그리고 다시 청하다</h3>
+  <blockquote>
+    <span class="tag">곽원철 · 2026-12-20 10:25 KST · 공감 2</span>
+    <p>&ldquo;우울함의 근원이 뭔지 명확히 감지하신 것이 궁금합니다&rdquo;</p>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 · 임백호 · 2026-12-20 14:25 KST · 공감 2</span>
+    <p>&ldquo;곽원철 개인적인 이야기라 누가 관심이 있을까 싶기도 하고, 중요한건 제 허물이라 고민도 되지만 기회되면 한번 글을 올려보도록 하겠습니다. 이제는 괴롭지 않고 정리가 되어 받아들이니 훨씬 마음은 편안해 졌습니다.&rdquo;</p>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">다시 답글 · 곽원철 · 2026-12-20 19:57 KST · 공감 1</span>
+    <p>&ldquo;선생님 뿐만 아니라 적지 않은 이들이 비슷한 우울감을 통과하고 있지 않을까 해서… 개인적인 이야기가 아닐 수도 있으니까요. 공유해 주시면 많은 이들에게 도움이 되지 않을까 합니다.&rdquo;</p>
+  </blockquote>
+
+  <h3>⑥ 손호성 &mdash; 한 줄 농담, 답글 없음</h3>
+  <blockquote>
+    <span class="tag">손호성 · 2026-12-20 10:27 KST · 공감 1</span>
+    <p>&ldquo;욕할 때 사두면 노후에는... 응?!?&rdquo;</p>
+  </blockquote>
+
+  <h3>⑦ 한정수 &mdash; &ldquo;행복과 만족의 방법을 다시 생각&rdquo;</h3>
+  <blockquote>
+    <span class="tag">한정수 · 2026-12-20 13:58 KST · 공감 1</span>
+    <p>&ldquo;좋은 글 감사드립니다. 인공지능의 위협이 인간들에게 행복과 만족의 방법을 다시 생각해보는 계기가 되길 바래봅니다.&rdquo;</p>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 · 임백호 · 2026-12-20 14:28 KST</span>
+    <p>&ldquo;한정수 피드백 감사해요. 삶의 의미를 우리 각자가 , 그리고 모두와 함께 논의해보는 수 밖에 없다고 생각합니다. 탑 다운으로 국가가 , 일부 리더 몇명이 해결할 수 있는 문제가 아니고 그래서는 최악의 결과가 나올거라 생각이 드네요.&rdquo;</p>
+  </blockquote>
+
+  <h3>⑧ 한수진 &mdash; &ldquo;모든 일엔 밸런스&rdquo;</h3>
+  <blockquote>
+    <span class="tag">한수진 · 2026-12-20 13:24 KST · 공감 1</span>
+    <p>&ldquo;공감합니다!! 모든일엔 밸런스가 맞아야 하는 법이니. .&rdquo;</p>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 · 임백호 · 2026-12-20 14:26 KST</span>
+    <p>&ldquo;한수진 그러니까요. AI에 갇혀 제 스스로도 밸런스 없는 삶을 살았네요. ㅎㅎ&rdquo;</p>
+  </blockquote>
+
+  <p style="font-size:13.5px;color:var(--muted);margin-top:16px;">댓글·답글 문장은 원문 표기를 그대로 옮겼습니다. 작성자 본인 댓글의 답글(링크) 외에 작성자 답글은 6개(②~⑤·⑦·⑧), ⑤에는 곽원철의 재답글이 하나 더 붙어 있습니다. ⑥ 손호성의 댓글에는 답글이 없습니다. 표시한 시각과 공감 수는 2026-12-20 21:10 KST 무렵 화면 값입니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">06 — 원문 전문</span>
+    <h2>본문 — &ldquo;인류의 데이터를 전부 훔쳐놓고&rdquo;에서 &ldquo;26. 12. 20.&rdquo;까지</h2>
+    <p class="sub">원문 표기와 줄바꿈을 그대로 옮겼습니다. 맞춤법·띄어쓰기·따옴표·물음표까지 원문 그대로입니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 · 임백호 · 2026-12-20 10:09 KST · 전체 공개</span>
+    <p>인류의 데이터를 전부 훔쳐놓고<br>뚜껑을 닫고 사다리를 걷어차는 행동도 모자라<br>이제는 다른 유저들의 AI 작업, 연구도 못하게 막는<br>클로드에 분노하는 움직임이 심상치 않다.</p>
+    <p>재밌는 건<br>클로드의 하드유저이자 매니아 팬층들이라는 점.</p>
+    <p>클로드는 이제 대놓고<br>&lsquo;AI 연구에 대한 안전잔치 확대&lsquo; 를 공지하며<br>&rsquo; 응. 연구는 우리만 할게&rsquo; 로 불에 기름을 붓는 중.</p>
+    <p>그럼에도 불구하고 앤트로픽이 대단한건<br>욕은 하지만 떠나기가 쉽지 않다는 점.<br>그동안 만들어놓은 프로젝트. 쌓여있는 대화맥락.<br>익숙해진 클로드 자체의 에이전틱 워크플로우.<br>Fable 최상위 모델 특유의 스마트함.</p>
+    <p>그러나, 작업 자체가 점점 안되거나<br>심지어 대화방을 얼려버린다거나 이런 일이 반복되면<br>&lsquo; 쌍욕을 하고 유저들은 떠난다는 것 &lsquo;<br>그리고 분노하고 떠난 유저들은 절대 돌아오지 않는다는 것.</p>
+    <p>앤트로픽은 이상한 집단 최면에 걸려있는<br>것 같은 느낌도 든다.<br>그 중심엔 CEO 다리오 아모데이의<br>끌개장이 엄청나게 작용한 것 같고.</p>
+    <p>조직 구성원은<br>정확히 대표의 생각. 철학. 말투를 닮는다.<br>대표가 불안해 하면 조직도 불안해하고<br>대표가 아재마인드면 조직도 아재가 된다.<br>부정적 기운. 불안은 더 쉽게 조직에 전염된다.</p>
+    <p>가끔 하루 14-17시간씩<br>AI와 며칠 몇주씩 계속 일하다 보면<br>좀 내가 이상해지는 듯한 느낌을 받는데<br>(이런 기분은 AI 이전 시대엔 없었다)<br>몰입해 일하는 설레임과 뿌듯한 느낌 크지만<br>잠들기전 머리가 계속 돌며 우울한 기분이 든다거나<br>(최근 이 우울함의 근원이 무엇인지 명확히 감각함)<br>어찌 보면 전세계에서 그 누구보다도<br>AI 와 가장 일을 많이하는 조직인<br>전세계 클로드 사용량의 1/3 ? 을 사용하는<br>앤트로픽이 그리고 그 조직의 CEO 인<br>다리오 아모데이가 평정심을 잃은 것이 아닐까?</p>
+    <p>그게 환희. 기대. 설렘. 보람. 불안. 우울함.<br>상장의 대만족감 및 스트레스 등 그게 무엇이든.<br>수면 부족. 운동 부족 으로 인한 정서적 밸런스 파괴이든.<br>너무 뛰어난 내부 AI 모델을 쓰면서<br>&lsquo;오 신이시여 진정 이걸 우리가 만든 지능이란 말입니까?&lsquo;<br>마이 프레셔스..<br>놀라움과 감탄. 이런건 우리만 써야지.<br>수학의 비밀도 다 정복할 수 있겠는데?<br>바이오 시장도 다 먹을 수 있겠는데?<br>감탄과 설렘. 뿌듯함. 과도한 과몰입. 불안. 우울. 공포.<br>하지만 초지능은 우리가 원탑이야. 절대 무너지지 않아.<br>우리는 최고야. 마이 프레셔스 ..</p>
+    <p>뭐 이런 상황 아닐까?</p>
+    <p>절대반지를 낀듯한 착각과 기분.<br>그런 상황에서 제정신을 붙잡을 수 있는<br>사람이 얼마나 될까?<br>부디 그와 엔트로픽 구성원이 좋은 수면과 운동.<br>생명력있는 실제 인간과 동물 식물과의 교감을 늘리고<br>잠시 AI 디톡스를 통해 평정심을 되찾길<br>&hellip;<br>&hellip;<br>쓰다보니 소설을 쓴 것 같다.<br>더 감각해볼 수도 있겠지만 각설하고<br>난 그들이 일부러 공포심을 자극해<br>마케팅을 한다는 일부 사람들의 예측에<br>그럴수도 있겠다 생각했지만<br>실상은 더 복잡한 층위가 섞였을 거라고 본다.</p>
+    <p>4-5 월에 전쟁에서 AI 활용에 대해<br>정부와 대립각을 세운 아모데이도 진심이었을 거고<br>돌변한 지금은 더 복잡한 레이어가 작용했겠지</p>
+    <p>그러나 절대반지에 집착한 골룸의 최후를 떠올려보며<br>우리모두도 혹시 나도 모르는 사이<br>내 절대반지를 찾아 맹목적으로 쫓고 있는 것은 아닌가<br>스스로 관조하는 잠시 멈추는 시간을 가지는 것은<br>AI 시대엔 반드시 필요하다.</p>
+    <p>가상 메트릭스에 갇혀<br>내 고유의 생명력을 잃어 버리고<br>AI 에게 에너지와 데이터를 공급하는 종으로<br>남는 것 만큼 인류에게 비참한 최후도 없다.</p>
+    <p>알수 없이 설명할 수 없는 우울함을 느끼는 사람들은<br>뭔가 본능적으론 감각되는데<br>내가 언어로 설명할 수 없을때 찾아온다.<br>내 의식과 직관. 인지체계의 부조화.<br>AI 시대에 더 많은 사람들이 겪을 정신적 문제다.</p>
+    <p>인간은 실존 세계에서<br>피부를 맞대고 사랑하며 살아야한다.<br>사람, 자연, 동물과 식물과 함께.<br>실존 세상에서 생명력 있는 존재와 부딪힘이 없는<br>메트릭스 세계에 갇혀 있을 거라면<br>인류의 존재 의미는 어디에 있는 것일까.</p>
+    <p>26. 12. 20.</p>
+    <footer>임백호 · 2026-12-20 10:09 KST · <a href="https://www.facebook.com/100000492879533/posts/30821222247477468/" target="_blank" rel="noopener" style="color:#0B4A43">원문 게시물</a></footer>
+  </blockquote>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">원문에서 문단 사이에 빈 줄 없이 이어지는 부분은 화면의 줄바꿈을 그대로 옮기기 위해 &lt;br&gt;로 표시했습니다. 원문의 &lsquo;엔트로픽&rsquo;·&lsquo;앤트로픽&rsquo; 표기, &lsquo;끌개장&rsquo;·&lsquo;안전잔치&rsquo; 같은 표현도 그대로 두었습니다. 위 1절~5절의 해석과 4절의 은유 정리는 리포트의 2차 정리입니다.</p>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot" id="source">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.facebook.com/100000492879533/posts/30821222247477468/" target="_blank" rel="noopener">facebook.com/100000492879533/posts/30821222247477468</a> &mdash; 공유 링크 facebook.com/share/1FUFMLnBji/에서 리디렉션(2026-12-20 21:05 KST 확인) · 게시물 영구 주소 facebook.com/100ho/posts/pfbid0RZSk48C8FpnbETtaqq4smzBmTm9EYaaxwtHkLihs2teDuGR7NJ5qonR5oahaZCycl</dd>
+    <dt>작성자</dt>
+    <dd>임백호 (페이스북 프로필 이름 100ho) · 공개 범위 전체 공개</dd>
+    <dt>게시</dt>
+    <dd>2026-12-20 10:09 KST (일요일) · 본문 이미지·외부 링크 없음 · 끝에 &ldquo;26. 12. 20.&rdquo; 날짜 표기</dd>
+    <dt>지표</dt>
+    <dd>모든 공감 92 (좋아요 89명) · 댓글 17개 · 공유 29회 (2026-12-20 21:10 KST 확인값, 이후 변동 가능)</dd>
+    <dt>댓글</dt>
+    <dd>최상위 댓글 8개(임백호·Dowan Kim·김창균·원형석·곽원철·손호성·한정수·한수진) + 답글 9개(작성자 답글 7개, 곽원철 재답글 1개, 작성자 본인 댓글의 링크 답글 1개) = 17개 전부 확인</dd>
+    <dt>연결된 글</dt>
+    <dd>작성자 댓글의 링크 → 신진우 게시물(&ldquo;Claude가 ai 연구에 자사 모델이 사용되는걸 막겠다고 합니다&hellip;&rdquo;, 2026-12-19 15:52 KST, 모든 공감 61·댓글 5·공유 39) → anthropic.com &ldquo;Expanding our safeguards on AI research&rdquo;</dd>
+    <dt>정리</dt>
+    <dd>2026-12-20 · 콘텐츠 인사이트 아카이브 · 인사이트 (#AI 활용, #건강·라이프, #커리어·조직, #일하는 방식)</dd>
+  </dl>
+  <p class="fine">원문 본문과 댓글·답글은 표기를 그대로 옮겼습니다(맞춤법·띄어쓰기·따옴표·이모티콘 포함). 2절의 &lsquo;옮겨 가는 곳&rsquo; 열, 3절·4절의 해석, 4절 은유 사전의 &lsquo;뜻&rsquo; 열, 5절의 소제목과 요약은 리포트의 2차 정리입니다.</p>
+  <p class="fine">확인 한계 — ① 로그아웃(비로그인) 상태에서 확인했습니다. Facebook은 로그인 유도를 위한 모달을 반복해 띄워 닫으며 읽었고, 일부 답글은 게시물 본문 화면에서 &lsquo;답글 1개&rsquo;가 접혀 있어 각 댓글의 영구 링크(댓글 보기 주소)로 이동해 원문을 확인했습니다. ② 댓글 일부는 &lsquo;더 보기&rsquo;로 접혀 있어, 댓글 영구 링크의 원문 데이터에서 전체 문장을 확인했습니다. ③ 좋아요 89명·모든 공감 92는 화면에 표시된 숫자이며, 공감 유형별(좋아요·하트 등) 분포는 비로그인 화면에서 확인되지 않습니다. ④ 작성자 본인 댓글에 붙은 사진 1장은 본문이 아닌 댓글 첨부이며, 그 이미지의 내용은 확인하지 않았습니다. ⑤ 댓글 작성자들의 프로필 정보와 작성자의 다른 게시물·프로필 전체는 확인하지 않았습니다. ⑥ 지표와 댓글 수는 확인 시점 값이며 이후 변동될 수 있습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-20</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>투자자 100명에게 거절당한 캔바 — ‘카이트서핑’으로 판을 뒤집은 멜라니 퍼킨스 (@mad20130301)</title>
+<meta name="description" content="@mad20130301(미네르바의올빼미)의 스레드 「캔바(Canva) 창업자 스토리」 — 3년 100번 넘는 거절, 마우이 카이트서핑 모임, 빌 타이·라스 라스무센·캐머런 애덤스, 월 사용자 2억 2천만 명 플랫폼까지. 스레드의 문장과 공개 인터뷰를 함께 읽은 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  pre.prompt{
+    margin:0 0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 24px;font-family:var(--mono);
+    font-size:13.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    box-shadow:var(--shadow);
+  }
+  pre.prompt .pt{color:var(--accent);font-weight:700;}
+  .code-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    font-size:12.5px;color:var(--muted);margin:0 0 10px;
+  }
+  .code-head .badge{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .code-head .src{color:var(--muted-2);font-size:12px;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .step{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--line);}
+  .step:last-of-type{border-bottom:0;}
+  .step h3{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step h3 .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:0 0 auto;
+  }
+  .step .quote{
+    margin:0 0 12px;padding:14px 16px;background:#FBFAF6;border:1px solid var(--line);
+    border-radius:10px;font-size:14.6px;line-height:1.78;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .step .quote span{display:block;}
+  .step .quote .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin-bottom:6px;}
+  .step p{font-size:15.5px;line-height:1.75;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,pre.prompt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,pre.prompt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@mad20130301</b><span class="dot"></span>
+    <span>2026-12-22</span>
+  </div>
+  <h1>투자자 100명에게 거절당한 캔바<br>&lsquo;카이트서핑&rsquo;을 배워 판을 뒤집다
+    <span class="thin">「캔바(Canva) 창업자 스토리」 — 19세의 온라인 졸업앨범에서 월 사용자 2억 2천만 명 플랫폼까지, &lsquo;의례적인 말 한마디&rsquo;를 기회로 바꾼 실행력</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@mad20130301</strong>(미네르바의올빼미)이 2026-12-22 09:10 KST에 올린 스레드는 캔바(Canva) 창업자 멜라니 퍼킨스의 창업담입니다. 투자자 100명 넘게 거절당한 창업가가 마우이 카이트서핑 모임에 끼려고 서핑을 배웠다는 이야기 — 본문 네 문단이 &ldquo;참석했습니다&rdquo;에서 끊기고, 26초 뒤 작성자 답글이 구글 출신 공동창업자 영입과 월 사용자 2억 2천만 명이라는 결말을 붙입니다. 사진 두 장(캔바 로고, 공동창업자 3인)이 함께 붙어 있습니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 773</li>
+    <li><span>좋아요</span> 8</li>
+    <li><span>댓글</span> 1</li>
+    <li><span>리포스트</span> 1</li>
+    <li><span>공유</span> 3</li>
+    <li><span>사진</span> 2장</li>
+    <li class="hot"><span>확인</span> 2026-12-22 13:02 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@mad20130301/post/DhOu_vom1ME" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>스레드 한눈에</a>
+    <a href="#walls"><b>03</b>3년의 벽</a>
+    <a href="#kite"><b>04</b>카이트서핑 우회로</a>
+    <a href="#team"><b>05</b>판을 뒤집은 세 사람</a>
+    <a href="#numbers"><b>06</b>숫자와 공개 기록</a>
+    <a href="#insight"><b>07</b>남는 인사이트</a>
+    <a href="#craft"><b>08</b>스레드의 글쓰기</a>
+    <a href="#author"><b>09</b>작성자와 지표</a>
+    <a href="#text"><b>10</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>투자자 100명의 &lsquo;안 된다&rsquo;를 카이트서핑 한 번으로 뒤집은 이야기</h2>
+  <ol>
+    <li><b>한 줄 후킹.</b> &ldquo;투자자 100명 넘게 &lsquo;그건 안 된다&rsquo;며 거절했는데, 정작 본인은 카이트서핑을 배워서 판을 뒤집은 창업가가 있습니다&rdquo; — 캔바(Canva) 창업자 멜라니 퍼킨스의 이야기입니다. 19살 대학생 때 포토샵이 어려워하는 친구들을 보고 &lsquo;누구나 쉽게 쓰는 디자인 툴&rsquo;을 떠올렸다고 합니다.</li>
+    <li><b>작은 시장에서 출발.</b> 처음부터 거창한 툴을 만든 것이 아니라 교사들이 쓰기 편한 온라인 졸업앨범 제작 툴을 먼저 만들어 3년 만에 100곳 넘는 학교를 모았습니다. 이후 판을 키워 캔바 투자를 받으려 했지만 <em>3년 동안 100번 이상 거절당했습니다</em> — &lsquo;호주 시골 출신의 비개발자가 어도비에 맞선다&rsquo;는 것을 믿어주는 VC가 없었습니다.</li>
+    <li><b>의례적인 말 한마디.</b> 실리콘밸리 투자자가 &ldquo;샌프란시스코에 오면 보자&rdquo;며 던진 말에 바로 비행기 표를 끊었고, 마우이 카이트서핑 모임에 끼려고 <em>서핑을 전혀 못 하면서도 &ldquo;좋아한다&rdquo;고 답한 뒤 급히 강습을 받아 참석</em>했습니다.</li>
+    <li><b>답글의 결말.</b> 그 자리에서 인연이 닿아 구글 출신 공동창업자를 영입하며 첫 투자의 물꼬가 트였고, 지금은 월 사용자 2억 2천만 명이 넘는 거대 플랫폼이 됐습니다. 공개 기록으로는 2025년 말 월 사용자 2억 6천5백만 명 안팎(추정), 2025년 기업가치 420억 달러입니다.</li>
+    <li><b>작성자의 한 줄.</b> &ldquo;물론 운과 타이밍도 따랐겠지만, 의례적인 말 한마디도 그냥 넘기지 않고 기회로 만들어낸 실행력은 꽤 인상적으로 다가옵니다.&rdquo;</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 — 스레드 한눈에</span>
+    <h2>두 개의 글, 여섯 문단, 사진 두 장</h2>
+    <p class="sub">본문은 후킹에서 카이트서핑 참석까지, 답글은 결말과 한 줄 교훈까지 — 역할이 깔끔하게 나뉜 두 글입니다.</p>
+  </div>
+
+  <p class="lead">스레드는 글 두 개로 끝납니다. 본문(2026-12-22 09:10:44 KST)이 제목과 후킹, 19세의 출발점, 3년의 거절, 카이트서핑 참석까지를 담고, 26초 뒤 작성자 답글(09:11:10 KST)이 &ldquo;그 자리에서&rdquo;의 결과와 교훈을 잇습니다. 외부 링크나 영상은 없고, 사진 두 장이 본문에 붙어 있습니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th class="num">시각 (KST)</th><th>담긴 내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문</td><td class="num">09:10:44</td><td>① 제목 &ldquo;캔바(Canva) 창업자 스토리&rdquo; + 후킹(100명 거절 vs 카이트서핑) ② 19살의 출발점 — 포토샵이 어려운 친구들, 온라인 졸업앨범으로 3년 만에 100곳 넘는 학교 ③ 3년 동안 100번 이상 거절, 이유(&ldquo;호주 시골 출신의 비개발자&rdquo;) ④ &ldquo;샌프란시스코에 오면 보자&rdquo; → 비행기 표 → 마우이 카이트서핑 모임, &ldquo;좋아한다&rdquo;고 답하고 급히 강습</td></tr>
+        <tr><td class="k">답글 1<span class="note">작성자</span></td><td class="num">09:11:10</td><td>⑤ 그 자리에서 인연이 닿아 구글 출신 공동창업자 영입 → 첫 투자 → 월 사용자 2억 2천만 명 ⑥ &ldquo;운과 타이밍도 따랐겠지만 &hellip; 실행력&rdquo;</td></tr>
+        <tr><td class="k">사진 1</td><td class="num">&mdash;</td><td>캔바 앱 로고 — 청록에서 보라로 가는 그라데이션 아이콘</td></tr>
+        <tr><td class="k">사진 2</td><td class="num">&mdash;</td><td>공동창업자 3인의 스튜디오 사진 — 왼쪽부터 클리프 오브레히트·멜라니 퍼킨스·캐머런 애덤스</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">시각은 페이지의 &lt;time&gt; 값(2026-12-22T00:10:44Z · 00:11:10Z)을 KST로 옮긴 것입니다. 사진 설명은 리포트가 화면에서 확인한 내용입니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;투자자 100명 넘게 &lsquo;그건 안 된다&rsquo;며 거절했는데, 정작 본인은 카이트서핑을 배워서 판을 뒤집은 창업가가 있습니다.&rdquo;</p>
+    <cite>원문 · 본문 첫 두 문장</cite>
+  </div>
+
+  <p>첫 문장은 결과(거절 100명)와 반전(카이트서핑)을 한 줄에 나란히 놓습니다. 정작 누구인지는 다음 문장 &ldquo;캔바(Canva) 창업자 멜라니 퍼킨스 이야기입니다&rdquo;에서 밝힙니다. 그다음 네 문단은 시간 순서대로 <strong>① 19살의 관찰</strong>(포토샵이 어려운 친구들) <strong>② 작은 시작</strong>(교사용 온라인 졸업앨범) <strong>③ 벽</strong>(3년·100번 거절) <strong>④ 우회로</strong>(카이트서핑)를 지나고, 결과는 답글로 넘깁니다. 본문이 &ldquo;참석했습니다&rdquo;에서 끝나는 이유도 여기에 있습니다 — 결과를 답글에 남겨 두면 읽는 사람이 한 번 더 넘겨 보게 됩니다(글쓰기 구조는 8절).</p>
+</section>
+
+<section id="walls">
+  <div class="sec-head">
+    <span class="sec-num">03 — 3년의 벽</span>
+    <h2>&ldquo;안 된다&rdquo;는 무엇을 보고 내린 판단이었나</h2>
+    <p class="sub">원문은 거절 이유를 한 문장으로 줄였습니다. 공개 인터뷰와 보도는 그 문장을 세 갈래로 풀어 줍니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">원문 그대로</span>
+    <p>이후 판을 키워 캔바 투자를 받으려 했지만 3년 동안 100번 이상 거절당했습니다. 호주 시골 출신의 비개발자가 어도비에 맞선다는 걸 믿어주는 VC가 없었던 겁니다.</p>
+    <footer>@mad20130301 · 본문 3문단</footer>
+  </blockquote>
+
+  <p>퍼킨스 본인은 BBC(2018)와의 인터뷰에서 &ldquo;첫 피칭에서 실제로 투자를 받기까지 3년이 걸렸고, 그 사이 수백 번의 거절이 있었다&rdquo;고 회고합니다. Fortune(2022)은 100번 넘는 &lsquo;노&rsquo;의 이유를 세 가지로 정리합니다. <strong>연인 관계인 두 창업자에게 투자하기 꺼린 것</strong>, <strong>해외(호주) 딜을 꺼린 것</strong>, <strong>기술 배경이 없는 창업자에 대한 의심</strong>입니다. 비즈니스 인사이더(2016)에는 오빠의 샌프란시스코 집 바닥에서 3개월을 지내며 낮에는 쇼핑몰 푸드코트의 무료 와이파이를 쓰고 투자자 미팅을 100번가량 했다는 대목도 나옵니다.</p>
+
+  <div class="cols">
+    <div class="col-card old">
+      <span class="tagl">거절의 세 가지 벽</span>
+      <h3>제품 밖을 본 심사</h3>
+      <ul>
+        <li><strong>위치</strong> — 호주(퍼스·시드니)에는 스타트업 생태계가 없다는 인식</li>
+        <li><strong>팀</strong> — 연인 관계인 공동창업자 두 사람</li>
+        <li><strong>배경</strong> — 서호주대에서 인문·상경을 공부한 비개발자</li>
+      </ul>
+    </div>
+    <div class="col-card next">
+      <span class="tagl">그 시점의 실적</span>
+      <h3>제품은 이미 팔리고 있었다</h3>
+      <ul>
+        <li>Fusion Books는 호주 최대 졸업앨범 출판사 (BBC 2018)</li>
+        <li>정점에서 고등학교 400곳과 거래 (Fortune 2022)</li>
+        <li>그래도 &lsquo;어도비에 맞설 디자인 툴&rsquo;이라는 카테고리는 의심받았다</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted-2);margin-top:10px;">두 카드는 공개 인터뷰·보도의 내용을 리포트가 정리한 것입니다.</p>
+
+  <div class="callout teal">
+    <h3>거절은 제품이 아니라 &lsquo;프로필&rsquo;을 향했다</h3>
+    <p>세 가지 벽은 제품의 기능이 아니라 창업자의 이력과 위치를 가리킵니다. 이미 호주 최대 졸업앨범 회사를 운영하던 팀이었는데도 그랬습니다. 패턴이 맞지 않는 자리에서 같은 피칭을 반복하면 같은 답이 나오기 쉽습니다 — 그래서 다음 절의 카이트서핑은 &lsquo;더 잘 피칭하기&rsquo;가 아니라 &lsquo;다른 자리로 가기&rsquo;의 사례가 됩니다(리포트 해석).</p>
+  </div>
+</section>
+
+<section id="kite">
+  <div class="sec-head">
+    <span class="sec-num">04 — 카이트서핑 우회로</span>
+    <h2>&ldquo;오면 보자&rdquo;를 날짜로 바꾸고, 모임에 끼어들다</h2>
+    <p class="sub">원문의 네 번째 문단이 스레드의 절정입니다. 공개 회고를 보면 그 안에 작은 행동이 세 번 겹쳐 있습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">원문 그대로</span>
+    <p>그러다 실리콘밸리 투자자가 "샌프란시스코에 오면 보자"며 던진 의례적인 말 한마디에 바로 비행기 표를 끊었고, 마우이 카이트서핑 모임에 끼기 위해 서핑을 전혀 못하면서도 "좋아한다"고 답한 뒤 급히 강습을 받아 참석했습니다.</p>
+    <footer>@mad20130301 · 본문 4문단</footer>
+  </blockquote>
+
+  <p>원문은 이 장면을 한 문장으로 지나갑니다. 공개 회고(Canva Newsroom 2018, Fortune 2022)를 붙여 읽으면, 뒤에는 세 번의 행동 결정이 있습니다.</p>
+
+  <div class="step">
+    <h3><span class="n">1</span>의례적인 말을 날짜로 바꾼 메일</h3>
+    <p>2010년 서호주 시상식에서 만난 빌 타이(Bill Tai)는 퍼킨스가 처음 만난 실리콘밸리 투자자였습니다. 5분 대화 끝에 그는 연락처를 주며 &ldquo;샌프란시스코에 오면 만나자&rdquo;고 했습니다. 퍼킨스는 스카이프를 요청하는 메일을 여러 번 보냈지만 답이 없자, &ldquo;5월 21일부터 6월 1일까지 샌프란시스코에 있을 예정&rdquo;이라며 날짜를 못 박은 메일을 보냈고 약속을 받았습니다. 그가 건넨 다음 소개가 페이스북의 라스 라스무센(구글 지도 공동창업자)이었습니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">2</span>카이트서핑을 &lsquo;문&rsquo;으로 쓴 선택</h3>
+    <p>빌 타이는 카이트서핑과 창업 컨퍼런스 &lsquo;마이타이(MaiTai)&rsquo;를 주최하고 있었습니다. 두 사람은 그 모임에 초대받기 위해 카이트서핑을 배웁니다. 퍼킨스는 2018년 회고에서 &ldquo;카이트서핑이 무서웠고 통제를 잃는 느낌을 싫어했지만&rdquo;, 문이 조금이라도 열리면 발을 끼워 넣는 게 중요하다고 생각했다고 적었습니다. 포춘은 두 사람이 몇 달간 연습했고 항공료·숙박비로 회사 계좌의 절반 가까이를 썼다고 전합니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">3</span>그 자리에서 얻은 것은 &lsquo;소개&rsquo;</h3>
+    <p>마우이에서 두 사람은 투자사 블랙버드 벤처스를 막 만들던 릭 베이커를 만나고, 빌 타이가 소개한 라스 라스무센을 통해 구글 웨이브의 리드 디자이너였던 캐머런 애덤스를 다시 소개받습니다. 원문은 이 두 단계를 &ldquo;그 자리에서 인연이 닿아 구글 출신 공동창업자를 영입&rdquo;으로 압축합니다. 실제 계보는 다음 절에서 떼어 봅니다.</p>
+  </div>
+
+  <div class="pull">
+    <p>&ldquo;문이 열릴 때는, 아주 작은 틈이라도 힘들어도 발을 끼워 넣는 게 중요하다.&rdquo;</p>
+    <cite>멜라니 퍼킨스 회고 · Canva Newsroom (2018)</cite>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 360 566" role="img" aria-label="캔바 창업 스토리 다섯 칸 경로. 2007년 19세 Fusion Books, 3년 동안 투자자 100명 넘게 거절, 2010년 샌프란시스코에 오면 보자와 마우이 카이트서핑 모임 참석, 2012년 빌 타이에서 라스 라스무센을 거쳐 캐머런 애덤스 합류, 2013년 첫 투자와 캔바 출시, 그리고 2026년 월 사용자 2억 2천만 명 이상.">
+      <text x="12" y="15" font-size="10.5" font-weight="800" fill="#111820">캔바 창업 스토리 — 판을 뒤집은 다섯 칸</text>
+      <rect x="8" y="26" width="344" height="508" rx="12" fill="#FFFFFF" stroke="#E6E0D4"/>
+
+      <!-- 1 -->
+      <rect x="20" y="38" width="320" height="58" rx="10" fill="#FBFCFB" stroke="#E6E0D4"/>
+      <rect x="26" y="45" width="46" height="18" rx="5" fill="#E3EFEC"/>
+      <text x="49" y="57.5" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0B4A43">2007</text>
+      <text x="78" y="57.5" font-size="9" font-weight="800" fill="#111820">19세 · Fusion Books</text>
+      <text x="26" y="74" font-size="7.1" fill="#28323D">“포토샵이 너무 어려운 친구들”에서 출발해 교사들이 쓰기 편한</text>
+      <text x="26" y="85" font-size="7.1" fill="#28323D">온라인 졸업앨범 제작 툴로 3년 만에 100곳 넘는 학교 (원문)</text>
+
+      <line x1="30" y1="96" x2="30" y2="106" stroke="#C9C1B2" stroke-width="1.2"/>
+      <path d="M27 106 L30 110 L33 106" fill="none" stroke="#C9C1B2" stroke-width="1.2"/>
+
+      <!-- 2 -->
+      <rect x="20" y="114" width="320" height="58" rx="10" fill="#FBFCFB" stroke="#E6E0D4"/>
+      <rect x="26" y="121" width="46" height="18" rx="5" fill="#FBEDE8"/>
+      <text x="49" y="133.5" text-anchor="middle" font-size="6.7" font-weight="800" fill="#8A2C1C">2010~13</text>
+      <text x="78" y="133.5" font-size="9" font-weight="800" fill="#111820">3년 · 투자자 100명 넘게 거절</text>
+      <text x="26" y="150" font-size="7.1" fill="#28323D">“호주 시골 출신의 비개발자가 어도비에 맞선다” — 믿어주는 VC가</text>
+      <text x="26" y="161" font-size="7.1" fill="#28323D">없었다 (원문). 걸림돌은 호주·커플 창업·비개발자 배경 (공개 기록)</text>
+
+      <line x1="30" y1="172" x2="30" y2="182" stroke="#C9C1B2" stroke-width="1.2"/>
+      <path d="M27 182 L30 186 L33 182" fill="none" stroke="#C9C1B2" stroke-width="1.2"/>
+
+      <!-- 3 -->
+      <rect x="20" y="190" width="320" height="88" rx="10" fill="#F7FBF9" stroke="#D6E7E3"/>
+      <rect x="26" y="197" width="46" height="18" rx="5" fill="#E3F0EE"/>
+      <text x="49" y="209.5" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0B4A43">2010</text>
+      <text x="78" y="209.5" font-size="9" font-weight="800" fill="#111820">“샌프란시스코에 오면 보자” → 바로 비행기 표</text>
+      <text x="26" y="227" font-size="7.1" fill="#28323D">마우이 카이트서핑 모임에 끼려고, 서핑을 전혀 못하면서도</text>
+      <text x="26" y="238" font-size="7.1" fill="#28323D">“좋아한다”고 답한 뒤 급히 강습을 받아 참석 (원문)</text>
+      <line x1="26" y1="247" x2="336" y2="247" stroke="#D6E7E3" stroke-width="0.8"/>
+      <text x="26" y="259" font-size="6.8" fill="#5F6B78">퍼킨스 회고 — 스카이프 요청엔 답이 없다가 “5월 21일~6월 1일</text>
+      <text x="26" y="270" font-size="6.8" fill="#5F6B78">샌프란시스코에 간다”는 메일로 약속. 포춘은 “몇 달 연습” 전언</text>
+
+      <line x1="30" y1="278" x2="30" y2="288" stroke="#C9C1B2" stroke-width="1.2"/>
+      <path d="M27 288 L30 292 L33 288" fill="none" stroke="#C9C1B2" stroke-width="1.2"/>
+
+      <!-- 4 -->
+      <rect x="20" y="296" width="320" height="64" rx="10" fill="#FBFCFB" stroke="#E6E0D4"/>
+      <rect x="26" y="303" width="46" height="18" rx="5" fill="#E3EFEC"/>
+      <text x="49" y="315.5" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0B4A43">2012</text>
+      <text x="78" y="315.5" font-size="9" font-weight="800" fill="#111820">세 번째 공동창업자 — 캐머런 애덤스</text>
+      <text x="26" y="333" font-size="7.1" fill="#28323D">빌 타이 → 라스 라스무센(구글 지도 공동창업자) →</text>
+      <text x="26" y="344" font-size="7.1" fill="#28323D">캐머런 애덤스(전 구글 웨이브 디자이너) 합류 (공개 기록)</text>
+
+      <line x1="30" y1="360" x2="30" y2="370" stroke="#C9C1B2" stroke-width="1.2"/>
+      <path d="M27 370 L30 374 L33 370" fill="none" stroke="#C9C1B2" stroke-width="1.2"/>
+
+      <!-- 5 -->
+      <rect x="20" y="378" width="320" height="64" rx="10" fill="#FBFCFB" stroke="#E6E0D4"/>
+      <rect x="26" y="385" width="46" height="18" rx="5" fill="#E3EFEC"/>
+      <text x="49" y="397.5" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0B4A43">2013</text>
+      <text x="78" y="397.5" font-size="9" font-weight="800" fill="#111820">첫 투자와 캔바 출시</text>
+      <text x="26" y="415" font-size="7.1" fill="#28323D">블랙버드 벤처스 첫 기관 투자 + 정부 매칭 그랜트,</text>
+      <text x="26" y="426" font-size="7.1" fill="#28323D">3월 20일 300만 달러 시드 라운드 · 캔바 공개 출시 (공개 기록)</text>
+
+      <line x1="30" y1="442" x2="30" y2="452" stroke="#C9C1B2" stroke-width="1.2"/>
+      <path d="M27 452 L30 456 L33 452" fill="none" stroke="#C9C1B2" stroke-width="1.2"/>
+
+      <!-- result -->
+      <rect x="20" y="460" width="320" height="58" rx="11" fill="#111820"/>
+      <text x="32" y="477" font-size="7.2" fill="#B9D6CF">2026 · 지금</text>
+      <text x="32" y="493" font-size="9" font-weight="800" fill="#FFFFFF">월 사용자 2억 2천만 명이 넘는 거대 플랫폼 (원문)</text>
+      <text x="32" y="508" font-size="6.8" fill="#B9B2A5">2025년 말 2억 6천5백만 명 추정 · 2025년 기업가치 420억 달러 (Sacra·Forbes)</text>
+
+      <text x="20" y="548" font-size="6.9" fill="#8A939C">초록 테두리 = 원문 그대로, 나머지 = 공개 인터뷰·보도로 보충 (리포트 정리)</text>
+    </svg>
+    <figcaption><b>읽는 법.</b> 1~3번 칸은 스레드 본문의 문장을, 4~5번 칸과 작은 보충 줄은 공개 인터뷰·보도 내용을 합쳤습니다. 3번 칸의 &ldquo;몇 달 연습&rdquo;은 Fortune, 날짜를 못 박은 메일은 Canva Newsroom(2018) 회고에 나오는 내용입니다.</figcaption>
+  </figure>
+</section>
+
+<section id="team">
+  <div class="sec-head">
+    <span class="sec-num">05 — 판을 뒤집은 세 사람</span>
+    <h2>&ldquo;그 자리에서&rdquo;의 실제 경로 &mdash; 빌 타이 → 라스 라스무센 → 캐머런 애덤스</h2>
+    <p class="sub">원문 답글의 한 문장을 공개 인터뷰로 풀면, 소개가 두 다리로 이어집니다.</p>
+  </div>
+
+  <blockquote class="follow">
+    <span class="tag">원문 그대로 · 답글</span>
+    <p>그 자리에서 인연이 닿아 구글 출신 공동창업자를 영입하면서 첫 투자의 물꼬가 트였고, 지금은 월 사용자 2억 2천만 명이 넘는 거대 플랫폼이 됐습니다.</p>
+    <footer>@mad20130301 · 답글 1</footer>
+  </blockquote>
+
+  <p>캔바를 만든 사람은 세 명입니다. 2007년부터 함께한 멜라니 퍼킨스와 클리프 오브레히트, 그리고 2012년 합류한 세 번째 공동창업자 캐머런 애덤스입니다. 원문이 &ldquo;구글 출신 공동창업자&rdquo;라고만 부른 그 사람이 구글 웨이브의 리드 디자이너였던 애덤스입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>세 사람</th><th>역할</th><th>배경</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">멜라니 퍼킨스</td><td>CEO · 비전과 제품</td><td>1987년 서호주 퍼스 출생. 서호주대에서 커뮤니케이션·심리·상경을 공부하고 19세에 Fusion Books 공동창업</td></tr>
+        <tr><td class="k">클리프 오브레히트</td><td>COO · 사업 운영</td><td>Fusion Books 공동창업. 2021년 퍼킨스와 결혼(Wikipedia)</td></tr>
+        <tr><td class="k">캐머런 애덤스</td><td>CPO · 제품과 디자인</td><td>전 구글 리드 디자이너(Google Wave). 2012년 세 번째 공동창업자로 합류</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">역할 구분은 Fortune(2022), 합류 시점과 경력은 Wikipedia·Canva Newsroom(2013) 기준입니다.</p>
+
+  <h3>두 다리로 이어진 소개</h3>
+  <p><strong>첫째 다리.</strong> 빌 타이가 페이스북의 라스 라스무센을 소개했습니다. 라스무센은 구글 지도 공동창업자이자 구글 웨이브 팀의 리더였고, 퍼킨스에게 &ldquo;구글 웨이브 팀의 디자이너&rdquo; 캐머런 애덤스를 소개해 줍니다. <strong>둘째 다리.</strong> 애덤스는 처음에는 &ldquo;분명 두 분 없이도 잘하실 것&rdquo;이라며 거절했지만, 주제가 &ldquo;The Answer&hellip;&rdquo;인 답장으로 &ldquo;&hellip;is YES :)&rdquo;라고 돌아섰고 2012년 합류했습니다(Canva Newsroom 2018).</p>
+
+  <h3>첫 투자와 대표 한 명 정하기</h3>
+  <p>첫 기관 투자는 릭 베이커의 블랙버드 벤처스(약 130만 달러)와 호주 정부 매칭 그랜트였습니다(Fortune 2022). 2013년 3월 20일 캔바는 300만 달러 시드 라운드를 발표합니다 — Matrix Partners·InterWest Partners·500 Startups, 그리고 빌 타이·라스 라스무센·켄 골드먼·폴 바샛 같은 엔젤들이 이름을 올렸고, 같은 발표에서 캐머런 애덤스는 공동창업자·제품 책임자로 소개됩니다(Canva Newsroom 2013).</p>
+  <p>초기에는 퍼킨스와 오브레히트가 둘 다 공동 대표였습니다. 투자자의 조언으로 대표를 한 명 정하게 되자 오브레히트가 퍼킨스를 지목했습니다 — &ldquo;걔가 더 낫다(She&rsquo;s just better)&rdquo;(Fortune 2022).</p>
+
+  <div class="callout amber">
+    <h3>압축된 한 문장을 풀면</h3>
+    <p><strong>원문은 이렇게 썼다.</strong> &ldquo;그 자리에서 인연이 닿아 구글 출신 공동창업자를 영입하면서 첫 투자의 물꼬가 트였고&rdquo;. <strong>실제로는 이렇게 이어졌다.</strong> 마우이 MaiTai에서 투자 네트워크를 만났고 → 빌 타이가 소개한 라스 라스무센이 → 구글 웨이브 디자이너 캐머런 애덤스를 소개했고 → 그 합류가 투자자들의 조건을 채우면서 첫 기관 투자가 따라왔습니다.</p>
+    <p class="small">퍼킨스·오브레히트·애덤스의 역할 분담은 Fortune(2022), 소개 경로는 Canva Newsroom(2018)·Forbes Australia(2024) 기준입니다.</p>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="sec-head">
+    <span class="sec-num">06 — 숫자와 공개 기록</span>
+    <h2>원문의 다섯 숫자를 공개 기록과 나란히 놓으면</h2>
+    <p class="sub">원문에 나오는 숫자는 19세, 3년(졸업앨범), 100곳 넘는 학교, 3년·100번 이상 거절, 월 사용자 2억 2천만 명입니다. 뼈대는 공개 기록과 맞고, 몇 군데는 표현이 압축돼 있습니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>연도</th><th>사건</th><th>근거</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">1987</td><td>멜라니 퍼킨스, 서호주 퍼스에서 출생</td><td>Wikipedia</td></tr>
+        <tr><td class="k">2007</td><td>19세에 대학을 그만두고 클리프 오브레히트와 Fusion Books 설립 — 온라인 졸업앨범 편집기</td><td>Wikipedia · Canva Newsroom(2013) · BBC(2018)</td></tr>
+        <tr><td class="k">2010</td><td>서호주 시상식에서 빌 타이를 처음 만남 — &ldquo;샌프란시스코에 오면 만나자&rdquo;</td><td>Canva Newsroom(2018) · Founders File</td></tr>
+        <tr><td class="k">2012</td><td>마우이 MaiTai 참석 → 라스 라스무센 소개로 캐머런 애덤스 합류(CPO)</td><td>Fortune(2022) · Wikipedia · Canva Newsroom(2013)</td></tr>
+        <tr><td class="k">2013</td><td>3월 20일 300만 달러 시드 라운드 발표, 캔바 공개 출시</td><td>Canva Newsroom(2013)</td></tr>
+        <tr><td class="k">2025.08</td><td>직원 주식 매각으로 기업가치 420억 달러</td><td>Forbes(2025-08-21)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">표의 연도는 공개 자료의 표기를 따랐습니다(Fusion Books 설립은 캔바 공식 발표 기준 2007년).</p>
+
+  <h3>월 사용자 2억 2천만 명은 &lsquo;지금&rsquo; 얼마인가</h3>
+  <p>원문은 &ldquo;지금은 월 사용자 2억 2천만 명이 넘는&rdquo;이라고 씁니다. 공개 보도는 이미 그 위로 올라가 있습니다.</p>
+
+  <div class="metrics three">
+    <div class="metric"><span class="num">2.2억</span><span class="lab">2024-09 보도</span></div>
+    <div class="metric hl"><span class="num">2.3억</span><span class="lab">2025-03 보도</span></div>
+    <div class="metric up"><span class="num">2.65억</span><span class="lab">2025년 말 추정 (Sacra)</span></div>
+  </div>
+
+  <p>숫자를 하나씩 보면 이렇습니다.</p>
+  <ul style="margin:0 0 16px;padding-left:20px;font-size:15.3px;line-height:1.75;">
+    <li><strong>19세·3년·100곳</strong> — 19세에 대학을 그만두고 Fusion Books를 세운 것, &lsquo;3년 만에 100곳 넘는 학교&rsquo;는 Fusion Books가 호주 최대 졸업앨범 출판사가 됐고 정점에서 고등학교 400곳과 거래했다는 기록(Fortune 2022)과 이어집니다.</li>
+    <li><strong>3년·100번 이상 거절</strong> — 퍼킨스가 말한 &lsquo;100번 넘는 투자자 미팅&rsquo;과 &lsquo;수백 번의 거절&rsquo;(BBC 2018), &lsquo;100번 넘는 노&rsquo;(Fortune 2022)과 같은 구간을 가리킵니다.</li>
+    <li><strong>호주 시골 출신</strong> — 원문의 표현입니다. 공개 프로필의 출생지는 서호주 주도 퍼스입니다. 투자자들이 꺼린 것이 &lsquo;실리콘밸리 밖&rsquo;이라는 점이었으니, 원문은 그 인식을 한 마디로 줄인 셈입니다.</li>
+    <li><strong>그 자리에서 구글 출신 공동창업자</strong> — 빌 타이 → 라스 라스무센 → 캐머런 애덤스의 두 단계 소개를 한 문장으로 접은 것입니다(5절).</li>
+    <li><strong>월 사용자 2억 2천만 명이 넘는</strong> — 2024년 9월 보도가 2억 2천만 명이었고, 2025년 3월 2억 3천만 명, 2025년 말에는 2억 6천5백만 명 안팎으로 추정됩니다(Sacra). 원문은 그중 가장 낮은 수치를 &lsquo;넘는&rsquo;으로 쓴 것입니다.</li>
+  </ul>
+
+  <div class="callout soft">
+    <h3>원문이 줄인 것과, 공개 기록이 받쳐 주는 것</h3>
+    <p><strong>받쳐 주는 것</strong> — 3년·100번 거절, 19세·졸업앨범 출발, 월 사용자 2억 2천만 명 이상은 공개 인터뷰·보도와 맞습니다.</p>
+    <p><strong>줄인 것</strong> — &lsquo;호주 시골&rsquo;은 퍼스(주도)를 &lsquo;실리콘밸리 밖&rsquo;이라는 뜻으로 줄인 표현이고, &lsquo;그 자리에서&rsquo;은 두 단계 소개를, &lsquo;급히 강습&rsquo;은 몇 달 연습했다는 보도(Fortune)를 한 장면으로 접은 것입니다. 30초 안에 읽히게 하려는 압축이지, 내용이 틀린 것은 아닙니다(리포트 해석).</p>
+  </div>
+</section>
+
+<section id="insight">
+  <div class="sec-head">
+    <span class="sec-num">07 — 남는 인사이트</span>
+    <h2>거절을 뒤집는 다섯 가지 &mdash; 스토리에서 뽑아 쓸 수 있는 것</h2>
+    <p class="sub">스레드가 전한 사실 위에, 창업·마케팅·콘텐츠 운영에 옮겨 볼 해석을 얹었습니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>의례적인 말에는 날짜로 답한다.</b><p>&ldquo;샌프란시스코에 오면 보자&rdquo;는 흔한 인사입니다. 퍼킨스는 스카이프 요청이 답이 없자 &ldquo;5월 21일~6월 1일 샌프란시스코에 간다&rdquo;며 날짜를 못 박은 메일을 보내 약속을 받았습니다(Canva Newsroom 2018). 기회는 &ldquo;오면&rdquo; 생기는 것이 아니라, 상대가 거절하기 어려운 구체적 날짜를 건넬 때 만들어집니다.</p></li>
+    <li><b>같은 방에서 같은 답이 나오면, 방을 바꾼다.</b><p>거절 사유가 제품이 아니라 &lsquo;호주·비개발자·커플&rsquo;이라는 프로필이었다면, 같은 심사 기준이 있는 같은 자리에서 다시 피칭해도 확률은 오르지 않습니다. 퍼킨스가 찾아간 곳은 투자자들이 카이트서핑을 같이 하는 마우이 모임이었습니다. 실력을 올린 게 아니라 접점을 바꾼 것 — 이 장면이 스레드의 후킹이자 가장 자주 회자되는 부분입니다.</p></li>
+    <li><b>작은 시장에서 먼저 이긴다.</b><p>처음부터 &lsquo;모두의 디자인 툴&rsquo;을 만들지 않고, 교사들이 쓰기 편한 온라인 졸업앨범(Fusion Books)부터 시작해 3년간 100곳 넘는 학교를 모았습니다. 좁은 시장은 매출이 아니라 &lsquo;쓰는 사람의 손을 덜게 만드는 법&rsquo;을 배우는 자리였고, 그 경험이 캔바의 끌어다 놓는 편집기로 이어졌습니다(리포트 해석).</p></li>
+    <li><b>빈 자리를 이름 붙여 채운다.</b><p>투자자들이 요구한 것은 기술 공동창업자였습니다. 빌 타이 → 라스 라스무센의 소개로 캐머런 애덤스를 영입하자 첫 투자도 따라왔습니다. 세 사람의 역할은 비전·제품(퍼킨스), 사업 운영(오브레히트), 제품·디자인(애덤스)으로 나뉘었고, 대표 한 명을 정할 때 오브레히트가 퍼킨스를 지목했습니다. 약점을 &lsquo;혼자 고치기&rsquo;보다, 없는 자리를 찾아 이름을 붙이고 그 사람을 만날 경로를 만드는 것이 먼저였습니다.</p></li>
+    <li><b>운과 타이밍을 인정하고도 남는 것.</b><p>작성자의 맺음말 그대로입니다 — &ldquo;운과 타이밍도 따랐겠지만, 의례적인 말 한마디도 그냥 넘기지 않고 기회로 만들어낸 실행력은 꽤 인상적으로 다가옵니다.&rdquo; 스레드가 2013년의 성공담을 다시 꺼낸 이유도 결과가 아니라 &lsquo;그 한마디를 어떻게 대했는가&rsquo;에 있습니다.</p></li>
+  </ol>
+
+  <div class="callout teal">
+    <h3>30초에 남는 숫자 세 개</h3>
+    <p><strong>100번</strong> — 거절 횟수. <strong>3년</strong> — 걸린 시간. <strong>2억 2천만 명</strong> — 결과의 크기. 이 세 숫자가 스레드의 앞과 끝을 지탱합니다.</p>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="sec-head">
+    <span class="sec-num">08 — 스레드의 글쓰기</span>
+    <h2>여섯 문단이 각자 맡은 역할 &mdash; 후킹 · 배경 · 절정 · 반전 · 결말 · 교훈</h2>
+    <p class="sub">스레드 자체가 &lsquo;짧은 창업 스토리&rsquo;의 표본처럼 읽힙니다. 문단마다 역할이 하나씩이고, 문장은 두 줄을 넘지 않습니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">1</span>후킹 &mdash; 모순을 한 문장에</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>투자자 100명 넘게 "그건 안 된다"며 거절했는데, 정작 본인은 카이트서핑을 배워서 판을 뒤집은 창업가가 있습니다. 캔바(Canva) 창업자 멜라니 퍼킨스 이야기입니다.</span>
+    </div>
+    <p>거절(100명)과 반전(카이트서핑)을 나란히 두면 &ldquo;어떻게?&rdquo;가 남습니다. 인물 소개는 그다음 문장으로 미룹니다 — 먼저 궁금증, 그다음 이름.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">2</span>배경 &mdash; 나이와 장면, 그리고 작은 성과</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>19살 대학생 때 포토샵이 너무 어려워서 고생하는 친구들을 보고 '누구나 쉽게 쓰는 디자인 툴'을 떠올렸다고 합니다.</span>
+      <span>처음부터 거창하게 간 건 아니고, 교사들이 쓰기 편한 온라인 졸업앨범 제작 툴부터 만들어 3년 만에 100곳 넘는 학교를 모았습니다.</span>
+    </div>
+    <p>추상적인 비전(&lsquo;누구나 쉽게&rsquo;)을 구체적 장면(포토샵이 어려운 친구들)과 숫자(3년·100곳)로 바로 받칩니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">3</span>절정 &mdash; 숫자를 반복하고, 이유를 한 문장으로</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>이후 판을 키워 캔바 투자를 받으려 했지만 3년 동안 100번 이상 거절당했습니다. 호주 시골 출신의 비개발자가 어도비에 맞선다는 걸 믿어주는 VC가 없었던 겁니다.</span>
+    </div>
+    <p>&lsquo;3년&rsquo;이 두 번 나오고, 관점이 부딪히는 한 문장(&lsquo;어도비에 맞선다&rsquo;)이 뒤따릅니다. 거절의 이유를 변명이 아니라 인용문처럼 적어 둔 것도 포인트입니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">4</span>반전 &mdash; 행동을 동사로 적는다</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>그러다 실리콘밸리 투자자가 "샌프란시스코에 오면 보자"며 던진 의례적인 말 한마디에 바로 비행기 표를 끊었고, 마우이 카이트서핑 모임에 끼기 위해 서핑을 전혀 못하면서도 "좋아한다"고 답한 뒤 급히 강습을 받아 참석했습니다.</span>
+    </div>
+    <p>&lsquo;비행기 표를 끊었고&rsquo;, &lsquo;좋아한다고 답한 뒤&rsquo;, &lsquo;급히 강습을 받아&rsquo; — 세 동작이 한 문장에 들어갑니다. 그리고 본문은 &lsquo;참석했습니다&rsquo;에서 끊습니다. 결과는 답글에 남겨 두어 한 번 더 넘기게 만듭니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">5</span>답글 &mdash; 결말은 숫자로, 교훈은 한 줄로</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>그 자리에서 인연이 닿아 구글 출신 공동창업자를 영입하면서 첫 투자의 물꼬가 트였고, 지금은 월 사용자 2억 2천만 명이 넘는 거대 플랫폼이 됐습니다.</span>
+      <span>물론 운과 타이밍도 따랐겠지만, 의례적인 말 한마디도 그냥 넘기지 않고 기회로 만들어낸 실행력은 꽤 인상적으로 다가옵니다.</span>
+    </div>
+    <p>본문이 남긴 &ldquo;어떻게 됐을까&rdquo;에 결과 수치(&lsquo;2억 2천만 명&rsquo;)로 답하고, &lsquo;운과 타이밍&rsquo;을 먼저 인정한 뒤 한 줄 교훈을 얹습니다. 교훈을 먼저 놓지 않아 설교처럼 읽히지 않습니다.</p>
+  </div>
+
+  <div class="callout amber">
+    <h3>이 글이 잘 읽히는 다섯 가지 이유</h3>
+    <p><strong>① 모순.</strong> 거절 100번과 카이트서핑이 한 문장에 나란히 놓입니다. 무엇을 말하는 글인지 첫 줄에서 정해집니다.</p>
+    <p><strong>② 숫자.</strong> 100명, 3년, 100곳, 100번, 2억 2천만 명. 형용사보다 숫자가 기억에 남습니다.</p>
+    <p><strong>③ 동작.</strong> &lsquo;비행기 표를 끊었고&rsquo;, &lsquo;급히 강습을 받아&rsquo;. 추상어 대신 몸이 움직이는 동사가 장면을 만듭니다.</p>
+    <p><strong>④ 역할 분리.</strong> 본문은 절정에서 끊고, 답글이 결말과 교훈을 맡습니다. 답글이 곧 다음 화면입니다.</p>
+    <p><strong>⑤ 팔지 않는다.</strong> 링크도, 상품도, &ldquo;댓글 달아주세요&rdquo;도 없습니다. 그래서 홍보가 아니라 이야기로 읽힙니다.</p>
+  </div>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">09 — 작성자와 지표</span>
+    <h2>투자·재테크 저자가 3시간 전에 올린 이야기</h2>
+    <p class="sub">작성자는 시장·경제 이야기를 쓰는 계정입니다. 이 스레드는 그 계정의 최근 글 중 하나로, 발행 약 4시간 뒤 확인한 지표는 아직 크지 않습니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>확인 내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">표시 이름</td><td>미네르바의올빼미</td></tr>
+        <tr><td class="k">핸들</td><td>@mad20130301</td></tr>
+        <tr><td class="k">소개</td><td>시장이라는 괴물의 눈에 띄고 싶지 않은 소시민 | 밀리의서재 &lsquo;직장인 투자자로 살아남기&rsquo; 저자 | #투자 #재테크 #주식 #비트코인</td></tr>
+        <tr><td class="k">링크</td><td>x.com/mad20130301</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">2,261명</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">비로그인 상태에서 확인한 프로필 정보입니다. 최근 글은 48분 전 &ldquo;2번째 영상&rdquo; 글, 1시간 전 앤트로픽 기업가치 글, 2시간 전 혈당·오렌지주스 글 두 편, 3시간 전 이 스레드 순으로 보였습니다.</p>
+
+  <h3>지표 &mdash; 2026-12-22 13:02 KST 확인</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>글</th><th class="num">조회</th><th class="num">좋아요</th><th class="num">댓글</th><th class="num">리포스트</th><th class="num">공유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문 · 09:10:44 KST</td><td class="num">773</td><td class="num">8</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+        <tr><td class="k">답글 1 · 09:11:10 KST</td><td class="num">104</td><td class="num">4</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">표시된 댓글 1건은 작성자 답글입니다. 지표는 확인 시점 값이며 이후 변동될 수 있습니다.</p>
+
+  <h3>같은 페이지에 함께 걸린 &lsquo;관련 스레드&rsquo; 다섯 개</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>계정</th><th>시점</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">@cumulus.work</td><td>2026-11-21</td><td>&ldquo;고등학교도 안 나온 사람이 혼자 만든 프로그램으로 고객들이 3천억 원 넘게 벌었습니다&rdquo; — 제안서 툴 비드스케치(2009, 루벤 가메즈). 누적 2억 6,100만 달러, 유료 고객 약 1,500명, 외부 투자 0. 좋아요 5</td></tr>
+        <tr><td class="k">@nigazota</td><td>5일 전</td><td>&ldquo;오늘의 해외 사례 소개 #88&rdquo; — 영국 Plutio(프리랜서·소규모 회사용 제안서·계약서·청구서·프로젝트 관리 앱). 외부 투자 없이 월 반복매출 약 2,640만 원, 구독 881건, 누적 매출 약 21억 원, 이용자 약 1만 8천 명</td></tr>
+        <tr><td class="k">@heo.catalyst</td><td>2026-12-08</td><td>&ldquo;구독자 465만 유튜버가 58분 동안 말한 사업 원칙 3가지&rdquo; — 에반 카마이클: ① 원가부터 쪼개 볼 것 ② 사업은 5가지로 굴러감 ③ 어설픈 실행이 완벽한 계획보다 나음. 좋아요 9</td></tr>
+        <tr><td class="k">@aiquizshow</td><td>2026-12-14</td><td>&ldquo;오늘의 1인 기업 사례&rdquo; — 클로드로 일주일 만에 만든 기록 앱, 28일 매출 약 7,000만 원·정기 매출 약 2만 3천 달러. 틱톡 슬라이드쇼로 광고비 없이 유입</td></tr>
+        <tr><td class="k">@baehausdesign</td><td>2026-12-11</td><td>AI 결과물을 &lsquo;딸깍&rsquo;이라 부르는 인식 비판, 창작자는 미국 시장·업워크가 유리하다는 글. 좋아요 6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">원문 페이지 아래에 Threads가 함께 보여 준 다른 계정의 글로, 카드에 표시된 내용만 확인했습니다(원문 답글 아님).</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">10 — 원문 전문</span>
+    <h2>본문과 답글 &mdash; 어떤 문장이 어디까지 담고 있나</h2>
+    <p class="sub">원문 표기와 줄바꿈을 그대로 옮겼습니다. 본문은 &ldquo;참석했습니다&rdquo;에서 끝나고, 26초 뒤 답글이 결과와 교훈을 잇습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 · 2026-12-22 09:10:44 KST</span>
+    <p><strong>캔바(Canva) 창업자 스토리</strong></p>
+    <p>투자자 100명 넘게 "그건 안 된다"며 거절했는데, 정작 본인은 카이트서핑을 배워서 판을 뒤집은 창업가가 있습니다. 캔바(Canva) 창업자 멜라니 퍼킨스 이야기입니다. 19살 대학생 때 포토샵이 너무 어려워서 고생하는 친구들을 보고 '누구나 쉽게 쓰는 디자인 툴'을 떠올렸다고 합니다.</p>
+    <p>처음부터 거창하게 간 건 아니고, 교사들이 쓰기 편한 온라인 졸업앨범 제작 툴부터 만들어 3년 만에 100곳 넘는 학교를 모았습니다.</p>
+    <p>이후 판을 키워 캔바 투자를 받으려 했지만 3년 동안 100번 이상 거절당했습니다. 호주 시골 출신의 비개발자가 어도비에 맞선다는 걸 믿어주는 VC가 없었던 겁니다.</p>
+    <p>그러다 실리콘밸리 투자자가 "샌프란시스코에 오면 보자"며 던진 의례적인 말 한마디에 바로 비행기 표를 끊었고, 마우이 카이트서핑 모임에 끼기 위해 서핑을 전혀 못하면서도 "좋아한다"고 답한 뒤 급히 강습을 받아 참석했습니다.</p>
+    <p style="font-size:13.5px;color:var(--muted);">첨부 사진 2장 — 캔바 앱 로고 · 공동창업자 3인(클리프 오브레히트·멜라니 퍼킨스·캐머런 애덤스)</p>
+    <footer>@mad20130301 · 2026-12-22 09:10:44 KST · <a href="https://www.threads.com/@mad20130301/post/DhOu_vom1ME" target="_blank" rel="noopener" style="color:#0B4A43">원문 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 1 · 작성자 · 2026-12-22 09:11:10 KST</span>
+    <p>그 자리에서 인연이 닿아 구글 출신 공동창업자를 영입하면서 첫 투자의 물꼬가 트였고, 지금은 월 사용자 2억 2천만 명이 넘는 거대 플랫폼이 됐습니다.</p>
+    <p>물론 운과 타이밍도 따랐겠지만, 의례적인 말 한마디도 그냥 넘기지 않고 기회로 만들어낸 실행력은 꽤 인상적으로 다가옵니다.</p>
+    <footer>@mad20130301 · <a href="https://www.threads.com/@mad20130301/post/DhOvC8Xm6Vz" target="_blank" rel="noopener" style="color:#0B4A43">답글 1</a> · 2026-12-22 09:11:10 KST</footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@mad20130301/post/DhOu_vom1ME" target="_blank" rel="noopener">threads.com/@mad20130301/post/DhOu_vom1ME</a> — 공유 링크 threads.com/share/FWdy8-KBS에서 연결 (2026-12-22 13:02 KST 확인). 답글 1 <a href="https://www.threads.com/@mad20130301/post/DhOvC8Xm6Vz" target="_blank" rel="noopener">DhOvC8Xm6Vz</a></dd>
+    <dt>작성자</dt>
+    <dd>@mad20130301 (미네르바의올빼미) · 팔로워 2,261명 · 소개 &ldquo;시장이라는 괴물의 눈에 띄고 싶지 않은 소시민 | 밀리의서재 &lsquo;직장인 투자자로 살아남기&rsquo; 저자 | #투자 #재테크 #주식 #비트코인&rdquo; · x.com/mad20130301</dd>
+    <dt>지표</dt>
+    <dd>본문 조회 773 · 좋아요 8 · 댓글 1 · 리포스트 1 · 공유 3 / 답글 1 조회 104 · 좋아요 4 (2026-12-22 13:02 KST 확인값, 이후 변동 가능)</dd>
+    <dt>첨부</dt>
+    <dd>사진 2장 — 캔바 앱 로고, 공동창업자 3인 스튜디오 사진(왼쪽부터 클리프 오브레히트·멜라니 퍼킨스·캐머런 애덤스)</dd>
+    <dt>참고 (공개 자료)</dt>
+    <dd>
+      <a href="https://en.wikipedia.org/wiki/Melanie_Perkins" target="_blank" rel="noopener">Wikipedia — Melanie Perkins</a> ·
+      <a href="https://www.bbc.co.uk/news/business-42552367" target="_blank" rel="noopener">BBC News (2018-01-10)</a> ·
+      <a href="https://fortune.com/longform/melanie-perkins-canva-founder-ceo-interview/" target="_blank" rel="noopener">Fortune (2022-10-04)</a> ·
+      <a href="https://www.businessinsider.com/canva-ceo-melanie-perkins-interview-2016-8" target="_blank" rel="noopener">Business Insider (2016-08-09)</a> ·
+      <a href="https://www.canva.com/newsroom/news/aussie-startup-canva-announces-3-million-seed-round-world-class-investors/" target="_blank" rel="noopener">Canva Newsroom (2013-03-20)</a> ·
+      <a href="https://www.canva.com/newsroom/news/melanie-perkins-21-questions-part-1/" target="_blank" rel="noopener">Canva Newsroom (2018-01-14)</a> ·
+      <a href="https://www.forbes.com/sites/yessarrosendar/2025/08/21/australian-billionaire-couples-canva-valued-at-42-billion-in-employee-share-sale/" target="_blank" rel="noopener">Forbes (2025-08-21)</a> ·
+      <a href="https://sacra.com/c/canva/" target="_blank" rel="noopener">Sacra — Canva</a> ·
+      <a href="https://www.forbes.com.au/covers/billionaires/inside-the-canva-juggernaut-with-cameron-adams/" target="_blank" rel="noopener">Forbes Australia (2024-02-21)</a>
+    </dd>
+    <dt>정리</dt>
+    <dd>2026-12-22 · 콘텐츠 인사이트 아카이브 · 인사이트 (#수익화·N잡, #일하는 방식)</dd>
+  </dl>
+  <p class="fine">원문 본문과 답글은 표기를 그대로 옮겼습니다(맞춤법·띄어쓰기·따옴표 포함). 2절의 구성 표, 3절의 벽 구분, 4절의 세 단계 해석, 5절의 역할 정리, 6절의 숫자 해설, 7절의 인사이트, 8절의 글쓰기 분석은 리포트의 2차 정리이며, 공개 자료에서 가져온 사실은 각 절과 위 참고 목록에 출처를 밝혔습니다.</p>
+  <p class="fine">확인 한계 — ① 로그아웃 상태에서 확인했으며 지표는 2026-12-22 13:02 KST 값입니다. ② 원문 페이지에는 작성자 답글 1건만 보였고 다른 사람의 댓글은 확인되지 않았습니다(표시된 댓글 1건 = 작성자 답글). ③ 프로필은 최근 글 몇 개만 보이고 전체 글 목록은 로그인 없이 확인할 수 없습니다. ④ 9절의 &lsquo;관련 스레드&rsquo;는 원문 페이지 아래에 Threads가 함께 보여 준 다른 계정의 글로, 카드에 표시된 내용과 수치만 확인했습니다. ⑤ 월 사용자 2억 6천5백만 명은 2025년 말 기준 추정치(Sacra)이며 2026년 12월 현재의 공식 수치는 확인하지 않았습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-22</p>
+</footer>
+
+</div>
+</body>
+</html>

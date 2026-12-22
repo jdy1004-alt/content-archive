@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>컨설팅의 마지막 역할은 &lsquo;수면 위로 못 꺼낸 말&rsquo; — 맥킨지·액센추어·KPMG 감원 뒤에 남는 질문 (@ai_value_creation__)</title>
+<meta name="description" content="2026-12-22 22:37 KST 스레드 — 맥킨지·액센추어·KPMG 감원 소식에서 시작해 &ldquo;우리, 앞으로도 컨설팅을 써야 할까?&rdquo;라고 묻고, 컨설팅에 남은 마지막 역할을 제3자 입장에서 대신 짚어주며 안심시켜 주는 것으로, AI가 못 찾는 암묵지를 현장에서 건져 올리는 싸움으로 잇는 글. 원문과 공개 보도·공시를 함께 읽은 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  pre.prompt{
+    margin:0 0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 24px;font-family:var(--mono);
+    font-size:13.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    box-shadow:var(--shadow);
+  }
+  pre.prompt .pt{color:var(--accent);font-weight:700;}
+  .code-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    font-size:12.5px;color:var(--muted);margin:0 0 10px;
+  }
+  .code-head .badge{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .code-head .src{color:var(--muted-2);font-size:12px;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .step{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--line);}
+  .step:last-of-type{border-bottom:0;}
+  .step h3{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step h3 .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:0 0 auto;
+  }
+  .step .quote{
+    margin:0 0 12px;padding:14px 16px;background:#FBFAF6;border:1px solid var(--line);
+    border-radius:10px;font-size:14.6px;line-height:1.78;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .step .quote span{display:block;}
+  .step .quote .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin-bottom:6px;}
+  .step p{font-size:15.5px;line-height:1.75;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,pre.prompt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,pre.prompt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@ai_value_creation__</b><span class="dot"></span>
+    <span>2026-12-23</span>
+  </div>
+  <h1>컨설팅의 마지막 역할은 &lsquo;수면 위로 못 꺼낸 말&rsquo;
+    <span class="thin">맥킨지·액센추어·KPMG 감원 소식 위에 던진 질문 — AI가 컨설팅의 역할 상당 부분을 대신하는 시대, 현업 실무자가 짚은 &lsquo;암묵지&rsquo;의 싸움</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@ai_value_creation__</strong>(신사업개발자의 내공 기록)이 2026-12-22 22:37 KST에 올린 스레드. 맥킨지·액센추어·KPMG의 감원 소식에서 시작해 &ldquo;우리, 앞으로도 컨설팅을 써야 할까?&rdquo;라고 묻고, 컨설팅에 남은 마지막 역할을 &ldquo;내부에서 이미 답은 정해져 있는데 수면 위로 못 꺼낸 얘기를 제3자 입장에서 대신 짚어주며 안심시켜 주는 것&rdquo;으로 짚습니다. 같은 시각 이어진 답글은 &ldquo;이제는 AI가 그 역할까지 위협한다&rdquo;며 &lsquo;암묵지&rsquo;를 꺼냅니다. 사진·영상·외부 링크 없이 글 여덟 문단, 답글 세 줄, 댓글 두 개가 전부입니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 1.4천</li>
+    <li><span>좋아요</span> 25</li>
+    <li><span>댓글</span> 3</li>
+    <li><span>리포스트</span> 0</li>
+    <li><span>공유</span> 4</li>
+    <li><span>팔로워</span> 11</li>
+    <li class="hot"><span>확인</span> 2026-12-23 01:46 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@ai_value_creation__/post/DhQLSG0mGLQ" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>스레드 한눈에</a>
+    <a href="#numbers"><b>03</b>감원의 실제 숫자</a>
+    <a href="#deck"><b>04</b>장표의 종언</a>
+    <a href="#thirdparty"><b>05</b>제3자의 입</a>
+    <a href="#tacit"><b>06</b>암묵지의 싸움</a>
+    <a href="#insight"><b>07</b>남는 인사이트</a>
+    <a href="#craft"><b>08</b>스레드의 글쓰기</a>
+    <a href="#author"><b>09</b>작성자와 지표</a>
+    <a href="#text"><b>10</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>&ldquo;컨설팅, 앞으로도 써야 할까?&rdquo;에 현업이 내놓은 답 &mdash; 남은 건 &lsquo;제3자의 안심&rsquo;, 그마저 AI가 위협한다</h2>
+  <ol>
+    <li><b>뉴스 훅.</b> &ldquo;올해 맥킨지가 AI로 대체 가능한 리서치·지원 인력을 수천 명 줄였고, 액센추어와 KPMG도 대규모 구조조정에 들어갔다.&rdquo; 그러고는 곧바로 묻습니다. &ldquo;요즘 현업에 앉아 있으면 진짜 의문이 든다. 우리, 앞으로도 컨설팅을 써야 할까?&rdquo;</li>
+    <li><b>진단 &mdash; 장표의 종언.</b> 논리적 구조와 MECE함은 아직 사람이 한 번씩 보정해 줘야 하지만, 이제 AI가 컨설팅의 역할 상당 부분을 실제로 대신하고 있습니다. 화려한 장표와 현란한 논리로 고객을 압도하던 시절의 유효기간은 끝났고, MBB가 프로젝트를 하고 가도 &ldquo;알맹이가 없네&rdquo;라는 평이 하루 만에 나옵니다. &ldquo;시장 성장률이 13%, 14%입니다&rdquo; 같은 숫자놀음은 이제 아무도 감흥이 없습니다.</li>
+    <li><b>현업의 우위.</b> 현업 입장에서 가장 중요한 &lsquo;청자가 뭘 듣고 싶은지, 진짜 문제가 뭔지&rsquo;는 결국 현업이 제일 잘 압니다.</li>
+    <li><b>마지막 역할은 &lsquo;제3자의 입&rsquo;.</b> 그나마 컨설팅에 남아 있던 마지막 역할은 내부에서 이미 답은 정해져 있는데 수면 위로 못 꺼낸 얘기를 제3자 입장에서 대신 짚어주며 안심시켜 주는 것이었습니다.</li>
+    <li><b>답글의 반전 &mdash; 암묵지.</b> &ldquo;이제는 AI가 그 역할까지 위협한다. 결국 AI가 못 찾는 &lsquo;암묵지&rsquo;를 얼마나 빨리 현장에서 건져 올려 인사이트로 넣느냐의 싸움이다. 당분간 컨설팅은 계속 사람을 만나고 암묵지를 주입해야만 살아남는, 아주 피곤한 직종이 될 거다.&rdquo;</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 스레드 한눈에</span>
+    <h2>본문 여덟 문단, 답글 세 줄, 댓글 두 개 &mdash; 사진도 링크도 없다</h2>
+    <p class="sub">본문은 감원 뉴스에서 출발해 질문·진단·마지막 역할까지, 답글이 &ldquo;이제는 AI가 그 역할까지&rdquo;로 받아 &lsquo;암묵지&rsquo;로 착지합니다.</p>
+  </div>
+
+  <p class="lead">스레드는 글 두 개와 댓글 두 개로 끝납니다. 본문(2026-12-22 22:37:08 KST)이 감원 뉴스에서 시작해 장표·숫자놀음·현업 우위를 거쳐 &ldquo;제3자 입장에서 대신 짚어주며 안심시켜 주는 것&rdquo;까지 가고, 같은 시각 이어진 작성자 답글(22:37:08 KST 표시)이 &ldquo;이제는 AI가 그 역할까지 위협한다&rdquo;며 암묵지를 꺼냅니다. 외부 링크·사진·영상은 없습니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th class="num">시각 (KST)</th><th>담긴 내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문<span class="note">DhQLSG0mGLQ</span></td><td class="num">22:37:08</td><td>① 맥킨지·액센추어·KPMG 감원 소식 ② &ldquo;우리, 앞으로도 컨설팅을 써야 할까?&rdquo; ③ 논리 구조·MECE는 사람 보정, AI가 역할을 대신 ④ 화려한 장표의 유효기간 끝 ⑤ MBB 프로젝트 뒤 &ldquo;알맹이가 없네&rdquo; ⑥ &ldquo;시장 성장률 13%, 14%&rdquo; 숫자놀음 ⑦ 진짜 문제·청자는 현업이 안다 ⑧ 마지막 역할 = 제3자 입장에서 대신 짚어주며 안심시켜 주기</td></tr>
+        <tr><td class="k">답글 1<span class="note">작성자 · DhQLSGtGJTf</span></td><td class="num">22:37:08</td><td>⑨ &ldquo;이제는 AI가 그 역할까지 위협한다&rdquo; ⑩ AI가 못 찾는 &lsquo;암묵지&rsquo;를 현장에서 건져 올려 인사이트로 넣는 싸움 ⑪ &ldquo;계속 사람을 만나고 암묵지를 주입해야만 살아남는, 아주 피곤한 직종&rdquo;</td></tr>
+        <tr><td class="k">댓글 1<span class="note">@seongsugil · DhQObWHGq9D</span></td><td class="num">23:04:37</td><td>&ldquo;마지막 이유가 제일 중요하죠. 인하우스 전략은 사내 정치 때문에 한계가 있습니다. 외부에서 보면 당연한데 내부에서는 문제를 못보죠.&rdquo; (좋아요 2)</td></tr>
+        <tr><td class="k">댓글 2<span class="note">@changeyourusernameback · DhQSdtkmqSt</span></td><td class="num">23:39:54</td><td>&ldquo;맥킨지와 3번 같이 일했습니다 &hellip;&rdquo; 미래 예측·시장조사·벤치마킹·전략 보고서 역할은 줄겠지만, 경영진 의사결정 지원·새 시각·3자 재평가는 사라지지 않는다는 경험담 (좋아요 6)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">시각은 페이지의 &lt;time&gt; 값(2026-12-22T13:37:08Z · 14:04:37Z · 14:39:54Z)을 KST로 옮긴 것입니다. 답글은 본문과 같은 시각으로 표시됩니다 &mdash; 한 타래로 이어 붙인 글로 보이지만, 페이지가 두 글에 같은 생성 시각을 준 것 이상은 확인하지 않았습니다(리포트 해석).</p>
+
+  <div class="pull">
+    <p>&ldquo;요즘 현업에 앉아 있으면 진짜 의문이 든다. 우리, 앞으로도 컨설팅을 써야 할까?&rdquo;</p>
+    <cite>원문 · 본문 2문단</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">1.4천</span><span class="lab">조회 (본문)</span></div>
+    <div class="metric"><span class="num">25</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">3</span><span class="lab">댓글 · 답글 포함</span></div>
+    <div class="metric"><span class="num">0</span><span class="lab">리포스트</span></div>
+    <div class="metric"><span class="num">4</span><span class="lab">공유</span></div>
+  </div>
+
+  <p>지표의 모양도 눈여겨볼 만합니다. 작성자 팔로워는 11명, 계정의 최근 글은 3~4일 전부터 시작되는데 본문 조회가 1.4천 회, 좋아요 25, 공유 4가 붙었습니다. 팔로워 수보다 훨씬 넓게 도달한 글입니다(2026-12-23 01:46 KST 확인값). 답글은 페이지 상단 표시 기준 조회 277회·좋아요 1, 댓글 두 개는 각각 좋아요 2·6을 받았습니다.</p>
+</section>
+
+<section id="numbers">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 감원의 실제 숫자</span>
+    <h2>첫 문장의 세 회사 &mdash; 공개된 숫자와, 각 회사가 밝힌 이유</h2>
+    <p class="sub">원문은 세 회사를 한 문장에 묶어 &ldquo;AI로 대체 가능한&rdquo; 감원으로 소개합니다. 보도와 공시를 뜯어 보면 세 이야기의 규모도, 회사가 밝힌 이유도 조금씩 다릅니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">원문 그대로</span>
+    <p>올해 맥킨지가 AI로 대체 가능한 리서치·지원 인력을 수천 명 줄였고, 액센추어와 KPMG도 대규모 구조조정에 들어갔다.</p>
+    <footer>@ai_value_creation__ · 본문 1문단</footer>
+  </blockquote>
+
+  <h3>맥킨지 &mdash; 비고객 대면 인력의 10%, 수천 명</h3>
+  <p>2025년 12월 블룸버그가 먼저 보도하고 <em>The Register</em>·국내 언론이 이어 받았습니다. 향후 18~24개월에 걸쳐 &lsquo;고객을 직접 대하지 않는&rsquo; 지원 조직 인력의 약 10%, 수천 명을 줄인다는 내용입니다. 같은 해 11월 이미 기술직 약 200명을 감축했고, 2023년 정점 4만5천100명 안팎이던 전체 인력은 약 4만 명으로 내려와 있었습니다. 맥킨지 대변인은 특정 숫자는 확인하지 않으면서 &ldquo;창립 100주년을 맞아 AI가 사업 환경을 바꾸는 시대에 지원 기능의 효율성을 개선하는 여정&rdquo;이라고 말했습니다.</p>
+  <p>방향을 가장 또렷하게 말한 것은 글로벌 매니징 파트너 밥 스턴펠스입니다. 2026년 1월 CES에 나와 &ldquo;25의 제곱(25 squared)&rdquo;을 소개했습니다 &mdash; 고객 대면(customer-facing) 역할은 <strong>25% 늘리고</strong>, 비고객 대면 역할은 <strong>약 25% 줄였는데</strong> 그쪽 산출(output)은 <strong>10% 늘었다</strong>는 것입니다. 같은 해 9월 업계 매체들은 맥킨지가 3,000~4,000개 자리를 18~24개월에 걸쳐 줄일 계획이며, 이는 약 100년 역사에서 가장 큰 규모의 감축이라는 보도를 이어 갔습니다.</p>
+
+  <h3>액센추어 &mdash; 8.65억 달러 최적화, 3개월 새 1.1만 명 이상 감소</h3>
+  <p>2025년 9월 25일 실적 콘퍼런스콜에서 줄리 스위트 CEO는 &ldquo;AI 시대에 필요한 기술로 재교육이 가능한 경로가 아닌 사람들은 단축된 일정에 따라 내보내고 있다&rdquo;고 말했습니다. 퇴직금 등 8억6,500만 달러 규모의 6개월짜리 사업 최적화 프로그램을 발표했고, 그 사이 전 세계 인력은 5월 말 79만1,000명에서 8월 말 77만9,000명으로 1만1천 명 넘게 줄었습니다. 다만 업계 보도는 같은 기간의 직접 배경으로 미국 연방정부 지출 감축을 함께 지목합니다 &mdash; 액센추어 매출의 약 8%를 차지하던 정부 컨설팅 계약이 대거 취소되거나 지연됐습니다.</p>
+  <p>그리고 1년 뒤 숫자는 반대로 움직였습니다. 2026년 10월 1일 발표한 2026 회계연도(2026년 8월 31일 마감) 실적에서 매출은 742억 달러(현지통화 기준 +5%), 직원은 814,391명으로 1년 전 779,273명보다 <strong>3만5천 명 늘어</strong> 약 8개월 만에 최고치를 다시 썼습니다. AI·데이터 전문 인력은 목표였던 8만 명을 넘겨 약 11만 명이 됐고, 회계연도 중 400곳 넘는 고객사가 액센추어와 처음으로 &lsquo;고급 AI&rsquo; 작업을 시작했다고 밝혔습니다.</p>
+
+  <h3>KPMG &mdash; 미국 어드바이저리 4%, 호주는 한 해에 600명 넘게</h3>
+  <p>KPMG의 감원은 여러 시장에서 여러 차례 나뉘어 있었습니다. 2026년 4월 말 미국 어드바이저리 인력의 약 4%(약 400명)와 미국 감사 파트너의 약 10%(약 100명)가 대상이라고 알려졌고, 미국 연방정부 감사 업무에서는 약 450명이 순차적으로 빠졌습니다. 호주법인은 2026년 8월 회계연도 결과를 내며 전체 인력의 약 5%(직원 약 360명·파트너 27명)를 줄인다고 발표했고, 11월 18일에는 주로 컨설팅 부문에서 약 230개 자리를 더 없애 &ldquo;올해 감원이 600명을 넘었다&rdquo;고 로이터가 전했습니다. 영국에서도 9월 무렵 어드바이저리 테크·데이터 부문의 약 4%가 감원 대상으로 보도됐습니다.</p>
+  <p>KPMG가 밝힌 이유는 AI가 아니라 &ldquo;연철한 수요와 시장 상황&rdquo;입니다. 특히 호주의 11월 감원은 고객 데이터 오용 의혹과 정부 입찰 중단이라는 스캔들 여파가 겹쳐 있었습니다. 다만 호주법인은 회계연도 결과 발표에서 &ldquo;AI가 서비스 전달 방식을 바꾸고 정부의 컨설팅 지출이 줄어드는 등 전문 서비스 업계가 빠르게 변하고 있다&rdquo;고도 적었습니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>회사</th><th>시기</th><th>공개된 규모</th><th>회사·보도가 든 이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">맥킨지</td><td>2025-12 보도<br>(18~24개월)</td><td>비고객 대면 인력 약 10%, 수천 명(3,000~4,000명)</td><td>AI를 활용한 지원 기능 효율화. 고객 대면 컨설턴트는 계속 채용. 매출 정체도 배경</td></tr>
+        <tr><td class="k">액센추어</td><td>2025-09 발표<br>(6개월)</td><td>8.65억 달러 최적화, 3개월 새 1만1천 명↑ 감소</td><td>AI 재교육이 어려운 인력 퇴출 + 미국 연방정부 지출 감축. 이듬해 3.5만 명 순증</td></tr>
+        <tr><td class="k">KPMG</td><td>2026-04~11<br>여러 차례</td><td>미국 어드바이저리 약 4%(약 400명) · 호주 5%(약 360명+파트너 27명)·11월 230명 · 영국 테크·데이터 4%</td><td>약해진 수요·시장 상황, 호주는 스캔들 여파와 정부 입찰 중단. AI는 배경으로 언급</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">각 사 보도·공시를 바탕으로 리포트가 정리했습니다. 맥킨지는 개별 숫자를 공식 확인하지 않았고, KPMG는 감원 사유로 AI를 명시하지 않았습니다.</p>
+
+  <div class="callout soft">
+    <h3>원문 첫 문장은 맞는가 &mdash; 무엇이 받쳐 주고, 무엇이 압축됐나</h3>
+    <p><strong>받쳐 주는 것.</strong> 맥킨지가 AI를 이유로 비고객 대면·리서치·지원 기능을 수천 명 규모로 줄이는 것은 블룸버그 보도와 스턴펠스의 공개 발언(&ldquo;25²&rdquo;)에서 확인됩니다. 액센추어가 AI 재교육이 되지 않는 인력을 대규모로 내보내며 구조조정에 들어간 것, KPMG가 여러 시장에서 대규모 감원을 한 것도 보도·발표로 확인됩니다.</p>
+    <p><strong>압축된 것.</strong> 세 회사의 사유는 하나가 아닙니다. 액센추어에는 미국 정부 지출 감축이, KPMG에는 약해진 수요와 호주 스캔들이 겹쳐 있습니다. 컨설팅 감원 보도를 모아 온 ARC 컨설팅 모니터의 집계에서도 2025~2026년 발표 감원 44,827건 가운데 회사가 AI를 이유로 명시한 것은 150건, AI 영향으로 보도가 연결한 것까지 더해도 약 1,000건대입니다. &lsquo;AI가 감원을 이끌었다&rsquo;는 설명은 각 회사의 발표 논리와 일부 보도에는 맞지만, 모든 감원의 단일 원인으로 읽으면 과합니다(리포트 정리).</p>
+  </div>
+</section>
+
+<section id="deck">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 장표의 종언</span>
+    <h2>&ldquo;화려한 장표&rdquo;는 왜 끝났다고 말하는가 &mdash; 피라미드에서 오벨리스크로</h2>
+    <p class="sub">원문은 AI가 컨설팅의 역할 상당 부분을 대신한다고 짧게 씁니다. 공개된 업계 자료는 그 &lsquo;상당 부분&rsquo;이 주니어의 조사·정리·장표라는 점을 비교적 일관되게 가리킵니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">원문 그대로</span>
+    <p>논리적 구조와 MECE함은 아직 사람이 한 번씩 보정해 줘야 하지만, 이제 AI가 컨설팅의 역할 상당 부분을 실제로 대신해 주고 있다.</p>
+    <p>화려한 장표와 현란한 논리로 고객을 압도하던 시절의 유효기간이 끝나간다.</p>
+    <footer>@ai_value_creation__ · 본문 3~4문단</footer>
+  </blockquote>
+
+  <p>2025년 9월 하버드비즈니스리뷰(HBR)는 「AI가 컨설팅 회사의 구조를 바꾸고 있다」에서 컨설팅의 오랜 모델을 &lsquo;피라미드&rsquo;로 부르고, 그 밑단이 무너지고 있다고 진단했습니다. 데이터 수집, 모델링, 시나리오 분석, 슬라이드 제작처럼 주니어가 몇 주를 쓰던 일을 AI가 더 빠르고 싸게 해내면서, 넓은 주니어 기반 위에 좁은 파트너층이 얹힌 구조가 유지되기 어렵다는 것입니다. 이 글에 따르면 맥킨지의 사내 AI 어시스턴트 <em>Lilli</em>는 전 직원의 72%가 넘게 쓰고 리서치·정보 종합 시간을 약 30% 줄였고, BCG의 <em>Deckster</em>는 몇 분 만에 발표 장표를 만들며, 베인의 <em>Sage</em>는 회사 내부 지식을 학습한 코파일럿입니다. 딜로이트의 <em>Zora</em>, PwC의 <em>agent OS</em>도 같은 흐름입니다.</p>
+
+  <p>HBR은 그 자리에 세 역할로 된 얇고 높은 구조 &mdash; &lsquo;오벨리스크&rsquo; &mdash; 를 제안했습니다. AI 도구와 데이터 파이프라인을 다루며 실행하는 초년차 <strong>AI 퍼실리테이터</strong>, 문제를 정의하고 AI 산출물을 판단해 전략으로 옮기는 <strong>인게이지먼트 아키텍트</strong>, 경영진과의 신뢰를 오래 쌓는 <strong>클라이언트 리더</strong>. 원문의 &ldquo;논리적 구조와 MECE함은 아직 사람이 한 번씩 보정해 줘야&rdquo;는 말이 이 구조에서는 단호하게 사라지는 대신 역할이 옮겨 간다는 설명과 닿아 있습니다.</p>
+
+  <div class="metrics three">
+    <div class="metric hl"><span class="num">72%</span><span class="lab">맥킨지 구성원의 Lilli 사용률 (HBR 2025-09)</span></div>
+    <div class="metric"><span class="num">-30%</span><span class="lab">Lilli로 줄어든 리서치·정보 종합 시간</span></div>
+    <div class="metric up"><span class="num">150명</span><span class="lab">전직 MBB, AI에 초급 업무를 가르치는 &lsquo;아르젠툼&rsquo; 참여 (Bloomberg 2025-10)</span></div>
+  </div>
+
+  <h3>전직 컨설턴트가 AI에 초급 업무를 가르치고 있다</h3>
+  <p>블룸버그(2025-10-30)는 맥킨지·베인·BCG 출신 전직 컨설턴트 약 150명이 제3자를 통해 AI 모델에 컨설팅의 초급 업무를 학습시키는 계약을 맺었다고 보도했습니다. 프로젝트명은 &lsquo;아르젠툼(Argentum)&rsquo;, 채용은 AI 기반 채용 스타트업 메르코르가 맡았고, 시급 110달러 이상·주 19시간 상한으로 구글 제미나이 같은 모델에 시장 분석·데이터 정리·장표 초안을 가르치는 일이었습니다. 블룸버그는 이 프로젝트가 컨설팅 회사가 주니어 업무를 AI에 맡기는 통로가 될 수도 있지만, 계획을 넘어 컨설턴트를 거치지 않고 바로 고객이 그 업무를 하는 길도 열어 줄 수 있다고 짚었습니다.</p>
+
+  <p>컨설팅 회사들이 내부에서 AI를 쓰는 동시에, AI로 돈을 버는 사업으로 옮겨 가는 속도도 숫자로 나옵니다. 업계 분석(Spaik &lsquo;The State of AI in Consulting 2026&rsquo;)과 국내 연구 정리에 따르면 BCG는 2024년 매출 135억 달러 중 기술 어드바이저리(생성형 AI 포함)가 20%였고 2025년에는 매출 144억 달러의 40%가 AI·기술 관련이라는 설명입니다. 베인은 2025년 기술·AI 활용 업무가 약 30%, 맥킨지는 전체 업무의 약 40%가 생성형 AI 관련으로 집계된다고 합니다.</p>
+
+  <div class="callout teal">
+    <h3>&lsquo;장표&rsquo;는 사라졌지만 회사는 커졌다 &mdash; 이게 원문의 출발점이다</h3>
+    <p>주니어가 하던 조사·장표·벤치마킹이 AI로 넘어가면서 컨설팅 회사들은 청구 단가와 인원을 줄였지만, 동시에 AI 전환 프로젝트로 더 큰 파이를 만들었습니다. 그래서 원문의 &ldquo;유효기간이 끝나간다&rdquo;는 말은 컨설팅의 종말이라기보다 <strong>옛 상품(장표·리서치)의 종언</strong>으로 읽힙니다. 작성자가 이어서 던지는 질문 &mdash; &ldquo;그럼 뭐가 남는가&rdquo; &mdash; 가 다음 절로 넘어가는 이유입니다.</p>
+  </div>
+</section>
+
+<section id="thirdparty">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 제3자의 입</span>
+    <h2>&ldquo;수면 위로 못 꺼낸 얘기를 대신 짚어주며 안심시켜 주는 것&rdquo;</h2>
+    <p class="sub">원문 후반부의 핵심 문장입니다. 댓글 두 개가 같은 문장을 각자의 경험으로 받칩니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">원문 그대로</span>
+    <p>현업 입장에서 가장 중요한 '청자가 뭘 듣고 싶은지, 진짜 문제가 뭔지'는 결국 현업이 제일 잘 안다.</p>
+    <p>그나마 컨설팅에 남아 있던 마지막 역할은, 내부에서 이미 답은 정해져 있는데 수면 위로 못 꺼낸 얘기를 제3자 입장에서 대신 짚어주며 안심시켜 주는 것이었다.</p>
+    <footer>@ai_value_creation__ · 본문 7~8문단</footer>
+  </blockquote>
+
+  <p>이 문장은 컨설턴트이자 컨설팅 구매자인 &lsquo;현업&rsquo;의 입장에서 쓰였습니다. 진짜 문제를 아는 사람은 이미 회사 안에 있지만, 조직 안에서는 말로 꺼내기 어려운 것이 있어 제3자에게 값을 치르고 말하게 한다 &mdash; HBR이 AI 시대에도 컨설팅을 부르는 이유로 꼽은 네 가지 중 &ldquo;공인된 검증(credible validation)&rdquo;과 &ldquo;독립적인 시각(independent perspective)&rdquo;와 같은 자리입니다.</p>
+
+  <div class="cols">
+    <div class="col-card old">
+      <span class="tagl">원문이 끝났다고 보는 것</span>
+      <h3>AI가 이미 대신하는 것</h3>
+      <ul>
+        <li>논리 구조와 MECE 보정 &mdash; &ldquo;아직 사람이 한 번씩 보정&rdquo;하지만 AI가 대신하는 영역</li>
+        <li>화려한 장표와 현란한 논리</li>
+        <li>&ldquo;시장 성장률이 13%, 14%입니다&rdquo; 같은 숫자놀음</li>
+        <li>MBB 프로젝트 뒤 &ldquo;알맹이가 없네&rdquo;라는 평가 나오는 전달형 보고서</li>
+      </ul>
+    </div>
+    <div class="col-card next">
+      <span class="tagl">원문이 남는다고 보는 것</span>
+      <h3>사람이 남는 자리</h3>
+      <ul>
+        <li>&lsquo;청자가 뭘 듣고 싶은지, 진짜 문제가 뭔지&rsquo;를 아는 현업의 감각</li>
+        <li>사내에서 말 못 한 답을 수면 위로 꺼내 주는 제3자</li>
+        <li>그 말을 해도 된다고 &lsquo;안심&rsquo;시키는 자리</li>
+        <li>현장에서 건져 올린 &lsquo;암묵지&rsquo; (답글)</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted-2);margin-top:10px;">두 카드는 원문 문장을 리포트가 나눠 정리한 것입니다.</p>
+
+  <h3>댓글 두 개가 같은 자리를 가리킨다</h3>
+  <blockquote class="follow">
+    <span class="tag">댓글 · @seongsugil</span>
+    <p>마지막 이유가 제일 중요하죠. 인하우스 전략은 사내 정치 때문에 한계가 있습니다. 외부에서 보면 당연한데 내부에서는 문제를 못보죠.</p>
+    <footer>2026-12-22 23:04:37 KST · 좋아요 2</footer>
+  </blockquote>
+  <p>인하우스 전략팀은 답을 알아도 사내 정치 때문에 꺼내지 못한다는 것입니다. 원문의 &ldquo;수면 위로 못 꺼낸 얘기&rdquo;가 누구의, 왜 못 꺼낸 얘기인지가 댓글에서 더 또렷해집니다.</p>
+
+  <blockquote class="follow">
+    <span class="tag">댓글 · @changeyourusernameback</span>
+    <p>맥킨지와 3번 같이 일했습니다. 처음에는 ai와 함께 사라질까 싶었는데 요즘은 아닌것 같습니다.</p>
+    <p>미래를 예측하는 역활은 줄어들것 같습니다. 그러나</p>
+    <p>경영진의 의사 결정의 support역활 다양한 회사의 컨설팅 정보를 가지고 분석가능 새로운 시각 제공,</p>
+    <p>회사는 3자의 공인된 시각으로 재평가를 받아 보고 싶어함</p>
+    <p>컨설팅 인력은 줄어들수도 있지만 기능이 사라질것 같지 않네요 시장조사, 벤치마킹, 전략 보고서의 역활은 줄어들겠지요</p>
+    <footer>2026-12-22 23:39:54 KST · 좋아요 6</footer>
+  </blockquote>
+  <p>맥킨지와 세 번 일했다는 댓글은 역할을 셋으로 나눕니다. <strong>줄어드는 것</strong>은 미래 예측, 시장조사, 벤치마킹, 전략 보고서. <strong>남는 것</strong>은 경영진 의사결정 지원, 여러 회사 정보를 비교한 새 시각, 3자의 공인된 시각으로 회사를 재평가하는 기능입니다. 원문의 &lsquo;마지막 역할&rsquo;과 같은 자리를 다른 말로 부른 셈입니다(&ldquo;역활&rdquo;은 원문 표기).</p>
+
+  <div class="callout amber">
+    <h3>&ldquo;안심시켜 주는 것&rdquo;은 컨설팅의 오래된 상품이다</h3>
+    <p>HBR은 컨설팅이 AI 시대에도 사라지지 않는 이유로 외부 전문성, 유연한 인력, 공인된 검증, 독립적 시각을 꼽았습니다. 이 넷 중 뒤의 둘은 &lsquo;새로운 정보&rsquo;가 아니라 &lsquo;보증&rsquo;에 가깝습니다. 이미 답을 아는 경영진이 남의 입으로 한 번 더 듣고 싶어 하는 것 &mdash; 원문이 컨설팅의 마지막 역할을 &ldquo;대신 짚어주며 안심시켜 주는 것&rdquo;으로 줄인 대목에 해외 연구의 전제가 그대로 겹칩니다.</p>
+  </div>
+</section>
+
+<section id="tacit">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 암묵지의 싸움</span>
+    <h2>답글의 반전 &mdash; &ldquo;이제는 AI가 그 역할까지 위협한다&rdquo;</h2>
+    <p class="sub">본문이 컨설팅의 마지막 자리를 &lsquo;제3자의 입&rsquo;으로 정리한 순간, 작성자는 같은 시각 단 답글에서 그 자리마저 흔든 뒤 새 전선을 꺼냅니다.</p>
+  </div>
+
+  <blockquote class="follow">
+    <span class="tag">원문 그대로 · 작성자 답글</span>
+    <p>이제는 AI가 그 역할까지 위협한다.</p>
+    <p>결국 AI가 못 찾는 '암묵지'를 얼마나 빨리 현장에서 건져 올려 인사이트로 넣느냐의 싸움이다.</p>
+    <p>당분간 컨설팅은 계속 사람을 만나고 암묵지를 주입해야만 살아남는, 아주 피곤한 직종이 될 거다.</p>
+    <footer>@ai_value_creation__ · 답글 1 (2026-12-22 22:37:08 KST)</footer>
+  </blockquote>
+
+  <p>&lsquo;암묵지(tacit knowledge)&rsquo;는 말이나 문서로 다 옮겨 적을 수 없는, 해보면서 몸에 붙는 지식입니다. 지식경영에서 쓰는 말로, 문서·매뉴얼처럼 언어로 표현된 &lsquo;형식지&rsquo;와 대를 이룹니다. AI는 이미 적혀 있는 것을 잘 다루지만, 현장에서 방금 건져 올린 &mdash; 어디에도 적히지 않은 &mdash; 판단과 맥락은 못 찾습니다. 작성자는 그 격차를 컨설팅의 다음 경쟁 점으로 지목합니다(용어 뜻풀이는 리포트 해석).</p>
+
+  <p>이 말은 앞 절의 &lsquo;제3자의 안심&rsquo;과 이어집니다. 안심시키는 말이 값을 가지려면, 고객사가 말하지 않고 있는 것을 밖의 사람이 알아야 합니다. 그걸 알아내는 방법은 보고서를 더 읽는 것이 아니라 사람을 만나고 현장에 가는 것 &mdash; 작성자가 &ldquo;계속 사람을 만나고 암묵지를 주입해야만&rdquo;이라고 쓴 대목입니다. &lsquo;피곤한 직종&rsquo;이라는 표현은 겸손이 아니라 비용 구조가 바뀐다는 뜻으로 읽힙니다. 장표는 AI가 만들어 주지만, 인터뷰하고 현장에 들어가 문지르고 그걸 &lsquo;주입&rsquo;하는 일은 사람이 발로 해야 합니다.</p>
+
+  <h3>같은 시기, 반대 방향의 숫자도 있다</h3>
+  <p>원문이 &ldquo;컨설팅을 써야 할까&rdquo;라고 묻는 동안, 시장 수치는 한쪽으로만 가지 않았습니다. 감원 보도와 나란히 초임 인상과 채용 재개가 나왔습니다.</p>
+
+  <ul style="margin:0 0 16px;padding-left:20px;font-size:15.3px;line-height:1.75;">
+    <li><strong>액센추어 인력 순증</strong> &mdash; 2025년 8월 779,273명 → 2026년 8월 814,391명. AI·데이터 전문 인력 약 11만 명, 매출 742억 달러(+5%).</li>
+    <li><strong>MBB 초임 3년 동결 끝</strong> &mdash; 파이낸셜타임스(2026-10-27) 보도에 따르면 MBB는 2027년 여름 미국 입사 신입 기본급을 4~9% 올려 학부 12만 달러·MBA 20만 달러로 맞췄습니다. 맥킨지는 내년 신입 컨설턴트 채용을 약 12% 늘릴 계획이고, 시장조사 업체는 향후 컨설팅 매출이 연 5~7% 성장할 것으로 봤습니다.</li>
+    <li><strong>그래도 범용 인력은 압박</strong> &mdash; 비즈니스 인사이더(2026-03-29)는 AI가 경영 컨설턴트의 25%를 더 대체할 수 있다고 전했습니다. 컨설팅 회사들이 일반론자(generalist)보다 특정 업종·기술의 전문가를 찾는다는 내용입니다.</li>
+    <li><strong>IT 컨설팅도 같은 흐름</strong> &mdash; CIO(2026-09)는 &ldquo;대형 컨설팅 기업의 채용 담당자는 즉시 현장에 투입할 수 있는 인재를 원한다&rdquo;, &ldquo;범용 인력 피라미드는 사실상 사라졌다&rdquo;는 전직 딜로이트·EY 인사의 말을 전했습니다.</li>
+  </ul>
+
+  <div class="callout teal">
+    <h3>두 숫자를 겹쳐 읽을 때 나오는 질문</h3>
+    <p>감원은 &lsquo;AI로 대체 가능한 범용 주니어의 피라미드&rsquo;에 집중되고, 채용과 초임 인상은 AI·데이터·전문 인력 쪽에서 일어납니다. 원문의 질문 &ldquo;컨설팅을 써야 할까&rdquo;의 진짜 답은 &lsquo;쓴다/안 쓴다&rsquo;가 아니라 &lsquo;무엇을 맡기고, 무엇을 현장에서 가져오느냐&rsquo;에서 갈립니다(리포트 해석).</p>
+  </div>
+</section>
+
+<section id="insight">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 남는 인사이트</span>
+    <h2>스레드에서 건져 갈 다섯 문장 &mdash; 컨설팅이 아니라 &lsquo;일하는 방식&rsquo;의 문제로</h2>
+    <p class="sub">원문은 컨설팅 업계를 두고 썼지만, 장표·숫자·제3자·암묵지라는 네 소재는 컨설팅 밖의 일에도 그대로 옮겨집니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>AI가 가져간 것은 &lsquo;일&rsquo;이 아니라 &lsquo;재료&rsquo;다.</b><p>논리 구조, MECE, 장표, 시장 성장률 숫자 &mdash; 원문이 열거한 것은 모두 &lsquo;보고서를 만드는 재료&rsquo;입니다. 반면 &ldquo;청자가 뭘 듣고 싶은지, 진짜 문제가 뭔지&rdquo;는 재료가 아니라 질문 쪽에 있습니다. 도구가 좋아질수록 질문을 정하는 사람이 값을 받습니다.</p></li>
+    <li><b>컨설팅의 마지막 상품은 &lsquo;제3자의 입&rsquo;이다.</b><p>&ldquo;내부에서 이미 답은 정해져 있는데 수면 위로 못 꺼낸 얘기&rdquo; &mdash; 댓글이 지적한 사내 정치 때문에 인하우스 전략은 한계가 있습니다. 같은 답이라도 밖의 입으로 한 번 말해지면 경영진은 움직일 수 있습니다. 조언의 내용보다 &lsquo;누가 말하는가&rsquo;가 상품이 되는 자리입니다.</p></li>
+    <li><b>그 입도 이제 AI와 경쟁한다.</b><p>문장과 논리는 AI가 더 잘 만듭니다. 그렇다면 남는 차이는 &ldquo;그 말을 해도 되는 근거&rdquo; &mdash; 현장에서 직접 본 것, 만난 사람, 그 회사 안에서만 통하는 맥락입니다. 컨설턴트가 &lsquo;미팅을 많이 다니는 직종&rsquo;에서 &lsquo;현장을 뛰는 직종&rsquo;으로 다시 태어나야 한다는 뜻으로 읽힙니다.</p></li>
+    <li><b>&lsquo;암묵지&rsquo;는 검색되지 않는다.</b><p>이미 문서로 남은 것을 AI가 아무리 잘 찾아도, 사람이 말로 못 꺼낸 것·아직 어디에도 적히지 않은 것은 데이터에 없습니다. 누가&middot;얼마나 빨리 &ldquo;현장에서 건져 올려 인사이트로 넣느냐&rdquo;가 다음 격차라는 답글은, AI를 쓰는 모든 일에 같은 문장으로 적용됩니다 &mdash; AI한테 일은 시켜도, 판단의 재료는 현장에서 캐 오라는 것.</p></li>
+    <li><b>감원과 회복은 동시에 일어난다.</b><p>액센추어는 1년 만에 3만5천 명을 다시 늘렸고 MBB의 초임은 3년 동결 끝에 올랐습니다. 줄어드는 것은 범용 주니어 피라미드, 늘어나는 것은 AI·데이터·전문 인력. &ldquo;컨설팅을 쓸까&rdquo;보다 &ldquo;어떤 부분을 사고 어떤 부분을 직접 현장에서 캘까&rdquo;가 실무적인 질문이 됩니다.</p></li>
+  </ol>
+
+  <div class="callout teal">
+    <h3>30초에 남는 숫자 세 개</h3>
+    <p><strong>4만 명</strong> &mdash; 맥킨지 인력, 2023년 정점 4만5천 명에서 내려온 자리. <strong>814,391명</strong> &mdash; 액센추어 2026 회계연도 말 인력, 1년 전보다 3.5만 명 많다. <strong>150명</strong> &mdash; 전직 MBB 컨설턴트, AI에 초급 업무를 가르치는 프로젝트 참여자.</p>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 스레드의 글쓰기</span>
+    <h2>본문 여덟 문단, 한 문단에 주장 하나 &mdash; 마지막 문장이 앞을 전부 회수한다</h2>
+    <p class="sub">길게 설명하지 않고, 문단마다 &lsquo;이미지 한 컷&rsquo;을 놓은 뒤 답글에서 판을 뒤집는 구조입니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">1</span>뉴스 훅 &mdash; 고유명사 셋과 &lsquo;수천 명&rsquo;</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>올해 맥킨지가 AI로 대체 가능한 리서치·지원 인력을 수천 명 줄였고, 액센추어와 KPMG도 대규모 구조조정에 들어갔다.</span>
+    </div>
+    <p>첫 문장부터 맥킨지·액센추어·KPMG와 &lsquo;수천 명&rsquo;이 나옵니다. 요즘 독자가 이미 본 뉴스라서 배경 설명 없이 바로 공감대가 생깁니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">2</span>질문 &mdash; 한 문단에 물음표 하나</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>요즘 현업에 앉아 있으면 진짜 의문이 든다.</span>
+      <span>우리, 앞으로도 컨설팅을 써야 할까?</span>
+    </div>
+    <p>&ldquo;우리&rdquo;라고 씁니다. 컨설팅 회사 비판이 아니라, 돈을 쓰는 현업의 질문으로 글의 좌표를 정합니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">3</span>진단 &mdash; 네 문단에 균열 네 개</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>논리적 구조와 MECE함은 아직 사람이 한 번씩 보정해 줘야 하지만, 이제 AI가 컨설팅의 역할 상당 부분을 실제로 대신해 주고 있다.</span>
+      <span>화려한 장표와 현란한 논리로 고객을 압도하던 시절의 유효기간이 끝나간다.</span>
+      <span>MBB가 프로젝트를 하고 가도 "알맹이가 없네"라는 평이 하루 만에 나오는 게 요즘 현실이다.</span>
+      <span>"시장 성장률이 13%, 14%입니다" 같은 숫자놀음은 이제 아무도 감흥이 없다.</span>
+    </div>
+    <p>AI 대체, 장표, &lsquo;알맹이 없음&rsquo;, 숫자놀음 &mdash; 각각 한 문단입니다. 특히 &ldquo;13%, 14%&rdquo;처럼 실제 보고서에 있을 법한 숫자를 따옴표로 박아 두어 추상적인 불평이 장면으로 바뀝니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">4</span>현업 우위 &mdash; &ldquo;결국 현업이 제일 잘 안다&rdquo;</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>현업 입장에서 가장 중요한 '청자가 뭘 듣고 싶은지, 진짜 문제가 뭔지'는 결국 현업이 제일 잘 안다.</span>
+    </div>
+    <p>앞의 네 균열을 &lsquo;누가 아는가&rsquo;의 문제로 모읍니다. 그래야 다음 문단의 &lsquo;제3자&rsquo;가 필요해집니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">5</span>마지막 역할 &mdash; 칭찬이자 최후통첩</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>그나마 컨설팅에 남아 있던 마지막 역할은, 내부에서 이미 답은 정해져 있는데 수면 위로 못 꺼낸 얘기를 제3자 입장에서 대신 짚어주며 안심시켜 주는 것이었다.</span>
+    </div>
+    <p>&ldquo;그나마&rdquo;, &ldquo;남아 있던&rdquo;, &ldquo;마지막&rdquo;이라는 세 겹의 한정어가 이미 다음 문장을 예고합니다. 그리고 이 문장은 답글에서 그대로 뒤집힙니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">6</span>답글 &mdash; &ldquo;이제는 AI가 그 역할까지&rdquo;</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>이제는 AI가 그 역할까지 위협한다.</span>
+      <span>결국 AI가 못 찾는 '암묵지'를 얼마나 빨리 현장에서 건져 올려 인사이트로 넣느냐의 싸움이다.</span>
+      <span>당분간 컨설팅은 계속 사람을 만나고 암묵지를 주입해야만 살아남는, 아주 피곤한 직종이 될 거다.</span>
+    </div>
+    <p>본문이 세운 &lsquo;마지막 역할&rsquo;을 답글 첫 문장이 무너뜨리고, 곧바로 새 기준(&lsquo;암묵지&rsquo;)을 세웁니다. 결론도 낙관도 비관도 아니고 &ldquo;피곤한 직종이 될 것&rdquo; &mdash; 현업다운 마무리입니다.</p>
+  </div>
+
+  <div class="callout amber">
+    <h3>이 글이 세게 박히는 다섯 가지 이유</h3>
+    <p><strong>① 뉴스로 시작한다.</strong> 독자가 이미 아는 사건을 첫 문장에 놓아 진입 장벽을 없앱니다.</p>
+    <p><strong>② 질문이 하나다.</strong> &ldquo;컨설팅을 써야 할까?&rdquo;라는 질문 하나가 글 전체를 끌고 갑니다.</p>
+    <p><strong>③ 숫자를 인용한다.</strong> &ldquo;13%, 14%&rdquo;처럼 생생한 인용은 상대를 비판하지 않고도 비판의 장면을 만듭니다.</p>
+    <p><strong>④ 앞 문단을 회수한다.</strong> &lsquo;제3자의 안심&rsquo;이라는 마지막 문장을 답글 첫 줄이 뒤집습니다. 두 글을 읽어야 완성되는 구조입니다.</p>
+    <p><strong>⑤ 결론이 &lsquo;끝났다&rsquo;가 아니다.</strong> &ldquo;피곤한 직종이 될 거다&rdquo;라는 말은 직업이 사라진다는 비관 대신, 일의 성격이 바뀐다는 현실적인 예고입니다.</p>
+  </div>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">09 &mdash; 작성자와 지표</span>
+    <h2>팔로워 11명, 시작한 지 며칠 &mdash; 그런데 조회 1.4천</h2>
+    <p class="sub">계정은 &lsquo;신사업개발자의 내공 기록&rsquo;. AI와 사업개발 현업의 판단 기준을 짧게 남기는 계정으로 보입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>확인 내용 (2026-12-23 01:46 KST)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">표시 이름</td><td>신사업개발자의 내공 기록</td></tr>
+        <tr><td class="k">핸들</td><td>@ai_value_creation__</td></tr>
+        <tr><td class="k">소개</td><td>AI Business Development &bull; Strategic Investment 기술과 시장 사이에서 사업 기회를 찾습니다. AI가 현업에서 실제 돈이 되기까지 부딪히는 마찰과 판단 기준 AI 딸깍 시대에 남기는 생각 근육의 기록</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">11명</td></tr>
+        <tr><td class="k">확인한 최근 글</td><td>3시간 전 이 스레드 · 1일 전 &ldquo;AI 덕분에 생산성이 늘었으니, 이제 일하는 사람을 줄여야죠&rdquo; · 2일 전 &ldquo;요즘 온톨로지가 대세라면서요?&rdquo; PoC 글 · 3일 전 &ldquo;뇌를 외주화(Cognitive Offloading)&rdquo; · 3일 전 &ldquo;AI의 결과도 내 실력으로 만들려면&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">비로그인 상태에서 보인 프로필 정보입니다. 그 아래 글은 로그인해야 더 볼 수 있었습니다.</p>
+
+  <h3>같은 계정의 다른 글 &mdash; 이 스레드와 같은 관점</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>시점</th><th>핵심 문장</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">1일 전</td><td>&ldquo;인원 감축은 &lsquo;AI가 사람을 대체한 결과&rsquo;가 아니라, &lsquo;AI로 사업의 파이를 키울 방법을 못 찾은 회사의 선택&rsquo;일 뿐이다. 진짜 이기는 조직은 사람을 자르는 곳이 아니라, 100명 전원이 AI를 무기로 쓰게 만드는 곳이다.&rdquo;</td></tr>
+        <tr><td class="k">2일 전</td><td>&ldquo;고객은 &lsquo;온톨로지&rsquo;나 &lsquo;화려한 AI&rsquo;에 돈을 쓰지 않는다. &lsquo;지금 안 고치면 손해가 눈에 보이는 문제&rsquo;에만 지갑을 연다.&rdquo;</td></tr>
+        <tr><td class="k">3일 전</td><td>&ldquo;&lsquo;정리&rsquo;와 &lsquo;확장&rsquo;은 넘겨도, &lsquo;판단&rsquo;과 &lsquo;의도&rsquo;는 절대 넘기지 않는다.&rdquo; / &ldquo;AI의 결과도 내 실력으로 만들려면, 프롬프트 창을 열기 전에 내 손으로 먼저 의도와 판단을 써서 그려둬야 한다.&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">프로필 화면에 보인 카드의 본문 중 이 스레드와 관계있는 문장만 옮겼습니다.</p>
+
+  <h3>지표 &mdash; 2026-12-23 01:46 KST 확인</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>글</th><th class="num">조회</th><th class="num">좋아요</th><th class="num">댓글</th><th class="num">리포스트</th><th class="num">공유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문 · 22:37:08 KST</td><td class="num">1.4천</td><td class="num">25</td><td class="num">3</td><td class="num">0</td><td class="num">4</td></tr>
+        <tr><td class="k">답글 1 · 작성자</td><td class="num">277</td><td class="num">1</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">본문 조회수는 페이지 상단 표시(&ldquo;조회 1.4천회&rdquo;), 답글 조회수는 답글 페이지 상단 표시(&ldquo;조회 277회&rdquo;) 기준입니다. 댓글 3건은 작성자 답글 1건과 아래 두 사람의 댓글입니다. 리포스트 버튼에는 숫자가 없어 0으로 적었습니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>댓글</th><th class="num">시각 (KST)</th><th class="num">좋아요</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">@seongsugil</td><td class="num">23:04:37</td><td class="num">2</td><td>인하우스 전략은 사내 정치 때문에 한계. 외부에서 보면 당연한데 내부에서는 문제를 못 본다 &mdash; &lsquo;마지막 이유&rsquo;가 제일 중요</td></tr>
+        <tr><td class="k">@changeyourusernameback</td><td class="num">23:39:54</td><td class="num">6</td><td>맥킨지와 3번 협업. 미래 예측·시장조사·벤치마킹·전략 보고서는 줄겠지만, 의사결정 지원·새 시각·3자의 공인된 재평가는 남는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">원문 페이지 아래 &lsquo;관련 스레드&rsquo;는 당시 다른 계정의 무관한 글(스페인어 정치·미국 스포츠 등)이 함께 보여 원문 답글로 다루지 않았습니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">10 &mdash; 원문 전문</span>
+    <h2>본문 &middot; 작성자 답글 &middot; 댓글 &mdash; 원문 표기와 줄바꿈 그대로</h2>
+    <p class="sub">본문은 &ldquo;안심시켜 주는 것이었다&rdquo;에서 끝나고, 답글이 &ldquo;이제는 AI가 그 역할까지 위협한다&rdquo;로 이어집니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 · 2026-12-22 22:37:08 KST</span>
+    <p>올해 맥킨지가 AI로 대체 가능한 리서치·지원 인력을 수천 명 줄였고, 액센추어와 KPMG도 대규모 구조조정에 들어갔다.</p>
+    <p>요즘 현업에 앉아 있으면 진짜 의문이 든다.<br>우리, 앞으로도 컨설팅을 써야 할까?</p>
+    <p>논리적 구조와 MECE함은 아직 사람이 한 번씩 보정해 줘야 하지만, 이제 AI가 컨설팅의 역할 상당 부분을 실제로 대신해 주고 있다.</p>
+    <p>화려한 장표와 현란한 논리로 고객을 압도하던 시절의 유효기간이 끝나간다.</p>
+    <p>MBB가 프로젝트를 하고 가도 "알맹이가 없네"라는 평이 하루 만에 나오는 게 요즘 현실이다.</p>
+    <p>"시장 성장률이 13%, 14%입니다" 같은 숫자놀음은 이제 아무도 감흥이 없다.</p>
+    <p>현업 입장에서 가장 중요한 '청자가 뭘 듣고 싶은지, 진짜 문제가 뭔지'는 결국 현업이 제일 잘 안다.</p>
+    <p>그나마 컨설팅에 남아 있던 마지막 역할은, 내부에서 이미 답은 정해져 있는데 수면 위로 못 꺼낸 얘기를 제3자 입장에서 대신 짚어주며 안심시켜 주는 것이었다.</p>
+    <footer>@ai_value_creation__ · 2026-12-22 22:37:08 KST · <a href="https://www.threads.com/@ai_value_creation__/post/DhQLSG0mGLQ" target="_blank" rel="noopener" style="color:#0B4A43">원문 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 1 · 작성자 · 2026-12-22 22:37:08 KST 표시</span>
+    <p>이제는 AI가 그 역할까지 위협한다.</p>
+    <p>결국 AI가 못 찾는 '암묵지'를 얼마나 빨리 현장에서 건져 올려 인사이트로 넣느냐의 싸움이다.</p>
+    <p>당분간 컨설팅은 계속 사람을 만나고 암묵지를 주입해야만 살아남는, 아주 피곤한 직종이 될 거다.</p>
+    <footer>@ai_value_creation__ · <a href="https://www.threads.com/@ai_value_creation__/post/DhQLSGtGJTf" target="_blank" rel="noopener" style="color:#0B4A43">답글 1</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 1 · @seongsugil · 2026-12-22 23:04:37 KST</span>
+    <p>마지막 이유가 제일 중요하죠. 인하우스 전략은 사내 정치 때문에 한계가 있습니다. 외부에서 보면 당연한데 내부에서는 문제를 못보죠.</p>
+    <footer><a href="https://www.threads.com/@seongsugil/post/DhQObWHGq9D" target="_blank" rel="noopener" style="color:#0B4A43">댓글 1</a> · 좋아요 2</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 2 · @changeyourusernameback · 2026-12-22 23:39:54 KST</span>
+    <p>맥킨지와 3번 같이 일했습니다. 처음에는 ai와 함께 사라질까 싶었는데 요즘은 아닌것 같습니다.<br>미래를 예측하는 역활은 줄어들것 같습니다. 그러나<br>경영진의 의사 결정의 support역활 다양한 회사의 컨설팅 정보를 가지고 분석가능 새로운 시각 제공,<br>회사는 3자의 공인된 시각으로 재평가를 받아 보고 싶어함<br>컨설팅 인력은 줄어들수도 있지만 기능이 사라질것 같지 않네요 시장조사, 벤치마킹, 전략 보고서의 역활은 줄어들겠지요</p>
+    <footer><a href="https://www.threads.com/@changeyourusernameback/post/DhQSdtkmqSt" target="_blank" rel="noopener" style="color:#0B4A43">댓글 2</a> · 좋아요 6</footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@ai_value_creation__/post/DhQLSG0mGLQ" target="_blank" rel="noopener">threads.com/@ai_value_creation__/post/DhQLSG0mGLQ</a> — 공유 링크 threads.com/share/IX3eZ6qY5에서 연결 (2026-12-23 01:46 KST 확인). 답글 1 <a href="https://www.threads.com/@ai_value_creation__/post/DhQLSGtGJTf" target="_blank" rel="noopener">DhQLSGtGJTf</a> · 댓글 <a href="https://www.threads.com/@seongsugil/post/DhQObWHGq9D" target="_blank" rel="noopener">@seongsugil</a> · <a href="https://www.threads.com/@changeyourusernameback/post/DhQSdtkmqSt" target="_blank" rel="noopener">@changeyourusernameback</a></dd>
+    <dt>작성자</dt>
+    <dd>@ai_value_creation__ (신사업개발자의 내공 기록) · 팔로워 11명 · 소개 &ldquo;AI Business Development &bull; Strategic Investment 기술과 시장 사이에서 사업 기회를 찾습니다. AI가 현업에서 실제 돈이 되기까지 부딪히는 마찰과 판단 기준 AI 딸깍 시대에 남기는 생각 근육의 기록&rdquo;</dd>
+    <dt>지표</dt>
+    <dd>본문 조회 1.4천 · 좋아요 25 · 댓글 3 · 리포스트 0 · 공유 4 / 답글 1 조회 277 · 좋아요 1 (2026-12-23 01:46 KST 확인값, 이후 변동 가능)</dd>
+    <dt>첨부</dt>
+    <dd>없음 (사진·영상·외부 링크 없음)</dd>
+    <dt>참고 (공개 자료)</dt>
+    <dd>
+      <a href="https://hbr.org/2025/09/ai-is-changing-the-structure-of-consulting-firms" target="_blank" rel="noopener">Harvard Business Review (2025-09-10) — AI Is Changing the Structure of Consulting Firms</a> ·
+      <a href="https://www.theregister.com/software/2025/12/16/hot-for-its-bot-mckinsey-may-cut-thousands-of-jobs/2747508" target="_blank" rel="noopener">The Register (2025-12-16)</a> ·
+      <a href="https://www.fnnews.com/news/202512160905564129" target="_blank" rel="noopener">파이낸셜뉴스 (2025-12-16)</a> ·
+      <a href="https://news.bloomberglaw.com/artificial-intelligence/ex-mckinsey-consultants-are-training-ai-models-to-replace-them" target="_blank" rel="noopener">Bloomberg Law (2025-10-30) — Ex-McKinsey Consultants Are Training AI Models to Replace Them</a> ·
+      <a href="https://www.businessinsider.com/mckinsey-chief-ai-cutting-adding-jobs-growth-ai-agents-2026-1" target="_blank" rel="noopener">Business Insider (2026-01-07)</a> ·
+      <a href="https://qz.com/mckinsey-layoffs-white-collar-jobs-ai" target="_blank" rel="noopener">Quartz (2026-04-25)</a> ·
+      <a href="https://www.cnbc.com/2025/09/26/accenture-plans-on-exiting-staff-who-cant-be-reskilled-on-ai.html" target="_blank" rel="noopener">CNBC (2025-09-26)</a> ·
+      <a href="https://www.etnews.com/20250926000232" target="_blank" rel="noopener">전자신문 (2025-09-26)</a> ·
+      <a href="https://newsroom.accenture.com/content/4q-full-fy26-earnings/accenture-reports-fourth-quarter-and-full-year-fiscal-2026-results.pdf" target="_blank" rel="noopener">Accenture FY2026 실적 (2026-10-01)</a> ·
+      <a href="https://www.businessinsider.com/kpmg-laying-off-4-of-advisory-team-slowing-demand-2026-4" target="_blank" rel="noopener">Business Insider (2026-04-30)</a> ·
+      <a href="https://www.cfodive.com/news/kpmg-cuts-us-advisory-audit-partners-accounting-layoffs/819135/" target="_blank" rel="noopener">CFO Dive (2026-05-01)</a> ·
+      <a href="https://kpmg.com/au/en/media/media-releases/2026/08/fy26-result-streamlines-business.html" target="_blank" rel="noopener">KPMG Australia (2026-08-24)</a> ·
+      <a href="https://kpmg.com/au/en/media/media-releases/2026/11/kpmg-reshapes-workforce-in-response-to-market-conditions.html" target="_blank" rel="noopener">KPMG Australia (2026-11-18)</a> ·
+      <a href="https://www.investing.com/news/stock-market-news/scandalhit-kpmg-australia-cuts-an-additional-230-jobs-5034565" target="_blank" rel="noopener">Reuters (2026-11-18)</a> ·
+      <a href="https://www.theregister.com/channel/2026/09/18/kpmg-tech-cuts-come-with-a-severance-sum-some-staff-call-insulting/5296942" target="_blank" rel="noopener">The Register (2026-09-18)</a> ·
+      <a href="https://www.businessinsider.com/consulting-industry-outlook-management-consultants-ai-hiring-job-cuts-2026-3" target="_blank" rel="noopener">Business Insider (2026-03-29)</a> ·
+      <a href="https://www.edaily.co.kr/News/Read?newsId=02568246645617512" target="_blank" rel="noopener">이데일리 (2026-10-27)</a> ·
+      <a href="https://www.cio.com/article/4221374/" target="_blank" rel="noopener">CIO (2026-09-13)</a> ·
+      <a href="https://www.spaik.co/reports/state-of-ai-in-consulting-2026.pdf" target="_blank" rel="noopener">Spaik — The State of AI in Consulting 2026</a> ·
+      <a href="https://consultingmonitor.arcemp.com/" target="_blank" rel="noopener">ARC Consulting Monitor</a> ·
+      <a href="https://junepark.kr/research/consulting-firms-ai-self-disruption" target="_blank" rel="noopener">June Park (2026-07-24)</a>
+    </dd>
+    <dt>정리</dt>
+    <dd>2026-12-23 · 콘텐츠 인사이트 아카이브 · 인사이트 (#AI 활용, #일하는 방식, #커리어·조직)</dd>
+  </dl>
+  <p class="fine">원문 본문·답글·댓글은 표기를 그대로 옮겼습니다(맞춤법·띄어쓰기·따옴표 포함). 2절의 구성 표, 4~6절의 업계 수치 정리, 7절의 인사이트, 8절의 글쓰기 분석은 리포트의 2차 정리이며, 공개 자료에서 가져온 사실은 각 절과 위 참고 목록에 출처를 밝혔습니다.</p>
+  <p class="fine">확인 한계 — ① 로그아웃 상태에서 확인했으며 지표는 2026-12-23 01:46 KST 값입니다. ② 댓글은 기본 화면에 보인 작성자 답글 1건과 다른 사람 댓글 2건이 전부(댓글 3)이며, &lsquo;더 보기&rsquo;나 숨겨진 댓글은 로그인 없이 확인하지 못했습니다. ③ 프로필은 최근 글 4~5건만 보이고 그 이전 글은 로그인해야 볼 수 있습니다. ④ 맥킨지 감원 규모는 보도(블룸버그 등) 기준이며 회사가 숫자를 공식 확인하지 않았습니다. KPMG 감원은 회사가 밝힌 사유가 AI가 아니며, 액센추어 감원에는 미국 정부 지출 감축이 겹쳐 있습니다. ⑤ &lsquo;MBB 프로젝트 뒤 알맹이 없다&rsquo;, &lsquo;시장 성장률 13%, 14%&rsquo; 같은 표현은 작성자의 현업 관찰·인용이며 리포트가 별도로 검증한 사실이 아닙니다. ⑥ 맥킨지의 AI 에이전트 수와 &lsquo;팀 14명 → 2~3명&rsquo; 같은 수치는 2차 보도·전언으로 기업 공시에서 확인하지 않았습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-23</p>
+</footer>
+
+</div>
+</body>
+</html>

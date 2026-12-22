@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>일본을 먹여 살리는 기업들 — 14개 도도부현 40개 브랜드 지도로 읽는 일본 지방 산업 구조 (@crystal.sw)</title>
+<meta name="description" content="@crystal.sw(크리스탈)의 스레드 「일본을 먹여 살리는 기업들」 — 14개 도도부현 40개 브랜드 목록과 AI 지도 이미지, 댓글 78개의 찬반·정정, 일본 계정 각색 포인트를 정리한 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#3E4C7C;
+    --accent-soft:#E8EAF2;
+    --accent-line:#CBD0E0;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CBD0E0;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#1B2650;}
+  .metabar li.hot span{color:#6C7BA8;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  pre.prompt{
+    margin:0 0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 24px;font-family:var(--mono);
+    font-size:13.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    box-shadow:var(--shadow);
+  }
+  pre.prompt .pt{color:var(--accent);font-weight:700;}
+  .code-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    font-size:12.5px;color:var(--muted);margin:0 0 10px;
+  }
+  .code-head .badge{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .code-head .src{color:var(--muted-2);font-size:12px;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#1B2650;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#1B2650;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .step{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--line);}
+  .step:last-of-type{border-bottom:0;}
+  .step h3{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step h3 .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:0 0 auto;
+  }
+  .step .quote{
+    margin:0 0 12px;padding:14px 16px;background:#FBFAF6;border:1px solid var(--line);
+    border-radius:10px;font-size:14.6px;line-height:1.78;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .step .quote span{display:block;}
+  .step .quote .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin-bottom:6px;}
+  .step p{font-size:15.5px;line-height:1.75;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#1B2650;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #B9C1DC;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,pre.prompt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,pre.prompt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@crystal.sw</b><span class="dot"></span>
+    <span>2026-12-22</span>
+  </div>
+  <h1>일본을 먹여 살리는 기업들
+    <span class="thin">「14개 도도부현 · 40개 브랜드」 &mdash; 홋카이도 로이즈부터 후쿠오카 이치란까지, 한 장의 지도로 읽는 일본 지방 산업 구조</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@crystal.sw</strong>(크리스탈)가 2026-12-22 07:44 KST에 올린 스레드는 일본 14개 도도부현의 대표 기업 40개(브랜드)를 지도 한 장에 얹은 글입니다. 홋카이도 &mdash; 니토리·로이스로 시작해 후쿠오카 &mdash; TOTO·이치란으로 끝나며, &ldquo;전국 곳곳에 뿌리내린 글로벌 기업들, 이게 사실 일본의 저력인 것 같다&rdquo;고 맺습니다. 4시간여 만에 조회 2.3만·댓글 78개가 붙었고, 댓글은 지지와 반박, 그리고 로이즈 표기·다이소 히로시마설·AI 지도 오류 같은 정정으로 갈렸습니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 2.3만</li>
+    <li><span>좋아요</span> 298</li>
+    <li><span>댓글</span> 78</li>
+    <li><span>리포스트</span> 38</li>
+    <li><span>공유</span> 28</li>
+    <li class="hot"><span>확인</span> 2026-12-22 12:32 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@crystal.sw/post/DhOlKi8E-G6" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#map"><b>02</b>도도부현 지도</a>
+    <a href="#reading"><b>03</b>다섯 가지 읽기</a>
+    <a href="#comments"><b>04</b>댓글 78개</a>
+    <a href="#image"><b>05</b>AI 지도와 이미지</a>
+    <a href="#author"><b>06</b>작성자와 지표</a>
+    <a href="#ideas"><b>07</b>일본 계정 각색</a>
+    <a href="#text"><b>08</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>한국·일본 부동산을 보던 계정이 던진 &lsquo;일본 지방 기업 지도&rsquo;</h2>
+  <ol>
+    <li><b>무엇을 올렸나.</b> &ldquo;일본을 먹여 살리는 기업들&rdquo;이라는 제목 아래 <em>14개 도도부현 &middot; 40개 브랜드</em>를 현 이름 &mdash; 대표 기업 형태로 줄줄이 나열하고, 같은 목록을 일본 지도 위에 로고 말풍선으로 얹은 이미지 한 장을 붙였습니다. 홋카이도(니토리·로이스)에서 후쿠오카(TOTO·이치란)까지, 도쿄권에만 몰리지 않았다는 점이 글의 핵심입니다.</li>
+    <li><b>숫자로 보면.</b> 도쿄 7개가 가장 많지만 <em>간토 2개 현 합계 11개 = 간사이 3개 현 합계 11개</em>이고, 주부 3개 현이 9개로 뒤를 잇습니다. 홋카이도·주고쿠(히로시마·야마구치)·시코쿠(도쿠시마·에히메)·규슈(후쿠오카)에도 각각 1~3개씩 들어가 있습니다.</li>
+    <li><b>소비재와 B2B 부품이 섞여 있다.</b> 소니·캐논·시세이도·무인양품·유니클로처럼 얼굴 있는 소비재 브랜드와, 덴소·무라타·교세라·키엔스·가와사키처럼 소비자에게 잘 보이지 않는 부품·장비 기업이 같은 지도 위에 있습니다. 댓글에서 &ldquo;핵심 소부장산업&rdquo;이라는 표현이 나온 이유입니다.</li>
+    <li><b>댓글 78개는 찬반 토론이 됐다.</b> 지지 쪽은 &ldquo;중소기업까지 많은 저력&rdquo;·&ldquo;분권화의 역사, 독일과 비슷&rdquo;를 들었고, 반박 쪽은 &ldquo;삼성전자 하나와 일본 상위 5개 기업 시총이 비슷&rdquo;·&ldquo;80~90년대 후광&rdquo;·&ldquo;AI·전기차·반도체에서 뒤처짐&rdquo;을 들었습니다. 비로그인 상태에서 확인한 답글은 33개(작성자 답글 10개 포함)입니다.</li>
+    <li><b>이미지와 정정.</b> 지도는 AI 생성 이미지로, 댓글이 &ldquo;시코쿠가 두 개고 큐슈는 반쪽&rdquo;이라며 오류를 지적했고 작성자는 사과했습니다. 표기 정정(로이스&rarr;로이즈), 보충(다이소=히로시마, 소프트뱅크, 가와이 악기, 먼작귀 나가노)도 댓글에서 나왔습니다.</li>
+  </ol>
+</section>
+
+<section id="map">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 도도부현 지도</span>
+    <h2>14개 도도부현, 40개 브랜드 &mdash; 원문 목록을 권역별로 다시 놓으면</h2>
+    <p class="sub">원문에 적힌 순서(홋카이도 &rarr; 홋카이도 &rarr; 간토 &rarr; 주부 &rarr; 간사이 &rarr; 주고쿠 &rarr; 시코쿠 &rarr; 규슈)를 그대로 살리되, 권역을 붙여 묶었습니다. 업종 키워드는 리포트의 정리입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>도도부현</th><th>권역</th><th>원문에 적힌 브랜드</th><th>업종 키워드 <span style="text-transform:none;letter-spacing:0">(정리)</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">홋카이도</td><td>홋카이도</td><td>니토리 &middot; 로이스</td><td>가구&middot;생활용품 / 초콜릿</td></tr>
+        <tr><td class="k">도쿄</td><td>간토</td><td>소니 &middot; 혼다 &middot; 캐논 &middot; 시세이도 &middot; 무인양품 &middot; 세이코 &middot; 카시오</td><td>전자&middot;자동차&middot;광학&middot;화장품&middot;생활잡화&middot;시계&middot;계산기</td></tr>
+        <tr><td class="k">가나가와</td><td>간토</td><td>닛산 &middot; 후지쓰 &middot; 이스즈 &middot; 판켈</td><td>자동차&middot;IT&middot;상용차&middot;화장품</td></tr>
+        <tr><td class="k">나가노</td><td>주부</td><td>엡손 &middot; VAIO &middot; 오리엔트</td><td>프린터&middot;노트북&middot;시계</td></tr>
+        <tr><td class="k">시즈오카</td><td>주부</td><td>야마하 &middot; 스즈키 &middot; 타미야</td><td>악기&middot;자동차&middot;프라모델</td></tr>
+        <tr><td class="k">아이치</td><td>주부</td><td>도요타 &middot; 렉서스 &middot; 덴소</td><td>자동차&middot;부품</td></tr>
+        <tr><td class="k">교토</td><td>간사이</td><td>닌텐도 &middot; 교세라 &middot; 무라타 &middot; 오므론</td><td>게임&middot;세라믹&middot;전자부품&middot;의료&middot;자동화</td></tr>
+        <tr><td class="k">오사카</td><td>간사이</td><td>파나소닉 &middot; 샤프 &middot; 다이킨 &middot; 키엔스</td><td>가전&middot;공조&middot;센서&middot;산업자동화</td></tr>
+        <tr><td class="k">효고</td><td>간사이</td><td>아식스 &middot; 오니츠카타이거 &middot; 가와사키</td><td>스포츠&middot;신발&middot;중공업&middot;선박</td></tr>
+        <tr><td class="k">히로시마</td><td>주고쿠</td><td>마쓰다</td><td>자동차</td></tr>
+        <tr><td class="k">야마구치</td><td>주고쿠</td><td>유니클로 &middot; GU</td><td>패션</td></tr>
+        <tr><td class="k">도쿠시마</td><td>시코쿠</td><td>오츠카제약(포카리스웨트)</td><td>제약&middot;음료</td></tr>
+        <tr><td class="k">에히메</td><td>시코쿠</td><td>유니참</td><td>위생용품</td></tr>
+        <tr><td class="k">후쿠오카</td><td>규슈</td><td>TOTO &middot; 이치란</td><td>위생도기&middot;라멘</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">&lsquo;원문에 적힌 브랜드&rsquo;는 작성자 표기를 그대로 옮겼습니다(로이스&middot;후지쓰&middot;판켈 등). 원문 이미지에는 홋카이도&ndash;후쿠오카 순으로 같은 브랜드의 로고가 말풍선으로 붙어 있고, 오른쪽 아래에 &ldquo;※ 본사&middot;창업지 기준, 일부 브랜드 포함&rdquo;이라는 작은 주석이 있습니다.</p>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">14</span><span class="lab">도도부현</span></div>
+    <div class="metric hl"><span class="num">40</span><span class="lab">브랜드(원문 표기)</span></div>
+    <div class="metric"><span class="num">7</span><span class="lab">권역</span></div>
+    <div class="metric"><span class="num">11</span><span class="lab">간토 2현 = 간사이 3현</span></div>
+    <div class="metric"><span class="num">2.3만</span><span class="lab">조회 (4시간)</span></div>
+  </div>
+
+  <div class="pull">
+    <p>&ldquo;전국 곳곳에 뿌리내린 글로벌 기업들 이게 사실 일본의 저력인 것 같다.&rdquo;</p>
+    <cite>원문 &middot; @crystal.sw (2026-12-22 07:44 KST)</cite>
+  </div>
+
+  <p>표를 권역으로 다시 세면 숫자가 조금 다르게 보입니다. <strong>도쿄가 7개로 가장 많지만, 도쿄(+가나가와)의 수도권 11개는 간사이 3현(교토&middot;오사카&middot;효고)의 11개와 같습니다.</strong> 도쿄 다음으로 많은 곳은 4개씩을 가진 가나가와&middot;교토&middot;오사카이고, 나가노&middot;시즈오카&middot;아이치&middot;효고가 3개로 그 뒤를 잇습니다. 47개 도도부현 중 14곳이지만, 도호쿠&middot;호쿠리쿠&middot;오키나와는 아직 비어 있습니다.</p>
+</section>
+
+<section id="reading">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 다섯 가지 읽기</span>
+    <h2>&ldquo;도쿄 집중&rdquo;이 아니라 &ldquo;권역별 분산&rdquo; &mdash; 지도 위 40개 브랜드를 읽는 다섯 각도</h2>
+    <p class="sub">원문은 목록만 나열하고 해석을 길게 달지 않습니다. 아래 다섯 각도는 원문과 댓글, 공개 자료를 엮은 리포트의 정리입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>① 권역별로 고르게 흩어져 있다 &mdash; 분권화의 지도</b>
+      <p>홋카이도(니토리&middot;로이즈), 도호쿠 없음, 간토(도쿄&middot;가나가와), 주부(나가노&middot;시즈오카&middot;아이치), 간사이(교토&middot;오사카&middot;효고), 주고쿠(히로시마&middot;야마구치), 시코쿠(도쿠시마&middot;에히메), 규슈(후쿠오카). 한 권역에 쏠리지 않고 7개 권역에 1~3개 현씩 자리를 잡았습니다. 댓글에서 &ldquo;분권화의 역사, 독일과 비슷하다&rdquo;는 반응이 붙은 지점입니다.</p></li>
+    <li><b>② 소비재 브랜드와 B2B 부품 기업이 같은 줄에 있다</b>
+      <p>소니&middot;캐논&middot;시세이도&middot;무인양품&middot;유니클로&middot;TOTO 같은 소비재와, 덴소(아이치)&middot;무라타&middot;교세라(교토)&middot;키엔스(오사카)&middot;가와사키(효고) 같은 부품&middot;장비 기업이 섞여 있습니다. 앞의 이름은 광고에서 보지만, 뒤의 이름은 완제품 속에 들어가 잘 보이지 않습니다. 댓글의 &ldquo;핵심 소부장산업과 저력 있는 중소기업&rdquo;이라는 말이 이 층을 가리킵니다.</p></li>
+    <li><b>③ &lsquo;창업지&rsquo;가 곧 브랜드 서사가 된다</b>
+      <p>로이즈(홋카이도 삿포로), 이치란(후쿠오카), 다이소(히로시마현 히가시히로시마시 &mdash; 댓글로 보충), TOTO(후쿠오카현 기타큐슈). 지방에서 태어나 전국&middot;해외로 퍼진 브랜드는 &ldquo;어디서 시작했는가&rdquo;가 곧 콘텐츠가 됩니다. 원문 이미지가 &ldquo;본사&middot;창업지 기준&rdquo;이라고 주석을 단 것도 그래서입니다.</p></li>
+    <li><b>④ 도시 이름이 기업 이름이 된 곳 &mdash; 도요타시</b>
+      <p>아이치현 도요타시는 원래 고로모시(挙母市)였습니다. 1959년 1월 1일, 지역 최대 고용주였던 도요타자동차를 따라 시 이름을 도요타시로 바꿨습니다. 댓글에도 &ldquo;도요타가 시 이름인 걸 최근에 알고 놀랐다, 회사 이름을 따라 개명한 거더라&rdquo;는 반응이 붙었습니다. 지명과 기업명이 같아진 드문 사례입니다.</p></li>
+    <li><b>⑤ &lsquo;일본 기업&rsquo;의 경계 &mdash; 샤프와 닛산</b>
+      <p>샤프는 2016년 홍하이정밀(폭스콘)이 최대주주&middot;모회사가 됐고, 닛산은 1999년 르노와 제휴를 맺은 뒤 지분 관계가 여러 차례 재편됐습니다. 댓글의 &ldquo;샤프는 대만 것이고 닛산도 프랑스와 지분 반반&rdquo;이라는 지적은 과장이 섞여 있지만, 지도 위 &lsquo;일본 기업&rsquo;이라는 표기가 자본 기준으로는 단순하지 않다는 점을 보여 줍니다.</p></li>
+  </ol>
+
+  <div class="callout amber">
+    <h3>리포트 보충 &mdash; 확인해 둔 공개 자료</h3>
+    <p><strong>다이소산업</strong> &mdash; 1972년 야노 히로타케가 야노상점으로 창업, 1977년 주식회사 다이소산업으로 법인화. 본사는 히로시마현 히가시히로시마시(공식 기업 사이트). 원문 지도에는 없다가 댓글에서 &ldquo;히로시마 하면 다이소&rdquo;로 보충됐습니다.</p>
+    <p><strong>샤프</strong> &mdash; 2016년 2월 25일 공시 기준, 홍하이정밀(폭스콘)이 3자 배정으로 의결권 44.60%, 계열 포함 66.07%를 갖고 최대주주&middot;모회사가 됐습니다.</p>
+    <p><strong>도요타시</strong> &mdash; 1959년 1월 1일 고로모시에서 도요타시로 개명(도요타시 공식 관광 안내 &middot; 위키백과).</p>
+    <p class="small">위 세 항목은 원문에 적힌 내용이 아니라, 리포트가 공개 자료로 덧붙인 확인 사항입니다.</p>
+  </div>
+</section>
+
+<section id="comments">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 댓글 78개</span>
+    <h2>지지와 반박, 그리고 정정 &mdash; 댓글이 지도를 다시 그렸다</h2>
+    <p class="sub">2026-12-22 12:32 KST, 비로그인 상태에서 페이지에 보인 답글은 33개(작성자 답글 10개 포함)입니다. 표시된 댓글 수는 78개로, 나머지는 &ldquo;로그인하여 더 많은 답글을 확인해보세요&rdquo; 아래에 가려져 있었습니다.</p>
+  </div>
+
+  <h3>반박 &mdash; &ldquo;그 기업들, 지금은 하락세다&rdquo;</h3>
+  <blockquote>
+    <span class="tag">댓글 &middot; jwny7_sd &middot; 좋아요 10</span>
+    <p>세계적으로 보면 일본을 다시 경제적 전성기로 이끌만한 기업들은 없음. 대부분 다 하락세에 혁신이 없어서 미래산업이라고 할 수 있는 분야에서 다 뒤쳐져있는 상황임. 삼성전자 하나와 일본 상위 5개 기업 시총이 거의 똑같다는 것도 그렇고 AI, 전기차(전기차 사업 포기 혹은 축소선언), 반도체(일부 반도체 장비기업 제외), 고부가가치 조선업 등 전부 하락세임. 옛날 80, 90년대 후광으로 지금껏 먹고 사는 정도. 기업문화도 수직적이고 메뉴얼대로 움직이는 경직된 문화라 세계흐름에 맞게 투자 연구개발 쪽에서 기민하게 움직이지를 못함. 그나마 잘 나가는 것들은 유니클로 같은 소비재 기업인데 소비재 분야는 한 국가를 이끌어나가기에는 영향력이 미미한 수준임.</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; thinker_doer_jerry &middot; 좋아요 11</span>
+    <p>30년전까지는 세계가 올려다 봤던 이름들. 이제 글로벌 관점에서는 별볼일없는 그저그런 기업들로 전락.</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; adoris8014 &middot; 좋아요 4</span>
+    <p>지금 일본의 저력 운운하는게 맞나? 80년대면 맞지만.</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; hyuk0808 &middot; 좋아요 7</span>
+    <p>쟤네 다 합쳐도 삼전하나 절반도 안됌 ㅠ,.ㅠ</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; b.rightclean &middot; 좋아요 4</span>
+    <p>맞아요~. 저도 공감 많이합니다. 게다가 한국 일본 시가 총액 20권 내에 삼성전자, 하이닉스, 현대차 외에는 17개사가 일본기업인게 놀랍기도 하고, 좀 위험하기도 하다는 생각이 들었어요. 삼전, 하이닉스 다음 일본기업 그리고 20위 현대차.</p>
+    <p>만약 반도체 호황이 끝나면? 지금처럼 한국기업이 잘 되고 있다고 말할 수 있는 상황인지는 의문이 들더라구요~^^;;;</p>
+    <p>단순 시가총액 비교로 기업의 경쟁력 전체를 논하기는 어려운건 있지만, 우리가 반도체 호황에 너무 들떠 있는건 아닌지 경계해볼 필요는 있을 것 같다는 생각이들어요~.</p>
+    <p>게다가 그 범위를 상위 50개사로 넓혀도 우리나라 기업이 그렇게 많지는 않더라구요.</p>
+  </blockquote>
+
+  <p>반박의 축은 세 가지입니다. 첫째, 시가총액 기준으로 &ldquo;합쳐도 삼성전자 하나를 못 넘는다&rdquo;는 규모 비교(hyuk0808, jwny7_sd). 둘째, &ldquo;80~90년대 후광&rdquo;이라는 시간 비교(adoris8014, thinker_doer_jerry). 셋째, AI&middot;전기차&middot;반도체에서 뒤처졌다는 산업 비교입니다. b.rightclean은 반대로 &ldquo;한일 시가총액 20위 안에 삼성전자&middot;하이닉스&middot;현대차를 뺀 17개사가 일본 기업&rdquo;이라며 반도체 호황 이후를 걱정하는 시각을 보탰습니다. 다만 댓글의 시총&middot;순위 숫자는 출처와 기준일이 적혀 있지 않아 이 리포트에서 별도로 확인하지는 않았습니다.</p>
+
+  <h3>지지 &mdash; &ldquo;보이지 않는 부품과 지방 중소기업&rdquo;</h3>
+  <blockquote class="follow">
+    <span class="tag">댓글 &middot; jeiwook_chun &middot; 좋아요 4</span>
+    <p>일본은 세계 대기업에 들어가는핵심 소부장산업들과 각종 저력있는 중소기업들이 많지요. 절대 무시할수없음</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">댓글 &middot; kwang0081 &middot; 좋아요 1</span>
+    <p>닛산하나 무너져도 5~60개 기업이 버티고 있어. 우린 받쳐줄게 없음. 또하나 한국의 이런 근시안적인 태도가 나라소멸에 가장가깝게 가는 원인임</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">댓글 &middot; sorrel310 &middot; 좋아요 3</span>
+    <p>분권화의 역사지요. 비슷한건 독일ㅋ</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">댓글 &middot; jhlee007 &middot; 좋아요 3</span>
+    <p>이렇게 보니까 저력있는 기업들이 너무 많네요👍</p>
+  </blockquote>
+
+  <p>지지 쪽이 짚은 것은 목록의 이름들이 아니라 <strong>목록에 없는 층</strong>입니다. 완제품 브랜드 뒤에 붙는 소부장(소재&middot;부품&middot;장비) 기업과 중소기업, 그리고 기업이 한 도시에 몰리지 않고 권역별로 흩어져 있다는 구조입니다. &ldquo;분권화의 역사&rdquo;라는 댓글은 일본의 지방 도시가 각자 산업을 키워 온 배경을 독일과 견줘 짚은 것으로 읽힙니다. 작성자도 여기에 &ldquo;중요 소부장산업은 여전히 일본이 막강해요&rdquo;라고 답하며 동의했습니다.</p>
+
+  <h3>정정과 보충 &mdash; 댓글이 추가한 기업들</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>댓글</th><th>지적</th><th>작성자 반응</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">melonsoda1</td><td>&ldquo;로이스가 아니라 로이즈 입니다만&rdquo;</td><td>&ldquo;네 로이즈가 맞습니다!&rdquo;</td></tr>
+        <tr><td class="k">since.xciii</td><td>히로시마 &ldquo;다이소&rdquo; &mdash; 히로시마 사람들은 기업을 물으면 다이소부터 말한다</td><td>&ldquo;다이소가 히로시마군요! 알려주셔서 감사합니다^^&rdquo;</td></tr>
+        <tr><td class="k">dutlf112562</td><td>&ldquo;샤프는 대만꺼고 닛산도 프랑스랑 지분반반이야&rdquo;</td><td>&ldquo;알려주셔서 감사합니다.&rdquo;</td></tr>
+        <tr><td class="k">jn9nh</td><td>&ldquo;먼작귀의 Nagano가 없네요😅&rdquo;</td><td>&ldquo;요즘 잘 나가는 회사죠! 아직 비상장이라서요&rdquo;</td></tr>
+        <tr><td class="k">sysy_0105_</td><td>&ldquo;시즈오카 가와이 악기도 있고&rdquo;</td><td>(답글 없음)</td></tr>
+        <tr><td class="k">seongminings</td><td>&ldquo;소프트뱅크도 있슴&rdquo;</td><td>(답글 없음)</td></tr>
+        <tr><td class="k">cucuoka_fukuoka</td><td>&ldquo;후쿠오카는 화장실하고 라멘이 먹여살린다!!&rdquo;</td><td>&ldquo;ㅎㅎ센스!&rdquo;</td></tr>
+        <tr><td class="k">rapha.cityarchives</td><td>&ldquo;도요타가 시 이름인 걸 최근에 알고 놀랐습니다&rdquo;</td><td>(답글 없음)</td></tr>
+        <tr><td class="k">joong_bok_nick</td><td>&ldquo;지도가 너무 ai다.. 시코쿠가 두개고 큐슈는 반쪽이고 ㅠㅠ&rdquo;</td><td>&ldquo;앗 죄송합니다. 이런 예리한 분들덕에 또 반성합니다^^;&rdquo;</td></tr>
+        <tr><td class="k">lovewonyu &middot; 좋아요 8</td><td>&ldquo;니토리는 중국제품 떼다파는 느낌..&rdquo;</td><td>(답글 없음)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">&lsquo;댓글&rsquo; 열은 공개 답글의 계정명, &lsquo;지적&rsquo; 열은 원문 인용입니다. &lsquo;작성자 반응&rsquo;은 같은 페이지에 보인 @crystal.sw의 답글입니다.</p>
+
+  <p>댓글에서 나온 보충 목록을 합치면 지도에 없는 브랜드가 하나둘이 아닙니다. 다이소(히로시마), 소프트뱅크(도쿄), 가와이 악기(시즈오카), 먼작귀의 Nagano(나가노, 비상장) 등입니다. 작성자는 이런 제보에 하나씩 &ldquo;알려주셔서 감사합니다&rdquo;로 답하며 목록을 댓글로 확장하고, 지도 오류에는 바로 사과했습니다. 반대로 니토리를 두고 &ldquo;중국 제품을 떼다 파는 느낌&rdquo;이라는 댓글(좋아요 8)은 원문의 &lsquo;일본 제조&rsquo; 프레임에 대한 반론이 됐습니다.</p>
+</section>
+
+<section id="image">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; AI 지도와 이미지</span>
+    <h2>지도 한 장의 힘과 위험 &mdash; &ldquo;시코쿠가 두 개, 큐슈는 반쪽&rdquo;</h2>
+    <p class="sub">원문에 붙은 이미지는 흰 바탕에 일본 지도를 그리고, 각 현의 위치에 기업 로고가 들어간 말풍선을 띄운 1장짜리 인포그래픽입니다. 오른쪽 아래에 &ldquo;※ 본사&middot;창업지 기준, 일부 브랜드 포함&rdquo;이라는 작은 주석이 붙어 있습니다.</p>
+  </div>
+
+  <p class="lead">이 이미지가 스레드의 후킹입니다. 텍스트만 있으면 읽히지 않을 &lsquo;현 이름 &mdash; 기업 이름&rsquo; 14줄을, 지도 위 로고 말풍선 14개로 바꿔 한눈에 들어오게 했습니다. 문제는 지도 자체가 AI로 생성된 것으로 보인다는 점입니다. 댓글의 joong_bok_nick이 &ldquo;지도가 너무 ai다.. 시코쿠가 두개고 큐슈는 반쪽이고&rdquo;라고 지적했고, 작성자는 &ldquo;앗 죄송합니다. 이런 예리한 분들덕에 또 반성합니다&rdquo;라고 답했습니다. 실제 이미지에서도 시코쿠 &middot; 규슈 주변의 섬 모양이 실제 지도와 다르게 그려져 있습니다.</p>
+
+  <div class="cols">
+    <div class="col-card next">
+      <span class="tagl">지도가 잘한 것</span>
+      <ul>
+        <li>14개 현을 로고 말풍선 하나로 시각화 &mdash; 텍스트 목록보다 훨씬 빨리 읽힙니다.</li>
+        <li>홋카이도 &rarr; 후쿠오카 순으로 지도 위 위치와 목록 순서를 맞췄습니다.</li>
+        <li>&ldquo;본사&middot;창업지 기준, 일부 브랜드 포함&rdquo; 주석으로 기준을 밝혔습니다.</li>
+        <li>지도 아래 여백&middot;로고&middot;지명 배치가 깔끔해 썸네일&middot;카드뉴스로 재가공하기 좋습니다.</li>
+      </ul>
+    </div>
+    <div class="col-card old">
+      <span class="tagl">댓글이 잡아낸 것</span>
+      <ul>
+        <li>시코쿠가 두 개, 큐슈가 반쪽 &mdash; AI가 그린 지도 형태 오류.</li>
+        <li>&ldquo;로이스&rdquo; 표기 &mdash; 정식 표기는 &ldquo;로이즈(Royce&#39;)&rdquo;.</li>
+        <li>다이소&middot;소프트뱅크&middot;가와이 악기 등 빠진 대표 브랜드.</li>
+        <li>샤프&middot;닛산처럼 자본 기준으로 &lsquo;일본 기업&rsquo;이 단순하지 않은 이름.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <h3>일본 콘텐츠에 적용할 교훈</h3>
+    <p><strong>① 지도&middot;국기&middot;로고는 AI에 맡기지 않기.</strong> 형태가 중요한 이미지는 템플릿 지도나 공식 로고를 조합해 그립니다. AI 생성 지도는 섬&middot;국경&middot;현 경계를 틀리게 그리기 쉽고, 일본 계정에서는 지역명&middot;현 이름 오류가 바로 신뢰 하락으로 이어집니다.</p>
+    <p><strong>② 표기는 원문 그대로 옮기기 전에 한 번 더.</strong> 로이스&rarr;로이즈, 후지쓰&rarr;후지쯔처럼 한국어 표기는 대중 표기와 공식 표기가 갈립니다. 댓글이 정정을 달아 주는 것 자체가 참여 유도가 되지만, 상위 노출 글에서는 지적이 먼저 달릴 수 있습니다.</p>
+    <p><strong>③ 오류를 인정하는 답글도 콘텐츠가 된다.</strong> 작성자는 지적마다 &ldquo;알려주셔서 감사합니다&rdquo;로 답하며 4시간 만에 10개의 답글을 달았습니다. 이 태도가 댓글을 &lsquo;지도 수정 회의&rsquo;로 바꿔 78개 댓글의 흐름을 만들었습니다.</p>
+  </div>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 작성자와 지표</span>
+    <h2>한국과 일본 부동산을 보던 계정 &mdash; @crystal.sw</h2>
+    <p class="sub">프로필은 &ldquo;한국과 일본, 두 시장을 바라보는 시선 / 일본 부동산 영업부장의 인사이트&rdquo;. 평소 글은 부동산&middot;상권 비교가 중심이고, 이번 글은 일본 제조업 지도로 주제를 넓혔습니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>확인 항목 (2026-12-22 12:32 KST)</th><th>값</th></tr></thead>
+      <tbody>
+        <tr><td class="k">계정</td><td>@crystal.sw (크리스탈) &middot; 팔로워 1,679명</td></tr>
+        <tr><td class="k">프로필 소개</td><td>한국과 일본, 두 시장을 바라보는 시선 / 일본 부동산 영업부장의 인사이트</td></tr>
+        <tr><td class="k">이 글 게시</td><td>2026-12-22 07:44:49 KST (4시간 전 표시)</td></tr>
+        <tr><td class="k">이 글 지표</td><td>조회 2.3만 &middot; 좋아요 298 &middot; 댓글 78 &middot; 리포스트 38 &middot; 공유 28</td></tr>
+        <tr><td class="k">4시간 성적</td><td>팔로워 1,679명 대비 좋아요&middot;조회가 크게 앞선 편 &mdash; 지도 이미지가 노출을 밀어준 것으로 보입니다(리포트 해석).</td></tr>
+        <tr><td class="k">최근 글</td><td>고정글 &ldquo;도쿄는 상권을 쌓고, 서울은 상권을 옮긴다&rdquo;(2026-06-01, 좋아요 560&middot;댓글 74&middot;리포스트 36&middot;공유 38) &middot; 21시간 전 신주쿠 꼬마빌딩 8평(좋아요 35&middot;댓글 22) &middot; 1일 전 &ldquo;인생이 조금은 쉬워진다는 6가지 법칙&rdquo;(좋아요 63&middot;댓글 4&middot;리포스트 17)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:16px;">평소의 글은 <strong>도쿄와 서울의 상권을 맞대는 비교</strong>입니다. 고정글은 &ldquo;도쿄는 시간을 먹고 성장하고, 서울은 변화를 먹고 성장한다&rdquo;며 긴자&middot;시부야의 공실률과 가로수길&middot;성수동을 대조했습니다. 이번 글 역시 &ldquo;일본은 지방까지 기업이 뿌리내렸다&rdquo;는 비교의 시선이 깔려 있고, 댓글에서 한국&middot;일본 시가총액 비교로 바로 이어진 것도 그 연장선입니다. 그리고 이 계정의 글에는 Threads의 &lsquo;AI 콘텐츠&rsquo; 라벨이 붙은 글도 보입니다 &mdash; 원문 이미지가 AI로 만들어진 것과 같은 흐름으로 읽힙니다.</p>
+</section>
+
+<section id="ideas">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 일본 계정 각색 포인트</span>
+    <h2>&ldquo;이 브랜드, 어디서 시작했게?&rdquo; &mdash; 지방 기업 지도를 시리즈로 쓰는 법</h2>
+    <p class="sub">원문의 목록을 일본 문화&middot;이슈 계정용 콘텐츠로 바꿀 때 바로 쓸 수 있는 세 가지 각도입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>① &lsquo;현 단위 기업 지도&rsquo; 시리즈</b>
+      <p>1편은 원문 이미지처럼 전국 14개 현 압축 지도, 2편은 댓글에서 보충된 다이소(히로시마)&middot;소프트뱅크(도쿄)&middot;가와이 악기(시즈오카)&middot;먼작귀 Nagano(나가노)를 &lsquo;지도에 없던 브랜드&rsquo; 편으로 묶습니다. 3편은 도호쿠&middot;호쿠리쿠&middot;오키나와처럼 비어 있는 권역을 채우는 &lsquo;빈 칸 찾기&rsquo; 퀴즈로 이어 갈 수 있습니다.</p></li>
+    <li><b>② &lsquo;브랜드의 고향&rsquo; 카드뉴스</b>
+      <p>로이즈=홋카이도, 이치란=후쿠오카, 다이소=히로시마, 도요타시=도요타. &ldquo;이 브랜드가 태어난 곳은?&rdquo; 4지선다 &rarr; 정답 &rarr; &ldquo;도요타시는 1959년 고로모시에서 이름을 바꿨다&rdquo; 같은 한 줄 해설을 붙이면 저장&middot;댓글형으로 잘 맞습니다.</p></li>
+    <li><b>③ &ldquo;일본 지방이 버티는 이유&rdquo; 찬반 토론형</b>
+      <p>댓글의 지지(&ldquo;소부장&middot;중소기업&rdquo;, &ldquo;분권화=독일&rdquo;)와 반박(&ldquo;삼성전자 하나와 맞먹는 시총&rdquo;, &ldquo;80~90년대 후광&rdquo;, &ldquo;AI&middot;전기차 뒤처짐&rdquo;)을 나란히 놓고 &ldquo;당신은 어느 쪽인가요?&rdquo;로 묻는 카드뉴스. 한쪽으로 기울지 않고 두 논거를 함께 제시하면 댓글 참여를 부르기 좋습니다.</p></li>
+  </ol>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 원문 전문</span>
+    <h2>본문과 대표 댓글 &mdash; 표기를 그대로 옮겼다</h2>
+    <p class="sub">본문은 게시 원문을 줄바꿈 그대로 옮겼고, 댓글은 페이지에 보인 33개 중 논쟁&middot;정정과 관련된 것을 골라 실었습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; @crystal.sw &middot; 2026-12-22 07:44:49 KST</span>
+    <p><strong>일본을 먹여 살리는 기업들</strong></p>
+    <p>홋카이도 — 니토리, 로이스<br>도쿄 — 소니,혼다,캐논,시세이도,무인양품,세이코,카시오<br>가나가와 — 닛산, 후지쓰, 이스즈, 판켈<br>나가노 — 엡손, VAIO, 오리엔트<br>시즈오카 — 야마하, 스즈키, 타미야<br>아이치 — 도요타, 렉서스, 덴소<br>교토 — 닌텐도, 교세라, 무라타, 오므론<br>오사카 — 파나소닉, 샤프, 다이킨, 키엔스<br>효고 — 아식스, 오니츠카타이거, 가와사키<br>히로시마 — 마쓰다<br>야마구치 — 유니클로, GU<br>도쿠시마 — 오츠카제약(포카리스웨트)<br>에히메 — 유니참<br>후쿠오카 — TOTO, 이치란</p>
+    <p>전국 곳곳에 뿌리내린 글로벌 기업들<br>이게 사실 일본의 저력인 것 같다.</p>
+    <p style="font-size:13.5px;color:var(--muted);">&dagger; 첨부 이미지 1장 &mdash; 일본 지도 위 14개 현 기업 로고 말풍선, 오른쪽 아래 &ldquo;※ 본사&middot;창업지 기준, 일부 브랜드 포함&rdquo;</p>
+    <footer>@crystal.sw &middot; <a href="https://www.threads.com/@crystal.sw/post/DhOlKi8E-G6" target="_blank" rel="noopener" style="color:#1B2650">원문 스레드</a> &middot; 2026-12-22 07:44:49 KST</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">작성자 답글 (발췌)</span>
+    <p>&ldquo;알려주셔서 감사합니다.&rdquo; &middot; &ldquo;다이소가 히로시마군요! 알려주셔서 감사합니다^^&rdquo; &middot; &ldquo;네 중요 소부장산업은 여전히 일본이 막강해요.&rdquo;</p>
+    <p>&ldquo;일본과 독일은 참 비슷하네요.&rdquo; &middot; &ldquo;네 로이즈가 맞습니다!&rdquo; &middot; &ldquo;요즘 잘 나가는 회사죠! 아직 비상장이라서요&rdquo;</p>
+    <p>&ldquo;네 좋은 뷰 감사합니다. 업종별로 한쪽으로 치우쳐 있지 않는 점이 버티게 한 힘인 것 같기도 하구요.&rdquo; &middot; &ldquo;앗 죄송합니다. 이런 예리한 분들덕에 또 반성합니다^^;&rdquo;</p>
+    <footer>@crystal.sw &middot; 2026-12-22 08:26~11:45 KST (각 답글 시각)</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; joong_bok_nick &middot; 2026-12-22 (3시간 전)</span>
+    <p>지도가 너무 ai다.. 시코쿠가 두개고 큐슈는 반쪽이고 ㅠㅠ</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; dutlf112562 &middot; 2026-12-22 (3시간 전)</span>
+    <p>샤프는 대만꺼고 닛산도 프랑스랑 지분반반이야</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; since.xciii &middot; 2026-12-22 (1시간 전)</span>
+    <p>히로시마 &ldquo;다이소&rdquo;. 히로시마 사람들은 히로시마에 기업 뭐있냐 물어보면 무조건 다이소 얘기부터 하더라</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; jn9nh &middot; 2026-12-22 (2시간 전)</span>
+    <p>먼작귀의 Nagano가 없네요😅</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; rapha.cityarchives &middot; 2026-12-22 (3시간 전)</span>
+    <p>도요타가 시 이름인 걸 최근에 알고 놀랐습니다... 회사 이름을 따라 개명한 거더라고요..</p>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@crystal.sw/post/DhOlKi8E-G6" target="_blank" rel="noopener">threads.com/@crystal.sw/post/DhOlKi8E-G6</a> &mdash; 공유 링크 threads.com/share/ELu2Z68m8에서 리디렉션 (2026-12-22 12:32 KST 확인). 첨부 이미지: threads.com/@crystal.sw/post/DhOlKi8E-G6/media</dd>
+    <dt>작성자</dt>
+    <dd>@crystal.sw (크리스탈) &middot; 팔로워 1,679명 &middot; 프로필 소개 &ldquo;한국과 일본, 두 시장을 바라보는 시선 / 일본 부동산 영업부장의 인사이트&rdquo;</dd>
+    <dt>게시 시각</dt>
+    <dd>2026-12-22 07:44:49 KST (Threads time 태그의 UTC 값 2026-12-21T22:44:49Z를 KST로 환산)</dd>
+    <dt>지표</dt>
+    <dd>조회 2.3만 &middot; 좋아요 298 &middot; 댓글 78 &middot; 리포스트 38 &middot; 공유 28 (2026-12-22 12:32 KST 확인값, 이후 변동 가능)</dd>
+    <dt>댓글 확인 범위</dt>
+    <dd>비로그인 상태에서 답글 33개(작성자 답글 10개 포함) 확인. 표시된 78개 중 나머지는 &ldquo;로그인하여 더 많은 답글을 확인해보세요&rdquo; 아래에 있어 확인하지 못했습니다.</dd>
+    <dt>이미지</dt>
+    <dd>지도 1장 &mdash; 흰 바탕 일본 지도, 14개 현 로고 말풍선, 오른쪽 아래 &ldquo;※ 본사&middot;창업지 기준, 일부 브랜드 포함&rdquo;. 섬 모양이 실제 지도와 다른 AI 생성 지도로 보이며, 댓글 지적에 작성자가 사과했습니다.</dd>
+    <dt>리포트 보충</dt>
+    <dd>다이소산업 공식 기업 사이트(본사 히로시마현 히가시히로시마시, 1977년 법인화), 샤프 2016-02-25 공시(홍하이정밀 의결권 44.60%&middot;계열 포함 66.07%), 도요타시 공식 관광 안내&middot;위키백과(1959-01-01 고로모시&rarr;도요타시 개명). 이 세 항목은 원문에 없고 리포트가 덧붙인 것입니다.</dd>
+    <dt>정리</dt>
+    <dd>2026-12-22 &middot; 콘텐츠 인사이트 아카이브 &middot; 일본 글감 (#문화&middot;라이프, #로컬&middot;비주얼, #사회&middot;제도)</dd>
+  </dl>
+  <p class="fine">원문 본문과 댓글은 표기를 그대로 옮겼습니다(맞춤법&middot;띄어쓰기 포함). 2절의 권역&middot;업종 키워드, 3절의 다섯 가지 읽기, 5절의 교훈, 7절의 각색 포인트는 리포트의 2차 정리이며 원문 주장이 아닙니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 로그아웃 상태에서 확인했으며 지표&middot;댓글 수는 2026-12-22 12:32 KST 값입니다. ② 댓글 78개 중 33개만 보였고, 나머지 45개는 로그인 없이 확인할 수 없습니다. ③ 댓글에 적힌 시가총액&middot;기업 순위 수치는 출처와 기준일이 없어 별도로 확인하지 않았습니다. ④ 개별 기업의 본사&middot;창업지와 업종은 원문 이미지의 &ldquo;본사&middot;창업지 기준&rdquo; 주석에 따른 표기이며, 이 리포트에서 전수 확인하지는 않았습니다. ⑤ 작성자 프로필은 고정글과 최근 글 일부만 보이며 전체 글 목록은 로그인 없이 확인할 수 없습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-22</p>
+</footer>
+
+</div>
+</body>
+</html>

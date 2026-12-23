@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>병원 광고대행업을 정리하며 남긴 6가지 복기 &mdash; &lsquo;소신이라고 믿었던 것이 경영에서는 고집이었다&rsquo; (@james_park_kyu)</title>
+<meta name="description" content="2026-12-23 03:05 KST 스레드 — 병원 광고대행업을 정리한 로컬라이저 박병규(@james_park_kyu)가 수익성·포트폴리오·고집·뇌 과부하·회사 콘셉트·장래성 여섯 가지로 자기 회사를 복기한 글. 원문 전문과 지표·댓글을 함께 읽은 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  pre.prompt{
+    margin:0 0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 24px;font-family:var(--mono);
+    font-size:13.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    box-shadow:var(--shadow);
+  }
+  pre.prompt .pt{color:var(--accent);font-weight:700;}
+  .code-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    font-size:12.5px;color:var(--muted);margin:0 0 10px;
+  }
+  .code-head .badge{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .code-head .src{color:var(--muted-2);font-size:12px;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .step{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--line);}
+  .step:last-of-type{border-bottom:0;}
+  .step h3{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step h3 .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:0 0 auto;
+  }
+  .step .quote{
+    margin:0 0 12px;padding:14px 16px;background:#FBFAF6;border:1px solid var(--line);
+    border-radius:10px;font-size:14.6px;line-height:1.78;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .step .quote span{display:block;}
+  .step .quote .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin-bottom:6px;}
+  .step p{font-size:15.5px;line-height:1.75;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,pre.prompt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,pre.prompt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@james_park_kyu</b><span class="dot"></span>
+    <span>2026-12-23</span>
+  </div>
+  <h1>병원 광고대행업을 정리하며 남긴 6가지 복기
+    <span class="thin">롱폼 4편 원가 280만 원 vs 외주 150~200만 원 &mdash; &ldquo;망한 썰이니까 재밌게 봐주십쇼&rdquo;로 시작해 &lsquo;경영의 실패&rsquo;로 닫은 대표의 자기 고백</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@james_park_kyu</strong>(박병규 &middot; 로컬라이저)가 2026-12-23 03:05 KST에 올린 여덟 글짜리 스레드. 지난달부터 병원 광고대행업을 정리해 온 대표가, &ldquo;나름 병원 경영 컨설팅을 하던 사람이 본인 회사는 왜 정리하게 됐는지&rdquo; 수익성&middot;포트폴리오&middot;고집&middot;뇌 과부하&middot;회사 콘셉트&middot;장래성 여섯 가지로 복기합니다. 사진&middot;영상&middot;외부 링크는 없고, 본문과 이어진 일곱 글, 그리고 화면에 보인 댓글&middot;답글 13건이 전부입니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 5.1천</li>
+    <li><span>좋아요</span> 79</li>
+    <li><span>댓글</span> 22</li>
+    <li><span>리포스트</span> 7</li>
+    <li><span>공유</span> 35</li>
+    <li><span>팔로워</span> 1,381</li>
+    <li class="hot"><span>확인</span> 2026-12-23 10:00 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@james_park_kyu/post/DhQqAQzk1lG" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>스레드 한눈에</a>
+    <a href="#context"><b>03</b>무슨 일이 있었나</a>
+    <a href="#six"><b>04</b>실패 복기 여섯 가지</a>
+    <a href="#closing"><b>05</b>종합: 경영의 실패</a>
+    <a href="#insight"><b>06</b>남는 인사이트</a>
+    <a href="#craft"><b>07</b>스레드의 글쓰기</a>
+    <a href="#author"><b>08</b>작성자와 지표</a>
+    <a href="#text"><b>09</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>&ldquo;망한 썰이니까 재밌게 봐주십쇼&rdquo; &mdash; 대표가 스스로 적은 폐업 사유 여섯 가지</h2>
+  <ol>
+    <li><b>무슨 일.</b> &ldquo;안녕하세요. 로컬라이저 박병규입니다. 저희가 병원 광고대행업을 정리하게 되었습니다.&rdquo; 지난달부터 정리하고 있었고 거래처 원장님들께 먼저 인사드리고 기존 업무를 마무리하는 게 우선이라 이제야 이야기한다는 것. &ldquo;오늘은 제가 병원 광고대행업을 하면서 느꼈던 점과 회사를 운영하면서 어려웠던 부분에 대해 이야기해 보려고 합니다.&rdquo;</li>
+    <li><b>1. 수익성 &mdash; 원가는 숫자로 비교된다.</b> 최근 유튜브 전문 업체는 롱폼 영상 4편의 인건비 원가를 150~200만 원 정도로 맞추는데, 자체 계산으로는 내부 인건비가 280만 원이 나왔다. &ldquo;외주를 맡기면 또 마음에 안 들어서&rdquo; 작은 조직에서 모든 업무를 내부적으로 수행한 것이 출발점이었다.</li>
+    <li><b>2. 포트폴리오의 부재 &amp; 3. 고집.</b> 강남권 피부과 신환 매출의 7% 미만 턴키, 메인 상권 피부과 전체 매출의 2% 집행 등 <em>매출 포트폴리오</em>는 좋았지만 신규 거래처를 설득할 <em>콘텐츠 포트폴리오</em>가 없었다. 블로그 대량 발행&middot;상위노출&middot;AEO/GEO 같은 공장형 상품에 손을 대지 않았고, &ldquo;소신이라고 생각했던 것들이 경영의 관점에서는 고집이었던 것 같습니다.&rdquo;</li>
+    <li><b>4. 뇌 과부하 &amp; 5. 잘못 잡은 회사 콘셉트.</b> 거래처 미팅부터 전략&middot;기획&middot;촬영&middot;컨펌까지 혼자 주도해 &ldquo;회사라기보다 직원 몇 명을 데리고 프리랜서처럼&rdquo; 일했다. &lsquo;전략은 논리와 창의의 합이다&rsquo;라는 슬로건 아래 만들고 싶었던 전략 회사는 팔리지 않아, 실행 상품에 전략을 끼워 팔았더니 책임과 업무량만 늘고 비용은 받지 못했다.</li>
+    <li><b>6. 장래성과 결론 &mdash; &lsquo;경영의 실패&rsquo;.</b> 다른 업종에서 병의원 시장으로 대행사가 몰려 경쟁은 심해지고 단가는 낮아지는데 원가율은 높았다. &ldquo;종합해 보자면 경영의 실패라고 생각합니다.&rdquo; 회사 브랜드와 자아를 동일시해 온 시간을 돌아보며 &ldquo;내년에는 다시 힘내서 새로운 모습으로 찾아뵙겠습니다&rdquo;로 닫는다.</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 스레드 한눈에</span>
+    <h2>본문 + 여섯 항목 + 종합, 여덟 글이 23초 사이에 이어 붙었다</h2>
+    <p class="sub">모든 글이 2026-12-23 03:05 KST 같은 분 안에 순서대로 올라왔습니다. 사진&middot;영상&middot;링크가 없는 순수 텍스트 타래입니다.</p>
+  </div>
+
+  <p class="lead">본문(03:05:35 KST)이 정리 소식을 알리고 복기를 예고하면, 3초 간격으로 &lsquo;1.수익성&rsquo;부터 &lsquo;6.장래성&rsquo;까지 여섯 글이 이어지고, 마지막 &lsquo;종합&rsquo; 글이 03:05:58 KST에 감사&middot;사과&middot;다짐으로 마무리합니다. 각 글은 항목 이름을 첫 줄에 놓고, 첫 문장으로 주장을 먼저 말합니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th class="num">시각 (KST)</th><th>담긴 내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문<span class="note">DhQqAQzk1lG</span></td><td class="num">03:05:35</td><td>인사 &middot; 병원 광고대행업을 정리하게 되었다 &middot; 지난달부터 정리, 거래처 원장님께 먼저 인사 &middot; &ldquo;망한 썰이니까 재밌게 봐주십쇼&rdquo;</td></tr>
+        <tr><td class="k">1.수익성<span class="note">DhQqAoGE7se</span></td><td class="num">03:05:38</td><td>공장형 운영 구조 실패 &middot; 모든 업무 내부 수행 &middot; 롱폼 영상 4편 원가 150~200만 원 vs 내부 인건비 280만 원</td></tr>
+        <tr><td class="k">2.포트폴리오의 부재<span class="note">DhQqBEik8X7</span></td><td class="num">03:05:42</td><td>매출 포트폴리오는 좋았다(신환 매출 7% 미만 턴키, 메인 상권 전체 매출 2%) &middot; 그러나 임팩트 있는 콘텐츠 포트폴리오 부재</td></tr>
+        <tr><td class="k">3.고집<span class="note">DhQqBe4ky-9</span></td><td class="num">03:05:45</td><td>공장형 상품(블로그 대량 발행&middot;상위노출&middot;AEO/GEO)에 손대지 않음 &middot; 영업&middot;경영전략 출신 &middot; 소신이 경영에서는 고집</td></tr>
+        <tr><td class="k">4.뇌 과부하<span class="note">DhQqB10k0PU</span></td><td class="num">03:05:48</td><td>일을 잘 맡기지 않음 &middot; 미팅&middot;전략&middot;기획&middot;촬영&middot;컨펌을 직접 &middot; &ldquo;프리랜서처럼 일했던 것 같습니다&rdquo;</td></tr>
+        <tr><td class="k">5.잘못 잡은 회사 콘셉트<span class="note">DhQqCIhkzs0</span></td><td class="num">03:05:51</td><td>슬로건 &lsquo;전략은 논리와 창의의 합이다&rsquo; &middot; 무형의 전략에는 돈을 안 냄 &middot; 실행 상품에 끼워 팔기 &middot; 책임&middot;시간은 늘고 비용은 그대로</td></tr>
+        <tr><td class="k">6.장래성<span class="note">DhQqCj5Ez7d</span></td><td class="num">03:05:54</td><td>병의원 시장으로 대행사 유입 &middot; 경쟁 심화&middot;단가 하락&middot;높은 원가율 &middot; &ldquo;내년에 확장 못할 것 같더라고요&rdquo; &middot; &ldquo;고정비 ㅎㄷㄷ&rdquo;</td></tr>
+        <tr><td class="k">종합<span class="note">DhQqDApk9kU</span></td><td class="num">03:05:58</td><td>경영의 실패 &middot; 대표들은 회사 브랜드와 자아를 동일시한다는 이야기 &middot; 감사&middot;사과 &middot; &ldquo;내년에는 다시 힘내서&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">시각은 페이지의 &lt;time&gt; 값(2026-12-22T18:05:35Z ~ 18:05:58Z)을 KST로 옮긴 것입니다. 페이지에는 각 글이 &ldquo;6시간 전&rdquo;으로 표시됩니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;망한 썰이니까 재밌게 봐주십쇼.&rdquo;</p>
+    <cite>원문 &middot; 본문 마지막 문장</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">5.1천</span><span class="lab">조회 (본문 기준)</span></div>
+    <div class="metric"><span class="num">79</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">22</span><span class="lab">댓글 (답글 포함)</span></div>
+    <div class="metric"><span class="num">7</span><span class="lab">리포스트</span></div>
+    <div class="metric"><span class="num">35</span><span class="lab">공유</span></div>
+  </div>
+
+  <p>지표는 2026-12-23 10:00 KST, 비로그인 화면에서 확인한 값입니다. 이어진 항목 글에도 각각 반응이 붙었는데, 좋아요는 1번 글이 15, 2번 12, 3번 9, 4번 9, 5번 13, 6번 11, 마지막 종합 글이 28입니다. 글이 게시된 지 약 7시간 뒤 시점입니다.</p>
+</section>
+
+<section id="context">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 무슨 일이 있었나</span>
+    <h2>병원 경영 컨설팅을 하던 사람이, 자기 회사를 정리하며 쓴 복기</h2>
+    <p class="sub">글쓴이는 프로필 이름 &lsquo;박병규&rsquo;, 소개는 &ldquo;안녕하세요 박병규입니다 잘부탁드립니다&rdquo;. 프로필에 &lsquo;개원&rsquo; &lsquo;병원이야기&rsquo; 두 태그와 유튜브 링크를 걸어 두었습니다.</p>
+  </div>
+
+  <p class="lead">본문 첫 문장은 짧은 인사와 함께 정리 소식을 바로 꺼냅니다. &ldquo;안녕하세요. 로컬라이저 박병규입니다. 저희가 병원 광고대행업을 정리하게 되었습니다.&rdquo; 이어서 정리 시점과 순서를 밝힙니다 &mdash; 지난달부터 정리하고 있었고, 거래처 원장님들께 먼저 인사드리고 기존 업무를 마무리하는 게 우선이다 보니 이제야 이야기하게 됐다는 것입니다.</p>
+
+  <p>글의 성격은 본문 스스로 규정합니다. &ldquo;오늘은 제가 병원 광고대행업을 하면서 느꼈던 점과 회사를 운영하면서 어려웠던 부분에 대해 이야기해 보려고 합니다. 나름 병원 경영 컨설팅을 하던 사람이 본인 회사는 왜 정리하게 됐는지 복기해 봤습니다.&rdquo; 여기에 &ldquo;망한 썰이니까 재밌게 봐주십쇼&rdquo;라는 한 줄을 붙여 부담을 낮춥니다.</p>
+
+  <div class="callout teal">
+    <h3>프로필에서 보인 것 (2026-12-23 10:00 KST, 비로그인)</h3>
+    <p><strong>표시 이름</strong> 박병규 &nbsp;&middot;&nbsp; <strong>핸들</strong> @james_park_kyu &nbsp;&middot;&nbsp; <strong>팔로워</strong> 1,381명</p>
+    <p><strong>소개</strong> &ldquo;안녕하세요 박병규입니다 잘부탁드립니다&rdquo; &nbsp;&middot;&nbsp; <strong>링크</strong> youtu.be/iVBUwX3TNGo &nbsp;&middot;&nbsp; <strong>태그</strong> 개원, 병원이야기</p>
+    <p class="small">고정 글로 &ldquo;안녕하세요 로컬라이저 박병규입니다 개원강의 만든것 무료로 나눔합니다&rdquo;(2026-12-07)와 &lsquo;개원 올인원&rsquo; 강의 페이지 링크가 보입니다. 최근 글에는 &ldquo;하꼬 유튜버라 &hellip; 50명 채널이 이제 1000명 가까이 됐다고 하니까&rdquo;라는 문장도 있습니다. 병원 개원(창업)과 병원 마케팅을 주제로 콘텐츠를 만들어 온 계정으로 보입니다(리포트 해석).</p>
+  </div>
+
+  <p>리포트가 덧붙이는 배경은 하나입니다. 글에서 &lsquo;AEO/GEO&rsquo;는 &ldquo;공장형으로 집행할 수 있는 상품&rdquo;의 예로 등장합니다. AEO는 Answer Engine Optimization(답변 엔진 최적화), GEO는 Generative Engine Optimization(생성형 AI 검색 최적화)으로, 검색&middot;AI 답변에 인용되도록 콘텐츠를 설계하는 마케팅 영역을 가리킵니다. 작성자가 그 영역에 손을 대지 않았다고 말하는 이유는 뒤의 &lsquo;3.고집&rsquo;에서 풀립니다.</p>
+</section>
+
+<section id="six">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 실패 복기 여섯 가지</span>
+    <h2>&ldquo;정작 제 회사에서는 이걸 실패했습니다&rdquo; &mdash; 수익성에서 장래성까지</h2>
+    <p class="sub">여섯 항목은 서로 따로 놀지 않고 물려 있습니다. 수익성이 무너진 이유가 &lsquo;내부화&rsquo;이고, 내부화가 고집&middot;과부하로 이어지며, 결국 회사 콘셉트와 시장 상황에서 닫힙니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">1</span>수익성 &mdash; 같은 단위로 놓으니 280만 원 vs 150~200만 원</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>회사 운영에서 가장 중요한 건 수익구조입니다.</span>
+      <span>제가 경영 컨설팅을 하면서 가장 중요하게 이야기했던 것도 시스템을 구축하고 공장형으로 운영할 수 있는 구조였는데, 정작 제 회사에서는 이걸 실패했습니다.</span>
+      <span>최근 유튜브 전문 업체와 이야기해 보니 롱폼 영상 4편의 인건비 원가를 150~200만 원 정도로 맞추더라고요.</span>
+      <span>저희 내부 인건비를 계산해 보니 280만 원 정도 나왔습니다 ㅋㅋ</span>
+    </div>
+    <p>첫 항목의 핵심은 숫자 하나입니다. 시장에서 외주로 맡기는 롱폼 영상 4편의 인건비 원가는 150~200만 원인데, 자기 조직이 직접 하면 280만 원이 나왔습니다. &ldquo;연봉을 좀 높게 주기도 했고, 일정을 타이트하게 잡거나 야근시키는 걸 별로 안 좋아하다 보니&rdquo; 그렇게 됐다고 씁니다. 작은 조직에서 외주 없이 여러 업무를 내부에서 하다 보니 전문화도, 비효율 개선도 안 됐다는 진단이 붙습니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 252" role="img" aria-label="롱폼 영상 4편 기준 인건비 원가: 유튜브 전문 업체 150~200만 원, 자체 수행 내부 인건비 280만 원">
+      <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+        <text x="24" y="30" font-size="13" font-weight="700" fill="#5F6B78">롱폼 영상 4편 기준 인건비 원가 (만 원)</text>
+        <line x1="210" y1="50" x2="210" y2="190" stroke="#D9D1C0" stroke-width="1"/>
+        <line x1="350" y1="50" x2="350" y2="190" stroke="#E6E0D4" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="490" y1="50" x2="490" y2="190" stroke="#E6E0D4" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="630" y1="50" x2="630" y2="190" stroke="#E6E0D4" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="210" y="210" font-size="11.5" fill="#8A939C" text-anchor="middle">0</text>
+        <text x="350" y="210" font-size="11.5" fill="#8A939C" text-anchor="middle">100</text>
+        <text x="490" y="210" font-size="11.5" fill="#8A939C" text-anchor="middle">200</text>
+        <text x="630" y="210" font-size="11.5" fill="#8A939C" text-anchor="middle">300</text>
+        <text x="24" y="76" font-size="13.5" font-weight="700" fill="#111820">유튜브 전문 업체</text>
+        <text x="24" y="94" font-size="11.5" fill="#8A939C">외주 원가</text>
+        <rect x="210" y="64" width="280" height="38" rx="6" fill="#CFE3DE"/>
+        <rect x="210" y="64" width="210" height="38" rx="6" fill="#6EAEA4"/>
+        <text x="502" y="89" font-size="14" font-weight="700" fill="#0B4A43">150~200만 원</text>
+        <text x="24" y="146" font-size="13.5" font-weight="700" fill="#111820">자체 수행</text>
+        <text x="24" y="164" font-size="11.5" fill="#8A939C">내부 인건비</text>
+        <rect x="210" y="134" width="392" height="38" rx="6" fill="#1E5F5B"/>
+        <text x="614" y="159" font-size="14" font-weight="700" fill="#111820">280만 원</text>
+        <text x="210" y="238" font-size="12.5" fill="#8A5A12">내부에서 직접 하면 4편당 80~130만 원이 더 든다</text>
+      </g>
+    </svg>
+    <figcaption><b>그림 1.</b> 원문 &lsquo;1.수익성&rsquo;에 나온 두 숫자를 같은 축에 놓았습니다. 100만 원 단위 눈금. 이 비교는 회계상 전체 원가가 아니라 작성자가 밝힌 &lsquo;인건비 원가&rsquo; 기준이며, 외주 견적의 범위(150~200만 원)와 자체 계산(280만 원)의 산정 방식은 원문에 더 적혀 있지 않습니다.</figcaption>
+  </figure>
+
+  <div class="step">
+    <h3><span class="n">2</span>포트폴리오의 부재 &mdash; 매출은 남았는데, 보여 줄 콘텐츠가 없다</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>저희가 주도적으로 마케팅을 진행한 병원들의 매출 포트폴리오는 꽤 좋았습니다.</span>
+      <span>강남권 피부과도 신환 매출의 7% 미만으로 턴키 마케팅을 진행했고, 메인 상권의 피부과들은 대부분 전체 매출의 2%으로 집행하면서 꽤 좋은 성과를 냈습니다.</span>
+      <span>문제는 매출 포트폴리오는 좋은데 임팩트 있는 콘텐츠 포트폴리오를 만들지 못했다는 겁니다.</span>
+      <span>기존 거래처의 매출을 만드는 것과 우리 회사의 매출을 만드는 건 다른 문제더라고요.</span>
+    </div>
+    <p>성과가 없었던 것이 아닙니다. 강남권 피부과 신환 매출의 7% 미만, 메인 상권 피부과는 전체 매출의 2% 정도로 턴키 마케팅을 진행해 &ldquo;꽤 좋은 성과&rdquo;를 냈다고 씁니다. 그러나 &ldquo;신규 거래처를 설득할 만큼 압도적인 콘텐츠 포트폴리오&rdquo;가 없었고, 결국 &ldquo;기존 거래처의 매출을 만드는 것과 우리 회사의 매출을 만드는 건 다른 문제&rdquo;였다는 결론입니다. &ldquo;너네 어차피 잘될 원장님들이랑만 일하는 거 아니냐&rdquo;는 말도 &ldquo;꽤 들었다&rdquo;고 적었습니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">3</span>고집 &mdash; &ldquo;소신이라고 생각했던 것들이 경영의 관점에서는 고집&rdquo;</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>광고대행사가 돈을 벌려면 공장형으로 집행할 수 있는 상품이 필요합니다.</span>
+      <span>그런데 블로그 대량 발행, 상위노출, AEO/GEO 같은 영역에 별로 손을 대지 않았습니다.</span>
+      <span>제가 영업과 경영전략 출신이다 보니 매출에 크게 도움이 되지 않는다고 판단한 것들을 판매하기가 싫더라고요.</span>
+      <span>제가 생각하는 좋은 마케팅과 광고대행사가 수익을 낼 수 있는 마케팅 사이에서 적절한 타협점을 찾았어야 했는데, 그러지 못했습니다.</span>
+      <span>소신이라고 생각했던 것들이 경영의 관점에서는 고집이었던 것 같습니다.</span>
+    </div>
+    <p>두 번째 항목(&lsquo;공장형 상품&rsquo;)과 세 번째 항목이 여기서 만납니다. 돈이 되는 쪽은 알고 있었지만, &ldquo;매출에 크게 도움이 되지 않는다고 판단한 것들&rdquo;을 팔기 싫었다는 것입니다. 영업&middot;경영전략 출신이라 &ldquo;정통 마케터 출신이 아니라 야매 마케터&rdquo;라는 자평도 붙입니다. 이 문단의 마지막 문장이 이 스레드에서 가장 많이 인용될 만한 한 줄입니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">4</span>뇌 과부하 &mdash; 회사가 아니라 &lsquo;직원 몇 명을 데리고 프리랜서&rsquo;</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>제가 일 맡기는 걸 별로 안 좋아합니다.</span>
+      <span>거래처 미팅부터 전략 수립, 콘텐츠 기획, 촬영, 결과물 컨펌까지 대부분 주도적으로 진행했습니다.</span>
+      <span>그러다 보니 가뜩이나 저용량인 뇌에 과부하가 왔습니다.</span>
+      <span>결국 회사라기보다 직원 몇 명을 데리고 프리랜서처럼 일했던 것 같습니다.</span>
+    </div>
+    <p>수익성 항목의 &ldquo;외주를 맡기면 또 마음에 안 들어서&rdquo;와 같은 뿌리입니다. 업무가 위임되지 않으면 조직은 생기지 않습니다. &ldquo;가뜩이나 저용량인 뇌&rdquo;라는 자조가 이 항목의 분위기지만, 문장 자체는 가장 차갑습니다 &mdash; 회사라기보다 프리랜서였다는 자기 진단입니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">5</span>잘못 잡은 회사 콘셉트 &mdash; 전략은 팔리지 않아 실행 상품에 끼워 팔았다</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>'전략은 논리와 창의의 합이다.' 저희 회사의 슬로건이었습니다.</span>
+      <span>그런데 시장에서는 전략이라는 무형의 결과물에 돈을 지불하는 걸 별로 좋아하지 않더라고요.</span>
+      <span>결국 마케팅 실행 상품에 전략을 끼워 팔았습니다. (전체 브랜딩, 채용, 원내 이벤트 기획 및 제작물, crm기획 서비스로 해드림...)</span>
+      <span>문제는 일반적인 광고대행보다 책임의 수위는 높아지고, 업무에 들어가는 시간과 리소스도 많아졌다는 겁니다.</span>
+      <span>제가 팔고 싶은 것과 시장에서 돈을 주고 사고 싶어 하는 것 사이에 간극이 있었습니다.</span>
+    </div>
+    <p>&ldquo;병원의 방향성을 잡고 매출 전략을 수립하는 회사&rdquo;를 만들고 싶었지만, 시장은 무형의 전략에 돈을 내지 않았습니다. 그래서 실행 상품에 끼워 팔았더니 &ldquo;책임의 수위는 높아지고, 업무에 들어가는 시간과 리소스도 많아졌는데&rdquo; 추가 비용을 받는 구조는 아니었습니다. 1번 항목의 원가 상승과 4번 항목의 과부하가 여기서 한 문단으로 정리됩니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">6</span>장래성 &mdash; 단가는 내려가고 원가율은 높고, 고정비는 &ldquo;ㅎㄷㄷ&rdquo;</h3>
+    <div class="quote">
+      <div class="lbl">원문 그대로</div>
+      <span>다른 업종의 광고시장이 어려워지면서 병의원 시장으로 넘어오는 광고대행사들이 많아졌습니다.</span>
+      <span>경쟁은 심해지고 업계 단가는 점점 낮아지는데, 원가율이 높은 상태였습니다.</span>
+      <span>올해는 수익성이 낮아도 확장성 생각해서 운영해 봤는데, 내년에 확장 못할 것 같더라고요</span>
+      <span>지금까지는 거래처 원장님들이 하드캐리해 주셔서 꽤 좋은 매출 성과를 냈다고 생각합니다.</span>
+      <span>그런데 내년에도 내가 이 정도의 성과를 만들어낼 수 있을까? 하는 생각이 들 정도로 업계 난이도가 높아졌습니다.</span>
+      <span>고정비 ㅎㄷㄷ</span>
+    </div>
+    <p>여섯 번째 항목은 회사 내부가 아니라 시장의 문제입니다. 다른 업종에서 밀려온 대행사들이 병의원 시장으로 들어오면서 경쟁은 심해지고 단가는 낮아지는데, 자기 원가율은 높은 상태. &ldquo;올해는 수익성이 낮아도 확장성 생각해서 운영해 봤는데, 내년에 확장 못할 것 같더라고요&rdquo;라는 문장이 정리의 실질적인 방아쇠로 읽힙니다.</p>
+  </div>
+</section>
+
+<section id="closing">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 종합: 경영의 실패</span>
+    <h2>&ldquo;종합해 보자면 경영의 실패라고 생각합니다&rdquo; &mdash; 그리고 회사 이름과 자아</h2>
+    <p class="sub">마지막 글은 책임을 자기에게 돌리고, 대표라는 정체성과 회사 브랜드를 동일시하던 습관을 꺼내며, 감사와 다짐으로 끝납니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">종합 · 03:05:58 KST</span>
+    <p>종합해 보자면 경영의 실패라고 생각합니다.</p>
+    <p>시장에 맞는 수익구조와 운영 시스템을 만들지 못한 건 제 책임이니까요.</p>
+    <p>얼마 전 다른 대표님과 술을 마시다가 대표들은 본인 회사의 브랜드와 자아를 동일시하는 경향이 있다는 이야기를 들었습니다.</p>
+    <p>생각해 보니 저도 꽤 오랜 시간 로컬라이저 박병규로 살아왔더라고요.</p>
+    <footer>@james_park_kyu · <a href="https://www.threads.com/@james_park_kyu/post/DhQqDApk9kU" target="_blank" rel="noopener" style="color:#0B4A43">종합 글</a></footer>
+  </blockquote>
+
+  <p>앞의 여섯 항목이 모두 &lsquo;자기 탓&rsquo;으로 모입니다. 시장 탓(6번)도, 직원 탓도 아닙니다. 그리고 &ldquo;대표들은 본인 회사의 브랜드와 자아를 동일시하는 경향이 있다&rdquo;는 술자리 이야기를 빌려, &ldquo;로컬라이저 박병규&rdquo;라는 이름으로 오래 살아온 자신을 돌아봅니다. 회사를 정리하는 일이 실패이자 정체성의 사건이었다는 뜻입니다.</p>
+
+  <p>끝은 신세 한탄이 아닙니다. &ldquo;믿고 일을 맡겨주셨던 거래처 원장님들께 감사드리고, 정리하는 과정에서 불편을 드려 죄송합니다&rdquo; &rarr; &ldquo;망하긴 했지만 사업했던 시간이 아깝지는 않습니다. 많이 배웠고, 좋은 사람들도 많이 만났으니까요. (일단 재밌었음)&rdquo; &rarr; &ldquo;내년에는 다시 힘내서 새로운 모습으로 찾아뵙겠습니다. 그동안 감사했습니다.&rdquo; 감사&middot;사과&middot;평가&middot;다짐의 순서로 마무리됩니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;망하긴 했지만 사업했던 시간이 아깝지는 않습니다. 많이 배웠고, 좋은 사람들도 많이 만났으니까요. (일단 재밌었음)&rdquo;</p>
+    <cite>원문 &middot; 종합 글</cite>
+  </div>
+</section>
+
+<section id="insight">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 남는 인사이트</span>
+    <h2>소규모 대행사&middot;1인 조직이 자기 회사를 점검할 때 꺼낼 수 있는 다섯 가지</h2>
+    <p class="sub">폐업을 인정한 글에서 건질 수 있는 것은 위로가 아니라 진단 도구입니다. 여섯 항목을 실무 질문으로 바꿔 읽었습니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>같은 단위로 놓는 순간 원가가 드러난다.</b><p>&ldquo;롱폼 영상 4편&rdquo;이라는 같은 산출물에 대해 외주는 150~200만 원, 내부 인건비는 280만 원. 내부에서 하면 싸다고 생각하기 쉬운데, 인건비와 리드타임을 같은 단위로 환산해 보면 반대인 경우가 많습니다. 작성자는 이 비교를 &lsquo;수익성&rsquo; 항목의 첫 논거로 놓았습니다.</p></li>
+    <li><b>위임하지 않으면 조직이 아니라 프리랜서가 된다.</b><p>&ldquo;외주를 맡기면 마음에 안 들어서&rdquo; 모든 업무를 내부화하고, &ldquo;일 맡기는 걸 별로 안 좋아해서&rdquo; 미팅부터 컨펌까지 직접 했다는 두 문장은 같은 뿌리입니다. 작성자가 도달한 진단은 &ldquo;회사라기보다 직원 몇 명을 데리고 프리랜서처럼 일했던 것 같습니다&rdquo;였습니다.</p></li>
+    <li><b>팔리고 싶은 것과 시장이 사고 싶은 것 사이의 간극.</b><p>&ldquo;전략이라는 무형의 결과물&rdquo;에는 돈을 내지 않지만 실행 상품에는 낸다. 그렇다면 전략은 실행 상품 안에 끼워 넣어야 하는데, 끼워 넣으면 책임과 시간이 늘어나므로 그 값을 상품 값에 반영해야 합니다. 작성자는 끼워 팔았지만 &ldquo;그만큼의 비용을 추가로 받는 구조도 아니었&rdquo;다고 씁니다.</p></li>
+    <li><b>매출을 만드는 능력과 신규를 설득하는 능력은 다르다.</b><p>&ldquo;기존 거래처의 매출을 만드는 것과 우리 회사의 매출을 만드는 건 다른 문제더라고요.&rdquo; 성과 숫자(매출 포트폴리오)와 그 성과를 보여 줄 증거(콘텐츠 포트폴리오)는 다릅니다. 전자는 &lsquo;하드캐리해 주신 원장님&rsquo;이 있었다는 말로 자기 안에서 반박이 붙어 버립니다.</p></li>
+    <li><b>소신과 고집의 경계는 경영의 숫자로 그어진다.</b><p>&ldquo;제가 생각하는 좋은 마케팅과 광고대행사가 수익을 낼 수 있는 마케팅 사이에서 적절한 타협점을 찾았어야 했는데, 그러지 못했습니다. 소신이라고 생각했던 것들이 경영의 관점에서는 고집이었던 것 같습니다.&rdquo; 미덕으로 포장된 거절이 매출에서 어떻게 보이는지 적어 두는 것이 이 글의 백미입니다.</p></li>
+  </ol>
+
+  <div class="callout amber">
+    <h3>이 글을 읽을 때 구분해 둘 것</h3>
+    <p><strong>확인된 것.</strong> 작성자가 공개한 회사 정리 소식, 여섯 항목의 자기 평가, 스레드 지표(조회 5.1천&middot;좋아요 79&middot;댓글 22&middot;리포스트 7&middot;공유 35), 화면에 보인 댓글 13건.</p>
+    <p><strong>작성자의 진술일 뿐인 것.</strong> 원가 숫자(150~200만 원, 280만 원), 신환 매출 대비 7%&middot;2%, &ldquo;하드캐리&rdquo; 평가. 회사의 재무제표나 계약서로 검증된 값이 아니며, 산정 방식도 원문에 적혀 있지 않습니다.</p>
+    <p><strong>확인하지 못한 것.</strong> 댓글 22건 중 화면에 보인 20건(이어진 글 7건 + 작성자 답글 1건 + 다른 사람 댓글 12건) 외 나머지 2건, &lsquo;관련 스레드&rsquo; 영역, 로그인해야 보이는 프로필 이전 글.</p>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 스레드의 글쓰기</span>
+    <h2>항목 이름을 달고, 첫 문장에 주장을 말하고, 자조로 닫는다</h2>
+    <p class="sub">사업 실패를 공개 글로 쓰는 방식으로서 읽을 만한 구조입니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">1</span>여섯 항목에 이름을 붙였다 &mdash; 목차가 곧 요약</h3>
+    <p>&lsquo;1.수익성&rsquo; &lsquo;2.포트폴리오의 부재&rsquo; &lsquo;3.고집&rsquo; &lsquo;4.뇌 과부하&rsquo; &lsquo;5.잘못 잡은 회사 콘셉트&rsquo; &lsquo;6.장래성&rsquo;. 각 글의 첫 줄이 소제목이고, 첫 문장이 그 항목의 결론입니다. 예를 들어 &lsquo;4.뇌 과부하&rsquo;는 &ldquo;제가 일 맡기는 걸 별로 안 좋아합니다&rdquo;로 시작하고, &lsquo;3.고집&rsquo;은 &ldquo;광고대행사가 돈을 벌려면 공장형으로 집행할 수 있는 상품이 필요합니다&rdquo;로 시작합니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">2</span>숫자를 두 개만 남겼다 &mdash; 그 둘이 가장 아픈 곳</h3>
+    <p>글 전체에서 가장 구체적인 숫자는 &ldquo;롱폼 영상 4편 &middot; 150~200만 원 &middot; 280만 원&rdquo;입니다. 이어 &ldquo;신환 매출의 7% 미만&rdquo;, &ldquo;전체 매출의 2%&rdquo;가 나옵니다. 많지 않지만 어느 숫자도 추상적이지 않습니다. 보고 싶은 독자(병원 마케팅&middot;대행사 업계)라면 곧바로 자기 숫자와 비교하게 됩니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">3</span>톤은 가볍게, 내용은 무겁게</h3>
+    <p>&ldquo;ㅎㅎ&rdquo;, &ldquo;ㅋㅋ&rdquo;, &ldquo;간택 받았지..&rdquo;, &ldquo;고정비 ㅎㄷㄷ&rdquo;, &ldquo;일단 재밌었음&rdquo;. 자조적인 말투가 실패담의 무게를 낮춥니다. 첫 글의 &ldquo;망한 썰이니까 재밌게 봐주십쇼&rdquo;가 이 스레드 전체의 톤을 정하고, 마지막 글의 &ldquo;일단 재밌었음&rdquo;이 그것을 회수합니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">4</span>남을 비판하지 않고, 자기 이야기만 쓴다</h3>
+    <p>원장님들&middot;직원&middot;경쟁 대행사에 대한 원망이 한 줄도 없습니다. 유일하게 등장하는 &lsquo;남&rsquo;은 &ldquo;다른 대표님과 술을 마시다가&rdquo; 들은 이야기뿐입니다. 반응이 우호적으로 붙은 이유 중 하나로 보입니다(리포트 해석) &mdash; 댓글 대부분이 감사&middot;응원&middot;경험 공유이고, 비판은 보이지 않았습니다.</p>
+  </div>
+
+  <div class="callout amber">
+    <h3>한눈에 보는 이 스레드의 구조</h3>
+    <p><strong>1단.</strong> 인사 + 정리 소식 + &ldquo;망한 썰&rdquo; 예고 (본문)</p>
+    <p><strong>2단.</strong> 실패 이유 여섯 개 &mdash; 수익성 &rarr; 포트폴리오 &rarr; 고집 &rarr; 뇌 과부하 &rarr; 콘셉트 &rarr; 장래성</p>
+    <p><strong>3단.</strong> &ldquo;경영의 실패&rdquo; + 브랜드와 자아 + 감사&middot;사과&middot;다짐 (종합)</p>
+  </div>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 작성자와 지표</span>
+    <h2>팔로워 1,381명, 7시간 만에 조회 5.1천 &mdash; 댓글은 대부분 응원과 경험담</h2>
+    <p class="sub">병원 개원과 병원 마케팅을 주제로 콘텐츠를 운영해 온 계정. 팔로워 규모에 비해 도달이 넓었습니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>확인 내용 (2026-12-23 10:00 KST)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">표시 이름</td><td>박병규</td></tr>
+        <tr><td class="k">핸들</td><td>@james_park_kyu</td></tr>
+        <tr><td class="k">소개</td><td>안녕하세요 박병규입니다 잘부탁드립니다</td></tr>
+        <tr><td class="k">링크 &middot; 태그</td><td>youtu.be/iVBUwX3TNGo &middot; 개원 &middot; 병원이야기</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">1,381명</td></tr>
+        <tr><td class="k">고정 글</td><td>2026-12-07 &mdash; &ldquo;안녕하세요 로컬라이저 박병규입니다 / 개원강의 만든것 무료로 나눔합니다 / 열심히 만들어 보았습니다 / 즐거운 연말 되십쇼&rdquo; (좋아요 5 &middot; 댓글 3 &middot; 공유 4) + &lsquo;로컬라이저 개원 올인원&rsquo; 강의 페이지 링크</td></tr>
+        <tr><td class="k">최근 글</td><td>이 스레드(6시간 전) &middot; 4일 전 &ldquo;하꼬 유튜버라 구독자 원장님들과 식사데이트를 자주하는데 50명 채널이 이제 1000명 가까이 됐다고 하니까 많이들 놀라신다 / 안녕하세요 박병규입니다 잘부탁드립니다&rdquo; &middot; 2026-11-29 &ldquo;12월도 안됐는데 카리나가 크리스마스 문닫고 시작함..&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">비로그인 상태에서 보인 프로필 정보입니다. 그 아래 글은 &ldquo;로그인하여 james_park_kyu님의 소식을 더 확인해보세요&rdquo; 안내로 막혀 더 보지 못했습니다.</p>
+
+  <h3>지표 &mdash; 2026-12-23 10:00 KST 확인</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>글</th><th class="num">시각 (KST)</th><th class="num">좋아요</th><th class="num">댓글</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문</td><td class="num">03:05:35</td><td class="num">79</td><td class="num">22</td></tr>
+        <tr><td class="k">1.수익성</td><td class="num">03:05:38</td><td class="num">15</td><td class="num">1</td></tr>
+        <tr><td class="k">2.포트폴리오의 부재</td><td class="num">03:05:42</td><td class="num">12</td><td class="num">1</td></tr>
+        <tr><td class="k">3.고집</td><td class="num">03:05:45</td><td class="num">9</td><td class="num">1</td></tr>
+        <tr><td class="k">4.뇌 과부하</td><td class="num">03:05:48</td><td class="num">9</td><td class="num">1</td></tr>
+        <tr><td class="k">5.잘못 잡은 회사 콘셉트</td><td class="num">03:05:51</td><td class="num">13</td><td class="num">2</td></tr>
+        <tr><td class="k">6.장래성</td><td class="num">03:05:54</td><td class="num">11</td><td class="num">1</td></tr>
+        <tr><td class="k">종합</td><td class="num">03:05:58</td><td class="num">28</td><td class="num">&mdash;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">본문 조회수는 페이지 상단 표시(&ldquo;조회 5.1천회&rdquo;), 본문 반응은 좋아요 79 &middot; 댓글 22 &middot; 리포스트 7 &middot; 공유 35입니다. 이어진 글의 리포스트&middot;공유 버튼에는 숫자가 표시되지 않았습니다. 댓글 22건 중 화면에 보인 것은 이어진 글 7건, 작성자 답글 1건, 다른 사람 댓글 12건을 합한 20건입니다(나머지 2건은 비로그인 화면에서 보이지 않았습니다).</p>
+
+  <h3>화면에 보인 댓글&middot;답글 13건 (페이지 표시 순)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>댓글</th><th class="num">시각 (KST)</th><th class="num">좋아요</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">@hyewonchacha</td><td class="num">09:14</td><td class="num">1</td><td>&ldquo;아니다 싶으면 과감히 정리하는 것&rdquo; &mdash; 존경한다, 나무가 가지치기를 하면 더 굳건히 자라듯 앞으로 행보를 기대한다</td></tr>
+        <tr><td class="k">@james_park_kyu<span class="note">작성자 답글</span></td><td class="num">09:23</td><td class="num">1</td><td>&ldquo;늘 좋은말씀 감사합니다 ㅎㅎ&rdquo;</td></tr>
+        <tr><td class="k">@haehwa_marketing_taeyong</td><td class="num">08:02</td><td class="num">2</td><td>&ldquo;대표님 안녕하세요, 말씀 나누고 싶은데, 쪽지 요청드릴 수 있을지요&rdquo;</td></tr>
+        <tr><td class="k">@yourealin</td><td class="num">05:31</td><td class="num">1</td><td>&ldquo;나 형 없으면 못사는뎁...&rdquo;</td></tr>
+        <tr><td class="k">@rich_father486</td><td class="num">07:56</td><td class="num">1</td><td>&ldquo;다음에 하시면 크게 성공하시겠어요&rdquo;</td></tr>
+        <tr><td class="k">@antiartcartel</td><td class="num">08:36</td><td class="num">1</td><td>&ldquo;대행사를 운영해보았던 입장으로, 공유하신 경험담에 큰 공감됩니다. 고생 많으셨습니다. 앞날을 응원합니다.&rdquo;</td></tr>
+        <tr><td class="k">@kbeauty.folder</td><td class="num">08:21</td><td class="num">2</td><td>&ldquo;구구절절 이해됩니다&rdquo; &mdash; 고퀄을 추구하는 곳들의 공통된 &lsquo;욕심의 덫&rsquo;, 더 잘해 주고 싶어서 갈아넣는 구조</td></tr>
+        <tr><td class="k">@nochange_nofuture</td><td class="num">08:28</td><td class="num">1</td><td>&ldquo;항상 직원들에게 말하는 매일을 복기하는 습관… 고생 많으셨습니다. 멋있으세여&rdquo;</td></tr>
+        <tr><td class="k">@yoon_doro</td><td class="num">06:21</td><td class="num">1</td><td>&ldquo;복기까지 하시는게 더 큰일 잘하실거 같습니다.&rdquo;</td></tr>
+        <tr><td class="k">@choigpt_ai</td><td class="num">08:01</td><td class="num">1</td><td>&ldquo;오호&rdquo;</td></tr>
+        <tr><td class="k">@high_high_22</td><td class="num">09:20</td><td class="num">1</td><td>&ldquo;끝은 아니죠!&rdquo;</td></tr>
+        <tr><td class="k">@soniasoodeng</td><td class="num">08:55</td><td class="num">1</td><td>&ldquo;너무 공감이가네요. 또다른 시작을 응원합니다.&rdquo;</td></tr>
+        <tr><td class="k">@danee_marktive</td><td class="num">09:39</td><td class="num">0</td><td>&ldquo;복기하는 모습에서 배웁니다. 고생하셨어요.&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">시각은 각 댓글의 &lt;time&gt; 값을 KST로 옮긴 것입니다. &ldquo;0&rdquo;은 좋아요 버튼에 숫자가 없던 댓글입니다. 페이지 아래 &lsquo;관련 스레드&rsquo;는 비로그인 화면에서 내용이 로드되지 않아 확인하지 않았습니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">09 &mdash; 원문 전문</span>
+    <h2>본문 &middot; 이어진 일곱 글 &middot; 댓글 &mdash; 원문 표기와 줄바꿈 그대로</h2>
+    <p class="sub">맞춤법&middot;띄어쓰기&middot;따옴표를 포함해 적힌 그대로 옮겼습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 · 2026-12-23 03:05:35 KST</span>
+    <p>안녕하세요. 로컬라이저 박병규입니다.</p>
+    <p>저희가 병원 광고대행업을 정리하게 되었습니다.</p>
+    <p>지난달부터 정리하고 있었는데, 거래처 원장님들께 먼저 인사드리고 기존 업무를 마무리하는 게 우선이다 보니 이제야 이야기하게 되네요 ㅎㅎ</p>
+    <p>오늘은 제가 병원 광고대행업을 하면서 느꼈던 점과 회사를 운영하면서 어려웠던 부분에 대해 이야기해 보려고 합니다.</p>
+    <p>나름 병원 경영 컨설팅을 하던 사람이 본인 회사는 왜 정리하게 됐는지 복기해 봤습니다.</p>
+    <p>망한 썰이니까 재밌게 봐주십쇼.</p>
+    <footer>@james_park_kyu · 2026-12-23 03:05:35 KST · <a href="https://www.threads.com/@james_park_kyu/post/DhQqAQzk1lG" target="_blank" rel="noopener" style="color:#0B4A43">원문 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">1.수익성 · 작성자 · 03:05:38 KST</span>
+    <p>1.수익성</p>
+    <p>회사 운영에서 가장 중요한 건 수익구조입니다.</p>
+    <p>제가 경영 컨설팅을 하면서 가장 중요하게 이야기했던 것도 시스템을 구축하고 공장형으로 운영할 수 있는 구조였는데, 정작 제 회사에서는 이걸 실패했습니다.</p>
+    <p>제가 마케팅 업무를 대부분 할 줄 알고, 외주를 맡기면 또 마음에 안 들어서 작은 조직에서 모든 업무를 내부적으로 수행하려고 했던 게 문제였습니다.</p>
+    <p>최근 유튜브 전문 업체와 이야기해 보니 롱폼 영상 4편의 인건비 원가를 150~200만 원 정도로 맞추더라고요.</p>
+    <p>저희 내부 인건비를 계산해 보니 280만 원 정도 나왔습니다 ㅋㅋ</p>
+    <p>연봉을 좀 높게 주기도 했고, 일정을 타이트하게 잡거나 야근시키는 걸 별로 안 좋아하다 보니 이렇게 됐습니다.</p>
+    <p>작은 조직에서 외주 없이 다양한 업무를 수행하다 보니 전문화가 안 되고 비효율이 발생한 부분도 컸습니다.</p>
+    <footer>@james_park_kyu · <a href="https://www.threads.com/@james_park_kyu/post/DhQqAoGE7se" target="_blank" rel="noopener" style="color:#0B4A43">1.수익성</a> · 좋아요 15</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">2.포트폴리오의 부재 · 작성자 · 03:05:42 KST</span>
+    <p>2.포트폴리오의 부재</p>
+    <p>저희가 주도적으로 마케팅을 진행한 병원들의 매출 포트폴리오는 꽤 좋았습니다.</p>
+    <p>너네 어차피 잘될 원장님들이랑만 일하는 거 아니냐는 이야기도 꽤 들었습니다. (제가 고른 적은 없습니다. 간택 받았지..)</p>
+    <p>강남권 피부과도 신환 매출의 7% 미만으로 턴키 마케팅을 진행했고, 메인 상권의 피부과들은 대부분 전체 매출의 2%으로 집행하면서 꽤 좋은 성과를 냈습니다.</p>
+    <p>문제는 매출 포트폴리오는 좋은데 임팩트 있는 콘텐츠 포트폴리오를 만들지 못했다는 겁니다.</p>
+    <p>콘텐츠 결과물도 그래도 평타 이상은 쳤다고 생각합니다.</p>
+    <p>다만 신규 거래처를 설득할 만큼 압도적인 콘텐츠 포트폴리오는 없었습니다.</p>
+    <p>기존 거래처의 매출을 만드는 것과 우리 회사의 매출을 만드는 건 다른 문제더라고요.</p>
+    <footer>@james_park_kyu · <a href="https://www.threads.com/@james_park_kyu/post/DhQqBEik8X7" target="_blank" rel="noopener" style="color:#0B4A43">2.포트폴리오의 부재</a> · 좋아요 12</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">3.고집 · 작성자 · 03:05:45 KST</span>
+    <p>3.고집</p>
+    <p>광고대행사가 돈을 벌려면 공장형으로 집행할 수 있는 상품이 필요합니다.</p>
+    <p>그런데 블로그 대량 발행, 상위노출, AEO/GEO 같은 영역에 별로 손을 대지 않았습니다.</p>
+    <p>플레이스 상위노출 정도만 외주로 진행했고요.</p>
+    <p>제가 영업과 경영전략 출신이다 보니 매출에 크게 도움이 되지 않는다고 판단한 것들을 판매하기가 싫더라고요.</p>
+    <p>정통 마케터 출신이 아니라 야매 마케터다 보니 기술적인 마케팅에 대한 이해도가 부족했던 것도 있습니다.</p>
+    <p>제가 생각하는 좋은 마케팅과 광고대행사가 수익을 낼 수 있는 마케팅 사이에서 적절한 타협점을 찾았어야 했는데, 그러지 못했습니다.</p>
+    <p>소신이라고 생각했던 것들이 경영의 관점에서는 고집이었던 것 같습니다.</p>
+    <footer>@james_park_kyu · <a href="https://www.threads.com/@james_park_kyu/post/DhQqBe4ky-9" target="_blank" rel="noopener" style="color:#0B4A43">3.고집</a> · 좋아요 9</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">4.뇌 과부하 · 작성자 · 03:05:48 KST</span>
+    <p>4.뇌 과부하</p>
+    <p>제가 일 맡기는 걸 별로 안 좋아합니다.</p>
+    <p>거래처 미팅부터 전략 수립, 콘텐츠 기획, 촬영, 결과물 컨펌까지 대부분 주도적으로 진행했습니다.</p>
+    <p>그러다 보니 가뜩이나 저용량인 뇌에 과부하가 왔습니다.</p>
+    <p>결국 회사라기보다 직원 몇 명을 데리고 프리랜서처럼 일했던 것 같습니다.</p>
+    <footer>@james_park_kyu · <a href="https://www.threads.com/@james_park_kyu/post/DhQqB10k0PU" target="_blank" rel="noopener" style="color:#0B4A43">4.뇌 과부하</a> · 좋아요 9</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">5.잘못 잡은 회사 콘셉트 · 작성자 · 03:05:51 KST</span>
+    <p>5.잘못 잡은 회사 콘셉트</p>
+    <p>'전략은 논리와 창의의 합이다.' 저희 회사의 슬로건이었습니다.</p>
+    <p>마케팅을 실행하는 회사보다는 병원의 방향성을 잡고 매출 전략을 수립하는 회사를 만들고 싶었습니다.</p>
+    <p>그런데 시장에서는 전략이라는 무형의 결과물에 돈을 지불하는 걸 별로 좋아하지 않더라고요.</p>
+    <p>결국 마케팅 실행 상품에 전략을 끼워 팔았습니다. (전체 브랜딩, 채용, 원내 이벤트 기획 및 제작물, crm기획 서비스로 해드림...)</p>
+    <p>문제는 일반적인 광고대행보다 책임의 수위는 높아지고, 업무에 들어가는 시간과 리소스도 많아졌다는 겁니다.</p>
+    <p>그렇다고 그만큼의 비용을 추가로 받는 구조도 아니었고요.</p>
+    <p>제가 팔고 싶은 것과 시장에서 돈을 주고 사고 싶어 하는 것 사이에 간극이 있었습니다.</p>
+    <footer>@james_park_kyu · <a href="https://www.threads.com/@james_park_kyu/post/DhQqCIhkzs0" target="_blank" rel="noopener" style="color:#0B4A43">5.잘못 잡은 회사 콘셉트</a> · 좋아요 13</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">6.장래성 · 작성자 · 03:05:54 KST</span>
+    <p>6.장래성</p>
+    <p>다른 업종의 광고시장이 어려워지면서 병의원 시장으로 넘어오는 광고대행사들이 많아졌습니다.</p>
+    <p>경쟁은 심해지고 업계 단가는 점점 낮아지는데, 원가율이 높은 상태였습니다.</p>
+    <p>이런 상황에서 사업을 계속 이어가는 게 의미가 있을까 하는 생각이 들었습니다.</p>
+    <p>올해는 수익성이 낮아도 확장성 생각해서 운영해 봤는데, 내년에 확장 못할 것 같더라고요</p>
+    <p>지금까지는 거래처 원장님들이 하드캐리해 주셔서 꽤 좋은 매출 성과를 냈다고 생각합니다.</p>
+    <p>그런데 내년에도 내가 이 정도의 성과를 만들어낼 수 있을까? 하는 생각이 들 정도로 업계 난이도가 높아졌습니다.</p>
+    <p>고정비 ㅎㄷㄷ</p>
+    <footer>@james_park_kyu · <a href="https://www.threads.com/@james_park_kyu/post/DhQqCj5Ez7d" target="_blank" rel="noopener" style="color:#0B4A43">6.장래성</a> · 좋아요 11</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">종합 · 작성자 · 03:05:58 KST</span>
+    <p>종합해 보자면 경영의 실패라고 생각합니다.</p>
+    <p>시장에 맞는 수익구조와 운영 시스템을 만들지 못한 건 제 책임이니까요.</p>
+    <p>얼마 전 다른 대표님과 술을 마시다가 대표들은 본인 회사의 브랜드와 자아를 동일시하는 경향이 있다는 이야기를 들었습니다.</p>
+    <p>생각해 보니 저도 꽤 오랜 시간 로컬라이저 박병규로 살아왔더라고요.</p>
+    <p>막상 회사를 정리하니까 마음이 안 좋긴 하네요.</p>
+    <p>믿고 일을 맡겨주셨던 거래처 원장님들께 감사드리고, 정리하는 과정에서 불편을 드려 죄송합니다.</p>
+    <p>망하긴 했지만 사업했던 시간이 아깝지는 않습니다.</p>
+    <p>많이 배웠고, 좋은 사람들도 많이 만났으니까요. (일단 재밌었음)</p>
+    <p>내년에는 다시 힘내서 새로운 모습으로 찾아뵙겠습니다.</p>
+    <p>그동안 감사했습니다.</p>
+    <footer>@james_park_kyu · <a href="https://www.threads.com/@james_park_kyu/post/DhQqDApk9kU" target="_blank" rel="noopener" style="color:#0B4A43">종합</a> · 좋아요 28</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 1 · @hyewonchacha · 2026-12-23 09:14 KST</span>
+    <p>살면서 제일 힘든게 인간관계든, 주식이든.사업이든 아니다 싶으면 과감히 정리하는 것이라 생각합니다. 저역시 그걸 못해서 고난이구요. 존경합니다. 나무가 가지치기를 하면, 더 굳건히 자라듯 앞으로 행보 더 기대하겠습니다</p>
+    <footer><a href="https://www.threads.com/@hyewonchacha/post/DhRUOjRo1xm" target="_blank" rel="noopener" style="color:#0B4A43">댓글 1</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">댓글 1의 답글 · 작성자 · 2026-12-23 09:23 KST</span>
+    <p>늘 좋은말씀 감사합니다 ㅎㅎ</p>
+    <footer>@james_park_kyu · <a href="https://www.threads.com/@james_park_kyu/post/DhRVTRJkw6v" target="_blank" rel="noopener" style="color:#0B4A43">작성자 답글</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 2 · @haehwa_marketing_taeyong · 2026-12-23 08:02 KST</span>
+    <p>대표님 안녕하세요, 말씀 나누고 싶은데, 쪽지 요청드릴 수 있을지요</p>
+    <footer><a href="https://www.threads.com/@haehwa_marketing_taeyong/post/DhRL-l-mC7f" target="_blank" rel="noopener" style="color:#0B4A43">댓글 2</a> · 좋아요 2</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 3 · @yourealin · 2026-12-23 05:31 KST</span>
+    <p>나 형 없으면 못사는뎁...</p>
+    <footer><a href="https://www.threads.com/@yourealin/post/DhQ6tLrGB_w" target="_blank" rel="noopener" style="color:#0B4A43">댓글 3</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 4 · @rich_father486 · 2026-12-23 07:56 KST</span>
+    <p>다음에 하시면 크게 성공하시겠어요</p>
+    <footer><a href="https://www.threads.com/@rich_father486/post/DhRLSR5EpLB" target="_blank" rel="noopener" style="color:#0B4A43">댓글 4</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 5 · @antiartcartel · 2026-12-23 08:36 KST</span>
+    <p>대행사를 운영해보았던 입장으로, 공유하신 경험담에 큰 공감됩니다.<br>고생 많으셨습니다. 앞날을 응원합니다.</p>
+    <footer><a href="https://www.threads.com/@antiartcartel/post/DhRP4uSjxTn" target="_blank" rel="noopener" style="color:#0B4A43">댓글 5</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 6 · @kbeauty.folder · 2026-12-23 08:21 KST</span>
+    <p>구구절절 이해됩니다 고퀄추구하는 곳들 공통적인 욕심의 덫과 더 잘해주고 싶어서 갈아넣는 구조<br>이래저래 하고 싶은 말은 많지만 그동안 고생 많으셨습니다</p>
+    <footer><a href="https://www.threads.com/@kbeauty.folder/post/DhROI4ZGAzJ" target="_blank" rel="noopener" style="color:#0B4A43">댓글 6</a> · 좋아요 2</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 7 · @nochange_nofuture · 2026-12-23 08:28 KST</span>
+    <p>항상 직원들에게 말하는 매일을 복기하는 습관…<br>고생 많으셨습니다.<br>멋있으세여</p>
+    <footer><a href="https://www.threads.com/@nochange_nofuture/post/DhRO_JtoylA" target="_blank" rel="noopener" style="color:#0B4A43">댓글 7</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 8 · @yoon_doro · 2026-12-23 06:21 KST</span>
+    <p>복기까지 하시는게 더 큰일 잘하실거 같습니다.</p>
+    <footer><a href="https://www.threads.com/@yoon_doro/post/DhRAaEMkqT0" target="_blank" rel="noopener" style="color:#0B4A43">댓글 8</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 9 · @choigpt_ai · 2026-12-23 08:01 KST</span>
+    <p>오호</p>
+    <footer><a href="https://www.threads.com/@choigpt_ai/post/DhRL208mpSa" target="_blank" rel="noopener" style="color:#0B4A43">댓글 9</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 10 · @high_high_22 · 2026-12-23 09:20 KST</span>
+    <p>끝은 아니죠!</p>
+    <footer><a href="https://www.threads.com/@high_high_22/post/DhRU5LnkpKv" target="_blank" rel="noopener" style="color:#0B4A43">댓글 10</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 11 · @soniasoodeng · 2026-12-23 08:55 KST</span>
+    <p>너무 공감이가네요. 또다른 시작을 응원합니다.</p>
+    <footer><a href="https://www.threads.com/@soniasoodeng/post/DhRSAdrksmF" target="_blank" rel="noopener" style="color:#0B4A43">댓글 11</a> · 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">댓글 12 · @danee_marktive · 2026-12-23 09:39 KST</span>
+    <p>복기하는 모습에서 배웁니다. 고생하셨어요.</p>
+    <footer><a href="https://www.threads.com/@danee_marktive/post/DhRXCwPk65R" target="_blank" rel="noopener" style="color:#0B4A43">댓글 12</a> · 좋아요 0</footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@james_park_kyu/post/DhQqAQzk1lG" target="_blank" rel="noopener">threads.com/@james_park_kyu/post/DhQqAQzk1lG</a> — 공유 링크 threads.com/share/Gc7zAnRHg에서 연결 (2026-12-23 10:00 KST 확인). 이어진 글 <a href="https://www.threads.com/@james_park_kyu/post/DhQqAoGE7se" target="_blank" rel="noopener">DhQqAoGE7se</a> · <a href="https://www.threads.com/@james_park_kyu/post/DhQqBEik8X7" target="_blank" rel="noopener">DhQqBEik8X7</a> · <a href="https://www.threads.com/@james_park_kyu/post/DhQqBe4ky-9" target="_blank" rel="noopener">DhQqBe4ky-9</a> · <a href="https://www.threads.com/@james_park_kyu/post/DhQqB10k0PU" target="_blank" rel="noopener">DhQqB10k0PU</a> · <a href="https://www.threads.com/@james_park_kyu/post/DhQqCIhkzs0" target="_blank" rel="noopener">DhQqCIhkzs0</a> · <a href="https://www.threads.com/@james_park_kyu/post/DhQqCj5Ez7d" target="_blank" rel="noopener">DhQqCj5Ez7d</a> · <a href="https://www.threads.com/@james_park_kyu/post/DhQqDApk9kU" target="_blank" rel="noopener">DhQqDApk9kU</a> · 작성자 답글 <a href="https://www.threads.com/@james_park_kyu/post/DhRVTRJkw6v" target="_blank" rel="noopener">DhRVTRJkw6v</a></dd>
+    <dt>작성자</dt>
+    <dd>@james_park_kyu (박병규 &middot; 로컬라이저) · 팔로워 1,381명 · 소개 &ldquo;안녕하세요 박병규입니다 잘부탁드립니다&rdquo; · 링크 youtu.be/iVBUwX3TNGo · 태그 개원, 병원이야기</dd>
+    <dt>지표</dt>
+    <dd>본문 조회 5.1천 · 좋아요 79 · 댓글 22 · 리포스트 7 · 공유 35 (2026-12-23 10:00 KST 확인값, 이후 변동 가능). 이어진 글 좋아요 15&middot;12&middot;9&middot;9&middot;13&middot;11&middot;28</dd>
+    <dt>첨부</dt>
+    <dd>없음 (사진&middot;영상&middot;외부 링크 없음)</dd>
+    <dt>정리</dt>
+    <dd>2026-12-23 · 콘텐츠 인사이트 아카이브 · 인사이트 (#일하는 방식, #커리어·조직, #마케팅·SNS)</dd>
+  </dl>
+  <p class="fine">원문 본문&middot;이어진 글&middot;댓글은 표기를 그대로 옮겼습니다(맞춤법&middot;띄어쓰기&middot;따옴표 포함). 2절의 구성 표, 4~6절의 해설&middot;인사이트, 7절의 글쓰기 분석, 그림 1은 리포트의 2차 정리입니다.</p>
+  <p class="fine">확인 한계 — ① 로그아웃 상태에서 확인했으며 지표는 2026-12-23 10:00 KST 값입니다. ② 댓글 22건 중 화면에 보인 것은 20건(이어진 글 7건 &middot; 작성자 답글 1건 &middot; 다른 사람 댓글 12건)이며, 나머지 2건과 &lsquo;관련 스레드&rsquo; 영역은 비로그인 화면에서 보이지 않았습니다. ③ 프로필은 고정 글과 최근 글 2건만 보이고 그 이전 글은 로그인해야 볼 수 있습니다. ④ 원가 숫자(150~200만 원, 280만 원), 신환 매출 대비 7%&middot;2%, &ldquo;하드캐리&rdquo; 평가는 작성자의 진술이며 회계 자료&middot;계약서로 검증하지 않았습니다. ⑤ &lsquo;AEO/GEO&rsquo;의 뜻풀이는 리포트가 일반적으로 알려진 정의를 덧붙인 것입니다. ⑥ 작성자가 공개한 회사 이름&middot;이름은 원문 표기 그대로 두었습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-23</p>
+</footer>
+
+</div>
+</body>
+</html>

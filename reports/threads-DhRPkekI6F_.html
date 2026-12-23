@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>팔로워 47명 계정이 노출 75만 — 30초 시뮬레이터가 링크 클릭 9.6%를 만든 이유 | 고반응 레퍼런스 매거진</title>
+<meta name="description" content="일본 note 작성자 テト가 스마트파칭코 「eSAOアリシゼーション 夜空」의 RUSH만 30초 안에 돌리는 시뮬레이터를 X에 올렸다. 공개 당시 팔로워 47명 계정의 게시물은 노출 8~35회·좋아요 0에서 시작해 노출 75만·링크 클릭 72,169회(약 9.6%)까지 갔다. '읽는 것'을 '만지는 것'으로 바꾼 형태와 그 한계를 기사와 스레드로 읽는다.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#A83824;
+    --accent-soft:#F7E7E2;
+    --accent-line:#EBD3C9;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#EBD3C9;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#7A2517;}
+  .metabar li.hot span{color:#C08A7A;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  pre.prompt{
+    margin:0 0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 24px;font-family:var(--mono);
+    font-size:13.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    box-shadow:var(--shadow);
+  }
+  pre.prompt .pt{color:var(--accent);font-weight:700;}
+  .code-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    font-size:12.5px;color:var(--muted);margin:0 0 10px;
+  }
+  .code-head .badge{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .code-head .src{color:var(--muted-2);font-size:12px;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#7A2517;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#7A2517;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .step{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--line);}
+  .step:last-of-type{border-bottom:0;}
+  .step h3{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step h3 .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:0 0 auto;
+  }
+  .step .quote{
+    margin:0 0 12px;padding:14px 16px;background:#FBFAF6;border:1px solid var(--line);
+    border-radius:10px;font-size:14.6px;line-height:1.78;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .step .quote span{display:block;}
+  .step .quote .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin-bottom:6px;}
+  .step p{font-size:15.5px;line-height:1.75;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#7A2517;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #E3C4B8;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,pre.prompt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,pre.prompt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+  .foot code{font-size:.85em;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@ikokuno_ma_me</b><span class="dot"></span>
+    <span>2026-12-23</span>
+  </div>
+  <h1>팔로워 47명 계정이 노출 75만
+    <span class="thin">30초 시뮬레이터가 링크 클릭 9.6%를 만든 이유 — &lsquo;읽는 것&rsquo;을 &lsquo;만지는 것&rsquo;으로 바꾼 X 게시물의 역주행을 일본 note 기사로 읽는다</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@ikokuno_ma_me</strong>(mame)가 2026-12-23 08:33 KST에 올린 스레드. 일본 note 작성자 <strong>テト@数字であそぶ人</strong>(@Teto_utsuHito)이 2026-12-19 13:28 JST에 공개한 「はじめてのnote 公開時に47人しかいなかった弱小アカウントで75万インプ突破しました！」를 네 문단으로 요약합니다. 스마트파칭코 「eSAOアリシゼーション 夜空」의 SWORD RUSH만 30초 안에 돌려 결과를 보여 주는 시뮬레이터를 X에 올렸더니, 팔로워 47명 계정의 게시물이 노출 75만·링크 클릭 72,169회(약 9.6%)까지 갔다는 기록입니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 13</li>
+    <li><span>좋아요</span> 1</li>
+    <li><span>댓글</span> 1</li>
+    <li><span>공유</span> 2</li>
+    <li><span>팔로워</span> 1,387</li>
+    <li class="hot"><span>확인</span> 2026-12-23 09:05 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@ikokuno_ma_me/post/DhRPkekI6F_" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>스레드 한눈에</a>
+    <a href="#numbers"><b>03</b>숫자 타임라인</a>
+    <a href="#why"><b>04</b>읽지 않아도 되는 형태</a>
+    <a href="#caveat"><b>05</b>작성자가 먼저 꺼낸 반론</a>
+    <a href="#next"><b>06</b>반응이 알려준 다음 것</a>
+    <a href="#takeaway"><b>07</b>기획자에게 옮기면</a>
+    <a href="#craft"><b>08</b>스레드의 글쓰기</a>
+    <a href="#author"><b>09</b>작성자와 지표</a>
+    <a href="#text"><b>10</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>팔로워 47명 → 노출 75만 · 링크 클릭 9.6% &mdash; 무기는 버튼 하나, 30초, 원탭 결과였다</h2>
+  <ol>
+    <li><b>훅.</b> &ldquo;팔로워 47명이던 계정의 게시물이 노출 75만 회를 넘겼습니다.&rdquo; 일본 note 작성자 テト가 스마트파칭코 「eSAOアリシゼーション 夜空」의 SWORD RUSH만 돌릴 수 있는 시뮬레이터를 X에 올린 결과입니다.</li>
+    <li><b>숫자.</b> 공개 당일 밤~다음 날 오전 9시경까지 노출 8~35회·좋아요 0 &rarr; 12월 17일 14:05에는 노출 59,588·좋아요 414·리포스트 44·링크 클릭 8,066회 &rarr; 18시경에는 노출 25만·좋아요 1,336·리포스트 175·링크 클릭 29,152회·프로필 방문 819회 &rarr; 기사 작성 시점에는 노출 75만·링크 클릭 72,169회(노출의 약 <em>9.6%</em>).</li>
+    <li><b>가설 &mdash; &ldquo;読まなくていい&rdquo;(읽지 않아도 된다).</b> 기사 링크는 열고, 읽고, 이해한 뒤에야 반응하게 되지만, 시뮬레이터는 열면 버튼이 있고 누르면 RUSH가 시작돼 설명을 읽지 않아도 원탭으로 「万発いった」「駆け抜けた」 같은 결과가 나옵니다.</li>
+    <li><b>설계 &mdash; 노는 이유와 자랑할 이유를 같은 화면에.</b> 당첨 순간에만 멈추는 PUSH, 연차 수·도달 스테이지·출구를 모은 결과 카드, 万発을 넘으면 무지개색이 되는 출구. 결과 인증과 &ldquo;이걸 부적으로 실기로 놀러 갔다&rdquo;는 반응까지 이어졌습니다.</li>
+    <li><b>단서 &mdash; 우연을 먼저 인정한다.</b> 작성자는 이유를 단정할 수 없고 기종 인기·타이밍·초기 반응자 등 우연이 컸다고 적습니다. 그래도 &ldquo;触って遊べるもの&rdquo;(만져서 노는 것)은 읽기까지의 벽이 낮다고 봅니다. 스레드 작성자의 한 줄: &ldquo;클릭은 호기심이 아니라 참여에서 나옵니다.&rdquo;</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 스레드 한눈에</span>
+    <h2>본문 네 문단, 작성자 답글 한 줄 &mdash; 사진·영상 없이 기사 링크 카드 하나</h2>
+    <p class="sub">본문은 결과 숫자로 시작해 타임라인·가설·행동 지침 순으로 내려가고, 답글에 원문 기사 링크를 답니다. 스레드 자체의 반응은 아직 작습니다.</p>
+  </div>
+
+  <p class="lead">스레드는 글 두 개로 끝납니다. 본문(2026-12-23 08:33 KST)이 일본 note 기사 하나를 요약하고, 같은 시각 작성자 답글이 &ldquo;출처:&rdquo;와 함께 기사 주소를 붙입니다. 비로그인 화면에서 댓글 수는 1로 표시되며, 그 1건이 이 작성자 답글입니다. 별도 사진·영상·캐러셀은 없고, 본문 아래 note 기사 링크 카드(제목 + 머리 이미지)가 전부입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th class="num">시각 (KST)</th><th>담긴 내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문<span class="note">DhRPkekI6F_</span></td><td class="num">08:33</td><td>① &ldquo;팔로워 47명이던 계정의 게시물이 노출 75만 회를 넘겼습니다&rdquo; ② 시뮬레이터와 노출·클릭 추이(8~35회 &rarr; 59,588회 &rarr; 25만 회 &rarr; 75만 회, 링크 클릭 72,169회·약 9.6%) ③ 작성자는 이유를 단정할 수 없고 우연도 컸다고 함 &mdash; &lsquo;읽는 것&rsquo;에서 &lsquo;만지는 것&rsquo;으로 ④ 콘텐츠를 기획한다면 설명보다 직접 해 볼 수 있는 장치를 먼저 붙이라, 클릭은 호기심이 아니라 참여에서 나온다</td></tr>
+        <tr><td class="k">작성자 답글<span class="note">DhRPkd8o2QL</span></td><td class="num">08:33</td><td>출처: <code>https://note.com/toscan_8/n/nd4d4d301232a</code></td></tr>
+        <tr><td class="k">첨부<span class="note">링크 카드</span></td><td class="num">&mdash;</td><td>note 카드 1장 &mdash; 「はじめてのnote 公開時に47人しかいなかった弱小アカウントで75万インプ突破しました！｜テト@数字であそぶ人」. 머리 이미지에 「フォロワー47人から75万インプ達成!?」 문구와 캐릭터 일러스트. 별도 이미지·영상 없음</td></tr>
+        <tr><td class="k">댓글<span class="note">표시 1건</span></td><td class="num">&mdash;</td><td>위 작성자 출처 답글 1건. 다른 사람의 댓글은 비로그인 화면에 보이지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">본문·답글 모두 페이지에 &ldquo;31분&rdquo;으로 표시됩니다. 페이지 데이터의 <code>taken_at</code> 값은 1797982430·1797982431(2026-12-23 08:33:50~51 KST)로 1초 차이입니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;콘텐츠를 기획한다면 설명보다 직접 해 볼 수 있는 장치를 먼저 붙이십시오. 클릭은 호기심이 아니라 참여에서 나옵니다.&rdquo;</p>
+    <cite>@ikokuno_ma_me · 본문 4문단(스레드 작성자의 정리)</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">13</span><span class="lab">조회 (본문)</span></div>
+    <div class="metric"><span class="num">1</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">1</span><span class="lab">댓글 · 작성자 답글</span></div>
+    <div class="metric"><span class="num">2</span><span class="lab">공유</span></div>
+    <div class="metric"><span class="num">1,387</span><span class="lab">작성자 팔로워</span></div>
+  </div>
+
+  <p>지표는 작지만, 이 스레드가 나르는 숫자는 큽니다. 글의 주인공은 스레드 작성자가 아니라 그가 요약한 일본 note 작성자 テト의 X 게시물입니다. 스레드는 &ldquo;팔로워 47명 계정 &rarr; 노출 75만&rdquo;이라는 대비를 첫 문장에 세우고, 그 격차가 왜 생겼는지를 원문 기사에서 차근차근 가져옵니다.</p>
+  <p>리포스트 버튼에는 숫자가 표시되지 않아 0으로 적었습니다. 확인하는 동안 조회수는 08:54의 &ldquo;조회 1회&rdquo;에서 09:05의 &ldquo;조회 13회&rdquo;로 움직였습니다.</p>
+</section>
+
+<section id="numbers">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 숫자 타임라인</span>
+    <h2>밤새 8~35회 &rarr; 다음 날 오후 59,588 &rarr; 25만 &rarr; 75만</h2>
+    <p class="sub">원문 기사 「SAO夜空シミュレーター、数字の推移です」 절의 수치입니다. 숫자는 모두 X 분석 화면을 캡처해 기사에 올린 값으로, 테토가 공개한 그대로입니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">원문 그대로</span>
+    <p>先日、Xで公開した「SAO夜空RUSHシミュレーター」が75万インプを超えました！！</p>
+    <p>そこで今回は、公開時はたったフォロワー47人の投稿が伸びた理由を振り返っていきます。</p>
+    <footer>テト@数字であそぶ人 · 기사 첫 두 문단 (2026-12-19 13:28 JST)</footer>
+  </blockquote>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>시점</th><th class="num">노출</th><th class="num">좋아요</th><th class="num">리포스트</th><th class="num">링크 클릭</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">공개 당일 밤 ~<br>다음 날 오전 9시경</td><td class="num">8~35</td><td class="num">0</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>기사 &ldquo;公開時の夜~翌日午前9時頃&rdquo;</td></tr>
+        <tr><td class="k">12월 17일 14:05</td><td class="num">59,588</td><td class="num">414</td><td class="num">44</td><td class="num">8,066</td><td>기사 이미지 캡션 &ldquo;初めての5桁！&rdquo;</td></tr>
+        <tr><td class="k">12월 17일 18:00경</td><td class="num">250,000</td><td class="num">1,336</td><td class="num">175</td><td class="num">29,152</td><td>프로필 방문 819회</td></tr>
+        <tr><td class="k">기사 작성 시점</td><td class="num">750,000</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">72,169</td><td>노출의 약 9.6%(작성자 계산)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">&lsquo;&mdash;&rsquo;는 기사에 해당 수치가 적히지 않은 칸입니다. 75만 회라는 표현은 기사 원문의 &ldquo;75万インプレッション&rdquo;을 그대로 옮긴 것입니다. 기사에 삽입된 아침 X 게시물 카드에는 &ldquo;December 16, 2026&rdquo;으로 표시되지만, 본문은 &ldquo;それが翌日12月17日の午後に一気に動き始めます&rdquo;라고 적습니다 &mdash; 페이지에 보인 표기를 그대로 옮겼고 차이의 원인은 확인하지 않았습니다(리포트 메모).</p>
+
+  <div class="metrics">
+    <div class="metric"><span class="num">8~35</span><span class="lab">공개 당일 밤~오전 9시 노출</span></div>
+    <div class="metric"><span class="num">59,588</span><span class="lab">12월 17일 14:05 노출</span></div>
+    <div class="metric"><span class="num">25만</span><span class="lab">18:00경 노출</span></div>
+    <div class="metric hl"><span class="num">75만</span><span class="lab">기사 작성 시점 노출</span></div>
+    <div class="metric up"><span class="num">9.6%</span><span class="lab">노출 대비 링크 클릭</span></div>
+  </div>
+
+  <p>작성자가 가장 놀랐다고 적은 것은 노출 자체가 아니라 링크 클릭의 양입니다. 기사에는 이렇게 적혀 있습니다 &mdash; &ldquo;個人的に一番驚いたのは、インプレッションそのものよりリンククリックの多さです。&rdquo; 75만 노출에 72,169회 클릭이니 단순 계산으로 약 9.6%, 그리고 &ldquo;見られただけではなく、実際に触ってもらえた&rdquo;(본 것만이 아니라 실제로 만져 보게 했다)가 이 숫자에서 가장 컸다는 평가입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>시점</th><th class="num">노출</th><th class="num">링크 클릭</th><th class="num">노출 대비 클릭(단순 계산)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">12월 17일 14:05</td><td class="num">59,588</td><td class="num">8,066</td><td class="num">약 13.5%</td></tr>
+        <tr><td class="k">12월 17일 18:00경</td><td class="num">250,000</td><td class="num">29,152</td><td class="num">약 11.7%</td></tr>
+        <tr><td class="k">기사 작성 시점</td><td class="num">750,000</td><td class="num">72,169</td><td class="num">약 9.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">14:05·18:00 칸의 비율은 기사에 적힌 노출·링크 클릭 두 수치로 리포트가 나눠 본 값입니다. 기사는 75만 시점의 9.6%만 직접 계산해 적고 있습니다. 클릭 수가 고유 방문자 수인지 총 클릭 수인지는 기사에 밝히지 않았습니다.</p>
+
+  <div class="callout soft">
+    <h3>팔로워 47명 · 노출 75만 &mdash; 숫자를 읽는 법</h3>
+    <p>기사는 공개 당시 팔로워가 &ldquo;たった47人&rdquo;(고작 47명)이었다고 적습니다. 노출 75만은 그 47명의 약 1만 6천 배에 해당하는 숫자이지만, X의 노출은 팔로워 밖 추천으로도 생기므로 두 숫자를 나눠 &lsquo;도달률&rsquo;로 읽는 것은 리포트의 단순 비교 이상이 아닙니다.</p>
+    <p>더 실질적인 지표는 링크 클릭입니다. 노출이 12배 넘게 커지는 동안 클릭 비율이 13.5% &rarr; 11.7% &rarr; 9.6%로 완만히 내려갔다는 점은, 늘어난 노출의 질이 급격히 나빠지지는 않았다는 정도로만 읽을 수 있습니다. 작성자도 X 노출의 구조와 누구에게 도달했는지는 &ldquo;こちらからは全部は見えない&rdquo;(여기서는 전부 보이지 않는다)고 적었습니다.</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 읽지 않아도 되는 형태</span>
+    <h2>&ldquo;伸びた理由は、たぶん「読まなくていい」こと？&rdquo; &mdash; 읽는 콘텐츠와 만지는 콘텐츠</h2>
+    <p class="sub">원문 기사의 절 제목이 곧 가설입니다. 기사 링크는 &lsquo;열고-읽고-이해하고-반응&rsquo; 네 단계를 지나야 하지만, 시뮬레이터는 열자마자 버튼이 있습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">원문 그대로</span>
+    <p>理由を断定はできません。Xの表示の仕組みも、誰に届いたかも、こちらからは全部は見えないからです。ただ、仮説として一番大きいのは、やはり<strong>読まなくても遊べる形だったこと</strong>だと思います。</p>
+    <p>記事のリンクなら、開いて、読んで、内容を理解してから反応することになります。</p>
+    <footer>テト@数字であそぶ人 · &ldquo;伸びた理由は、たぶん「読まなくていい」こと？&rdquo; 절</footer>
+  </blockquote>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 336" role="img" aria-label="기사 링크와 시뮬레이터의 진행 단계 비교 도해">
+      <defs>
+        <marker id="ar-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B9A99E"/></marker>
+        <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A83824"/></marker>
+      </defs>
+      <text x="8" y="20" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#8A939C">읽는 콘텐츠 · 기사 링크</text>
+      <g font-family="inherit">
+        <rect x="140" y="38" width="128" height="60" rx="12" fill="#FFFFFF" stroke="#D9D1C0"/>
+        <text x="204" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#28323D">열기</text>
+        <text x="204" y="83" text-anchor="middle" font-size="11" fill="#8A939C">링크 클릭</text>
+        <path d="M276,68 H282" stroke="#B9A99E" stroke-width="1.6" marker-end="url(#ar-r)"/>
+        <rect x="290" y="38" width="128" height="60" rx="12" fill="#FFFFFF" stroke="#D9D1C0"/>
+        <text x="354" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#28323D">읽기</text>
+        <text x="354" y="83" text-anchor="middle" font-size="11" fill="#8A939C">글의 분량</text>
+        <path d="M426,68 H432" stroke="#B9A99E" stroke-width="1.6" marker-end="url(#ar-r)"/>
+        <rect x="440" y="38" width="128" height="60" rx="12" fill="#FFFFFF" stroke="#D9D1C0"/>
+        <text x="504" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#28323D">이해</text>
+        <text x="504" y="83" text-anchor="middle" font-size="11" fill="#8A939C">내용 파악</text>
+        <path d="M576,68 H582" stroke="#B9A99E" stroke-width="1.6" marker-end="url(#ar-r)"/>
+        <rect x="590" y="38" width="128" height="60" rx="12" fill="#FBFAF6" stroke="#D9D1C0" stroke-dasharray="4 4"/>
+        <text x="654" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#5F6B78">반응</text>
+        <text x="654" y="83" text-anchor="middle" font-size="11" fill="#8A939C">여기까지 가야</text>
+      </g>
+      <text x="140" y="122" font-size="12" fill="#8A8078">제목·구성을 다듬어도 &ldquo;읽어야 반응&rdquo;하는 벽은 남는다 &mdash; &ldquo;やはり限界はあります&rdquo;</text>
+
+      <line x1="8" y1="146" x2="752" y2="146" stroke="#E6E0D4"/>
+
+      <text x="8" y="176" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#A83824">만지는 콘텐츠 · 30초 시뮬레이터</text>
+      <g font-family="inherit">
+        <rect x="140" y="192" width="128" height="60" rx="12" fill="#FFFFFF" stroke="#E6C9BC"/>
+        <text x="204" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#28323D">열기</text>
+        <text x="204" y="237" text-anchor="middle" font-size="11" fill="#8A939C">링크 클릭</text>
+        <path d="M276,222 H282" stroke="#A83824" stroke-width="1.6" marker-end="url(#ar-a)"/>
+        <rect x="290" y="192" width="128" height="60" rx="12" fill="#FFFFFF" stroke="#E6C9BC"/>
+        <text x="354" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#28323D">버튼 누르기</text>
+        <text x="354" y="237" text-anchor="middle" font-size="11" fill="#8A939C">원탭</text>
+        <path d="M426,222 H432" stroke="#A83824" stroke-width="1.6" marker-end="url(#ar-a)"/>
+        <rect x="440" y="192" width="128" height="60" rx="12" fill="#FFFFFF" stroke="#E6C9BC"/>
+        <text x="504" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#28323D">30초 RUSH</text>
+        <text x="504" y="237" text-anchor="middle" font-size="11" fill="#8A939C">설명 없이 시작</text>
+        <path d="M576,222 H582" stroke="#A83824" stroke-width="1.6" marker-end="url(#ar-a)"/>
+        <rect x="590" y="192" width="128" height="60" rx="12" fill="#A83824"/>
+        <text x="654" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">결과 카드</text>
+        <text x="654" y="237" text-anchor="middle" font-size="11" fill="#F7D9CF">보여 주고 싶은 화면</text>
+      </g>
+      <text x="140" y="276" font-size="12" fill="#8A8078">열자마자 버튼, 누르면 30초 안에 결과 &mdash; &ldquo;触って遊べるものはその壁がかなり低い&rdquo;</text>
+      <text x="8" y="316" font-size="11.5" fill="#8A939C">기사 본문 서술을 도해로 옮긴 것. 단계 수·소요 시간은 기사의 표현(&ldquo;30秒ほど&rdquo;)을 따랐다.</text>
+    </svg>
+    <figcaption><b>읽는 콘텐츠 vs 만지는 콘텐츠.</b> 기사 링크는 반응까지 읽기·이해를 거쳐야 하고, 시뮬레이터는 열고 버튼을 누르는 것만으로 결과에 닿습니다. 오른쪽 끝 &lsquo;결과 카드&rsquo;는 노는 사람이 결과를 남에게 보여 주고 싶어지는 화면이기도 합니다.</figcaption>
+  </figure>
+
+  <h3>다섯 가지 설계 포인트 &mdash; 기사에 적힌 그대로</h3>
+  <ol class="theses">
+    <li><b>30초 &mdash; 설명 기사도, 실전 보고도 아닌 것.</b><p>&ldquo;公開したシミュも説明記事でも実戦報告でもなく、リンクを開いてボタンを押せば30秒ほどで結果が見られる、めちゃくちゃシンプルなものに特化しました。&rdquo; 평소 note에서 시뮬레이터를 돌려 기사를 쓰던 연장선에서, &ldquo;手軽に遊べるミニゲームを通じて相互コミュニケーションが取れないか&rdquo;(가볍게 노는 미니게임으로 서로 교류할 수 없을까) 하는 생각으로 만든 것입니다. 자기도 좋아하는 기종이라 즐겁게 놀 수 있는 것도 컸다고 적습니다.</p></li>
+    <li><b>원탭 결과 &mdash; 읽지 않아도 &ldquo;万発いった&rdquo;가 뜬다.</b><p>&ldquo;今回のシミュレーターは説明を読まなくても、ワンタップで「万発いった」「駆け抜けた」という結果が出るように設計しています。&rdquo; 결과 문구가 운 좋게 크게 터진 순간의 말로 정해져 있어, 규칙을 몰라도 한 번 누르면 무슨 일이 일어났는지 이해됩니다.</p></li>
+    <li><b>멈춤의 위치 &mdash; 당첨 순간에만 손이 멈춘다.</b><p>&ldquo;当たった時だけPUSHで止まるのも、たぶん効きました。高速で進むのに、気持ちいい場面だけ手が止まります。&rdquo; 빠르게 흘러가는 동안 손은 놀고, 좋은 장면에서만 STOP을 누르게 만든 리듬. 작성자는 이것이 효과를 봤을 것이라 추정합니다.</p></li>
+    <li><b>결과 카드 &mdash; 연차·도달 스테이지·출구, 그리고 무지개색.</b><p>&ldquo;結果カードには連チャン数と到達ステージと出玉がまとまっていて、万発を超えると(パチンカーが大好きな)出玉が虹色になります。&rdquo; 결과를 한 화면에 모아 주고, 넘기 어려운 기준을 넘으면 최애 팬층이 좋아하는 색으로 바뀝니다.</p></li>
+    <li><b>같은 화면 &mdash; 노는 이유와 자랑할 이유가 하나.</b><p>&ldquo;つまり、遊ぶ理由と結果を人に見せたくなる理由が同じ画面になるシンプルさが受けたのかなと。&rdquo; 이어서 &ldquo;実際に触ってくれた皆さんの結果報告や、これをお守りに実機を遊びに行ったというポストを沢山見られました&rdquo; &mdash; 참여자들이 자기 결과를 올리고, 이 시뮬레이터를 부적으로 삼아 실제 매장에 놀러 갔다는 글까지 올라왔습니다. 작성자는 이를 &ldquo;相互コミュニケーションのツールとして、しっかり仕事をしてくれた&rdquo;라고 평가합니다.</p></li>
+  </ol>
+
+  <div class="callout">
+    <h3>기사가 직접 정리한 차이 &mdash; &ldquo;壁&rdquo;의 높이</h3>
+    <p>기사는 &ldquo;普段の数字を検証する記事は、読んでもらうまでに壁があります。対して、触って遊べるものはその壁がかなり低いです。今回の伸びは、そこを実感する出来事でした&rdquo;라고 맺습니다. 평소 숫자 검증 기사는 읽히기까지 벽이 있지만, 만져서 노는 것은 그 벽이 훨씬 낮다 &mdash; 이번의 급상승은 그것을 몸으로 확인한 일이었다는 것입니다.</p>
+  </div>
+</section>
+
+<section id="caveat">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 작성자가 먼저 꺼낸 반론</span>
+    <h2>&ldquo;이유를 단정할 수 없다&rdquo; &mdash; 우연을 인정한 뒤에도 남는 문장</h2>
+    <p class="sub">기사는 성공 공식처럼 읽히는 대목 앞에서 스스로 브레이크를 겁니다. 그 절제가 이 글을 &lsquo;떴다&rsquo;류와 가르는 지점입니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">원문 그대로</span>
+    <p>もちろん、毎回こうなる保証はありません。機種の人気、タイミング、最初に反応してくれた人たち。偶然の要素も大きいです。</p>
+    <p>それでも、作ったものを「読むもの」から「触るもの」に変えるだけで、届き方が変わる場面はあります。少なくとも今回はそうでした。</p>
+    <footer>テト@数字であそぶ人 · &ldquo;数字を稼ぎたい人へ、正直なところです&rdquo; 절</footer>
+  </blockquote>
+
+  <div class="callout amber">
+    <h3>작성자가 명시한 단서 넷</h3>
+    <p><strong>① 원인 단정 불가.</strong> &ldquo;理由を断定はできません。Xの表示の仕組みも、誰に届いたかも、こちらからは全部は見えないからです。&rdquo; 노출 알고리즘과 도달 대상은 작성자도 볼 수 없습니다.</p>
+    <p><strong>② 기종 인기, ③ 타이밍, ④ 먼저 반응해 준 사람들.</strong> &ldquo;機種の人気、タイミング、最初に反応してくれた人たち。偶然の要素も大きいです。&rdquo; 스마트파칭코 기종 자체의 인기와 공개 시점, 초기 반응자라는 우연이 컸다고 적습니다.</p>
+    <p><strong>그리고 &lsquo;매번은 아니다&rsquo;.</strong> &ldquo;もちろん、毎回こうなる保証はありません.&rdquo; 한 번의 사례를 재현 가능한 공식으로 승격하지 않습니다. 그럼에도 남기는 명제는 하나입니다 &mdash; 같은 내용을 글로만 냈다면 여기까지 닿지 못했을 가능성이 높고, 만든 것을 &ldquo;読むもの&rdquo;에서 &ldquo;触るもの&rdquo;으로 바꾸는 것만으로 닿는 방식이 달라지는 경우가 있다는 것.</p>
+  </div>
+
+  <p>스레드도 이 순서를 그대로 따릅니다. 3문단에서 &ldquo;작성자는 이유를 단정할 수 없고 우연도 컸다고 적었습니다&rdquo;라고 먼저 못 박은 뒤에야 &ldquo;같은 내용을 글로만 냈다면&hellip;&rdquo;, &ldquo;만든 것을 읽는 것에서 만지는 것으로&hellip;&rdquo;를 꺼냅니다. 단서를 뒤에 붙이지 않고 논지의 한가운데에 둔 셈입니다.</p>
+</section>
+
+<section id="next">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 반응이 알려준 다음 것</span>
+    <h2>&ldquo;通常時もシミュレーターで&rdquo; &mdash; 결과 보고가 다음 제작 요구서가 됐다</h2>
+    <p class="sub">기사는 급상승 이후의 반응과 다음 계획을 한 절로 정리합니다. 시뮬레이터는 한 번의 히트로 끝나지 않고 시리즈가 됐습니다.</p>
+  </div>
+
+  <div class="cols">
+    <div class="col-card old">
+      <span class="tagl">반응에서 나온 요구</span>
+      <h3>「夜空の通常時もシミュレーターでやってみたい」</h3>
+      <ul>
+        <li>RUSH만 돌려도 충분히 놀았다는 반응이었는데, <strong>보통 때(通常時)부터 돌리고 싶다</strong>는 요구가 나왔습니다.</li>
+        <li>작성자는 &ldquo;初当りを引くまでのハマりも含めて、台の感触を味わいたいということ&rdquo;(첫 당첨을 뽑기까지의 하마리까지 포함해 기계의 감촉을 맛보고 싶다는 것)라고 해석합니다.</li>
+        <li>기사에는 &ldquo;実機シミュレーターとしての要望&rdquo;(실기 시뮬레이터로서의 요청)이라고 덧붙입니다.</li>
+      </ul>
+    </div>
+    <div class="col-card next">
+      <span class="tagl">이미 나온 다음 편</span>
+      <h3>「eリコリス・リコイル」 RUSH 시뮬레이터</h3>
+      <ul>
+        <li>이 기사를 공개하기 전에 이미 냈습니다. &ldquo;今回はコンプリート機能と効果音付き&rdquo;(이번엔 컴플리트 기능과 효과음 포함), &ldquo;手軽にドパれる仕様&rdquo;(가볍게 도파되는 사양).</li>
+        <li>작성자 X: &ldquo;稼働貢献が終了したとのことですが、大好きなリコリコのRUSHシミュレーターを作りました！&rdquo; (2026-12-19 게시 카드)</li>
+        <li>3탄 이후도 생각 중이지만 &ldquo;遊んでくれた人たちの反応を見つつ、マイペースに&rdquo; &mdash; 반응을 보며 천천히.</li>
+      </ul>
+    </div>
+  </div>
+
+  <blockquote class="follow">
+    <span class="tag">원문 그대로</span>
+    <p>雑なものを乱雑に出すのは簡単ですが、あくまで色んな方との交流機会を作ることを大事にしていく予定です。(そのためのシミュレーター公開という位置づけ)</p>
+    <footer>テト@数字であそぶ人 · &ldquo;反応から分かった、次に作るもの&rdquo; 절</footer>
+  </blockquote>
+
+  <p>기사는 이 시뮬레이터들을 &ldquo;手軽に遊べるミニゲームを通じて相互コミュニケーション&rdquo;을 만들기 위한 장치로 위치시킵니다. 조회수나 팔로워가 아니라, 결과 보고와 &ldquo;お守りに実機を遊びに行った&rdquo; 같은 글을 만들어 내는 것이 목표였다고 반복해서 말합니다.</p>
+
+  <h3>기사가 단 태그와 모집</h3>
+  <ul class="chips">
+    <li>#はじめてのnote (모집 189,380건)</li>
+    <li>#note</li>
+    <li>#note初心者</li>
+    <li>#個人開発</li>
+    <li>#パチンコ</li>
+    <li>#SNS運用</li>
+    <li>#X</li>
+    <li>#X運用</li>
+  </ul>
+  <p style="font-size:13.5px;color:var(--muted);">기사 페이지 태그 목록 그대로. &ldquo;# はじめてのnote 189,380件&rdquo;은 기사가 참여 중인 note 모집의 표시 건수입니다(2026-12-23 09:05 KST 확인).</p>
+</section>
+
+<section id="takeaway">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 기획자에게 옮기면</span>
+    <h2>설명을 한 줄 더 쓰기 전에 &mdash; &lsquo;만질 것&rsquo;을 하나 붙인다</h2>
+    <p class="sub">이 사례를 콘텐츠 기획에 옮길 때 쓸 수 있는 다섯 가지. 각 항목의 근거는 기사 원문과 스레드의 문장입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>설명보다 &lsquo;해 볼 장치&rsquo;를 먼저 붙인다.</b><p>스레드의 마지막 문단이 그대로 지침입니다 &mdash; &ldquo;콘텐츠를 기획한다면 설명보다 직접 해 볼 수 있는 장치를 먼저 붙이십시오.&rdquo; 원문 기사도 &ldquo;説明記事でも実戦報告でもなく&hellip;シンプルなものに特化&rdquo;했다고 말합니다. 설명은 장치를 쓴 뒤에 붙여도 됩니다.</p></li>
+    <li><b>클릭은 호기심이 아니라 참여에서 나온다.</b><p>&ldquo;클릭은 호기심이 아니라 참여에서 나옵니다.&rdquo; 링크 클릭 72,169회의 의미를 스레드 작성자는 이렇게 다시 썼습니다. 이 문장은 기사 원문에는 없는 스레드 작성자 자신의 표현입니다(기사에는 好奇心·クリック이라는 말이 나오지 않음). 뉴스를 요약하는 글이라도 맨 끝에 자기 언어의 규칙 한 줄을 남긴 셈입니다.</p></li>
+    <li><b>끝까지 읽게 하지 말고, 한 번 누르게 한다.</b><p>기사의 &ldquo;読まなくても遊べる形&rdquo;은 &ldquo;짧게 쓰라&rdquo;는 말이 아니라 &ldquo;읽지 않아도 결과가 나오게 설계하라&rdquo;는 말입니다. 30초, 원탭, 결과 문구(&ldquo;万発いった&rdquo; &ldquo;駆け抜けた&rdquo;) 세 가지가 그 최소 구성이었습니다.</p></li>
+    <li><b>결과 화면을 공유 카드로 설계한다.</b><p>연차 수·도달 스테이지·출구를 한 카드에 모으고, 기준을 넘으면 색이 바뀌게 한 것이 &ldquo;결과를 보고 싶은 사람&rdquo;을 만듭니다. 노는 사람의 마지막 화면이 곧 다음 사람이 보게 될 콘텐츠입니다.</p></li>
+    <li><b>한계를 먼저 적는 글이 오래 읽힌다.</b><p>&ldquo;이유를 단정할 수 없다&rdquo;, &ldquo;우연이 컸다&rdquo;, &ldquo;매번은 아니다&rdquo;를 먼저 꺼낸 뒤에도 남는 한 문장이 분명했습니다. 성과 사례를 쓸 때는 숫자보다 단서 조항을 먼저 보여 주는 편이 신뢰를 잃지 않습니다.</p></li>
+  </ol>
+
+  <div class="callout teal">
+    <h3>적용을 생각할 때 던져 볼 세 질문</h3>
+    <p><strong>1.</strong> 지금 만들려는 콘텐츠에서 독자가 &lsquo;읽기&rsquo;를 건너뛰고 바로 해 볼 수 있는 것은 무엇인가? (계산기, 진단, 시뮬레이터, 한 줄 테스트)</p>
+    <p><strong>2.</strong> 그 장치가 30초 안에, 한 번 누르는 것으로, 말이 아니라 결과로 답하는가?</p>
+    <p><strong>3.</strong> 노는 사람이 마지막에 보는 화면이 &ldquo;이거 다음 사람에게 보여 줘야겠다&rdquo; 싶은 카드로 끝나는가?</p>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 스레드의 글쓰기</span>
+    <h2>요약 네 문단 끝에 &lsquo;자기 규칙&rsquo; 한 줄을 남긴다</h2>
+    <p class="sub">@ikokuno_ma_me는 일본의 IT·AI 기사와 도구를 한국어로 요약해 올리고 원문을 답글로 다는 계정입니다. 이 스레드의 문단 배분도 같은 형식을 따릅니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>문단</th><th>역할</th><th>본문에 쓴 문장</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">1문단</td><td>숫자 훅</td><td>&ldquo;팔로워 47명이던 계정의 게시물이 노출 75만 회를 넘겼습니다.&rdquo;</td></tr>
+        <tr><td class="k">2문단</td><td>근거·타임라인</td><td>버튼 하나로 30초 만에 결과를 보여 주는 시뮬레이터 &rarr; 공개 당일 밤~다음 날 오전 9시 노출 8~35회·좋아요 0 &rarr; 오후 2시 5분 59,588회 &rarr; 저녁 6시 25만 회 &rarr; 지금 75만 회 &rarr; 링크 클릭 72,169회(노출의 약 9.6%)</td></tr>
+        <tr><td class="k">3문단</td><td>해석 + 단서</td><td>&ldquo;작성자는 이유를 단정할 수 없고 우연도 컸다고 적었습니다. 다만 같은 내용을 글로만 냈다면 여기까지 닿지 못했을 가능성이 높다고 봤습니다. 만든 것을 &lsquo;읽는 것&rsquo;에서 &lsquo;만지는 것&rsquo;으로 바꾸면 닿는 방식이 달라지는 경우가 있다고 정리했습니다.&rdquo;</td></tr>
+        <tr><td class="k">4문단</td><td>자기 규칙</td><td>&ldquo;콘텐츠를 기획한다면 설명보다 직접 해 볼 수 있는 장치를 먼저 붙이십시오. 클릭은 호기심이 아니라 참여에서 나옵니다.&rdquo;</td></tr>
+        <tr><td class="k">답글</td><td>출처</td><td>&ldquo;출처:&rdquo; + note 기사 URL</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>눈여겨볼 점</h3>
+  <ol class="theses">
+    <li><b>첫 문장에 &lsquo;47 vs 75만&rsquo;의 대비만 남겼다.</b><p>원문 기사 제목은 &ldquo;はじめてのnote 公開時に47人しかいなかった弱小アカウントで75万インプ突破しました！&rdquo;입니다. 스레드는 이 긴 제목을 &ldquo;팔로워 47명이던 계정의 게시물이 노출 75만 회를 넘겼습니다&rdquo;로 줄여, 처음 보는 사람도 한 번에 격차를 느끼게 합니다.</p></li>
+    <li><b>수치는 &lsquo;지금&rsquo;을 포함해 네 시점으로 늘어놨다.</b><p>8~35 &rarr; 59,588 &rarr; 25만 &rarr; 75만. 마지막에 링크 클릭 72,169회와 9.6%를 붙여 &ldquo;노출이 컸다&rdquo;에서 &ldquo;만졌다&rdquo;로 초점을 옮깁니다. 원문 기사에는 14:05의 좋아요 414·리포스트 44, 18시의 프로필 방문 819 같은 세부 수치가 더 있지만 과감히 덜어냈습니다.</p></li>
+    <li><b>기사 요약과 자기 결론을 분리했다.</b><p>앞 세 문단은 &ldquo;작성자는&hellip;이라고 적었습니다/정리했습니다&rdquo;로 기사에 귀속시키고, 마지막 두 문장(&ldquo;설명보다&hellip;먼저 붙이십시오&rdquo;, &ldquo;클릭은 호기심이 아니라&hellip;&rdquo;)은 스레드 작성자가 자기 언어로 다시 쓴 결론입니다. 기사에는 없는 표현이 마지막에 오는 덕분에 요약과 해석의 경계가 분명합니다.</p></li>
+    <li><b>그림은 원문 링크 카드 하나로 끝냈다.</b><p>별도 캡처나 표를 붙이지 않고 note 카드에 화면을 맡겼습니다. 카드 안 제목이 곧 원문 기사의 제목이고, 머리 이미지가 &ldquo;47명 &rarr; 75만&rdquo;을 다시 한 번 보여 줍니다.</p></li>
+    <li><b>출처는 본문이 아니라 답글로.</b><p>본문 흐름을 끊지 않으면서도 원문에 닿을 길을 바로 아래에 둡니다. 계정의 다른 최근 글에서도 같은 &ldquo;본문 요약 + 출처 답글&rdquo; 형식을 확인했습니다.</p></li>
+  </ol>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">09 &mdash; 작성자와 지표</span>
+    <h2>스레드를 쓴 @ikokuno_ma_me, 기사를 쓴 テト@数字であそぶ人</h2>
+    <p class="sub">확인 시점 2026-12-23 09:05 KST·비로그인 화면 기준입니다.</p>
+  </div>
+
+  <h3>스레드 작성자 @ikokuno_ma_me</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>확인 내용 (2026-12-23 09:05 KST)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">표시 이름</td><td>mame</td></tr>
+        <tr><td class="k">핸들</td><td>@ikokuno_ma_me</td></tr>
+        <tr><td class="k">소개</td><td>マメです⭐️ - IT•AI企画者 - 韓国語講師 ⬇️교류플랫폼•交流プラットホーム🔽 (링크: helloharuen.com)</td></tr>
+        <tr><td class="k">프로필 태그</td><td>日本語 · AI · 韓国語会話 · 일본어공부</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">1,387명</td></tr>
+        <tr><td class="k">확인한 최근 글</td><td>이 스레드 · 1일 전 Anthropic AI 연구 이용 제한 논쟁(출처 TechCrunch) · 2일 전 패키지 도면 도구 &lsquo;팩뚝&rsquo;(출처 GeekNews) · 5일 전 Codex 한 달 개발기(출처 note)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">비로그인 상태에서 보인 프로필 정보입니다. 최근 글은 일본 IT·AI·도구 관련 기사를 한국어로 요약하고 &ldquo;출처:&rdquo; 답글에 원문을 붙이는 형식이 반복됩니다. 그 아래 글은 로그인해야 더 볼 수 있었습니다.</p>
+
+  <h3>기사 작성자 テト@数字であそぶ人</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>확인 내용 (2026-12-23 09:05 KST)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">note</td><td><a href="https://note.com/toscan_8" target="_blank" rel="noopener" style="color:#7A2517">note.com/toscan_8</a> · テト@数字であそぶ人</td></tr>
+        <tr><td class="k">X</td><td>@Teto_utsuHito</td></tr>
+        <tr><td class="k">소개</td><td>パチンコを数字であそぶ人。確率・設定・回転率の「なんとなく」を、軽く検証してほぼ毎日投稿中です。新台の導入前予測は外れも消さず答え合わせ。触って遊べるシミュレーターも作ってるよ。いつも読んでくれてありがとう🌻</td></tr>
+        <tr><td class="k">기사</td><td>「はじめてのnote 公開時に47人しかいなかった弱小アカウントで75万インプ突破しました！」</td></tr>
+        <tr><td class="k">게시</td><td>2026-12-19 13:28 JST (13:28:40)</td></tr>
+        <tr><td class="k">기사 지표</td><td>スキ 127 · 댓글 7 (2026-12-23 09:05 KST, 페이지 데이터 기준)</td></tr>
+        <tr><td class="k">참여 모집</td><td>#はじめてのnote 189,380건</td></tr>
+        <tr><td class="k">노트 묶음</td><td>スマホで遊べるパチンコシミュレーター (4件) · テトの過去記事 (32件)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>지표 &mdash; 2026-12-23 09:05 KST 확인</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>글</th><th class="num">조회</th><th class="num">좋아요</th><th class="num">댓글</th><th class="num">리포스트</th><th class="num">공유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">스레드 본문 · 08:33 KST</td><td class="num">13</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">2</td></tr>
+        <tr><td class="k">작성자 답글 · 출처</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+        <tr><td class="k">스레드가 요약한 X 게시물(테토)</td><td class="num" colspan="5">기사에 공개된 값: 노출 75만 · 링크 클릭 72,169 (약 9.6%) · 팔로워 47명(공개 당시)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">본문 조회수는 페이지 상단 표시(&ldquo;조회 13회&rdquo;) 기준입니다. 답글 페이지에는 조회·좋아요 숫자가 표시되지 않았습니다. 리포스트 버튼에는 숫자가 없어 0으로 적었습니다. X 게시물의 노출·클릭 수는 테토의 note 기사에 실린 X 분석 캡처 기준이며, 로그아웃 상태에서는 X 게시물 자체를 열어 확인하지 못했습니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">10 &mdash; 원문 전문</span>
+    <h2>스레드 본문·답글, 그리고 스레드가 요약한 기사의 주요 문단</h2>
+    <p class="sub">스레드는 원문 표기(맞춤법·띄어쓰기·따옴표) 그대로, 기사는 일본어 원문 문단을 발췌해 옮깁니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 · 2026-12-23 08:33 KST</span>
+    <p>팔로워 47명이던 계정의 게시물이 노출 75만 회를 넘겼습니다.</p>
+    <p>note 작성자 테토는 버튼 하나로 30초 만에 결과를 보여 주는 시뮬레이터를 X에 올렸습니다. 공개한 날 밤부터 다음 날 오전 9시께까지는 노출 8~35회, 좋아요 0이었습니다. 이후 오후 2시 5분에 노출 59,588회, 저녁 6시께 25만 회로 늘었고, 지금은 75만 회입니다. 링크 클릭은 72,169회로 노출의 약 9.6%였습니다.</p>
+    <p>작성자는 이유를 단정할 수 없고 우연도 컸다고 적었습니다. 다만 같은 내용을 글로만 냈다면 여기까지 닿지 못했을 가능성이 높다고 봤습니다. 만든 것을 '읽는 것'에서 '만지는 것'으로 바꾸면 닿는 방식이 달라지는 경우가 있다고 정리했습니다.</p>
+    <p>콘텐츠를 기획한다면 설명보다 직접 해 볼 수 있는 장치를 먼저 붙이십시오. 클릭은 호기심이 아니라 참여에서 나옵니다.</p>
+    <footer>@ikokuno_ma_me · 2026-12-23 08:33:51 KST · <a href="https://www.threads.com/@ikokuno_ma_me/post/DhRPkekI6F_" target="_blank" rel="noopener" style="color:#7A2517">원문 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">작성자 답글 · 출처</span>
+    <p>출처: <a href="https://note.com/toscan_8/n/nd4d4d301232a" target="_blank" rel="noopener" style="color:#0B4A43">https://note.com/toscan_8/n/nd4d4d301232a</a></p>
+    <footer>@ikokuno_ma_me · <a href="https://www.threads.com/@ikokuno_ma_me/post/DhRPkd8o2QL" target="_blank" rel="noopener" style="color:#0B4A43">답글</a></footer>
+  </blockquote>
+
+  <h3>기사 주요 문단 (일본어 원문)</h3>
+  <p style="font-size:13.5px;color:var(--muted);">テト@数字であそぶ人 「はじめてのnote 公開時に47人しかいなかった弱小アカウントで75万インプ突破しました！」(2026-12-19 13:28 JST) · note.com/toscan_8/n/nd4d4d301232a 에서 발췌.</p>
+
+  <blockquote>
+    <span class="tag">기사 · 도입</span>
+    <p>先日、Xで公開した「SAO夜空RUSHシミュレーター」が75万インプを超えました！！ そこで今回は、公開時はたったフォロワー47人の投稿が伸びた理由を振り返っていきます。</p>
+    <p>なので、公開したシミュも説明記事でも実戦報告でもなく、リンクを開いてボタンを押せば30秒ほどで結果が見られる、めちゃくちゃシンプルなものに特化しました。</p>
+    <p>公開時の夜~翌日午前9時頃まで、投稿の表示は8〜35回、いいねは0でした。</p>
+    <footer>기사 · 도입부·&ldquo;SAO夜空シミュレーター、数字の推移です&rdquo; 절</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">기사 · 숫자의 추이</span>
+    <p>どうなってるかなと確認したところ、59,588インプレッション、いいね414、リポスト44、リンククリック8,066回でした。</p>
+    <p>更に時間が経ち、18時頃には25万インプレッション、いいね1,336、リポスト175、リンククリック29,152回、プロフィールアクセス819回まで増えました。その後も伸び続け……この記事作成時点では75万インプレッションに到達しました！！</p>
+    <p>75万インプレッションに対して72,169回ですから、単純計算でインプレッション数の約9.6%に当たります。見られただけではなく、実際に触ってもらえた。</p>
+    <footer>기사 · &ldquo;SAO夜空シミュレーター、数字の推移です&rdquo; 절</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">기사 · &ldquo;伸びた理由は、たぶん「読まなくていい」こと？&rdquo;</span>
+    <p>理由を断定はできません。Xの表示の仕組みも、誰に届いたかも、こちらからは全部は見えないからです。ただ、仮説として一番大きいのは、やはり読まなくても遊べる形だったことだと思います。</p>
+    <p>しかし、シミュレーターは違います。開いたらボタンがあって、押せばRUSHが始まります。今回のシミュレーターは説明を読まなくても、ワンタップで「万発いった」「駆け抜けた」という結果が出るように設計しています。当たった時だけPUSHで止まるのも、たぶん効きました。高速で進むのに、気持ちいい場面だけ手が止まります。</p>
+    <p>結果カードには連チャン数と到達ステージと出玉がまとまっていて、万発を超えると(パチンカーが大好きな)出玉が虹色になります。つまり、遊ぶ理由と結果を人に見せたくなる理由が同じ画面になるシンプルさが受けたのかなと。</p>
+    <p>更に、実際に触ってくれた皆さんの結果報告や、これをお守りに実機を遊びに行ったというポストを沢山見られました。冒頭でも述べた相互コミュニケーションのツールとして、しっかり仕事をしてくれたのだと実感しています。</p>
+    <p>普段の数字を検証する記事は、読んでもらうまでに壁があります。対して、触って遊べるものはその壁がかなり低いです。今回の伸びは、そこを実感する出来事でした。</p>
+    <footer>기사 · &ldquo;伸びた理由は、たぶん「読まなくていい」こと？&rdquo; 절</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">기사 · &ldquo;反応から分かった、次に作るもの&rdquo; · &ldquo;数字を稼ぎたい人へ、正直なところです&rdquo;</span>
+    <p>反応の中で印象に残ったのは、「夜空の通常時もシミュレーターでやってみたい」という声でした。……ちなみにこの記事公開前ですが、「eリコリス・リコイル」のRUSHだけを回せるシミュレーターも公開しました。</p>
+    <p>第3弾以降も公開を考えているものはありますが、遊んでくれた人たちの反応を見つつ、マイペースに出していければと考えています。雑なものを乱雑に出すのは簡単ですが、あくまで色んな方との交流機会を作ることを大事にしていく予定です。(そのためのシミュレーター公開という位置づけ)</p>
+    <p>今回分かったのは、フォロワーが少なくても、触って遊べる形なら届くことがあるということです。逆に言えば、同じ内容を文章だけで出していたら、ここまで届かなかった可能性が高いと思います。もちろん、毎回こうなる保証はありません。機種の人気、タイミング、最初に反応してくれた人たち。偶然の要素も大きいです。それでも、作ったものを「読むもの」から「触るもの」に変えるだけで、届き方が変わる場面はあります。少なくとも今回はそうでした。</p>
+    <footer>기사 · &ldquo;反応から分かった、次に作るもの&rdquo; · &ldquo;数字を稼ぎたい人へ、正直なところです&rdquo; 절</footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@ikokuno_ma_me/post/DhRPkekI6F_" target="_blank" rel="noopener">threads.com/@ikokuno_ma_me/post/DhRPkekI6F_</a> &mdash; 공유 링크 <code>threads.com/share/H8AmRUyok</code>에서 연결 (2026-12-23 08:54 KST 확인). 작성자 답글 <a href="https://www.threads.com/@ikokuno_ma_me/post/DhRPkd8o2QL" target="_blank" rel="noopener">DhRPkd8o2QL</a></dd>
+    <dt>스레드가 요약한 기사</dt>
+    <dd><a href="https://note.com/toscan_8/n/nd4d4d301232a" target="_blank" rel="noopener">note.com/toscan_8/n/nd4d4d301232a</a> &mdash; テト@数字であそぶ人 「はじめてのnote 公開時に47人しかいなかった弱小アカウントで75万インプ突破しました！」(2026-12-19 13:28:40 JST 게시, スキ 127 · 댓글 7, 2026-12-23 09:05 KST 확인)</dd>
+    <dt>작성자</dt>
+    <dd>@ikokuno_ma_me (mame) · 팔로워 1,387명 · 소개 &ldquo;マメです⭐️ - IT•AI企画者 - 韓国語講師 ⬇️교류플랫폼•交流プラットホーム🔽&rdquo; · helloharuen.com</dd>
+    <dt>지표</dt>
+    <dd>스레드 본문 조회 13 · 좋아요 1 · 댓글 1(작성자 출처 답글) · 리포스트 0(숫자 표시 없음) · 공유 2 (2026-12-23 09:05 KST 확인값, 이후 변동 가능)</dd>
+    <dt>첨부</dt>
+    <dd>note 기사 링크 카드 1장(기사 제목 + 머리 이미지). 별도 사진·영상·캐러셀 없음</dd>
+    <dt>참고 링크 (원 사건)</dt>
+    <dd>
+      <a href="https://x.com/Teto_utsuHito/status/2133222963264819597" target="_blank" rel="noopener">X · 테토의 시뮬레이터 게시물 (t.co/ErYZ1Vhg9t &rarr;)</a> ·
+      <a href="https://x.com/Teto_utsuHito/status/2133341796600361302" target="_blank" rel="noopener">X · 아침 재게시(&ldquo;おはようございます…昨日のやつ、全然見てもらえなくて悲しいので&rdquo;)</a> ·
+      <a href="https://x.com/Teto_utsuHito/status/2134080818947719241" target="_blank" rel="noopener">X · eリコリス・リコイル RUSH 시뮬레이터 소개</a>
+    </dd>
+    <dt>정리</dt>
+    <dd>2026-12-23 · 콘텐츠 인사이트 아카이브 · 고반응 레퍼런스 (#실전사례, #바이럴·SNS, #마케팅·SNS)</dd>
+  </dl>
+  <p class="fine">원문 스레드 본문·답글은 표기를 그대로 옮겼습니다(맞춤법·띄어쓰기·따옴표 포함). 기사 발췌 문단은 일본어 원문을 그대로 옮겼으며, 3~8절의 해설과 도해, 비율 계산은 리포트의 2차 정리입니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 로그아웃 상태에서 확인했고 지표는 2026-12-23 09:05 KST 값입니다. ② 스레드 댓글은 페이지에 표시된 작성자 출처 답글 1건이 전부(댓글 1)이며, 로그인해야 보이는 댓글·더보기는 확인하지 못했습니다. 본문 아래 &lsquo;관련 스레드&rsquo;는 다른 계정의 무관한 글이라 답글로 다루지 않았습니다. ③ 노출·좋아요·리포스트·링크 클릭·프로필 방문 수치는 X에서 직접 확인하지 못했고(로그아웃 접속 불가), テト가 note 기사에 공개한 X 분석 캡처 값을 그대로 옮겼습니다. ④ 기사에 삽입된 아침 X 게시물 카드는 &ldquo;December 16, 2026&rdquo;으로 표시되나 기사 본문은 &ldquo;翌日12月17日の午後&rdquo;에 급증했다고 적습니다 &mdash; 페이지 표기를 그대로 옮겼고 차이의 원인은 확인하지 않았습니다. ⑤ 14:05·18:00 시점의 노출 대비 클릭 비율(13.5%·11.7%)은 기사의 두 수치로 리포트가 단순 계산한 값이고, 9.6%는 작성자가 기사에 적은 계산입니다. ⑥ 조회수는 확인 중에도 1회(08:54)&rarr;13회(09:05)로 변했습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-23</p>
+</footer>
+
+</div>
+</body>
+</html>

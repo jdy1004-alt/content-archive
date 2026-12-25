@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>결혼 안 하는 시대, 하루 7명씩 결혼시키는 회사의 몸값 &mdash; ‘영업이익률 24%’보다 먼저 봐야 할 무너진 신뢰 (@ikchoicpa_)</title>
+<meta name="description" content="2026-12-24 20:31 KST 스레드 — 회계사 최인규(@ikchoicpa_, 팔로워 551명)가 듀오 매각을 소재로 결혼정보회사의 역설·해자·현금 구조·신뢰 리스크를 5편에 정리한 글. 지표와 댓글, 공개 보도 맥락을 함께 읽은 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@ikchoicpa_</b><span class="dot"></span>
+    <span>2026-12-24</span>
+  </div>
+  <h1>결혼 안 하는 시대, 하루 7명씩 결혼시키는 회사의 몸값
+    <span class="thin">&ldquo;영업이익률 24%&rdquo;보다 먼저 봐야 할 무너진 신뢰 &mdash; 회계사의 ‘듀오 매각’ 5편 해부, 조회 9.1천&middot;좋아요 45&middot;댓글 7</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@ikchoicpa_</strong>(최인규 회계사 &middot; 팔로워 551명)가 2026-12-24 20:31 KST에 연달아 올린 5편 스레드. 텍스트만 있고 사진&middot;영상&middot;외부 링크는 없습니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 9.1천</li>
+    <li><span>좋아요</span> 45</li>
+    <li><span>댓글</span> 7</li>
+    <li><span>리포스트</span> 9</li>
+    <li><span>공유</span> 15</li>
+    <li><span>팔로워</span> 551</li>
+    <li class="hot"><span>확인</span> 2026-12-25 17:35 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@ikchoicpa_/post/DhVGgMRmOom" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>스레드 한눈에</a>
+    <a href="#paradox"><b>03</b>왜 더 팔리는가</a>
+    <a href="#moat"><b>04</b>듀오의 해자</a>
+    <a href="#cash"><b>05</b>돈이 도는 방식</a>
+    <a href="#trust"><b>06</b>매각의 변수</a>
+    <a href="#author"><b>07</b>지표와 확인 범위</a>
+    <a href="#text"><b>08</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>‘결혼 안 하는 시대’에 결정사는 왜 더 잘 나가는가 &mdash; 그리고 왜 팔리기는 어려운가</h2>
+  <ol>
+    <li><b>무슨 글.</b> 최인규 회계사(@ikchoicpa_ &middot; 팔로워 551명 &middot; 회계법인 모두 파트너 회계사)가 2026-12-24 20:31:35~48 KST에 4초 간격으로 올린 5편 스레드. 텍스트 11줄&middot;약 1,719자이고, 이미지&middot;영상&middot;외부 링크&middot;해시태그는 없습니다.</li>
+    <li><b>역설.</b> 저출산&middot;비혼이 일상이고 데이팅 앱이 넘치는데도, 결혼정보회사 듀오는 2020년 매출 281억원에서 지난해 484억원으로 1.7배 넘게 늘고 2025년 영업이익률 24%를 기록했습니다. 누적 결혼 회원은 5만4,000명을 넘고 하루 평균 약 7명이 듀오를 통해 짝을 찾습니다. 지난 10월 창업주 일가가 2,000억원 안팎의 기업가치로 경영권 매각에 나섰습니다.</li>
+    <li><b>왜 팔리는가.</b> 저출산고령사회위원회 조사에서 25~49세 미혼 남녀가 결혼하지 않는 가장 큰 이유는 &ldquo;적절한 상대를 못 만났다&rdquo;(77.7%)였습니다. 가벼운 만남은 앱이 넘치지만, 학력&middot;직업&middot;소득이 검증된 배우자를 찾는 시장에서는 수수료를 내고서라도 불확실성을 줄이려는 수요가 커졌다고 봅니다.</li>
+    <li><b>해자와 현금.</b> 1995년 정성한 전 대표가 창업했고 2000년대 초 상장에 두 번 도전했다가 거래소가 결혼중개를 산업으로 인정하지 않아 실패했습니다. 자체 매칭 시스템과 커플매니저 2명이 회원 1명을 맡는 구조로 중매 시장을 표준화해 1999년부터 업계 1위, 2022년 이후 4년 연속 업계 2위 매출의 두 배 이상입니다. 회비 선납 구조 덕에 선수금만 350억원(한 해 매출의 72%), 첫 만남부터 성혼까지 평균 15.7개월입니다. 2024년 450억원을 차입해 약 870억원에 신논현 빌딩도 매입했습니다.</li>
+    <li><b>변수와 반응.</b> 지난해 해킹 사건으로 정회원 42만7,000여 명의 개인정보가 유출됐고, 보유 기간이 지난 정보 29만여 건을 파기하지 않은 사실까지 드러나 올해 4월 약 12억원의 과징금을 받았습니다. 작성자는 &ldquo;영업이익률 24%라는 숫자보다 무너진 신뢰를 어떻게 되돌릴지가 중요&rdquo;하다고 닫습니다. 2026-12-25 17:35~17:42 KST 비로그인 기준 조회 9.1천&middot;좋아요 45&middot;댓글 7&middot;리포스트 9&middot;공유 15, 댓글 7개 중 화면에 보인 1개는 lawyer_mins의 &ldquo;재밌네요..!&rdquo;(좋아요 3)입니다.</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 스레드 한눈에</span>
+    <h2>5편, 11줄, 약 1,719자 &mdash; 사진도 영상도 링크도 없는 텍스트 스레드</h2>
+    <p class="sub">한 편의 글이 아니라 <b>첫 글 + 작성자 답글 4편</b>이 4초 간격으로 이어진 스레드입니다. 화면에는 5편 아래에 댓글 1개와 &lsquo;관련 스레드&rsquo; 카드가 붙습니다.</p>
+  </div>
+
+  <p class="lead">본문 상단에는 조회 수(&ldquo;조회 9.1천회&rdquo;)와 작성자 @ikchoicpa_, &ldquo;20시간&rdquo; 표시가 있고, 첫 글이 도입부처럼 놓입니다. 이어서 같은 작성자의 글이 &ldquo;작성자&rdquo; 표시와 함께 네 편 더 붙습니다. 각 글은 문단 두세 개의 짧은 텍스트이고, 이미지&middot;영상&middot;링크 카드&middot;해시태그는 없습니다. 첫 글 아래 버튼은 좋아요 45&middot;댓글 7&middot;리포스트 9&middot;공유하기 15입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th>값</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문<span class="note">DhVGgMRmOom</span></td><td>2026-12-24 20:31:35 KST</td><td>텍스트 1편 + 작성자 답글 4편(20:31:37&middot;:40&middot;:45&middot;:48) &middot; 11줄&middot;약 1,719자</td></tr>
+        <tr><td class="k">이미지&middot;영상</td><td>없음</td><td>5편 모두 첨부 0</td></tr>
+        <tr><td class="k">외부 링크&middot;해시태그</td><td>없음</td><td>본문&middot;답글에 링크&middot;해시태그 없음</td></tr>
+        <tr><td class="k">이어진 타래</td><td>4편</td><td>작성자 @ikchoicpa_ 본인의 답글 4편(2~5편)</td></tr>
+        <tr><td class="k">댓글</td><td class="num">7</td><td>화면에 보인 댓글 1개(lawyer_mins &ldquo;재밌네요..!&rdquo;, 좋아요 3, 2026-12-25 02:42 KST). 나머지 6개는 비로그인 화면에 표시되지 않음</td></tr>
+        <tr><td class="k">작성자</td><td>최인규 회계사 (@ikchoicpa_)</td><td>팔로워 551명 &middot; 소개 &ldquo;회계법인 모두 파트너 회계사 &middot; 회계사의 기업노트 : 숫자 뒤의 회사를 읽습니다&rdquo;</td></tr>
+        <tr><td class="k">연결</td><td>threads.com/share/RLQ1pMi7b</td><td>&rarr; threads.com/@ikchoicpa_/post/DhVGgMRmOom (2026-12-25 17:32 KST 확인)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">게시 시각은 각 글의 &lt;time&gt; 값(2026-12-24T11:31:35Z~11:31:48Z)을 KST로 옮긴 것입니다. 본문 페이지에는 &ldquo;20시간 전&rdquo;으로 표시됩니다(2026-12-25 17:35 KST 확인, 첫 글 게시 약 20시간 56분 뒤).</p>
+
+  <div class="pull">
+    <p>&ldquo;결혼 안 하는 시대에 하루 7명씩 결혼시키고 있는 듀오가 매각에 나섰습니다&rdquo;</p>
+    <cite>원문 &middot; 1편 첫 줄 (@ikchoicpa_, 2026-12-24 20:31:35 KST)</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">9.1천</span><span class="lab">조회 (게시 약 21시간 뒤)</span></div>
+    <div class="metric"><span class="num">45</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">7</span><span class="lab">댓글 (표시 7 &middot; 확인 1)</span></div>
+    <div class="metric"><span class="num">9</span><span class="lab">리포스트</span></div>
+    <div class="metric"><span class="num">15</span><span class="lab">공유</span></div>
+  </div>
+
+  <p>지표는 2026-12-25 17:35~17:42 KST, 비로그인 화면에서 확인한 값입니다. 같은 날 17:32 첫 확인에서는 조회가 &ldquo;9천회&rdquo;였고, 몇 분 뒤 17:35 확인에서는 &ldquo;9.1천회&rdquo;로 바뀌었습니다. 좋아요 45&middot;댓글 7&middot;리포스트 9&middot;공유 15는 확인 동안 같았습니다. 작성자 팔로워는 프로필 화면의 표시값(551명)입니다.</p>
+
+  <p>편별 반응은 뒤로 갈수록 옅어집니다. 2편은 좋아요 8&middot;댓글 1&middot;리포스트 1, 3편과 4편은 각각 좋아요 6&middot;댓글 1&middot;리포스트 1, 마지막 5편은 좋아요 15&middot;리포스트 1입니다. 마무리 글의 좋아요(15)가 중간 글들(6~8)보다 두 배 이상 높고, 첫 글의 좋아요(45)보다는 낮습니다.</p>
+</section>
+
+<section id="paradox">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 왜 더 팔리는가</span>
+    <h2>&ldquo;결혼을 피하는 원인&rdquo;이 곧 결혼정보회사의 성장 이유 &mdash; 앱이 채운 가벼운 만남, 결정사가 채운 검증</h2>
+    <p class="sub">1편은 숫자로 역설을 세우고, 2편은 그 역설의 원인을 저출산고령사회위원회 조사에 붙여 설명합니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; 1편 &middot; 던지는 숫자</span>
+    <p>결혼 안 하는 시대에 하루 7명씩 결혼시키고 있는 듀오가 매각에 나섰습니다</p>
+    <p>저출산과 비혼이 일상이 되었고 손가락 하나로 사람을 만나는 데이팅 앱도 넘쳐납니다. 그런데 결혼정보회사인 듀오는 최근 5년 사이 오히려 역대급 호황을 누렸습니다. 2020년 281억원이던 매출이 지난해 484억원으로 1.7배 넘게 뛰었고, 25년 기준 영업이익율은 무려 24%입니다.</p>
+    <p>회사의 발표에 따르면 누적 결혼 회원은 5만4,000명을 넘었고, 하루 평균 약 7명이 듀오에서 짝을 찾는다고 합니다. 그런데 지난 10월 창업주 일가가 2,000억원 안팎의 기업가치로 회사의 경영권 매각에 나서며 이 독특한 산업의 이야기가 주목받고 있습니다.</p>
+    <footer>@ikchoicpa_ &middot; 2026-12-24 20:31:35 KST</footer>
+  </blockquote>
+
+  <ol class="theses">
+    <li><b>덩치는 5년 만에 1.7배, 이익률은 두 배.</b>
+      <p>2020년 매출 281억원 &rarr; 지난해(2025) 484억원. 영업이익률은 2020년 12.6%에서 2025년 24%까지 올랐습니다. 회사 홈페이지의 연도별 재무현황(금감원 감사보고서 공시)과 대조하면 2020년 매출 280.8억원&middot;영업이익 35.5억원(12.6%), 2025년 매출 483.7억원&middot;영업이익 116.1억원(24.0%)으로, 스레드의 숫자와 맞아떨어집니다.</p></li>
+    <li><b>회원 5만4,000명, 하루 7명.</b>
+      <p>작성자는 회사 발표로 누적 결혼 회원 5만4,000명 이상, 하루 평균 약 7명의 성혼을 적었습니다. 듀오가 2026년 7월 발표한 보도자료 기준으로는 누적 결혼회원 5만4,428명, 최근 3년 기준 하루 평균 약 7명, 첫 만남부터 결혼까지 평균 15.7개월 교제였습니다(데일리안 2026-07-27 등). 집계 기준은 담당 커플매니저가 청첩장&middot;웨딩 사진&middot;통화로 혼인 사실을 확인한 경우입니다.</p></li>
+    <li><b>매각의 그림자 &mdash; 2,000억원.</b>
+      <p>지난 10월 창업주 일가가 회사의 경영권을 2,000억원 안팎의 기업가치로 내놓았다는 것이 1편의 출발점입니다. 2026-10-08 매일경제(레이더M)는 &ldquo;국내 결정사 1위 듀오, 경영권 지분 매각 추진&rdquo;이라며 기업가치 2000억원대, 특수관계인 지분 90% 이상, 2025년 매출 약 484억원&middot;영업이익 117억원&middot;영업이익률 24% 안팎이라고 보도했습니다. 다만 이는 거론되는 희망가 수준이지 확정된 거래 가격은 아닙니다.</p></li>
+  </ol>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 345" role="img" aria-label="듀오정보 매출과 영업이익률 2020~2025: 매출 281억에서 484억, 영업이익률 12.6%에서 24.0%">
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+    <text x="24" y="28" font-size="13" font-weight="700" fill="#5F6B78">듀오정보 매출(막대, 억원)과 영업이익률(아래 수치) · 2020~2025</text>
+    <line x1="60" y1="262.0" x2="696" y2="262.0" stroke="#E6E0D4" stroke-width="1"/>
+    <text x="52" y="266.0" font-size="11" fill="#8A939C" text-anchor="end">0</text>
+    <line x1="60" y1="212.4" x2="696" y2="212.4" stroke="#E6E0D4" stroke-width="1"/>
+    <text x="52" y="216.4" font-size="11" fill="#8A939C" text-anchor="end">150</text>
+    <line x1="60" y1="162.8" x2="696" y2="162.8" stroke="#E6E0D4" stroke-width="1"/>
+    <text x="52" y="166.8" font-size="11" fill="#8A939C" text-anchor="end">300</text>
+    <line x1="60" y1="113.2" x2="696" y2="113.2" stroke="#E6E0D4" stroke-width="1"/>
+    <text x="52" y="117.2" font-size="11" fill="#8A939C" text-anchor="end">450</text>
+    <rect x="70" y="169.1" width="62" height="92.9" rx="5" fill="#1E5F5B"/>
+    <text x="101.0" y="161.1" font-size="13.5" font-weight="700" fill="#0B4A43" text-anchor="middle">281</text>
+    <text x="101.0" y="284" font-size="12.5" font-weight="700" fill="#28323D" text-anchor="middle">2020</text>
+    <text x="101.0" y="304" font-size="12" fill="#5F6B78" text-anchor="middle">12.6%</text>
+    <rect x="170" y="142.0" width="62" height="120.0" rx="5" fill="#9CC4BD"/>
+    <text x="201.0" y="134.0" font-size="13.5" font-weight="700" fill="#28323D" text-anchor="middle">363</text>
+    <text x="201.0" y="284" font-size="12.5" font-weight="700" fill="#28323D" text-anchor="middle">2021</text>
+    <text x="201.0" y="304" font-size="12" fill="#5F6B78" text-anchor="middle">19.1%</text>
+    <rect x="270" y="135.7" width="62" height="126.3" rx="5" fill="#9CC4BD"/>
+    <text x="301.0" y="127.7" font-size="13.5" font-weight="700" fill="#28323D" text-anchor="middle">382</text>
+    <text x="301.0" y="284" font-size="12.5" font-weight="700" fill="#28323D" text-anchor="middle">2022</text>
+    <text x="301.0" y="304" font-size="12" fill="#5F6B78" text-anchor="middle">21.2%</text>
+    <rect x="370" y="128.4" width="62" height="133.6" rx="5" fill="#9CC4BD"/>
+    <text x="401.0" y="120.4" font-size="13.5" font-weight="700" fill="#28323D" text-anchor="middle">404</text>
+    <text x="401.0" y="284" font-size="12.5" font-weight="700" fill="#28323D" text-anchor="middle">2023</text>
+    <text x="401.0" y="304" font-size="12" fill="#5F6B78" text-anchor="middle">17.9%</text>
+    <rect x="470" y="111.6" width="62" height="150.4" rx="5" fill="#9CC4BD"/>
+    <text x="501.0" y="103.6" font-size="13.5" font-weight="700" fill="#28323D" text-anchor="middle">455</text>
+    <text x="501.0" y="284" font-size="12.5" font-weight="700" fill="#28323D" text-anchor="middle">2024</text>
+    <text x="501.0" y="304" font-size="12" fill="#5F6B78" text-anchor="middle">24.1%</text>
+    <rect x="570" y="102.0" width="62" height="160.0" rx="5" fill="#1E5F5B"/>
+    <text x="601.0" y="94.0" font-size="13.5" font-weight="700" fill="#0B4A43" text-anchor="middle">484</text>
+    <text x="601.0" y="284" font-size="12.5" font-weight="700" fill="#28323D" text-anchor="middle">2025</text>
+    <text x="601.0" y="304" font-size="12" fill="#5F6B78" text-anchor="middle">24.0%</text>
+    <line x1="60" y1="262" x2="696" y2="262" stroke="#D9D1C0" stroke-width="2"/>
+    <text x="24" y="336" font-size="11.5" fill="#8A939C">출처: 듀오 홈페이지 연도별 재무현황(금감원 감사보고서 공시) · 영업이익률은 영업이익/매출액으로 계산</text>
+  </g>
+</svg>
+    <figcaption><b>그림 1.</b> 듀오정보의 매출(막대)과 영업이익률(아래 수치), 2020~2025. 매출은 281억&rarr;484억원으로 1.7배, 영업이익률은 12.6%&rarr;24.0%로 뛰었습니다. 2023년 영업이익률만 17.9%로 잠시 꺾였다가 2024년 24.1%로 반등했습니다. 출처: 듀오 홈페이지 연도별 재무현황(금감원 전자공시 감사보고서).</figcaption>
+  </figure>
+
+  <h3>2편 &mdash; 아이러니의 구조</h3>
+  <blockquote>
+    <span class="tag">본문 &middot; 2편 &middot; 왜 커지는가</span>
+    <p>데이팅 앱이 난무하는 요즈음 결혼정보회사가 오히려 더 크게 성장하고 있는 이유는 아이러니하게도 사람들이 결혼을 피하는 원인과 일치합니다.</p>
+    <p>저출산고령사회위원회 조사에서 25~49세 미혼 남녀가 결혼하지 않는 가장 큰 이유로 꼽은 것은 적절한 상대를 못 만났다는 응답(77.7%)이었습니다. 가벼운 만남을 할 수 있는 데이팅 앱은 넘쳐나지만, 학력과 직업, 소득이 검증된 배우자를 찾는 시장에서는 오히려 높은 수수료를 내고서라도 불확실성을 줄이려는 수요가 커졌고 이로 인해 결혼정보회사에 돈이 몰리고 있는 것 입니다.</p>
+    <footer>@ikchoicpa_ &middot; 2026-12-24 20:31:37 KST</footer>
+  </blockquote>
+
+  <p class="lead">이 대목이 스레드의 논리적 핵심입니다. 데이팅 앱은 &lsquo;가벼운 만남&rsquo;의 공급을 늘렸지만, 결혼을 전제로 학력&middot;직업&middot;소득&middot;혼인 이력까지 검증된 상대를 찾는 문제는 해결하지 못했습니다. 오히려 선택지가 넘칠수록 &lsquo;이 사람이 맞는지 모르겠다&rsquo;는 불확실성이 커지고, 그 불확실성을 돈으로 줄여 주는 사업이 커진다는 독해입니다(리포트 해석).</p>
+
+  <div class="callout soft">
+    <h3>읽는 법 &mdash; &lsquo;비혼 증가&rsquo;와 &lsquo;결정사 호황&rsquo;은 모순이 아니다</h3>
+    <p>비혼이 늘어나는 이유 1위가 &lsquo;상대를 못 만나서&rsquo;(77.7%)라는 통계는, 결혼 의향 자체가 없어졌다기보다 <b>적합한 상대를 찾는 탐색 비용</b>이 커졌다는 뜻으로 읽힙니다. 작성자는 이 틈을 결정사가 메운다고 봅니다. 이 77.7% 수치는 작성자가 인용한 저출산고령사회위원회 조사 값으로, 리포트 정리자가 원 조사 보고서 원문까지 따로 확인한 값은 아닙니다.</p>
+  </div>
+</section>
+
+<section id="moat">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 듀오의 해자</span>
+    <h2>산업으로 인정받지 못해 상장에서 밀려난 회사가, 30년 뒤 2,000억 몸값을 받으려 한다</h2>
+    <p class="sub">3편은 창업과 상장 좌절, 그리고 표준화된 매칭 구조와 1위 지위를 한 호흡에 묶습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; 3편 &middot; 창업과 해자</span>
+    <p>창업주인 정성한 전 대표(정성한 전 대표는 듀오의 창업자임과 동시에 자동차 부품 상장사인 상신브레이크의 부회장이라는 또 다른 직함을 가지고 있는 것도 재미있는 포인트 입니다)가 1995년 결혼 중매 시장에 뛰어들어 듀오를 창업할 때만 하더라도 결혼정보회사라는 개념조차 낯설었습니다. 듀오가 탄탄한 실적에도 불구하고 2000년대 초 상장에 두번이나 도전했다가 실패한 것도, 거래소가 결혼중개라는 서비스를 하나의 산업으로 인정하지 못해서 라고 합니다.</p>
+    <p>상장에는 실패했지만 듀오는 자체적으로 개발한 매칭 시스템과 커플매니저 2명이 회원 1명을 맡는 구조로 중매 시장을 표준화하며, 1999년부터 줄곧 업계 1위를 지켰습니다. 2022년 이후부터는 4년 연속 업계 2위 매출의 두배 이상을 기록하는 압도적인 독주입니다.</p>
+    <footer>@ikchoicpa_ &middot; 2026-12-24 20:31:40 KST</footer>
+  </blockquote>
+
+  <ol class="theses">
+    <li><b>시장이 없던 1995년 &mdash; 그리고 창업주의 또 다른 직함.</b>
+      <p>듀오는 1995년 2월 설립된 회사입니다(이데일리 2011-11-24 기사 소개). 창업주 정성한 전 대표는 자동차 부품 상장사 상신브레이크의 부회장이기도 하다는 점을 작성자는 &lsquo;재미있는 포인트&rsquo;로 꼽았습니다. 결혼중개업이 하나의 산업으로 자리 잡기 전, 중매를 서비스업으로 표준화한 회사라는 배경입니다.</p></li>
+    <li><b>상장의 문턱에서 두 번 밀려났다.</b>
+      <p>작성자는 &ldquo;2000년대 초 상장에 두번이나 도전했다가 실패&rdquo;했고, 그 이유가 &ldquo;거래소가 결혼중개라는 서비스를 하나의 산업으로 인정하지 못해서&rdquo;라고 적었습니다. 공개 보도를 보면 2002-03-27 동아일보는 코스닥위원회가 듀오정보의 등록 예비심사를 &ldquo;회원 모집 형태의 수익구조에 대해 다시 의논해보겠다&rdquo;며 보류했다고 전했고, 2011-11-24 이데일리는 &ldquo;2000년대 초반 코스닥 입성을 시도했다가 두번이나 낙방했다. 이유는 이런 서비스를 산업으로 인정할 수 있겠느냐는 것&rdquo;이라고 정리했습니다. 다른 기사(2010-01-06)는 세 차례 도전했다고도 적어, 시도 횟수는 보도에 따라 두 번 또는 세 번으로 갈립니다.</p></li>
+    <li><b>해자 &mdash; 자체 매칭 시스템 + 커플매니저 2:1.</b>
+      <p>듀오는 자체 개발한 매칭 시스템(DMS, Duo Matching System)과 커플매니저 2명이 회원 1명을 맡는 &lsquo;2 in 1&rsquo; 구조를 운영합니다(듀오 2026년 7월 보도자료 기준). 작성자는 이것이 &ldquo;중매 시장을 표준화&rdquo;한 원동력이라고 봅니다. 회원이 많을수록 매칭 선택지가 늘어나는 사업 특성상, 30년 치 회원 풀과 브랜드&middot;지사망은 후발주자가 단기간에 따라잡기 어려운 자산이라는 설명입니다.</p></li>
+    <li><b>독주 &mdash; 1999년부터 1위, 4년 연속 2위의 두 배.</b>
+      <p>작성자는 &ldquo;1999년부터 줄곧 업계 1위&rdquo;, &ldquo;2022년 이후부터는 4년 연속 업계 2위 매출의 두배 이상&rdquo;이라고 적었습니다. 1999년부터 업계 1위 유지라는 표현은 이데일리 2011년 기사 소개문에서도 확인되고, &ldquo;2022년 이후 4년간 업계 2위 업체의 두 배 이상&rdquo;은 매일경제 2026-10-08 보도와 일치합니다.</p></li>
+  </ol>
+
+  <div class="callout teal">
+    <h3>인사이트 &mdash; &lsquo;산업 인정&rsquo;의 지연이 만든 자산</h3>
+    <p>거래소가 20여 년 전 결혼중개업을 &ldquo;자금을 조달해 사용할 만한 산업인지 의문&rdquo;이라며 상장 문을 닫았는데, 지금은 비상장 M&amp;A 시장에서 2,000억원 안팎의 몸값이 거론됩니다. 상장 시장의 문턱이 막혀 있던 동안 경쟁사가 비상장으로 남았고, 1위 사업자가 회원 기반과 현금흐름을 쌓아 독주 체제를 굳혔다는 읽기가 가능합니다(리포트 해석).</p>
+  </div>
+</section>
+
+<section id="cash">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 돈이 도는 방식</span>
+    <h2>회비를 먼저 받고 평균 15.7개월 뒤에 성혼한다 &mdash; 선수금 350억, 한 해 매출의 72%</h2>
+    <p class="sub">4편은 이 회사의 진짜 매력이 &lsquo;결혼&rsquo;이 아니라 &lsquo;현금이 도는 순서&rsquo;에 있다고 말합니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; 4편 &middot; 현금 구조</span>
+    <p>결혼정보회사 산업의 진짜 매력은 현금이 도는 방식에 있습니다. 듀오의 회원은 처음 가입할 때 회비를 먼저 내고, 실제 만남과 성혼(첫 만남부터 평균 15.7개월)은 그 뒤에 이루어집니다. 덕분에 듀오의 재무제표에는 지난해 말 기준 회원들에게 미리 받아 둔 선수금만 350억원이 쌓여있어 , 한 해 매출의 72%에 달하는 현금을 미리 확보하고 있습니다.</p>
+    <p>여기에 최근 매출이 급증했음에도 불구하고 급여와 광고비는 상대적 완만하게 증가하여 2020년 12.6%였던 영업이익률이 2025년 기준 24%까지 치솟았습니다. 현금이 탄탄히 돌자 그동안 무차입 경영을 유조하던 듀오는 2024년 450억원을 차입해 약 870억원에 신논현 빌딩까지 매입했습니다.</p>
+    <footer>@ikchoicpa_ &middot; 2026-12-24 20:31:45 KST</footer>
+  </blockquote>
+
+  <ol class="theses">
+    <li><b>음의 운전자본 &mdash; 고객이 먼저 내는 돈.</b>
+      <p>가입 시 회비를 선납하고, 실제 만남&middot;성혼은 그 뒤에 이뤄집니다. 회계에서는 고객에게 미리 받은 대가가 계약부채&middot;선수금 성격의 항목으로 잡힙니다. 회사 입장에서는 빌린 돈이 아니라 &lsquo;나중에 서비스로 갚을 돈&rsquo;이지만, 그 전까지는 운전자본으로 쓸 수 있는 현금입니다. 작성자는 &ldquo;선수금만 350억원&rdquo;, &ldquo;한 해 매출의 72%에 달하는 현금을 미리 확보&rdquo;라고 표현했습니다.</p></li>
+    <li><b>매출이 늘어도 비용은 완만 &mdash; 영업이익률 12.6% &rarr; 24%.</b>
+      <p>매출이 급증하는 동안 급여와 광고비는 상대적으로 완만하게 늘어 영업이익률이 2020년 12.6%에서 2025년 24%까지 올랐다는 분석입니다. 이투데이 2025-04-09 보도도 &ldquo;2015~2020년 영업이익률은 10% 전후&rdquo;였다가 &ldquo;2021년을 기점으로 20% 전후&rdquo;로 올라 2024년 24.1%를 찍었다고 전합니다.</p></li>
+    <li><b>현금이 남자 부동산으로 &mdash; 450억 차입, 870억 빌딩.</b>
+      <p>작성자는 그동안 &ldquo;무차입 경영을 유조(유지)하던&rdquo; 듀오가 2024년 450억원을 차입해 약 870억원에 신논현 빌딩까지 매입했다고 적었습니다. 감사보고서를 다룬 이투데이 2025-04-09 기사에 따르면 2024년 토지 취득 원가 690억원&middot;건물 179억원, 합계 약 870억원의 부동산을 사들이며 기업은행에서 450억원을 3% 중후반 이율로 장기 차입했습니다. 2024년 말 자산총계 1,456억원(전년 대비 +66.9%), 부채총계 900억원(+115.8%), 부채비율 162.0%였습니다.</p></li>
+  </ol>
+
+  <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>항목</th><th class="num">2020</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">매출액</td><td class="num">280.8억</td><td class="num">403.7억</td><td class="num">455.2억</td><td class="num">483.7억</td></tr>
+          <tr><td class="k">영업이익</td><td class="num">35.5억</td><td class="num">72.1억</td><td class="num">109.6억</td><td class="num">116.1억</td></tr>
+          <tr><td class="k">영업이익률</td><td class="num">12.6%</td><td class="num">17.9%</td><td class="num">24.1%</td><td class="num">24.0%</td></tr>
+          <tr><td class="k">자산총계</td><td class="num">555.6억</td><td class="num">872.3억</td><td class="num">1,456.1억</td><td class="num">1,457.9억</td></tr>
+        </tbody>
+      </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">듀오 홈페이지 &lsquo;연도별 재무현황&rsquo;(금감원 전자공시 감사보고서 공시, 단위 백만원을 억원으로 환산) 기준입니다. 영업이익률은 영업이익을 매출액으로 나눠 소수 첫째 자리로 반올림했습니다. 스레드 본문에는 2020년&middot;2025년, &lsquo;지난해&rsquo; 매출만 인용되어 있습니다.</p>
+
+  <div class="callout amber">
+    <h3>인사이트 &mdash; &lsquo;가입비 선납&rsquo;이 만든 플라이휠</h3>
+    <p>회비 선납은 회사에 <b>현금을 먼저</b> 주고, 서비스 의무는 <b>평균 15.7개월 뒤</b>로 미룹니다. 매출이 늘수록 미리 쌓이는 현금이 커지고, 그 현금으로 이익률이 높은 기간에 빌딩까지 사들였습니다. 다만 선수금은 나중에 서비스로 갚아야 할 의무라서, 회원 유입이 멈추거나 신뢰가 훼손되면 그 부담이 곧바로 돌아옵니다(&mdash; 그래서 5편의 &lsquo;신뢰&rsquo; 논의로 이어집니다).</p>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 매각의 변수</span>
+    <h2>42만7,000명의 개인정보, 29만 건의 미파기, 12억 과징금 &mdash; &ldquo;숫자보다 무너진 신뢰&rdquo;</h2>
+    <p class="sub">5편은 &lsquo;알짜 회사&rsquo;가 왜 쉽게 팔리지 않는지를, 해킹과 과징금 하나로 좁혀 설명합니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; 5편 &middot; 변수</span>
+    <p>이런 알짜 회사임에도 매각이 쉽지 않은 이유는 치명적인 변수가 걸려 있기 때문입니다. 결혼정보회사에 있어 가장 중요한 것은 결국 신원 검증과 신뢰인데, 지난해 해킹 사건으로 정회원 42만7,000여명의 개인정보가 유출되고 말았습니다. 그 과정에서 약정된 정보 보유 기간이 지난 정보 29만여 건을 파기하지 않고 갖고 있던 사실까지 드러나 올해 4월 약 12억원의 과징금을 받게 되었습니다.</p>
+    <p>30년 전 산업으로조차 인정받지 못해 상장에서 밀려났던 중매 회사가 2,000억원이라는 기업가치를 인정받기 위하여는, 영업이익율 24% 라는 숫자보다 무너진 신뢰를 어떻게 되돌릴지가 중요할 것으로 보입니다.</p>
+    <footer>@ikchoicpa_ &middot; 2026-12-24 20:31:48 KST</footer>
+  </blockquote>
+
+  <div class="pull">
+    <p>&ldquo;영업이익율 24% 라는 숫자보다 무너진 신뢰를 어떻게 되돌릴지가 중요할 것으로 보입니다.&rdquo;</p>
+    <cite>원문 &middot; 5편 마지막 문장 (@ikchoicpa_, 2026-12-24 20:31:48 KST)</cite>
+  </div>
+
+  <ol class="theses">
+    <li><b>유출 규모 &mdash; 정회원 42만7,000여 명.</b>
+      <p>작성자는 &ldquo;지난해 해킹 사건으로 정회원 42만7,000여명의 개인정보가 유출&rdquo;됐다고 적었습니다. 개인정보보호위원회는 2026-04-22 의결에서 2025년 1월 직원 업무용 PC 해킹으로 정회원 42만7,464명의 정보가 유출됐다고 밝혔습니다(연합뉴스 2026-04-23). 유출 항목에는 이름&middot;연락처뿐 아니라 신장&middot;체중&middot;혈액형&middot;종교&middot;혼인경력&middot;형제관계&middot;학교명&middot;직장명&middot;가족관계&middot;희망상대&middot;사진 등이 포함됐습니다.</p></li>
+    <li><b>파기하지 않은 29만여 건.</b>
+      <p>작성자는 &ldquo;약정된 정보 보유 기간이 지난 정보 29만여 건을 파기하지 않고 갖고 있던 사실까지 드러났다&rdquo;고 적었습니다. 개인정보위 의결문&middot;보도에 따르면 처리방침에 적힌 보유기간(5년)이 지난 정회원 정보 29만8,566건을 파기하지 않았고, 주민등록번호를 법적 근거 없이 수집&middot;저장한 사실, 유출 신고를 72시간 넘겨 지연하고 정보주체에게 통지하지 않은 사실도 확인됐습니다.</p></li>
+    <li><b>약 12억원의 과징금.</b>
+      <p>작성자가 &ldquo;올해 4월 약 12억원의 과징금&rdquo;이라 적은 것은 공식 처분으로는 과징금 11억9,700만원 + 과태료 1,320만원(합계 약 12억원)입니다. 개인정보위는 2026-04-22 시정조치&middot;공표명령과 함께 이 처분을 의결했습니다.</p></li>
+    <li><b>매각 시장의 온도 &mdash; 거론가와 실제 거래 사이.</b>
+      <p>2026-10-08 매일경제는 기업가치를 2,000억원대로 보도하면서, 지난해 EBITDA 120억원 수준에 견주면 EBITDA 멀티플은 15~16배로 일본 상장 결혼정보업체 IBJ(2025년 말 약 6.6배)보다 높다고 짚었습니다. 2026-10-13 더벨은 개인정보 유출 이후 제재&middot;손해배상 소송&middot;국정감사 대응 부담이 매각 추진 배경이 됐을 수 있다고 전했고, 2026-10-13 자본시장뉴스는 듀오정보 측이 매각설에 &ldquo;사실무근&rdquo;이라고 밝혔다고 보도했습니다. 2026-12-09 더벨은 국내 PEF 운용사들이 경영권 인수를 검토했지만 인수 후보로 꼽혔던 하우스들이 잇따라 검토를 중단해 매각 논의가 속도를 내지 못하고 있다고 전했습니다.</p></li>
+    <li><b>신뢰가 곧 상품이다.</b>
+      <p>작성자의 결론은 간명합니다. 결혼정보회사가 파는 것은 매칭 자체가 아니라 &lsquo;신원 검증과 신뢰&rsquo;인데, 42만 명의 민감한 프로필이 유출된 사건은 일회성 과징금으로 끝나지 않고 신규 가입과 기존 회원의 이용에 영향을 줄 수 있다는 것입니다. 2,000억원의 기업가치를 인정받으려는 순간, 24%라는 이익률보다 신뢰 회복이 먼저라는 진단입니다.</p></li>
+  </ol>
+
+  <div class="callout soft">
+    <h3>맥락 &mdash; 매각을 둘러싼 다른 변수들</h3>
+    <p>공개 보도에는 스레드가 다루지 않은 변수도 있습니다. 2026-08-26 공정거래위원회는 듀오정보에 &ldquo;업계 최다 전문직 회원&rdquo; &ldquo;업계 최대 230명의 전문 매니저&rdquo; 같은 광고 표현이 근거를 갖추지 못했다며 시정명령&middot;공표명령과 과징금 3억4,500만원을 부과했습니다(자본시장뉴스 2026-10-13). 신뢰가 상품인 회사에 정보 유출과 표시&middot;광고 제재가 겹친 셈입니다. 이 밖에도 2026-12-09 더벨 보도 기준으로 매각 논의는 아직 진행 중이며, 2,000억원은 희망가&middot;거론가이지 체결된 거래 가액이 아닙니다.</p>
+  </div>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 지표와 확인 범위</span>
+    <h2>팔로워 551명, 게시 약 21시간 뒤 조회 9.1천 &middot; 좋아요 45 &middot; 댓글 7 &middot; 리포스트 9 &middot; 공유 15</h2>
+    <p class="sub">2026-12-25 17:32~17:42 KST, 비로그인 화면에서 확인한 값입니다. 댓글 7개 중 화면에 보인 것은 1개입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>확인 내용 (2026-12-25 17:32~17:42 KST, 비로그인)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">표시 이름</td><td>최인규 회계사</td></tr>
+        <tr><td class="k">핸들</td><td>@ikchoicpa_</td></tr>
+        <tr><td class="k">소개</td><td>&ldquo;🧑‍💼 회계법인 모두 파트너 회계사 &middot; 🏢 회계사의 기업노트 : 숫자 뒤의 회사를 읽습니다 &middot; ✍ 스타트업, 세무기장, 회계감사, M&amp;A 자문, FDD, VAL&rdquo;</td></tr>
+        <tr><td class="k">외부 링크</td><td>litt.ly/ikchoicpa (프로필 소개 링크)</td></tr>
+        <tr><td class="k">주제 태그</td><td>스타트업 &middot; AI Threads &middot; Investing &middot; Business Threads</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">551명</td></tr>
+        <tr><td class="k">프로필 글</td><td>고정 글(2026-09-16, 모두세무회계그룹 대표 회계사 소개) &middot; 20시간 전 이 스레드 &middot; 5일 전 아시아나항공 38년사 스레드(좋아요 12 등) &middot; 6일 전 프랭크버거 매각 스레드(좋아요 12 등) &mdash; 그 아래는 &ldquo;로그인하여 ikchoicpa_님의 소식을 더 확인해보세요&rdquo; 안내로 막혀 더 보지 못함</td></tr>
+        <tr><td class="k">이 스레드</td><td>텍스트 5편(첫 글 + 작성자 답글 4편) &middot; 이미지&middot;영상 0 &middot; 외부 링크&middot;해시태그 0</td></tr>
+        <tr><td class="k">관련 스레드</td><td>페이지 하단에 1percent_story(2026-11-29, 연애/결혼 사업&middot;실행력), 1percent_story(2026-11-25), arin98886(2026-12-05, 실리콘밸리 결혼 시장), harlong375(2026-11-23, &lsquo;창업&rsquo; 태그&middot;로테이션 소개팅 이익률), cuetation_daegu(2026-11-25, 로테이션 소개팅 4가지 이유&middot;좋아요 574&middot;댓글 367&middot;리포스트 475), moneytodaynews(6일 전, &ldquo;연 수입 3억이라더니 5600만원&rdquo;&hellip;결혼정보회사 책임 논란) 카드 6개</td></tr>
+        <tr><td class="k">연결</td><td>공유 링크 threads.com/share/RLQ1pMi7b &rarr; threads.com/@ikchoicpa_/post/DhVGgMRmOom (2026-12-25 17:32 KST 확인)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>지표 &mdash; 2026-12-25 17:35~17:42 KST 확인</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th class="num">값</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">조회</td><td class="num">9.1천</td><td>본문 상단 표시(&ldquo;조회 9.1천회&rdquo;). 17:32 첫 확인에는 &ldquo;9천회&rdquo;</td></tr>
+        <tr><td class="k">좋아요</td><td class="num">45</td><td>첫 글 기준 (편별: 8 &middot; 6 &middot; 6 &middot; 15)</td></tr>
+        <tr><td class="k">댓글</td><td class="num">7</td><td>화면에 보인 댓글 1개(lawyer_mins) &middot; 나머지 6개는 비로그인 화면에 표시되지 않음</td></tr>
+        <tr><td class="k">리포스트</td><td class="num">9</td><td>첫 글 기준 (편별: 1 &middot; 1 &middot; 1 &middot; 1)</td></tr>
+        <tr><td class="k">공유</td><td class="num">15</td><td>첫 글 기준</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">551</td><td>프로필 표시</td></tr>
+        <tr><td class="k">본문 길이</td><td class="num">약 1,719자</td><td>5편&middot;11줄, 공백 제외 기준 (텍스트만)</td></tr>
+        <tr><td class="k">게시 시각</td><td class="num">20:31:35</td><td>2026-12-24 KST (&lt;time&gt; 2026-12-24T11:31:35Z~11:31:48Z, 5편)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">댓글 수 7은 첫 글에 표시된 값입니다. 화면에서 읽은 댓글은 lawyer_mins의 &ldquo;재밌네요..!&rdquo;(좋아요 3, 2026-12-25 02:42:13 KST) 1개뿐이고, 로그인 유도 오버레이 때문에 &ldquo;댓글 더 보기&rdquo;나 답글은 열리지 않았습니다. 스레드 5편은 &lsquo;본문 + 작성자 답글 4편&rsquo; 구조로, 화면에는 댓글 영역에 따로 등장하지 않고 하나의 타래로 이어집니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 원문 전문</span>
+    <h2>본문 5편, 댓글 1개 &mdash; 표기와 줄바꿈 그대로</h2>
+    <p class="sub">맞춤법&middot;띄어쓰기&middot;오타(&lsquo;영업이익율&rsquo;, &lsquo;유조하던&rsquo;, &lsquo;두배&rsquo; 등)를 포함해 적힌 그대로 옮겼습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; 1편 &middot; @ikchoicpa_ &middot; 2026-12-24 20:31:35 KST</span>
+    <p>결혼 안 하는 시대에 하루 7명씩 결혼시키고 있는 듀오가 매각에 나섰습니다<br>저출산과 비혼이 일상이 되었고 손가락 하나로 사람을 만나는 데이팅 앱도 넘쳐납니다. 그런데 결혼정보회사인 듀오는 최근 5년 사이 오히려 역대급 호황을 누렸습니다. 2020년 281억원이던 매출이 지난해 484억원으로 1.7배 넘게 뛰었고, 25년 기준 영업이익율은 무려 24%입니다.<br>회사의 발표에 따르면 누적 결혼 회원은 5만4,000명을 넘었고, 하루 평균 약 7명이 듀오에서 짝을 찾는다고 합니다. 그런데 지난 10월 창업주 일가가 2,000억원 안팎의 기업가치로 회사의 경영권 매각에 나서며 이 독특한 산업의 이야기가 주목받고 있습니다.</p>
+    <footer>@ikchoicpa_ &middot; 2026-12-24 20:31:35 KST &middot; <a href="https://www.threads.com/@ikchoicpa_/post/DhVGgMRmOom" target="_blank" rel="noopener" style="color:#0B4A43">원문 스레드</a> &middot; 텍스트만</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2편 &middot; 2026-12-24 20:31:37 KST</span>
+    <p>데이팅 앱이 난무하는 요즈음 결혼정보회사가 오히려 더 크게 성장하고 있는 이유는 아이러니하게도 사람들이 결혼을 피하는 원인과 일치합니다.<br>저출산고령사회위원회 조사에서 25~49세 미혼 남녀가 결혼하지 않는 가장 큰 이유로 꼽은 것은 적절한 상대를 못 만났다는 응답(77.7%)이었습니다. 가벼운 만남을 할 수 있는 데이팅 앱은 넘쳐나지만, 학력과 직업, 소득이 검증된 배우자를 찾는 시장에서는 오히려 높은 수수료를 내고서라도 불확실성을 줄이려는 수요가 커졌고 이로 인해 결혼정보회사에 돈이 몰리고 있는 것 입니다.</p>
+    <footer>@ikchoicpa_ &middot; 좋아요 8 &middot; 댓글 1 &middot; 리포스트 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 3편 &middot; 2026-12-24 20:31:40 KST</span>
+    <p>창업주인 정성한 전 대표(정성한 전 대표는 듀오의 창업자임과 동시에 자동차 부품 상장사인 상신브레이크의 부회장이라는 또 다른 직함을 가지고 있는 것도 재미있는 포인트 입니다)가 1995년 결혼 중매 시장에 뛰어들어 듀오를 창업할 때만 하더라도 결혼정보회사라는 개념조차 낯설었습니다. 듀오가 탄탄한 실적에도 불구하고 2000년대 초 상장에 두번이나 도전했다가 실패한 것도, 거래소가 결혼중개라는 서비스를 하나의 산업으로 인정하지 못해서 라고 합니다.<br>상장에는 실패했지만 듀오는 자체적으로 개발한 매칭 시스템과 커플매니저 2명이 회원 1명을 맡는 구조로 중매 시장을 표준화하며, 1999년부터 줄곧 업계 1위를 지켰습니다. 2022년 이후부터는 4년 연속 업계 2위 매출의 두배 이상을 기록하는 압도적인 독주입니다.</p>
+    <footer>@ikchoicpa_ &middot; 좋아요 6 &middot; 댓글 1 &middot; 리포스트 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 4편 &middot; 2026-12-24 20:31:45 KST</span>
+    <p>결혼정보회사 산업의 진짜 매력은 현금이 도는 방식에 있습니다. 듀오의 회원은 처음 가입할 때 회비를 먼저 내고, 실제 만남과 성혼(첫 만남부터 평균 15.7개월)은 그 뒤에 이루어집니다. 덕분에 듀오의 재무제표에는 지난해 말 기준 회원들에게 미리 받아 둔 선수금만 350억원이 쌓여있어 , 한 해 매출의 72%에 달하는 현금을 미리 확보하고 있습니다.<br>여기에 최근 매출이 급증했음에도 불구하고 급여와 광고비는 상대적 완만하게 증가하여 2020년 12.6%였던 영업이익률이 2025년 기준 24%까지 치솟았습니다. 현금이 탄탄히 돌자 그동안 무차입 경영을 유조하던 듀오는 2024년 450억원을 차입해 약 870억원에 신논현 빌딩까지 매입했습니다.</p>
+    <footer>@ikchoicpa_ &middot; 좋아요 6 &middot; 댓글 1 &middot; 리포스트 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 5편 &middot; 2026-12-24 20:31:48 KST</span>
+    <p>이런 알짜 회사임에도 매각이 쉽지 않은 이유는 치명적인 변수가 걸려 있기 때문입니다. 결혼정보회사에 있어 가장 중요한 것은 결국 신원 검증과 신뢰인데, 지난해 해킹 사건으로 정회원 42만7,000여명의 개인정보가 유출되고 말았습니다. 그 과정에서 약정된 정보 보유 기간이 지난 정보 29만여 건을 파기하지 않고 갖고 있던 사실까지 드러나 올해 4월 약 12억원의 과징금을 받게 되었습니다.<br>30년 전 산업으로조차 인정받지 못해 상장에서 밀려났던 중매 회사가 2,000억원이라는 기업가치를 인정받기 위하여는, 영업이익율 24% 라는 숫자보다 무너진 신뢰를 어떻게 되돌릴지가 중요할 것으로 보입니다.</p>
+    <footer>@ikchoicpa_ &middot; 좋아요 15 &middot; 리포스트 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 1 &middot; 다른 사용자(lawyer_mins) &middot; 2026-12-25 02:42:13 KST</span>
+    <p>재밌네요..!</p>
+    <footer>@lawyer_mins &middot; 좋아요 3</footer>
+  </blockquote>
+
+  <div class="callout teal" style="margin-top:26px;">
+    <h3>확인 한계 &mdash; 비로그인 화면에서 본 만큼만</h3>
+    <p>&#9312; 로그아웃 상태에서 확인했으며 지표는 2026-12-25 17:32~17:42 KST 값입니다(첫 글 게시 약 21시간 뒤). &#9313; 조회 수는 같은 날 17:32 &ldquo;9천회&rdquo;에서 17:35 &ldquo;9.1천회&rdquo;로 표시가 바뀌었습니다. &#9314; 댓글 표시는 7개인데 화면에서 읽은 것은 1개(lawyer_mins)이고 6개는 표시되지 않았습니다. 로그인 유도 오버레이로 댓글 더 보기&middot;답글은 열리지 않았습니다. &#9315; 작성자 프로필 글 목록은 최근 네 건(고정 글 포함) 뒤 &ldquo;로그인하여 ikchoicpa_님의 소식을 더 확인해보세요&rdquo; 안내로 막혀 더 보지 못했습니다. &#9316; 스레드가 든 수치 중 &lsquo;선수금 350억원&middot;매출의 72%&rsquo;, &lsquo;77.7%&rsquo; 조사 원문, &lsquo;1999년부터 업계 1위&rsquo;의 공식 통계는 이 리포트에서 원자료까지 확인하지 않았습니다. &#9317; 3~6절의 해석&middot;인사이트 표시가 있는 부분은 리포트 정리자의 읽기입니다.</p>
+  </div>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@ikchoicpa_/post/DhVGgMRmOom" target="_blank" rel="noopener">threads.com/@ikchoicpa_/post/DhVGgMRmOom</a> &mdash; 공유 링크 threads.com/share/RLQ1pMi7b에서 연결 (2026-12-25 17:32 KST 확인). 텍스트 5편.</dd>
+    <dt>작성자</dt>
+    <dd>최인규 회계사 (@ikchoicpa_) &middot; 팔로워 551명 &middot; 회계법인 모두 파트너 회계사 &middot; 소개 &ldquo;회계사의 기업노트 : 숫자 뒤의 회사를 읽습니다&rdquo; &middot; 주제 태그 스타트업&middot;AI Threads&middot;Investing&middot;Business Threads</dd>
+    <dt>게시 시각</dt>
+    <dd>2026-12-24 20:31:35~48 KST (페이지 &lt;time&gt; 값 2026-12-24T11:31:35Z~11:31:48Z를 KST로 변환)</dd>
+    <dt>지표</dt>
+    <dd>조회 9.1천 &middot; 좋아요 45 &middot; 댓글 7 &middot; 리포스트 9 &middot; 공유 15 &middot; 팔로워 551 (2026-12-25 17:35~17:42 KST 비로그인 확인값, 이후 변동 가능)</dd>
+    <dt>댓글</dt>
+    <dd>표시 7개 중 화면에 보인 1개(lawyer_mins &ldquo;재밌네요..!&rdquo;, 좋아요 3) &middot; 나머지 6개는 비로그인 화면에 표시되지 않음</dd>
+    <dt>첨부</dt>
+    <dd>없음 &mdash; 이미지&middot;영상&middot;외부 링크&middot;해시태그 없음</dd>
+    <dt>참고한 공개 자료</dt>
+    <dd>
+      <a href="https://www.duo.co.kr/html/company/company_finance.asp" target="_blank" rel="noopener">듀오 연도별 재무현황(금감원 감사보고서)</a> &middot;
+      <a href="https://www.mk.co.kr/news/stock/12171681" target="_blank" rel="noopener">매일경제 2026-10-08</a> &middot;
+      <a href="https://www.thebell.co.kr/front/newsview.asp?key=202610130851434360104911" target="_blank" rel="noopener">더벨 2026-10-13</a> &middot;
+      <a href="https://www.thebell.co.kr/front/newsview.asp?key=202612091417220680103487" target="_blank" rel="noopener">더벨 2026-12-09</a> &middot;
+      <a href="https://www.jabon.co.kr/news/articleView.html?idxno=7602" target="_blank" rel="noopener">자본시장뉴스 2026-10-13</a> &middot;
+      <a href="https://www.yna.co.kr/view/AKR20260422162251530" target="_blank" rel="noopener">연합뉴스 2026-04-23</a> &middot;
+      <a href="https://www.etoday.co.kr/news/view/2460530" target="_blank" rel="noopener">이투데이 2025-04-09</a> &middot;
+      <a href="https://www.dailian.co.kr/news/view/1670542/" target="_blank" rel="noopener">데일리안 2026-07-27</a> &middot;
+      <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01364486596449000" target="_blank" rel="noopener">이데일리 2011-11-24</a> &middot;
+      <a href="https://www.donga.com/news/article/all/20020327/7801775/1" target="_blank" rel="noopener">동아일보 2002-03-27</a>
+    </dd>
+    <dt>정리</dt>
+    <dd>2026-12-25 &middot; 콘텐츠 인사이트 아카이브 &middot; 인사이트 (#남녀&middot;연애, #수익화&middot;N잡, #실전사례)</dd>
+  </dl>
+  <p class="fine">원문 본문&middot;댓글은 표기를 그대로 옮겼습니다(맞춤법&middot;띄어쓰기&middot;오타&middot;이모지 포함). 2절의 구성 표, 3~6절의 해설&middot;인사이트&middot;그림, 7절의 확인 내용은 리포트의 2차 정리이며, 외부 보도로 보충한 부분은 날짜와 매체를 함께 적었습니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 로그아웃 상태에서 확인했으며 지표는 2026-12-25 17:32~17:42 KST 값입니다(첫 글 게시 약 21시간 뒤). ② 댓글 표시는 7개인데 화면에서 읽은 것은 1개이고 6개는 표시되지 않았습니다. ③ 프로필 글 목록은 최근 네 건 뒤 로그인 안내로 막혀 더 보지 못했습니다. ④ &lsquo;선수금 350억원&middot;매출의 72%&rsquo;와 &lsquo;77.7%&rsquo; 조사 원문은 원자료를 직접 확인하지 않았습니다. ⑤ 2,000억원은 거론&middot;희망가 수준이며 확정된 거래가는 아닙니다.</p>
+  <p class="fine">정리 &middot; 콘텐츠 인사이트 아카이브 &middot; 2026-12-25</p>
+</footer>
+
+</div>
+</body>
+</html>

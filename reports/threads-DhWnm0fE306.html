@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>부는 ‘근면’의 보상이 아니라 ‘인지’의 보상이다 &mdash; ‘피 튀기는 진실 10가지’ 10개 명제 (@bisionary_)</title>
+<meta name="description" content="2026-12-25 10:40 KST 스레드 — Bin(@bisionary_, 팔로워 2.6만 명)이 올린 ‘피 튀기는 진실 10가지’. 도입부 7줄 뒤에 작성자 답글 10개가 부·체면·계층·레버리지에 대한 단정형 명제 10개를 한 글에 하나씩 잇는다. 게시 6시간 만에 조회 2.7만·좋아요 269·공유 113·리포스트 64, 댓글 반응과 원문 전문을 함께 읽은 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  pre.prompt{
+    margin:0 0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 24px;font-family:var(--mono);
+    font-size:13.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    box-shadow:var(--shadow);
+  }
+  pre.prompt .pt{color:var(--accent);font-weight:700;}
+  .code-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    font-size:12.5px;color:var(--muted);margin:0 0 10px;
+  }
+  .code-head .badge{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .code-head .src{color:var(--muted-2);font-size:12px;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .step{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--line);}
+  .step:last-of-type{border-bottom:0;}
+  .step h3{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step h3 .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:0 0 auto;
+  }
+  .step .quote{
+    margin:0 0 12px;padding:14px 16px;background:#FBFAF6;border:1px solid var(--line);
+    border-radius:10px;font-size:14.6px;line-height:1.78;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .step .quote span{display:block;}
+  .step .quote .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin-bottom:6px;}
+  .step p{font-size:15.5px;line-height:1.75;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,pre.prompt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,pre.prompt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@bisionary_</b><span class="dot"></span>
+    <span>2026-12-25</span>
+  </div>
+  <h1>부는 ‘근면’의 보상이 아니라 ‘인지’의 보상이다
+    <span class="thin">‘피 튀기는 진실 10가지’ &mdash; 게시 6시간 만에 조회 2.7만&middot;공유 113을 모은 단정형 명제 10개</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@bisionary_</strong>(Bin &middot; 스레드계의 신 &middot; 팔로워 2.6만 명)가 2026-12-25 10:40 KST에 올린 스레드. 도발적인 도입부 7줄 뒤에 작성자 답글이 1번부터 10번까지 명제를 하나씩 잇습니다. 이미지&middot;영상&middot;외부 링크는 없습니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 2.7만</li>
+    <li><span>좋아요</span> 269</li>
+    <li><span>댓글</span> 30</li>
+    <li><span>리포스트</span> 64</li>
+    <li><span>공유</span> 113</li>
+    <li><span>팔로워</span> 2.6만</li>
+    <li class="hot"><span>확인</span> 2026-12-25 16:56 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@bisionary_/post/DhWnm0fE306" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>스레드 한눈에</a>
+    <a href="#ten"><b>03</b>진실 10가지</a>
+    <a href="#read"><b>04</b>주제별로 읽기</a>
+    <a href="#craft"><b>05</b>문장의 문법</a>
+    <a href="#stats"><b>06</b>지표와 확인 범위</a>
+    <a href="#text"><b>07</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>&ldquo;피 튀기는 진실 10가지&rdquo; &mdash; 도입부 7줄과 작성자 답글 10개</h2>
+  <ol>
+    <li><b>무슨 글.</b> Bin(@bisionary_ &middot; 팔로워 2.6만 명)이 2026-12-25 10:40:05 KST에 올린 스레드. 본문은 &ldquo;직접 바닥에서 구르고 피 터지게 깨져보고 &hellip; 대가리에 쇠못 박듯이 새겨두셈&rdquo;이라는 도발적 도입부 7줄이고, 작성자 답글 10개가 1번부터 10번까지 명제를 하나씩 잇습니다. 이미지&middot;영상&middot;외부 링크&middot;해시태그가 없는 텍스트 11개 글(111줄&middot;약 2,000자)입니다.</li>
+    <li><b>10가지 명제.</b> &ldquo;1. 부는 ‘근면’의 보상이 아니라 ‘인지’의 보상이다&rdquo;로 시작해 &ldquo;10. 여자를 이해 못 하면 사회도 모르고, 돈도 못 번다&rdquo;로 끝납니다. 돈&middot;계급(1&middot;2&middot;5&middot;6&middot;9번), 태도(3&middot;4&middot;7&middot;8번), 관계&middot;심리(10번) 세 갈래입니다.</li>
+    <li><b>문장의 문법.</b> 번호 + 단정형 제목 + 이유&middot;행동 한 줄. ‘절대’ 4회&middot;‘평생’ 4회&middot;‘무조건’ 2회처럼 강한 부사를 반복하고, &ldquo;새겨두셈&middot;당장 하셈&middot;거르셈&rdquo; 같은 반말 명령과 &ldquo;까발려 줌&middot;개꿈 깨라&rdquo; 같은 비속어로 톤을 세웁니다. &ldquo;기분 나쁘면 당장 뒤로 가기 누르셈&rdquo;으로 반발할 독자를 먼저 걸러 냅니다.</li>
+    <li><b>지표.</b> 2026-12-25 16:52~16:56 KST, 비로그인 화면 기준 조회 2.7만&middot;좋아요 269&middot;댓글 30&middot;리포스트 64&middot;공유 113 (게시 약 6시간 15분 뒤&middot;팔로워 2.6만 명). 공유(113)가 리포스트(64)의 1.8배이고, 좋아요 대비 공유+리포스트가 0.66입니다. 답글 좋아요는 1번 96으로 가장 높고 6번 31로 가장 낮습니다.</li>
+    <li><b>댓글과 출처.</b> 댓글 30개 중 화면에 보인 16개(작성자 답글 4개 포함). &ldquo;사업이랑 사기는 어떻게 구분하는지&rdquo; 질문 하나와 &ldquo;비판적으로 보려고 왔는데 거의 모든 문장 공감하고 가요 ㅎㅎ&rdquo;(좋아요 5)&middot;&ldquo;맞는 말 한 가득이네 태생이부자야?&rdquo;(좋아요 3)&middot;&ldquo;인사이트는 어디서 얻어!?&rdquo; 같은 반응이 붙었고, 나머지 14개는 비로그인 화면에서 열리지 않습니다. 인용&middot;원작자 표기는 본문&middot;답글 어디에도 없어 특정 명언의 인용이 아니라 작성자 본인이 정리한 목록으로 보입니다(출처 미확인).</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 스레드 한눈에</span>
+    <h2>도입부 7줄 + 작성자 답글 10개 &mdash; 이미지 없이 글만으로 111줄을 이어 붙인 스레드</h2>
+    <p class="sub">공유 링크로 열면 도입부가 먼저 보이고, 아래로 내리면 작성자 답글 10개가 번호 순서대로 이어집니다. 첨부물은 없습니다.</p>
+  </div>
+
+  <p class="lead">공유 링크(threads.com/share/FwRsIOwyj)는 threads.com/@bisionary_/post/DhWnm0fE306으로 연결됩니다. 화면 맨 위에는 &ldquo;조회 2.7만회&rdquo;, 그 아래 작성자 @bisionary_의 도입부 7줄이 있고, 좋아요 269&middot;댓글 30&middot;리포스트 64&middot;공유 113 버튼이 붙습니다. 그 아래로 &lsquo;작성자&rsquo; 표시가 붙은 답글 10개가 1번~10번 명제를 하나씩 맡아 이어지고, 그 뒤에 다른 사용자들의 댓글과 &lsquo;관련 스레드&rsquo; 카드가 따라옵니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th>값</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문<span class="note">DhWnm0fE306</span></td><td>2026-12-25 10:40:05 KST</td><td>도입부 7줄 &mdash; &ldquo;진실 10가지를 까발려 줌&rdquo;</td></tr>
+        <tr><td class="k">이어진 타래</td><td>작성자 답글 10개</td><td>1~10번 명제. 답글 11개 글의 게시 시각이 모두 2026-12-25 10:40:05 KST</td></tr>
+        <tr><td class="k">분량</td><td>11개 글 &middot; 111줄 &middot; 약 2,023자</td><td>글마다 168~285자(1번 189자 &hellip; 9번 285자)</td></tr>
+        <tr><td class="k">첨부</td><td>이미지&middot;영상&middot;외부 링크&middot;해시태그 없음</td><td>프로필 사진 외에 미디어 요소 없음</td></tr>
+        <tr><td class="k">댓글</td><td class="num">30</td><td>화면에 보인 16개(작성자 답글 4개 포함). 14개는 비로그인 화면에서 보이지 않음</td></tr>
+        <tr><td class="k">확인</td><td>2026-12-25 16:52~16:56 KST</td><td>비로그인(로그아웃) 화면 &middot; KR 지역</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">시각은 본문 페이지의 &lt;time&gt; 값(2026-12-25T01:40:05Z)을 KST로 옮긴 것입니다. 페이지에는 &ldquo;6시간&rdquo; 전으로 표시됩니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;직접 바닥에서 구르고 피 터지게 깨져보고,<br>진짜 큰돈을 만져본 놈만 공유하는<br>피 튀기는 진실 10가지를 까발려 줌<br>기분 나쁘면 당장 뒤로 가기 누르셈<br>근데 현실에서<br>계급 좀 뚫어보고 싶으면,<br>대가리에 쇠못 박듯이 새겨두셈&rdquo;</p>
+    <cite>원문 &middot; 본문 도입부 (@bisionary_, 2026-12-25 10:40:05 KST)</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">2.7만</span><span class="lab">조회 (게시 약 6시간 15분 뒤)</span></div>
+    <div class="metric"><span class="num">269</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">30</span><span class="lab">댓글 (표시 30 &middot; 확인 16)</span></div>
+    <div class="metric"><span class="num">64</span><span class="lab">리포스트</span></div>
+    <div class="metric"><span class="num">113</span><span class="lab">공유</span></div>
+  </div>
+
+  <p>지표는 2026-12-25 16:52~16:56 KST에 비로그인 화면에서 확인한 값입니다. 게시(10:40:05 KST) 약 6시간 15분 뒤입니다. 조회는 페이지 머리글에 &ldquo;2.7만회&rdquo;로 반올림해 표시되고, 좋아요&middot;댓글&middot;리포스트&middot;공유는 버튼에 붙은 숫자입니다(상세는 6절).</p>
+
+  <p>작성자 프로필은 표시 이름 &ldquo;Bin | 스레드계의 신&rdquo;, 팔로워 2.6만 명, 소개는 &ldquo;• 와룡(臥龍) ; 누워 있는 용 • 세상의 흐름을 읽고, 때를 기다리는 사람&rdquo;입니다. 같은 날 올린 다른 글들도 사우나 시장 비판, 정치권 지지율 분석처럼 시사&middot;사업 담론을 긴 스레드로 풀어내는 형식입니다.</p>
+</section>
+
+<section id="ten">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 진실 10가지</span>
+    <h2>1번 &lsquo;인지의 보상&rsquo;이 96으로 꼭대기, 6번 &lsquo;계층을 섞지 마라&rsquo;가 31로 바닥</h2>
+    <p class="sub">10개 명제를 한 줄씩 놓고, 각 답글에 붙은 좋아요를 함께 적었습니다. 좋아요 순위는 1 &gt; 3 &gt; 2 &gt; 10 &gt; 4 &gt; 5 &gt; 7 &gt; 8 = 9 &gt; 6입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>번호</th><th>한 줄 명제</th><th>주제</th><th class="num">좋아요</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">01</td><td>부는 ‘근면’의 보상이 아니라 ‘인지’의 보상이다</td><td>인지&middot;판 선택</td><td class="num">96</td></tr>
+        <tr><td class="k">02</td><td>큰돈은 천천히 모으는 게 아니라 빼앗는거다</td><td>돈의 흐름&middot;판</td><td class="num">60</td></tr>
+        <tr><td class="k">03</td><td>체면은 가난뱅이의 독약이고, 뻔뻔함은 부자의 프리패스다</td><td>체면&middot;태도</td><td class="num">67</td></tr>
+        <tr><td class="k">04</td><td>입 다무는 게 금이고, 부를 숨기는 게 목숨줄이다</td><td>비밀&middot;침묵</td><td class="num">45</td></tr>
+        <tr><td class="k">05</td><td>부자가 쓸어 담는 돈은 결국 가난한 놈들 호주머니에서 나온다</td><td>돈의 출처&middot;계층</td><td class="num">44</td></tr>
+        <tr><td class="k">06</td><td>판 짜는 놈과 구르는 놈의 계층을 섞지 마라</td><td>계층 분리&middot;역할</td><td class="num">31</td></tr>
+        <tr><td class="k">07</td><td>누가 돈 버는 법 공짜로 가르쳐 줄 거란 개꿈 깨라</td><td>공짜 조언&middot;외주</td><td class="num">43</td></tr>
+        <tr><td class="k">08</td><td>망신을 당할수록 맷집이 커지고 계급이 오른다</td><td>망신&middot;태도</td><td class="num">41</td></tr>
+        <tr><td class="k">09</td><td>가난뱅이의 최대 무기는 시간이고, 부자의 최대 무기는 레버리지다</td><td>레버리지&middot;자본</td><td class="num">41</td></tr>
+        <tr><td class="k">10</td><td>여자를 이해 못 하면 사회도 모르고, 돈도 못 번다</td><td>인간 심리&middot;관계</td><td class="num">56</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">주제 구분은 리포트의 정리입니다. 명제는 답글 첫 줄을 그대로 옮겼고, 좋아요는 2026-12-25 16:52~16:56 KST 비로그인 화면의 답글 버튼 값입니다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 400" role="img" aria-label="답글별 좋아요: 1번 96, 2번 60, 3번 67, 4번 45, 5번 44, 6번 31, 7번 43, 8번 41, 9번 41, 10번 56">
+      <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+        <text x="24" y="24" font-size="13" font-weight="700" fill="#5F6B78">답글별 좋아요 (2026-12-25 16:52~16:56 KST, 비로그인)</text>
+        <text x="24" y="60" font-size="12.5" font-weight="600" fill="#111820">01 · 인지의 보상</text>
+        <rect x="170" y="46" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="46" width="430" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="608" y="61" font-size="12.5" font-weight="700" fill="#0B4A43">96</text>
+        <text x="24" y="93" font-size="12.5" font-weight="600" fill="#111820">02 · 빼앗는 돈</text>
+        <rect x="170" y="79" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="79" width="269" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="447" y="94" font-size="12.5" font-weight="700" fill="#0B4A43">60</text>
+        <text x="24" y="126" font-size="12.5" font-weight="600" fill="#111820">03 · 체면·뻔뻔함</text>
+        <rect x="170" y="112" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="112" width="300" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="478" y="127" font-size="12.5" font-weight="700" fill="#0B4A43">67</text>
+        <text x="24" y="159" font-size="12.5" font-weight="600" fill="#111820">04 · 입 다무는 금</text>
+        <rect x="170" y="145" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="145" width="202" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="380" y="160" font-size="12.5" font-weight="700" fill="#0B4A43">45</text>
+        <text x="24" y="192" font-size="12.5" font-weight="600" fill="#111820">05 · 돈의 출처</text>
+        <rect x="170" y="178" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="178" width="197" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="375" y="193" font-size="12.5" font-weight="700" fill="#0B4A43">44</text>
+        <text x="24" y="225" font-size="12.5" font-weight="600" fill="#111820">06 · 계층 분리</text>
+        <rect x="170" y="211" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="211" width="139" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="317" y="226" font-size="12.5" font-weight="700" fill="#0B4A43">31</text>
+        <text x="24" y="258" font-size="12.5" font-weight="600" fill="#111820">07 · 공짜 비법 경계</text>
+        <rect x="170" y="244" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="244" width="193" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="371" y="259" font-size="12.5" font-weight="700" fill="#0B4A43">43</text>
+        <text x="24" y="291" font-size="12.5" font-weight="600" fill="#111820">08 · 망신·맷집</text>
+        <rect x="170" y="277" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="277" width="184" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="362" y="292" font-size="12.5" font-weight="700" fill="#0B4A43">41</text>
+        <text x="24" y="324" font-size="12.5" font-weight="600" fill="#111820">09 · 레버리지</text>
+        <rect x="170" y="310" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="310" width="184" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="362" y="325" font-size="12.5" font-weight="700" fill="#0B4A43">41</text>
+        <text x="24" y="357" font-size="12.5" font-weight="600" fill="#111820">10 · 인간 심리</text>
+        <rect x="170" y="343" width="430" height="20" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="343" width="251" height="20" rx="5" fill="#1E5F5B"/>
+        <text x="429" y="358" font-size="12.5" font-weight="700" fill="#0B4A43">56</text>
+        <text x="24" y="388" font-size="11.5" fill="#8A939C">막대 길이는 답글 버튼의 좋아요 수에 비례 (최댓값 96). 답글 10개 합계 524</text>
+      </g>
+    </svg>
+    <figcaption><b>그림 1.</b> 답글 10개의 좋아요. 1번(인지의 보상)이 96으로 가장 높고, 6번(계층 분리)이 31로 가장 낮습니다. 8번과 9번은 41로 같습니다.</figcaption>
+  </figure>
+
+  <p>좋아요가 가장 많이 붙은 1번은 &ldquo;큰돈 벌고 싶으면 꼬박꼬박 받는 월급을 버리고 판돈 큰 쪽으로 올라타야 함&rdquo;으로 시작해, 평생 일해서 얻는 건 인생의 10%도 안 되고 나머지 90%는 선택이라고 말합니다. 2위는 3번 체면(&ldquo;쪽팔린 일? 당장 하셈&rdquo;), 3위는 2번 &ldquo;큰돈은 천천히 모으는 게 아니라 빼앗는거다&rdquo;, 4위는 10번 &ldquo;여자를 이해 못 하면 사회도 모르고, 돈도 못 번다&rdquo;입니다. 가장 낮은 6번은 &ldquo;판 짜는 놈과 구르는 놈의 계층을 섞지 마라&rdquo;로, 계층을 나누고 역할을 배분하라는 조언입니다.</p>
+</section>
+
+<section id="read">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 주제별로 읽기</span>
+    <h2>판&middot;체면&middot;출처&middot;망신&middot;레버리지 &mdash; 10개 문장을 다섯 쌍으로 읽는다</h2>
+    <p class="sub">원문 순서를 그대로 따라 두 개씩 묶었습니다. 묶음 이름과 해설은 리포트의 정리이고, 인용은 원문 표기를 따랐습니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">1</span>1&middot;2번 &mdash; 인지의 보상, '빼앗는' 돈</h3>
+    <div class="quote">
+      <span class="lbl">1번 &middot; 좋아요 96</span>
+      <span>1. 부는 ‘근면’의 보상이 아니라 ‘인지’의 보상이다</span>
+      <span>큰돈 벌고 싶으면 꼬박꼬박 받는 월급을 버리고 판돈 큰 쪽으로 올라타야 함</span>
+      <span>평범한 놈이 평생 뼈 빠지게 일해서 얻는 건 인생의 10%도 안 되고, 나머지 90%는 전부 선택임</span>
+      <span>금값 떨어지고 경제 좋을 땐 풀액셀 밟고, 금값 오르고 판 깨질 땐 당장 몸 사리면 됨</span>
+    </div>
+    <div class="quote">
+      <span class="lbl">2번 &middot; 좋아요 60</span>
+      <span>2. 큰돈은 천천히 모으는 게 아니라 빼앗는거다</span>
+      <span>흐름 제대로 타면 1~2년 만에 남들이 평생 벌 돈 다 쓸어 담음</span>
+      <span>단, 전제 조건은 물이 많은 곳에 있어야 한다는 거임 &mdash; 흙탕물 동네에선 돈나무 절대 안 자람</span>
+      <span>월급쟁이는 영원히 발전 없음 / 독립 안 하면 평생 남의 좋은 일만 시키는 거임</span>
+    </div>
+    <p>1번은 노력(근면)보다 &lsquo;어느 판에 올라탔는지&rsquo;를 강조합니다. &ldquo;인생의 10%도 안 되고, 나머지 90%는 전부 선택임&rdquo;이라는 10 대 90 구도로, 뼈 빠지게 일하는 쪽에 서지 말고 판을 고르라는 말이 됩니다. 스레드의 첫 명제이자 답글 중 좋아요 96으로 가장 많이 눌린 문장입니다. 2번은 &lsquo;천천히 모으기&rsquo; 대 &lsquo;빼앗기&rsquo;를 맞세우고, 돈이 도는 큰 도시에서 판을 깔라는 조건을 붙입니다. 1번의 &ldquo;금값 떨어지고 경제 좋을 땐 풀액셀&rdquo;은 지금의 금값&middot;경기 국면을 전제로 한 행동 지침인데, 근거 수치는 제시하지 않습니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">2</span>3&middot;4번 &mdash; 체면은 독약, 입은 금</h3>
+    <div class="quote">
+      <span class="lbl">3번 &middot; 좋아요 67</span>
+      <span>3. 체면은 가난뱅이의 독약이고, 뻔뻔함은 부자의 프리패스다</span>
+      <span>체면 못 버리는 놈은 절대 큰돈 못 범 / 거지는 구걸하기 쪽팔려서 굶어 죽고, 장사꾼은 돈 받기 미안해서 가게 문 닫음</span>
+      <span>부자 눈에는 실속 앞에 놓인 체면 따윈 1원짜리 가치도 없음 / 쪽팔린 일? 당장 하셈</span>
+    </div>
+    <div class="quote">
+      <span class="lbl">4번 &middot; 좋아요 45</span>
+      <span>4. 입 다무는 게 금이고, 부를 숨기는 게 목숨줄이다</span>
+      <span>뭐 해서 버는지, 얼마 꽂히는지 절대 지껄이지 마셈 / 군중 속에 짱박혀서 조용히 싹쓸이하는 게 최고임</span>
+      <span>부자들이 처음 만진 큰돈은 대개 100% 떳떳하지 못함 / 그냥 입 닫고 있을 뿐이지</span>
+      <span>동네 힘 좀 쓰는 놈이랑 친하게 지내고, 예쁜 여자랑 동업하는 멍청한 짓만 피해라</span>
+    </div>
+    <p>3번은 쪽팔림을 &lsquo;1원짜리 가치도 없는 비용&rsquo;으로 계산하라고 말합니다. 4번은 소득원과 금액을 공개하지 말라는 것, 그리고 총액이 큰 돈일수록 깨끗한 출발이 아닌 경우가 많다는 단정을 붙입니다. &ldquo;부자들이 처음 만진 큰돈은 대개 100% 떳떳하지 못함&rdquo;은 증거를 대지 않은 주장입니다. 4번 마지막 줄은 &ldquo;동네 힘 좀 쓰는 놈&rdquo;, &ldquo;예쁜 여자랑 동업&rdquo;처럼 세력과 성별을 고정관념으로 묶어 말합니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">3</span>5&middot;6번 &mdash; 돈의 출처와 계층 분리</h3>
+    <div class="quote">
+      <span class="lbl">5번 &middot; 좋아요 44</span>
+      <span>5. 부자가 쓸어 담는 돈은 결국 가난한 놈들 호주머니에서 나온다</span>
+      <span>돈 버는 본질은 전쟁이고, 부자와 가난뱅이는 영원히 적임 / 제일 쉽게 털리는 게 하층민 돈임</span>
+      <span>인지 수준 낮아서 마케팅에 뇌 녹고, 지한테 뭐가 필요한지도 모르거든</span>
+      <span>돈 안 들이고 공짜로 문제 해결하려는 놈들은 평생 그 바닥에서 못 기어 나옴</span>
+    </div>
+    <div class="quote">
+      <span class="lbl">6번 &middot; 좋아요 31</span>
+      <span>6. 판 짜는 놈과 구르는 놈의 계층을 섞지 마라</span>
+      <span>기획하고 판 짤 땐 돈 안 쪼들리는 놈이랑 같이 해라 / 그래야 눈치 안 보고 크게 지름</span>
+      <span>반대로 몸빵하고 실행할 땐 돈 없는 독한 놈이랑 해라 / 걔네가 활력도 좋고 돈 아낼 줄 앎</span>
+      <span>평범한 여자가 인생 역전하고 싶으면 첫 번째 패는 무조건 더 높은 계층으로 들어가는 거다</span>
+    </div>
+    <p>5번은 부와 빈곤을 제로섬 전쟁으로 규정합니다(&ldquo;부자와 가난뱅이는 영원히 적임&rdquo;). 이 스레드에서 가장 적대적인 문장인데 좋아요는 44로 중위권입니다. 6번은 같은 계층끼리 섞지 말라는 역할 배분 조언입니다. 판을 짜는 쪽은 돈에 쪼들리지 않는 사람, 몸빵하는 쪽은 돈 없는 &lsquo;독한&rsquo; 사람으로 나누고, 마지막에 &ldquo;평범한 여자가 인생 역전하고 싶으면 첫 번째 패는 무조건 더 높은 계층으로 들어가는 거다&rdquo;가 붙습니다. 6번은 답글 10개 중 좋아요가 가장 낮습니다(31).</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">4</span>7&middot;8번 &mdash; 공짜 조언은 없다, 망신을 입어라</h3>
+    <div class="quote">
+      <span class="lbl">7번 &middot; 좋아요 43</span>
+      <span>7. 누가 돈 버는 법 공짜로 가르쳐 줄 거란 개꿈 깨라 세상에 남 잘되라고 돈 버는 비법 퍼주는 호구 없음</span>
+      <span>좋은 사업 모델은 무조건 단순해야 함 / 부자는 지가 제일 잘하는 핵심만 쥐고, 나머지 찌꺼기 일은 전부 외주 돌림</span>
+      <span>부자가 가사도우미 쓰는 이유? 시간이 돈보다 백 배는 귀하니까</span>
+    </div>
+    <div class="quote">
+      <span class="lbl">8번 &middot; 좋아요 41</span>
+      <span>8. 망신을 당할수록 맷집이 커지고 계급이 오른다</span>
+      <span>강해지고 싶으면 길바닥에 얼굴 팔릴 각오해라 / 사람이 기운 없는 이유는 딱 하나, 쪽팔릴까 봐 쫄아서임</span>
+      <span>사업 망하는 이유도 딱 하나, 경쟁 무서워서임</span>
+      <span>네 모든 뇌세포와 에너지를 돈 버는 법’연구하는 데만 쏟아라 / 그거 빼고 다른 거 공부하는 건 다 시간 낭비다</span>
+    </div>
+    <p>7번은 &ldquo;돈 버는 법을 공짜로 가르쳐 주는 사람은 없다&rdquo;면서 유료 강의&middot;비법 콘텐츠를 경계하는 문장으로 읽힙니다. 그런데 8번의 &ldquo;돈 버는 법 연구 외의 공부는 다 시간 낭비&rdquo;는 곧 이 스레드처럼 돈 버는 법을 무료로 풀어 놓는 자신과 서로 비틉니다(리포트 해석). 8번은 망신을 계급 상승의 비용으로 다시 계산하고, 마지막 줄에서 모든 에너지를 &lsquo;돈 버는 법&rsquo; 연구에 쏟으라고 말합니다. 이 줄의 &ldquo;돈 버는 법’연구&rdquo;에는 원문 그대로 닫는 홑따옴표(’)가 들어가 있습니다.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">5</span>9&middot;10번 &mdash; 레버리지와 인간 심리</h3>
+    <div class="quote">
+      <span class="lbl">9번 &middot; 좋아요 41 &middot; 15줄&middot;285자로 가장 긴 글</span>
+      <span>9. 가난뱅이의 최대 무기는 시간이고, 부자의 최대 무기는 레버리지다</span>
+      <span>은행 돈 1억 빌리면 쫄리는데, 1,000억 빌리면 망할까 봐 은행이 네 눈치를 봄 / 실물 자산에 빚을 태워놔야 인플레이션이 네 빚을 대신 갚아주는 거임</span>
+      <span>흙수저가 판 뒤집으려면? 지금은 대출도 안 나오니 쓸데없는 오락&middot;술자리 싹 다 끊고 네 시간을 전부 돈 버는 데 갈아 넣어 / 시드부터 만들어야함</span>
+      <span>그리고 그 시드가 모인 순간부터 빚(레버리지)을 당겨야 됨 / 잘하는 판에서 끝까지 현금 뽑아먹되, 절대 거기서 멈춰 서지 말고 계속 판을 키워야 함</span>
+    </div>
+    <div class="quote">
+      <span class="lbl">10번 &middot; 좋아요 56</span>
+      <span>10. 여자를 이해 못 하면 사회도 모르고, 돈도 못 번다</span>
+      <span>사랑엔 안 빠져도 되는데, 여자의 심리를 모르면 장사 못 함 / 그게 곧 인간 욕망이고 사회가 돌아가는 원리니까</span>
+      <span>슈퍼카랑 명품 시계? 과시하라는 게 아니라 사교판에서 기 안 눌리는 무기임</span>
+      <span>단, 거래처 만날 때 머리부터 발끝까지 명품으로 도배하고 나오는 놈들은 대부분 실력 없는 껍데기니까 거르셈</span>
+    </div>
+    <p>9번은 이 스레드에서 가장 긴 글(15줄&middot;285자)로, &lsquo;시드 &rarr; 빚(레버리지) &rarr; 판 확장&rsquo; 순서를 제시합니다. &ldquo;실물 자산에 빚을 태워놔야 인플레이션이 네 빚을 대신 갚아주는 거임&rdquo;, &ldquo;지금은 대출도 안 나오니&rdquo;는 대출&middot;투자 행동을 권하는 주장인데 근거 자료는 없습니다(리포트는 투자 조언으로 검증하지 않습니다). 10번은 &lsquo;여자의 심리&rsquo;를 장사와 사회의 원리로 등치하고, 슈퍼카&middot;명품 시계는 과시가 아니라 &ldquo;사교판에서 기 안 눌리는 무기&rdquo;라며 쓰라고 하면서도, 거래처를 만날 때 명품으로 도배하고 나오는 사람들은 &ldquo;실력 없는 껍데기&rdquo;니까 거르라고 말합니다. 좋아요 56으로 4위입니다.</p>
+  </div>
+
+  <div class="callout amber">
+    <h3>출처와 근거 &mdash; 인용&middot;원작자 표기 없음(출처 미확인)</h3>
+    <p>10개 명제는 어느 책이나 인물의 인용이 아니고, 본문&middot;답글&middot;댓글 어디에도 원작자 표기가 없습니다. 작성자가 &ldquo;직접 바닥에서 구르고 &hellip; 만져본&rdquo; 경험에서 정리한 목록으로 보입니다. 즉 이 글의 &lsquo;명언&rsquo;은 특정 저자를 인용한 것이 아니라 작성자 본인의 단정 모음입니다(출처 미확인).</p>
+    <p>숫자&middot;사실을 근거로 내세우는 대목 &mdash; 1번의 &ldquo;금값 떨어지고 경제 좋을 땐 풀액셀&rdquo;, 4번 &ldquo;부자들이 처음 만진 큰돈은 대개 100% 떳떳하지 못함&rdquo;, 9번의 대출&middot;레버리지 &mdash; 도 출처를 달지 않습니다. 리포트는 이를 사실 여부로 판정하지 않고 작성자의 주장으로만 기록합니다.</p>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 문장의 문법</span>
+    <h2>번호 &middot; 단정 &middot; 반말 명령 &mdash; 저장해 두기 좋은 &lsquo;목록형 명제&rsquo;의 형식</h2>
+    <p class="sub">10개 글은 길이만 다를 뿐 형식이 같습니다. 제목 한 줄만 읽어도 10개가 한눈에 들어오게 짰습니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>번호가 붙은 한 줄 명제.</b><p>10개 글의 첫 줄이 모두 &ldquo;번호. 단정문&rdquo;입니다. &ldquo;1. 부는 ‘근면’의 보상이 아니라 ‘인지’의 보상이다&rdquo;, &ldquo;3. 체면은 가난뱅이의 독약이고, 뻔뻔함은 부자의 프리패스다&rdquo;. 목차처럼 훑고, 마음에 드는 번호만 골라 읽거나 저장할 수 있습니다.</p></li>
+    <li><b>단정형 어미.</b><p>&ldquo;~거다&rdquo;(2&middot;5&middot;6&middot;9번), &ldquo;~함&rdquo;(1&middot;2&middot;3&middot;4&middot;5&middot;7&middot;8&middot;9번), &ldquo;~다&rdquo;(1&middot;3&middot;4&middot;7&middot;8&middot;10번). 확인&middot;유보의 표현 없이 &ldquo;~임&rdquo;&middot;&ldquo;~함&rdquo;으로 끊습니다 &mdash; &ldquo;월급쟁이는 영원히 발전 없음&rdquo;, &ldquo;절대 지껄이지 마셈&rdquo;.</p></li>
+    <li><b>강한 부사와 숫자.</b><p>원문에 나온 그대로 &lsquo;절대&rsquo; 4회(&ldquo;절대 안 자람&rdquo;&middot;&ldquo;절대 큰돈 못 범&rdquo;&middot;&ldquo;절대 지껄이지 마셈&rdquo;&middot;&ldquo;절대 거기서 멈춰 서지 말고&rdquo;), &lsquo;평생&rsquo; 4회, &lsquo;무조건&rsquo; 2회, &lsquo;백 배&rsquo; 1회. &ldquo;10%/90%&rdquo; &middot; &ldquo;1억/1,000억&rdquo; &middot; &ldquo;1~2년&rdquo; &middot; &ldquo;1원&rdquo;처럼 숫자도 곳곳에 박습니다.</p></li>
+    <li><b>반말 명령과 도발.</b><p>&ldquo;새겨두셈&rdquo;, &ldquo;당장 하셈&rdquo;, &ldquo;거르셈&rdquo;, &ldquo;개꿈 깨라&rdquo;. 첫 글의 &ldquo;까발려 줌&rdquo;, &ldquo;기분 나쁘면 당장 뒤로 가기 누르셈&rdquo;은 불편한 말을 꺼내기 전에 반발할 독자를 먼저 걸러 내는 장치로 읽힙니다(리포트 해석).</p></li>
+    <li><b>&lsquo;너&rsquo;와 &lsquo;남&rsquo;의 구도.</b><p>부자/가난뱅이, 하층민/부자, 놈/놈들. &ldquo;부자와 가난뱅이는 영원히 적임&rdquo;(5번)처럼 세상을 두 편으로 갈라놓고, &ldquo;흙수저가 판 뒤집으려면?&rdquo;(9번)&middot;&ldquo;네 모든 뇌세포와 에너지를&rdquo;(8번)처럼 절박한 쪽의 편에서 말을 겁니다.</p></li>
+    <li><b>뒤로 갈수록 길어지는 리듬.</b><p>1~8번은 9~11줄(168~189자)로 짧고, 9번만 15줄(285자)로 늘어나며, 10번(11줄&middot;195자)의 &ldquo;거르셈&rdquo;으로 닫습니다. 짧은 글은 여러 번 멈춰 읽게 하고, 가장 긴 9번에 실질적인 행동 순서(시드&rarr;레버리지&rarr;판 확장)를 몰아 넣었습니다.</p></li>
+  </ol>
+</section>
+
+<section id="stats">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 지표와 확인 범위</span>
+    <h2>게시 6시간 만에 조회 2.7만 &mdash; 좋아요 269 &middot; 공유 113 &middot; 리포스트 64 &middot; 댓글 30</h2>
+    <p class="sub">2026-12-25 16:52~16:56 KST, 비로그인 화면에서 확인한 값입니다. 게시 시각은 10:40:05 KST입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>확인 내용 (2026-12-25 16:52~16:56 KST, 비로그인)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">표시 이름</td><td>Bin | 스레드계의 신</td></tr>
+        <tr><td class="k">핸들</td><td>@bisionary_</td></tr>
+        <tr><td class="k">소개</td><td>&ldquo;• 와룡(臥龍) ; 누워 있는 용 • 세상의 흐름을 읽고, 때를 기다리는 사람&rdquo;</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">2.6만 명</td></tr>
+        <tr><td class="k">원문</td><td><a href="https://www.threads.com/@bisionary_/post/DhWnm0fE306" target="_blank" rel="noopener" style="color:var(--accent)">threads.com/@bisionary_/post/DhWnm0fE306</a> &mdash; 공유 링크 threads.com/share/FwRsIOwyj가 여기로 연결</td></tr>
+        <tr><td class="k">게시 시각</td><td>2026-12-25 10:40:05 KST (2026-12-25T01:40:05Z)</td></tr>
+        <tr><td class="k">형태</td><td>텍스트 11개 글 &middot; 이미지&middot;영상&middot;외부 링크&middot;해시태그 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 232" role="img" aria-label="본문 반응 구성: 좋아요 269를 100으로 볼 때 공유 42%, 리포스트 24%, 댓글 11%">
+      <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+        <text x="24" y="24" font-size="13" font-weight="700" fill="#5F6B78">본문 반응 구성 &mdash; 좋아요 269를 100으로 볼 때 (%)</text>
+        <text x="24" y="62" font-size="12.5" font-weight="700" fill="#111820">좋아요 269</text>
+        <rect x="170" y="46" width="400" height="24" rx="5" fill="#1E5F5B"/>
+        <text x="582" y="63" font-size="13" font-weight="700" fill="#0B4A43">100</text>
+        <text x="24" y="98" font-size="12.5" font-weight="700" fill="#111820">공유 113</text>
+        <rect x="170" y="82" width="400" height="24" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="82" width="168" height="24" rx="5" fill="#1E5F5B"/>
+        <text x="350" y="99" font-size="13" font-weight="700" fill="#0B4A43">42</text>
+        <text x="24" y="134" font-size="12.5" font-weight="700" fill="#111820">리포스트 64</text>
+        <rect x="170" y="118" width="400" height="24" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="118" width="95" height="24" rx="5" fill="#1E5F5B"/>
+        <text x="277" y="135" font-size="13" font-weight="700" fill="#0B4A43">24</text>
+        <text x="24" y="170" font-size="12.5" font-weight="700" fill="#111820">댓글 30</text>
+        <rect x="170" y="154" width="400" height="24" rx="5" fill="#E3EFEC"/>
+        <rect x="170" y="154" width="45" height="24" rx="5" fill="#1E5F5B"/>
+        <text x="227" y="171" font-size="13" font-weight="700" fill="#0B4A43">11</text>
+        <text x="24" y="200" font-size="11.5" fill="#8A939C">각 값 &divide; 좋아요 269 &times; 100 (리포트 계산, 반올림)</text>
+        <text x="24" y="220" font-size="11.5" fill="#8A939C">답글 10개까지 더한 11개 글 합계: 좋아요 793 &middot; 공유 120 &middot; 리포스트 83 &middot; 댓글 40</text>
+      </g>
+    </svg>
+    <figcaption><b>그림 2.</b> 본문 지표의 구성비. 좋아요를 100으로 보면 공유가 42, 리포스트가 24, 댓글이 11입니다. 공유가 리포스트의 약 1.8배입니다.</figcaption>
+  </figure>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>글</th><th class="num">좋아요</th><th class="num">댓글</th><th class="num">리포스트</th><th class="num">공유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문 (도입부)</td><td class="num">269</td><td class="num">30</td><td class="num">64</td><td class="num">113</td></tr>
+        <tr><td class="k">답글 1</td><td class="num">96</td><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr>
+        <tr><td class="k">답글 2</td><td class="num">60</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td class="k">답글 3</td><td class="num">67</td><td class="num">1</td><td class="num">4</td><td class="num">1</td></tr>
+        <tr><td class="k">답글 4</td><td class="num">45</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td class="k">답글 5</td><td class="num">44</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+        <tr><td class="k">답글 6</td><td class="num">31</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td class="k">답글 7</td><td class="num">43</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td class="k">답글 8</td><td class="num">41</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td class="k">답글 9</td><td class="num">41</td><td class="num">1</td><td class="num">2</td><td class="num">0</td></tr>
+        <tr><td class="k">답글 10</td><td class="num">56</td><td class="num">0</td><td class="num">4</td><td class="num">1</td></tr>
+        <tr><td class="k">합계 (11개 글)</td><td class="num">793</td><td class="num">40</td><td class="num">83</td><td class="num">120</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">답글의 댓글&middot;리포스트&middot;공유 버튼에 숫자가 붙지 않은 것은 0으로 적었습니다. 합계는 리포트 계산입니다.</p>
+
+  <p>조회 2.7만 대비 좋아요 269는 약 1.0%입니다. 눈에 띄는 것은 공유(113)가 리포스트(64)의 약 1.8배라는 점입니다. 좋아요를 100으로 보면 공유 42&middot;리포스트 24로, &lsquo;남에게 보내는&rsquo; 반응이 &lsquo;내 피드에 남기는&rsquo; 반응보다 많습니다. 목록형&middot;명제형 글은 저장해 두고 보내기 좋아 공유가 먼저 움직인다는 해석이 가능하지만, 다른 글과의 비교는 하지 않았습니다(리포트 해석).</p>
+
+  <p>답글별로는 1번이 좋아요 96으로 가장 높고 3번 67, 2번 60, 10번 56이 뒤를 잇습니다. 6번(31)&middot;8번&middot;9번(41)이 가장 낮습니다. 답글 10개 좋아요를 모두 더하면 524로 본문(269)의 약 1.9배 &mdash; 이 스레드의 반응은 본문보다 이어진 명제들에서 만들어집니다.</p>
+
+  <p>댓글은 30개로 표시되지만 비로그인 화면에서 읽힌 것은 16개(다른 사용자 12개&middot;작성자 답글 4개)이고, 나머지 14개는 열리지 않습니다. 반응은 대체로 짧은 공감입니다 &mdash; &ldquo;비판적으로 보려고 왔는데 거의 모든 문장 공감하고 가요 ㅎㅎ&rdquo;(baby_care_daddy_strategy &middot; 좋아요 5), &ldquo;맞는 말 한 가득이네 태생이부자야?&rdquo;(__kimkimkimm &middot; 좋아요 3)와 그 답글 &ldquo;그냥 충분한정도&rdquo;(작성자 &middot; 좋아요 4), &ldquo;인사이트 좋다. 나도 판 좀 키워야지&rdquo;(gonnygon), &ldquo;깊은 공감&rdquo;(aocnf5djr), &ldquo;공감가네&rdquo;(autumn.sky.star), &ldquo;개굿 오늘도&rdquo;(taketodait), &ldquo;👍&rdquo;(tigerfist777), &ldquo;감사합니다.&rdquo;(refresh_maeproject), &ldquo;오..좋은 말씀 감사합니다&rdquo;(into.mmee).</p>
+
+  <p>질문은 하나였습니다. &ldquo;첫 사업시작하고 어떤 분 만나서 그분 아래에서 일하게 됐는데, 사업이랑 사기는 어떻게 구분하는지 개인적인 의견 여쭤봐도 될까요?&rdquo;(specia_2026)에는 &ldquo;사기 많이 당해보고 뒷통수도 많이 까여봐야함 &hellip; 결국 내 경험과 태세 이런 것들이 그 판을 사업으로 만들지 사기로 만들지를 정하는 거임&rdquo;이라고 답했습니다. &ldquo;인사이트는 어디서 얻어!?&rdquo;(__kimkimkimm)에는 &ldquo;이런건 책이나 지식만으로 얻을 수 있는 경험치가 아님 &hellip; 경험과 지식이 합쳐져야 진짜 인사이트가 나올 수 있음&rdquo;이라고 답했습니다.</p>
+
+  <p>글 아래 &lsquo;관련 스레드&rsquo; 카드에는 돈&middot;성공 담론 글이 붙습니다 &mdash; &ldquo;세상에 거저 얻어지는 건 없다 &hellip;&rdquo;(king.957101 &middot; 좋아요 3), &ldquo;인생을 살아가면서 내가 인간을 거르는 기준&rdquo;(blackbull_rael), &ldquo;돈 많이버는 친구님들 요즘은 뭐로 돈버시나요?&rdquo;(minsuphan &middot; 좋아요 13), &ldquo;최근에 배운 성공 조건&rdquo;(imgonna_doodle &middot; 좋아요 9), 그리고 정치 글 2개(maidysama)입니다.</p>
+
+  <div class="callout soft">
+    <h3>확인하지 못한 부분과 한계</h3>
+    <p>① 지표는 2026-12-25 16:52~16:56 KST, 비로그인 화면에서 확인한 값이며 이후 변동될 수 있습니다. 조회는 페이지에 &ldquo;2.7만회&rdquo;로 반올림 표시되고, 팔로워도 &ldquo;2.6만명&rdquo; 반올림입니다. ② 댓글은 표시 30개 중 16개만 확인했고, 나머지 14개는 &ldquo;Threads에 로그인 또는 가입하기&rdquo; 안내에 막혀 열지 못했습니다. ③ 비로그인 화면에서는 댓글과 답글의 들여쓰기(누구에게 단 답글인지)가 구분되지 않아, 보인 순서대로 &lsquo;댓글&rsquo;과 &lsquo;작성자 답글&rsquo;로 나눠 적었습니다. ④ 댓글 시각은 각 글의 &lt;time&gt; 값(2026-12-25T..Z)을 KST로 옮긴 것이고, 화면에는 &ldquo;3시간&rdquo;&middot;&ldquo;6시간&rdquo;처럼 상대 시간으로 표시됩니다. ⑤ 작성자 프로필 글 목록은 일부만 보이고 &ldquo;로그인하여 더 확인&rdquo; 안내로 막혀, 다른 글의 제목&middot;앞부분만 봤습니다. ⑥ 명제의 원작자&middot;근거 자료는 원문에 없어 확인하지 못했습니다(출처 미확인). 4~5절의 해설과 그림 1&middot;2의 비율은 리포트 정리자의 읽기&middot;계산입니다.</p>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 원문 전문</span>
+    <h2>도입부 7줄, 작성자 답글 10개, 댓글 16개 &mdash; 표기와 줄바꿈 그대로</h2>
+    <p class="sub">맞춤법&middot;띄어쓰기&middot;따옴표&middot;이모지를 포함해 적힌 그대로 옮겼습니다. 각 글 머리의 링크는 그 글의 원문 주소입니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; @bisionary_ &middot; 2026-12-25 10:40:05 KST</span>
+    <p>직접 바닥에서 구르고 피 터지게 깨져보고,<br>진짜 큰돈을 만져본 놈만 공유하는<br>피 튀기는 진실 10가지를 까발려 줌<br>기분 나쁘면 당장 뒤로 가기 누르셈<br>근데 현실에서<br>계급 좀 뚫어보고 싶으면,<br>대가리에 쇠못 박듯이 새겨두셈</p>
+    <footer>@bisionary_ &middot; 2026-12-25 10:40:05 KST &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnm0fE306" target="_blank" rel="noopener" style="color:#0B4A43">원문 스레드</a> &middot; 좋아요 269 &middot; 댓글 30 &middot; 리포스트 64 &middot; 공유 113</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 1 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>1. 부는 ‘근면’의 보상이 아니라 ‘인지’의 보상이다<br>큰돈 벌고 싶으면<br>꼬박꼬박 받는 월급을 버리고<br>판돈 큰 쪽으로 올라타야 함<br>평범한 놈이 평생 뼈 빠지게 일해서 얻는 건<br>인생의 10%도 안 되고, 나머지 90%는 전부 선택임<br>복잡하게 볼 거 없음<br>금값 떨어지고 경제 좋을 땐 풀액셀 밟고,<br>금값 오르고 판 깨질 땐 당장 몸 사리면 됨</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnm0eE-Bz" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 96 &middot; 댓글 2 &middot; 리포스트 3 &middot; 공유 4</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 2 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>2. 큰돈은 천천히 모으는 게 아니라 빼앗는거다<br>흐름 제대로 타면 1~2년 만에<br>남들이 평생 벌 돈 다 쓸어 담음<br>단, 전제 조건은 물이 많은 곳에 있어야 한다는 거임<br>흙탕물 동네에선<br>돈나무 절대 안 자람<br>돈이 돌고 도는 큰 도시에 가서<br>판을 깔아야 한몫 챙김<br>월급쟁이는 영원히 발전 없음<br>독립 안 하면<br>평생 남의 좋은 일만 시키는 거임</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnm0TEyed" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 60 &middot; 댓글 1 &middot; 리포스트 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 3 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>3. 체면은 가난뱅이의 독약이고,<br>뻔뻔함은 부자의 프리패스다<br>체면 못 버리는 놈은 절대 큰돈 못 범<br>거지는 구걸하기 쪽팔려서 굶어 죽고,<br>장사꾼은 돈 받기 미안해서 가게 문 닫음<br>능력 있는 놈들은 다 뻔뻔함에서 시작함<br>부자 눈에는 실속 앞에 놓인 체면 따윈<br>1원짜리 가치도 없음<br>쪽팔린 일? 당장 하셈</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnm1lEzhL" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 67 &middot; 댓글 1 &middot; 리포스트 4 &middot; 공유 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 4 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>4. 입 다무는 게 금이고, 부를 숨기는 게 목숨줄이다<br>뭐 해서 버는지, 얼마 꽂히는지<br>절대 지껄이지 마셈<br>군중 속에 짱박혀서<br>조용히 싹쓸이하는 게 최고임<br>부자들이 처음 만진 큰돈은<br>대개 100% 떳떳하지 못함<br>그냥 입 닫고 있을 뿐이지<br>동네 힘 좀 쓰는 놈이랑 친하게 지내고,<br>예쁜 여자랑 동업하는 멍청한 짓만 피해라</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnmzkk2ej" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 45 &middot; 댓글 1 &middot; 리포스트 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 5 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>5. 부자가 쓸어 담는 돈은<br>결국 가난한 놈들 호주머니에서 나온다<br>돈 버는 본질은 전쟁이고,<br>부자와 가난뱅이는 영원히 적임<br>제일 쉽게 털리는 게 하층민 돈임<br>인지 수준 낮아서 마케팅에 뇌 녹고,<br>지한테 뭐가 필요한지도 모르거든<br>돈 안 들이고 공짜로 문제 해결하려는 놈들은<br>평생 그 바닥에서 못 기어 나옴</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnmymkwE-" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 44 &middot; 댓글 1 &middot; 리포스트 1 &middot; 공유 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 6 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>6. 판 짜는 놈과 구르는 놈의 계층을 섞지 마라<br>기획하고 판 짤 땐<br>돈 안 쪼들리는 놈이랑 같이 해라<br>그래야 눈치 안 보고 크게 지름<br>반대로 몸빵하고 실행할 땐<br>돈 없는 독한 놈이랑 해라<br>걔네가 활력도 좋고 돈 아낼 줄 앎<br>평범한 여자가 인생 역전하고 싶으면<br>첫 번째 패는<br>무조건 더 높은 계층으로 들어가는 거다</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnm1fk_Lh" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 31 &middot; 댓글 1 &middot; 리포스트 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 7 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>7. 누가 돈 버는 법 공짜로 가르쳐 줄 거란 개꿈 깨라 세상에 남 잘되라고 돈 버는 비법 퍼주는 호구 없음<br>다 지 혼자 처먹고 싶지<br>좋은 사업 모델은<br>무조건 단순해야 함<br>부자는 지가 제일 잘하는 핵심만 쥐고,<br>나머지 찌꺼기 일은 전부 외주 돌림<br>부자가 가사도우미 쓰는 이유?<br>시간이 돈보다 백 배는 귀하니까</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnm1Pk6yx" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 43 &middot; 댓글 1 &middot; 리포스트 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 8 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>8. 망신을 당할수록 맷집이 커지고 계급이 오른다<br>강해지고 싶으면<br>길바닥에 얼굴 팔릴 각오해라<br>사람이 기운 없는 이유는 딱 하나,<br>쪽팔릴까 봐 쫄아서임<br>사업 망하는 이유도 딱 하나,<br>경쟁 무서워서임<br>네 모든 뇌세포와 에너지를<br>돈 버는 법’연구하는 데만 쏟아라<br>그거 빼고 다른 거 공부하는 건 다 시간 낭비다</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnm0XE-G8" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 41 &middot; 댓글 1 &middot; 리포스트 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 9 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>9. 가난뱅이의 최대 무기는 시간이고,<br>부자의 최대 무기는 레버리지다<br>은행 돈 1억 빌리면 쫄리는데,<br>1,000억 빌리면 망할까 봐 은행이 네 눈치를 봄<br>실물 자산에 빚을 태워놔야<br>인플레이션이 네 빚을 대신 갚아주는 거임<br>흙수저가 판 뒤집으려면?<br>지금은 대출도 안 나오니<br>쓸데없는 오락&middot;술자리 싹 다 끊고<br>네 시간을 전부 돈 버는 데 갈아 넣어<br>시드부터 만들어야함<br>그리고 그 시드가 모인 순간부터<br>빚(레버리지)을 당겨야 됨<br>잘하는 판에서 끝까지 현금 뽑아먹되,<br>절대 거기서 멈춰 서지 말고 계속 판을 키워야 함</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnm1vE_lb" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 41 &middot; 댓글 1 &middot; 리포스트 2</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 10 &middot; 작성자 &middot; 2026-12-25 10:40:05 KST</span>
+    <p>10. 여자를 이해 못 하면<br>사회도 모르고, 돈도 못 번다<br>사랑엔 안 빠져도 되는데,<br>여자의 심리를 모르면 장사 못 함<br>그게 곧 인간 욕망이고 사회가 돌아가는 원리니까<br>슈퍼카랑 명품 시계?<br>과시하라는 게 아니라<br>사교판에서 기 안 눌리는 무기임<br>단, 거래처 만날 때 머리부터 발끝까지<br>명품으로 도배하고 나오는 놈들은<br>대부분 실력 없는 껍데기니까 거르셈</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWnm1DE8w2" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 56 &middot; 댓글 0 &middot; 리포스트 4 &middot; 공유 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 1 &middot; 다른 사용자(specia_2026) &middot; 2026-12-25 12:35:42 KST</span>
+    <p>첫 사업시작하고 어떤 분 만나서 그분 아래에서 일하게 됐는데, 사업이랑 사기는 어떻게 구분하는지 개인적인 의견 여쭤봐도 될까요?</p>
+    <footer>@specia_2026 &middot; <a href="https://www.threads.com/@specia_2026/post/DhW01rCI13F" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1 &middot; 답글 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2026-12-25 14:57:50 KST</span>
+    <p>사기 많이 당해보고 뒷통수도 많이 까여봐야함<br>결국 내 파이가 커질려면 그만큼<br>다치고 아프고 당해봐야 함<br>사기와 사업은 절대 구분하지 못함<br>왜냐하면 사업으로 접근했다가도<br>상대방에게 헛점 보이면 사기로 넘어 가는거고<br>사기칠려고 들어왔는데<br>상대방이 너무 단단하고 압도적이면<br>사업으로 넘어 가는거임<br>결국 내 경험과 태세<br>이런 것들이 그 판을<br>사업으로 만들지<br>사기로 만들지를 정하는 거임</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhXFGtEEzVb" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 2</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 2 &middot; 다른 사용자(baby_care_daddy_strategy) &middot; 2026-12-25 11:07:51 KST</span>
+    <p>비판적으로 보려고 왔는데<br>거의 모든 문장 공감하고 가요 ㅎㅎ</p>
+    <footer>@baby_care_daddy_strategy &middot; <a href="https://www.threads.com/@baby_care_daddy_strategy/post/DhWqyNen2Pg" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 5 &middot; 답글 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2026-12-25 11:12:54 KST</span>
+    <p>🙏🏻🙏🏻</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWrXQYk4Ld" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 3 &middot; 다른 사용자(__kimkimkimm) &middot; 2026-12-25 10:47:26 KST</span>
+    <p>맞는 말 한 가득이네 태생이부자야?</p>
+    <footer>@__kimkimkimm &middot; <a href="https://www.threads.com/@__kimkimkimm/post/DhWoctqmf7o" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 3 &middot; 답글 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2026-12-25 11:04:43 KST</span>
+    <p>그냥 충분한정도</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhWqbQ7EzQr" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 4 &middot; 답글 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 4 &middot; 다른 사용자(__kimkimkimm) &middot; 2026-12-25 11:47:42 KST</span>
+    <p>인사이트는 어디서 얻어!?</p>
+    <footer>@__kimkimkimm &middot; <a href="https://www.threads.com/@__kimkimkimm/post/DhWvWCFGZQe" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1 &middot; 답글 1</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2026-12-25 15:01:04 KST</span>
+    <p>이런건 책이나 지식만으로 얻을 수 있는<br>경험치가 아님<br>나오는만큼 쳐 맞아본거지<br>근데<br>경험만 많으면 숲을 못보니 비전을 설계할 수 없고<br>지식만 많으면 오만해지니 작은 실패에 금방 무너짐<br>그래서 그 두개가 합쳐져야<br>진짜 인사이트가 나올 수 있음</p>
+    <footer>@bisionary_ &middot; <a href="https://www.threads.com/@bisionary_/post/DhXFeVlE0zn" target="_blank" rel="noopener" style="color:#0B4A43">원문 글</a> &middot; 좋아요 2 &middot; 답글 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 5 &middot; 다른 사용자(__kimkimkimm) &middot; 2026-12-25 15:07:06 KST</span>
+    <p>이야 ... 맞더리도 걍 맞는게 아니고 쳐다보고 맞았구나 아팠겠어🥹 대단하다👍🏾👍🏾</p>
+    <footer>@__kimkimkimm &middot; <a href="https://www.threads.com/@__kimkimkimm/post/DhXGKk2GY2f" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1 &middot; 답글 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 6 &middot; 다른 사용자(gonnygon) &middot; 2026-12-25 11:32:42 KST</span>
+    <p>인사이트 좋다. 나도 판 좀 키워야지</p>
+    <footer>@gonnygon &middot; <a href="https://www.threads.com/@gonnygon/post/DhWtoRmknsX" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 7 &middot; 다른 사용자(aocnf5djr) &middot; 2026-12-25 12:24:35 KST</span>
+    <p>깊은 공감</p>
+    <footer>@aocnf5djr &middot; <a href="https://www.threads.com/@aocnf5djr/post/DhWzkLWBS9F" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 8 &middot; 다른 사용자(autumn.sky.star) &middot; 2026-12-25 13:43:00 KST</span>
+    <p>공감가네</p>
+    <footer>@autumn.sky.star &middot; <a href="https://www.threads.com/@autumn.sky.star/post/DhW8il8mVym" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 9 &middot; 다른 사용자(taketodait) &middot; 2026-12-25 13:01:53 KST</span>
+    <p>개굿 오늘도</p>
+    <footer>@taketodait &middot; <a href="https://www.threads.com/@taketodait/post/DhW31Z3mAzZ" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 10 &middot; 다른 사용자(tigerfist777) &middot; 2026-12-25 11:50:33 KST</span>
+    <p>👍</p>
+    <footer>@tigerfist777 &middot; <a href="https://www.threads.com/@tigerfist777/post/DhWvq5hk96x" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 11 &middot; 다른 사용자(refresh_maeproject) &middot; 2026-12-25 11:34:34 KST</span>
+    <p>감사합니다.</p>
+    <footer>@refresh_maeproject &middot; <a href="https://www.threads.com/@refresh_maeproject/post/DhWt11Wn8vy" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 12 &middot; 다른 사용자(into.mmee) &middot; 2026-12-25 11:39:40 KST</span>
+    <p>오..좋은 말씀 감사합니다</p>
+    <footer>@into.mmee &middot; <a href="https://www.threads.com/@into.mmee/post/DhWubQwgE0U" target="_blank" rel="noopener" style="color:#0B4A43">원문 댓글</a> &middot; 좋아요 1</footer>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@bisionary_/post/DhWnm0fE306" target="_blank" rel="noopener">threads.com/@bisionary_/post/DhWnm0fE306</a> &mdash; 공유 링크 threads.com/share/FwRsIOwyj에서 연결 (2026-12-25 16:52~16:56 KST 확인). 본문 도입부 7줄 + 작성자 답글 10개.</dd>
+    <dt>작성자</dt>
+    <dd>@bisionary_ (Bin | 스레드계의 신) &middot; 팔로워 2.6만 명 &middot; 소개 &ldquo;• 와룡(臥龍) ; 누워 있는 용 • 세상의 흐름을 읽고, 때를 기다리는 사람&rdquo;</dd>
+    <dt>게시 시각</dt>
+    <dd>2026-12-25 10:40:05 KST (페이지 &lt;time&gt; 값 2026-12-25T01:40:05Z를 KST로 변환). 본문&middot;답글 11개 글 모두 같은 시각</dd>
+    <dt>지표</dt>
+    <dd>조회 2.7만(반올림 표시) &middot; 좋아요 269 &middot; 댓글 30 &middot; 리포스트 64 &middot; 공유 113 &middot; 팔로워 2.6만 (2026-12-25 16:52~16:56 KST 확인값, 이후 변동 가능). 답글 10개 합계: 좋아요 524 &middot; 댓글 10 &middot; 리포스트 19 &middot; 공유 7</dd>
+    <dt>첨부</dt>
+    <dd>없음 (이미지&middot;영상&middot;외부 링크&middot;해시태그 없음, 텍스트 11개 글 111줄 약 2,023자)</dd>
+    <dt>출처 표기</dt>
+    <dd>명제의 인용&middot;원작자 표기 없음(출처 미확인). 작성자 본인의 정리로 보임</dd>
+    <dt>정리</dt>
+    <dd>2026-12-25 &middot; 콘텐츠 인사이트 아카이브 &middot; 인사이트 (#명언&middot;문구, #수익화&middot;N잡, #일하는 방식)</dd>
+  </dl>
+  <p class="fine">원문 본문&middot;답글&middot;댓글은 표기를 그대로 옮겼습니다(맞춤법&middot;띄어쓰기&middot;오타&middot;이모지 포함). 2절의 구성 표, 3~6절의 해설&middot;인사이트&middot;계산은 리포트의 2차 정리입니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 로그아웃 상태에서 확인했으며 지표는 2026-12-25 16:52~16:56 KST 값입니다(게시 약 6시간 15분 뒤). ② 댓글 표시는 30개인데 화면에서 읽은 것은 16개(다른 사용자 12 &middot; 작성자 답글 4)이고, 14개는 &ldquo;Threads에 로그인 또는 가입하기&rdquo; 안내에 막혀 확인하지 못했습니다. ③ 비로그인 화면에서는 댓글&middot;답글의 들여쓰기(수신 대상)가 구분되지 않아 화면에 보인 순서대로 적었습니다. ④ 댓글 시각은 각 글의 &lt;time&gt; 값을 KST로 옮긴 것이며 화면에는 상대 시간(&ldquo;3시간&rdquo;&middot;&ldquo;6시간&rdquo;)으로 표시됩니다. ⑤ 프로필 글 목록은 일부만 보이고 로그인 안내로 막혀 다른 글은 제목&middot;앞부분만 봤습니다. ⑥ 명제의 원작자&middot;근거 자료는 원문에 없어 확인하지 못했습니다(출처 미확인). ⑦ 4~5절의 해석과 그림 1&middot;2의 비율&middot;합계는 리포트 정리자의 읽기&middot;계산입니다.</p>
+  <p class="fine">정리 &middot; 콘텐츠 인사이트 아카이브 &middot; 2026-12-25</p>
+</footer>
+
+</div>
+</body>
+</html>

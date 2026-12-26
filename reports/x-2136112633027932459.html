@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>유튜버라면 이 12가지 훅을 공부하라 &mdash; 첫 문장 하나로 59.5배 아웃라이어를 만든 오프닝 포맷 12 (@TubeLabHQ)</title>
+<meta name="description" content="2026-12-24 KST X 포스트 — TubeLab(@TubeLabHQ)이 카드 12장으로 정리한 유튜브 훅 포맷 12가지. 대표 사례·실제 오프닝 첫 문장·왜 먹히는가·4단계 제작법·같은 포맷 사례 2편·잘 맞는 장르·다음 영상에 던지는 질문을 매거진 리포트로 정리했다.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  /* 12포맷 지도 */
+  .mapgrid{display:grid;grid-template-columns:1fr;gap:10px;margin:20px 0 26px;}
+  @media(min-width:560px){.mapgrid{grid-template-columns:repeat(2,1fr);}}
+  @media(min-width:760px){.mapgrid{grid-template-columns:repeat(3,1fr);}}
+  .mapgrid a{
+    display:flex;flex-direction:column;gap:3px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 14px 12px;
+    box-shadow:var(--shadow);
+  }
+  .mapgrid a:hover{border-color:var(--accent-line);background:#FCFDFC;}
+  .mapgrid .n{font-family:var(--mono);font-size:11px;color:var(--muted-2);font-weight:700;letter-spacing:.06em;}
+  .mapgrid .t{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.3;}
+  .mapgrid .t small{font-size:12.5px;font-weight:650;color:var(--accent);margin-left:6px;letter-spacing:-.01em;}
+  .mapgrid .k{font-size:12.5px;color:var(--muted);line-height:1.5;}
+  .mapgrid .m{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);margin-top:4px;}
+
+  /* 훅 포맷 카드 */
+  .fmt{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:24px 24px 16px;margin:0 0 20px;scroll-margin-top:96px;
+  }
+  @media(max-width:520px){ .fmt{padding:20px 18px 14px;} }
+  .fmt-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+  .fmt-num{
+    font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;background:var(--accent);
+    border-radius:9px;padding:5px 8px;letter-spacing:.02em;line-height:1.25;flex:0 0 auto;
+  }
+  .fmt-head h3{margin:0;font-size:clamp(19px,4.4vw,23px);letter-spacing:-.026em;color:var(--ink);line-height:1.25;flex:1 1 220px;}
+  .fmt-head h3 .ko{font-size:14px;font-weight:650;color:var(--accent);margin-left:8px;letter-spacing:-.01em;white-space:nowrap;}
+  .fmt-head .mult{
+    margin-left:auto;font-family:var(--mono);font-size:19px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:10px;
+    padding:3px 10px;white-space:nowrap;line-height:1.4;
+  }
+  .fmt-case{font-size:14.5px;color:var(--muted);margin:0 0 14px;line-height:1.6;}
+  .fmt-case b{color:var(--ink);font-weight:650;}
+  .fmt-case .num{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:700;}
+  .fmt-open{margin:0 0 16px;padding:15px 18px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;}
+  .fmt-open .lab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin-bottom:5px;font-weight:600;}
+  .fmt-open p{margin:0;font-size:17px;line-height:1.55;color:var(--ink);letter-spacing:-.02em;font-weight:600;}
+  .fmt-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+  @media(min-width:640px){.fmt-grid{grid-template-columns:1fr 1.4fr;gap:24px;}}
+  .fmt-grid h4{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin:0 0 7px;}
+  .fmt-grid p{font-size:15px;line-height:1.72;margin:0;}
+  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 10px 32px;font-size:14.7px;line-height:1.68;}
+  ol.steps li:last-child{padding-bottom:0;}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);}
+  ol.steps li b{color:var(--ink);font-weight:650;}
+  .fmt-alt{font-size:14px;color:var(--muted);margin:16px 0 0;padding-top:13px;border-top:1px dashed var(--line);line-height:1.68;}
+  .fmt-alt b{color:var(--ink);font-weight:650;}
+  .fmt-alt .x{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:700;white-space:nowrap;}
+  .fmt-alt .sep{color:var(--line-strong);margin:0 4px;}
+  .fmt-foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;}
+  .fmt-foot .best{color:var(--muted);}
+  .fmt-foot b{color:var(--muted-2);font-weight:700;font-size:11px;letter-spacing:.09em;text-transform:uppercase;margin-right:6px;}
+  .fmt-foot .q{color:var(--ink);font-weight:650;letter-spacing:-.015em;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,.fmt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2,.fmt-head{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,.fmt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>X 리포트</span><span class="dot"></span>
+    <b>@TubeLabHQ</b><span class="dot"></span>
+    <span>2026-12-24</span>
+  </div>
+  <h1>유튜버라면, 이 12가지 훅을 공부하라
+    <span class="thin">첫 문장 하나로 59.5배 아웃라이어를 만든 오프닝 포맷 12 &mdash; The Catch부터 The Flash Forward까지, 카드 12장 해설</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>TubeLab &mdash; YouTube Strategy</strong>(@TubeLabHQ &middot; 인증 &middot; 팔로워 2.6만)가 2026-12-24 23:51 KST에 카드 12장으로 올린 글. &ldquo;If you&rsquo;re a youtuber, I&rsquo;m begging you to study these 12 hook formats:&rdquo; &mdash; 2026-12-01 이후 발행된 아웃라이어 영상을 근거로 뽑은 첫 문장 포맷입니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 26,607</li>
+    <li><span>좋아요</span> 263</li>
+    <li><span>북마크</span> 507</li>
+    <li><span>재게시</span> 23</li>
+    <li><span>답글</span> 7</li>
+    <li><span>팔로워</span> 2.6만</li>
+    <li class="hot"><span>확인</span> 2026-12-26 12:00 KST</li>
+  </ul>
+  <a class="cta" href="https://x.com/TubeLabHQ/status/2136112633027932459" target="_blank" rel="noopener">원문 포스트 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>포스트 한눈에</a>
+    <a href="#map"><b>03</b>12포맷 지도</a>
+    <a href="#rule"><b>04</b>조건을 거는 훅</a>
+    <a href="#proof"><b>05</b>증거를 먼저 보여주는 훅</a>
+    <a href="#belief"><b>06</b>믿음을 깨는 훅</a>
+    <a href="#pov"><b>07</b>시점을 비트는 훅</a>
+    <a href="#tools"><b>08</b>이어진 답글 &mdash; Claude 스킬</a>
+    <a href="#scope"><b>09</b>반응과 확인 범위</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>훅은 장식이 아니라 첫 문장의 구조다 &mdash; 12포맷은 모두 &lsquo;궁금함의 빈칸&rsquo;을 만드는 방법이 다르다</h2>
+  <ol>
+    <li><b>무슨 글.</b> TubeLab &mdash; YouTube Strategy(@TubeLabHQ &middot; 팔로워 2.6만)가 2026-12-24 23:51 KST에 올린 카드 12장짜리 포스트. 첫 문장에 쓸 오프닝 포맷 12개를 각각 대표 영상 1편(아웃라이어 배수)과 같은 포맷 사례 2편, 4단계 제작법, 잘 맞는 장르, 마지막 질문으로 정리했습니다.</li>
+    <li><b>근거.</b> 카드 하단 표기대로 <em>2026-12-01 이후 발행된 아웃라이어 영상</em>이 재료입니다. 12개 대표 사례의 배수는 <em>59.5배</em>(The Catch)에서 <em>2.9배</em>(The Flash Forward)까지이며, 배수는 절대 조회수가 아니라 <b>그 채널 평균 대비</b> 값입니다.</li>
+    <li><b>12포맷 한 줄씩.</b> The Catch(규칙 하나로 판을 망치게 두기) &middot; The Confession(숨기고 싶은 것 먼저 인정) &middot; The Price Tag(첫 문장을 숫자로) &middot; The Side by Side(같은 조건의 잘된 것&middot;망한 것) &middot; The Remember This(&ldquo;you&rdquo;에게 말 걸기) &middot; The Witness(현장 당사자의 가장 센 한마디) &middot; The Wrong Belief(믿는 것을 한 줄로 뒤집기) &middot; The Contradiction(예상 반대 사실을 설명 없이) &middot; The Deadline(0이 되는 시계) &middot; The Timestamp(정확한 시각) &middot; Show The Thing(첫 1초에 물건 들이밀기) &middot; The Flash Forward(가장 미친 순간으로 시작해 되감기).</li>
+    <li><b>공통 구조.</b> 카드 12장 모두 같은 틀입니다 &mdash; <b>How it opens</b>(실제 첫 문장) &rarr; <b>Why it works</b>(왜 먹히는가) &rarr; <b>How to build it</b>(4단계) &rarr; <b>Also used by</b>(같은 포맷 사례 2편) &rarr; <b>Best for</b>(장르) &rarr; <b>마지막 질문</b>. 이 리포트는 12장의 원리&middot;4단계&middot;사례&middot;질문을 그대로 옮기고 네 묶음으로 재배열했습니다.</li>
+    <li><b>다음 행동.</b> 이어진 답글 2개는 ① <b>TubeLab Scriptwriter</b>(아이디어를 넣으면 조사하고 대본까지 써 주는 도구) ② Claude용 오픈소스 스킬 <b>github.com/TubeLabHQ/youtube-research-skills</b>(MIT) &mdash; 영상 아이디어를 넣고 &ldquo;which hook should i open with?&rdquo;라고 묻는 방식입니다. 실데이터 검색&middot;니치 분석은 TubeLab 계정 크레딧이 필요하고, 채널&middot;영상&middot;자막&middot;댓글 읽기는 무료입니다.</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 포스트 한눈에</span>
+    <h2>카드 12장, 본문은 한 줄 &mdash; &lsquo;공부해 보라&rsquo;고 말한 이유는 카드 안에 다 있다</h2>
+    <p class="sub">게시물 본문은 한 문장이고, 실제 내용은 이미지 12장과 작성자 답글 2개에 담겨 있습니다. 카드 1장이 훅 포맷 1개씩 맡습니다.</p>
+  </div>
+
+  <p class="lead">본문 &ldquo;If you&rsquo;re a youtuber, I&rsquo;m begging you to study these 12 hook formats:&rdquo; 아래에 훅 포맷 카드 12장이 01~12 번호를 달고 이어집니다. 각 카드에는 같은 순서로 빈칸이 채워져 있습니다 &mdash; 대표 사례(제목&middot;채널&middot;배수&middot;조회수 vs 채널 평균) &rarr; <b>How it opens</b>(실제 오프닝 첫 문장) &rarr; <b>Why it works</b>(왜 먹히는가) &rarr; <b>How to build it</b>(4단계) &rarr; <b>Also used by</b>(같은 포맷 사례 2편) &rarr; <b>Best for</b>(잘 맞는 장르) &rarr; <b>마지막 질문</b>. 카드 하단에는 &ldquo;Outliers published since Dec 1, 2026&rdquo;이라고 근거 시점이 적혀 있습니다.</p>
+
+  <ul class="chips">
+    <li>How it opens &middot; 실제 첫 문장</li>
+    <li>Why it works &middot; 왜 먹히는가</li>
+    <li>How to build it &middot; 4단계</li>
+    <li>Also used by &middot; 사례 2편</li>
+    <li>Best for &middot; 장르</li>
+    <li>마지막 질문</li>
+  </ul>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th>값</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">게시자<span class="note">@TubeLabHQ</span></td><td>TubeLab &mdash; YouTube Strategy</td><td>인증 &middot; &ldquo;YouTube &amp; AI inspiration, tools, insights and strategy based on real data by TubeLab. Building YT tools since 2013.&rdquo; &middot; tubelab.net &middot; 2023년 4월 가입 &middot; 팔로워 2.6만 &middot; 게시물 2,014 &middot; 자매 계정 @TubeLabNiches</td></tr>
+        <tr><td class="k">게시</td><td>2026-12-24 23:51:53 KST</td><td>본문 &ldquo;If you&rsquo;re a youtuber, I&rsquo;m begging you to study these 12 hook formats:&rdquo;</td></tr>
+        <tr><td class="k">첨부</td><td>이미지 12장</td><td>훅 포맷 카드 01~12 (1장에 1포맷) &mdash; 각 카드에 대표 사례&middot;오프닝 문장&middot;원리&middot;4단계&middot;사례 2편&middot;장르&middot;질문</td></tr>
+        <tr><td class="k">이어진 타래</td><td>작성자 답글 2개</td><td>TubeLab Scriptwriter 안내 &middot; Claude용 GitHub 스킬(youtube-research-skills) 안내</td></tr>
+        <tr><td class="k">근거 표기</td><td>&ldquo;Outliers published since Dec 1, 2026&rdquo;</td><td>2026-12-01 이후 발행된 아웃라이어 영상을 근거로 뽑음</td></tr>
+        <tr><td class="k">반응</td><td>조회 26,607 &middot; 좋아요 263</td><td>북마크 507 &middot; 재게시 23 &middot; 답글 7 (2026-12-26 12:00 KST 비로그인 확인)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">게시 시각과 반응 수치는 2026-12-26 12:00 KST 비로그인 화면에서 확인한 값입니다. 프로필의 팔로워&middot;게시물 수 역시 같은 시점의 표시값입니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;If you&rsquo;re a youtuber, I&rsquo;m begging you to study these 12 hook formats:&rdquo;</p>
+    <cite>원문 &middot; 포스트 본문 (@TubeLabHQ, 2026-12-24 23:51:53 KST)</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">26,607</span><span class="lab">조회</span></div>
+    <div class="metric"><span class="num">263</span><span class="lab">좋아요</span></div>
+    <div class="metric up"><span class="num">507</span><span class="lab">북마크 (좋아요의 약 2배)</span></div>
+    <div class="metric"><span class="num">23</span><span class="lab">재게시</span></div>
+    <div class="metric"><span class="num">7</span><span class="lab">답글</span></div>
+  </div>
+
+  <p>가장 눈에 띄는 숫자는 북마크 507입니다. 좋아요(263)의 약 두 배로, &ldquo;좋아요를 눌러 넘기기&rdquo;보다 &ldquo;나중에 훅 쓸 때 다시 보려고 저장&rdquo;하는 쪽이 많다는 뜻으로 읽힙니다. 크리에이터용 레퍼런스 카드뉴스의 전형적인 반응 분포입니다(리포트 해석).</p>
+</section>
+
+<section id="map">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 12포맷 지도</span>
+    <h2>12포맷은 모두 &lsquo;빈칸&rsquo;을 만든다 &mdash; 무엇을 비워 두는지로 나누면 네 묶음</h2>
+    <p class="sub">배수 순서가 아니라 무엇으로 궁금함을 만드는지에 따라 네 묶음으로 재배열했습니다. 숫자는 카드에 적힌 대표 사례의 아웃라이어 배수입니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 460" role="img" aria-label="12개 훅 포맷 대표 사례의 아웃라이어 배수: The Catch 59.5배부터 The Flash Forward 2.9배까지">
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+    <text x="24" y="28" font-size="13" font-weight="700" fill="#5F6B78">대표 사례의 아웃라이어 배수(채널 평균 대비) &middot; 12포맷</text>
+    <line x1="190" y1="40" x2="190" y2="398" stroke="#E6E0D4" stroke-width="1"/>
+    <text x="178" y="65" font-size="12.5" font-weight="650" fill="#28323D" text-anchor="end">01 The Catch &middot; 챌린지</text>
+    <rect x="190" y="52" width="400.0" height="18" rx="4" fill="#1E5F5B"/>
+    <text x="598" y="65.5" font-size="12" font-weight="700" fill="#0B4A43">59.5x &middot; 756K</text>
+    <text x="178" y="94" font-size="12.5" fill="#28323D" text-anchor="end">03 The Price Tag &middot; 가격표</text>
+    <rect x="190" y="81" width="182.2" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="380.2" y="94.5" font-size="12" font-weight="700" fill="#28323D">27.1x &middot; 525K</text>
+    <text x="178" y="123" font-size="12.5" fill="#28323D" text-anchor="end">04 The Side by Side &middot; 비교</text>
+    <rect x="190" y="110" width="152.6" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="350.6" y="123.5" font-size="12" font-weight="700" fill="#28323D">22.7x &middot; 653K</text>
+    <text x="178" y="152" font-size="12.5" fill="#28323D" text-anchor="end">05 The Remember This &middot; 향수</text>
+    <rect x="190" y="139" width="144.5" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="342.5" y="152.5" font-size="12" font-weight="700" fill="#28323D">21.5x &middot; 647K</text>
+    <text x="178" y="181" font-size="12.5" fill="#28323D" text-anchor="end">06 The Witness &middot; 당사자</text>
+    <rect x="190" y="168" width="125.0" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="323.0" y="181.5" font-size="12" font-weight="700" fill="#28323D">18.6x &middot; 1.6M</text>
+    <text x="178" y="210" font-size="12.5" fill="#28323D" text-anchor="end">02 The Confession &middot; 자백</text>
+    <rect x="190" y="197" width="80.7" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="278.7" y="210.5" font-size="12" font-weight="700" fill="#28323D">12.0x &middot; 3.6M</text>
+    <text x="178" y="239" font-size="12.5" fill="#28323D" text-anchor="end">09 The Deadline &middot; 마감</text>
+    <rect x="190" y="226" width="67.9" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="265.9" y="239.5" font-size="12" font-weight="700" fill="#28323D">10.1x &middot; 546K</text>
+    <text x="178" y="268" font-size="12.5" fill="#28323D" text-anchor="end">10 The Timestamp &middot; 시각</text>
+    <rect x="190" y="255" width="48.4" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="246.4" y="268.5" font-size="12" font-weight="700" fill="#28323D">7.2x &middot; 395K</text>
+    <text x="178" y="297" font-size="12.5" fill="#28323D" text-anchor="end">11 Show The Thing &middot; 사물</text>
+    <rect x="190" y="284" width="35.6" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="233.6" y="297.5" font-size="12" font-weight="700" fill="#28323D">5.3x &middot; 448K</text>
+    <text x="178" y="326" font-size="12.5" fill="#28323D" text-anchor="end">08 The Contradiction &middot; 모순</text>
+    <rect x="190" y="313" width="31.6" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="229.6" y="326.5" font-size="12" font-weight="700" fill="#28323D">4.7x &middot; 2.7M</text>
+    <text x="178" y="355" font-size="12.5" fill="#28323D" text-anchor="end">07 The Wrong Belief &middot; 통념</text>
+    <rect x="190" y="342" width="24.2" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="222.2" y="355.5" font-size="12" font-weight="700" fill="#28323D">3.6x &middot; 1.6M</text>
+    <text x="178" y="384" font-size="12.5" fill="#28323D" text-anchor="end">12 The Flash Forward &middot; 되감기</text>
+    <rect x="190" y="371" width="19.5" height="18" rx="4" fill="#9CC4BD"/>
+    <text x="217.5" y="384.5" font-size="12" font-weight="700" fill="#28323D">2.9x &middot; 5.8M</text>
+    <text x="24" y="420" font-size="11.5" fill="#8A939C">출처: TubeLab 카드 12장의 대표 사례 수치(2026-12-24 게시) &middot; 오른쪽은 배수 &middot; 조회수</text>
+    <text x="24" y="438" font-size="11.5" fill="#8A939C">배수는 채널 평균 대비 값이라 절대 조회수 순서와 다릅니다.</text>
+  </g>
+</svg>
+    <figcaption><b>그림 1.</b> 12개 훅 포맷 대표 사례의 아웃라이어 배수. 01 The Catch가 59.5배(조회 756K, 채널 평균 12K)로 가장 높고, 12 The Flash Forward가 2.9배(조회 5.8M, 채널 평균 1.9M)로 가장 낮습니다. 배수는 채널 평균이 작을수록 커지므로 절대 조회수와는 다릅니다 &mdash; 12위 The Flash Forward의 절대 조회수 5.8M이 12편 중 가장 크고, 1위 The Catch는 756K입니다. 출처: TubeLab 카드 12장(TubeLab 자체 집계 기준).</figcaption>
+  </figure>
+
+  <p>차트를 뒤집어 놓고 보면 12편 중 조회수가 가장 큰 영상은 배수가 가장 낮은 The Flash Forward(5.8M)이고, 배수가 가장 높은 The Catch(59.5x)의 절대 조회수는 756K입니다. 배수는 &ldquo;그 채널의 평소 수준에서 얼마나 튀었나&rdquo;를 재는 값이기 때문에, 큰 채널의 안정적인 조회수와 작은 채널의 대박을 같은 숫자로 비교하면 안 됩니다. 반대로 말하면, 채널이 작을수록 이 12개 포맷의 &ldquo;배수&rdquo; 효과가 크게 보일 수 있습니다.</p>
+
+  <p>12개 포맷의 공통점은 하나입니다. 모두 첫 문장&middot;첫 화면에서 <b>정보를 일부러 비워 둡니다</b>. 규칙(무엇이 망가질지), 이유(같은 조건인데 왜 다를까), 맥락(이 사람이 왜 저 말을 했을까), 정체(이 물건이 뭘까), 시간(무슨 일이 있었을까) 중 하나를 빈칸으로 남기고, 영상 전체가 그 빈칸의 답이 됩니다.</p>
+
+  <div class="mapgrid">
+    <a href="#f01"><span class="n">01 &middot; 조건을 거는 훅</span><span class="t">The Catch<small>챌린지형</small></span><span class="k">단순한 셋업 + 망치는 규칙 하나</span><span class="m">59.5x &middot; 756K</span></a>
+    <a href="#f04"><span class="n">04 &middot; 조건을 거는 훅</span><span class="t">The Side by Side<small>비교형</small></span><span class="k">같은 조건의 잘된 것&middot;망한 것 나란히</span><span class="m">22.7x &middot; 653K</span></a>
+    <a href="#f09"><span class="n">09 &middot; 조건을 거는 훅</span><span class="t">The Deadline<small>마감/긴박형</small></span><span class="k">0이 되는 시계와 그 뒤에 벌어질 일</span><span class="m">10.1x &middot; 546K</span></a>
+    <a href="#f03"><span class="n">03 &middot; 증거를 먼저 보여주는 훅</span><span class="t">The Price Tag<small>가격표형</small></span><span class="k">첫 문장을 숫자로 시작</span><span class="m">27.1x &middot; 525K</span></a>
+    <a href="#f10"><span class="n">10 &middot; 증거를 먼저 보여주는 훅</span><span class="t">The Timestamp<small>타임스탬프형</small></span><span class="k">정확한 시각 + 장면 하나</span><span class="m">7.2x &middot; 395K</span></a>
+    <a href="#f11"><span class="n">11 &middot; 증거를 먼저 보여주는 훅</span><span class="t">Show The Thing<small>사물 제시형</small></span><span class="k">첫 1초에 물건 들이밀기</span><span class="m">5.3x &middot; 448K</span></a>
+    <a href="#f02"><span class="n">02 &middot; 믿음을 깨는 훅</span><span class="t">The Confession<small>자백형</small></span><span class="k">숨기고 싶은 것 먼저 인정 + 숫자</span><span class="m">12.0x &middot; 3.6M</span></a>
+    <a href="#f07"><span class="n">07 &middot; 믿음을 깨는 훅</span><span class="t">The Wrong Belief<small>통념 반박형</small></span><span class="k">믿는 것을 한 줄로 뒤집기</span><span class="m">3.6x &middot; 1.6M</span></a>
+    <a href="#f08"><span class="n">08 &middot; 믿음을 깨는 훅</span><span class="t">The Contradiction<small>모순/미스터리형</small></span><span class="k">예상 반대 사실을 설명 없이 질문</span><span class="m">4.7x &middot; 2.7M</span></a>
+    <a href="#f05"><span class="n">05 &middot; 시점을 비트는 훅</span><span class="t">The Remember This<small>향수형</small></span><span class="k">&ldquo;you&rdquo;에게 말 걸며 어린 시절 디테일</span><span class="m">21.5x &middot; 647K</span></a>
+    <a href="#f06"><span class="n">06 &middot; 시점을 비트는 훅</span><span class="t">The Witness<small>당사자 목소리형</small></span><span class="k">현장 사람의 가장 센 한마디로 시작</span><span class="m">18.6x &middot; 1.6M</span></a>
+    <a href="#f12"><span class="n">12 &middot; 시점을 비트는 훅</span><span class="t">The Flash Forward<small>되감기형</small></span><span class="k">가장 미친 순간 &rarr; &ldquo;one week ago&rdquo;</span><span class="m">2.9x &middot; 5.8M</span></a>
+  </div>
+</section>
+
+<section id="rule">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 조건을 거는 훅</span>
+    <h2>규칙&middot;비교&middot;마감 &mdash; &lsquo;조건&rsquo;을 걸면 시청자는 결과를 기다리게 된다</h2>
+    <p class="sub">셋 다 판을 먼저 보여주고, 판이 어떻게 기울지 궁금하게 만듭니다. 말로 설명하기 전에 눈으로 &ldquo;어? 저건 망할 것 같은데&rdquo;를 만들면 됩니다.</p>
+  </div>
+
+  <article class="fmt" id="f01">
+    <div class="fmt-head">
+      <span class="fmt-num">01</span>
+      <h3>The Catch <span class="ko">챌린지형</span></h3>
+      <span class="mult">59.5x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>24 YouTubers. 1 Chess Game. 0 Communication.</b> &middot; ViperKing &middot; <span class="num">756K vs 채널 평균 12K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;I invited 24 YouTubers to play in one chess game one move at a time.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>말하기 금지 규칙 하나로 이미 망하는 게 보여서 지켜보게 된다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>단순한 셋업 한 줄.</b> 누가 무엇을 하는지만 적고 나머지는 뺀다.</li>
+          <li><b>망치는 규칙 하나를 더한다.</b> 가장 필요한 것 하나를 빼앗는다 &mdash; 시간&middot;말하기&middot;돈&middot;도움.</li>
+          <li><b>이기는 조건을 말한다.</b> 상위 3위, 들키지 않기, 마지막 24시간.</li>
+          <li><b>첫 균열을 보여준다.</b> 20초 안에 패닉하는 사람을 컷으로 넣는다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Take Take &mdash; <i>I CHEATED In A Real Chess Tournament</i> <span class="x">14.5x &middot; 4.2M</span><span class="sep">/</span>Covalence &mdash; <i>I Gave a Rogue AI Its Own Earth to End War and Hunger</i> <span class="x">3.8x &middot; 773K</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>challenges &middot; gaming &middot; experiments &middot; travel</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What one rule would ruin your next video idea?&rdquo;</span>
+    </div>
+  </article>
+
+  <article class="fmt" id="f04">
+    <div class="fmt-head">
+      <span class="fmt-num">04</span>
+      <h3>The Side by Side <span class="ko">비교형</span></h3>
+      <span class="mult">22.7x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>Give Me 5 Minutes and You&rsquo;ll Froth Milk Better Than 97% Of Beginner Baristas</b> &middot; Liz Happybeans &middot; <span class="num">653K vs 채널 평균 28K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;These two lattes were made on the exact same machine.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>같은 기계로 만든 두 잔 중 하나만 예쁘다. 설명 전에 눈이 먼저 차이를 잡고 이유를 기다린다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>첫 샷에 둘 다 보여준다.</b> 나란히, 또는 바로 이어서.</li>
+          <li><b>공통점을 말한다.</b> 같은 기계&middot;같은 사람&middot;같은 24시간.</li>
+          <li><b>격차를 짚는다.</b> 하나는 됐고 하나는 안 됐다.</li>
+          <li><b>이유는 아낀다.</b> 무엇이 &lsquo;아닌지&rsquo; 먼저 말한다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Matty Hunt Football &mdash; <i>Professional vs Amateur Footballer Life Swap</i> <span class="x">13.7x &middot; 199K</span><span class="sep">/</span>Stickman Anakin &mdash; <i>Why Dune&rsquo;s Ships Feel Scarier Than Star Wars&rsquo;</i> <span class="x">4.8x &middot; 678K</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>tutorials &middot; food &middot; fitness &middot; comparisons</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What does the bad version of your topic look like?&rdquo;</span>
+    </div>
+  </article>
+
+  <article class="fmt" id="f09">
+    <div class="fmt-head">
+      <span class="fmt-num">09</span>
+      <h3>The Deadline <span class="ko">마감/긴박형</span></h3>
+      <span class="mult">10.1x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>The First 72 Hours After the UK Power Grid Fails &mdash; What You MUST Do</b> &middot; The Good Old Britain &middot; <span class="num">546K vs 채널 평균 53K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;&hellip;the first 72 hours decide how the rest of it goes for your family.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>머릿속에 시계가 돌기 시작한다. 다 떨어지기 전에 뭘 해야 할지 알고 싶어진다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>시계에 이름을 붙인다.</b> 72시간&middot;747일&middot;번식기가 끝나기 전.</li>
+          <li><b>0이 되면 벌어지는 일을 말한다.</b> 수도 꼭지가 멈춘다, 물이 닿는다.</li>
+          <li><b>흔한 실수를 보여준다.</b> 대부분 앉아서 기다린다.</li>
+          <li><b>순서 있는 단계를 약속한다.</b> 번호를 붙여 마지막 단계까지 보게 한다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Headlamp Guy &mdash; <i>I Built a Secret Bunker Inside a Wind Turbine for 2 Years of Endless Rain</i> <span class="x">3.2x &middot; 1.9M</span><span class="sep">/</span>Practically Nature &mdash; <i>I Created a Tree Frog Paradise in My Backyard to Save an Entire Ecosystem</i> <span class="x">2.9x &middot; 1M</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>survival &middot; how-to &middot; builds &middot; finance</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What runs out if your viewer does nothing?&rdquo;</span>
+    </div>
+  </article>
+</section>
+
+<section id="proof">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 증거를 먼저 보여주는 훅</span>
+    <h2>숫자&middot;시각&middot;사물 &mdash; 설명보다 증거가 먼저 오면 &lsquo;어떻게?&rsquo;를 묻게 된다</h2>
+    <p class="sub">금액 한 줄, 분 단위 시각, 손에 든 물건 하나. 셋 다 주장을 하기 전에 반박할 수 없는 사실을 먼저 꺼냅니다.</p>
+  </div>
+
+  <article class="fmt" id="f03">
+    <div class="fmt-head">
+      <span class="fmt-num">03</span>
+      <h3>The Price Tag <span class="ko">가격표형</span></h3>
+      <span class="mult">27.1x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>Stop Building AI Agents. One Folder Helped Me Make $753,000 in 3 Months</b> &middot; Jake Van Clief &middot; <span class="num">525K vs 채널 평균 19K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;This one cohort earned me $753,000 in 3 months.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>무엇을 파는지 알기도 전에 숫자가 먼저 꽂힌다. 어떻게 했는지 묻게 된다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>첫 문장을 숫자로 시작한다.</b> 도입부 뒤가 아니라 첫 문장에.</li>
+          <li><b>시간&middot;사물에 묶는다.</b> &ldquo;In 3 months&rdquo;가 있어야 진짜처럼 느껴진다.</li>
+          <li><b>누구에게 일어난 일인지 말한다.</b> 나, 고객, 만난 커플.</li>
+          <li><b>안 맞는 부분을 티저로 남긴다.</b> 내일 은퇴할 수 있는데 아직 일한다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Eric at The PeakFP &mdash; <i>If You Pass This Test, You Have Enough To Retire TOMORROW</i> <span class="x">5.0x &middot; 279K</span><span class="sep">/</span>Chef Nick &mdash; <i>I Ate The World&rsquo;s Rarest Foods</i> <span class="x">3.7x &middot; 15.2M</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>business &middot; finance &middot; food &middot; luxury</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What number would make a stranger ask &lsquo;how?&rsquo;&rdquo;</span>
+    </div>
+  </article>
+
+  <article class="fmt" id="f10">
+    <div class="fmt-head">
+      <span class="fmt-num">10</span>
+      <h3>The Timestamp <span class="ko">타임스탬프형</span></h3>
+      <span class="mult">7.2x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>Yosemite&rsquo;s Cliffs Are Falling Apart &mdash; El Capitan Was Caught in the Act</b> &middot; Vanished Worlds &middot; <span class="num">395K vs 채널 평균 54K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;3:21 in the afternoon. El Capit&aacute;n is falling apart.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>정확한 분 단위가 증거처럼 느껴져 믿게 되고, 이미 그 현장에 서 있는 기분이 든다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>날짜&middot;시각으로 시작한다.</b> 정확할수록 좋다.</li>
+          <li><b>장면에 사물 하나를 둔다.</b> 배, 비행기, 절벽.</li>
+          <li><b>뭔가 잘못되게 만든다.</b> 읽는 값이 너무 얕아 계측기가 고장 난 줄 알 정도로.</li>
+          <li><b>30초 뒤에 줌아웃한다.</b> 이제 왜 중요한지 말한다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;VEIN Material &mdash; <i>The Zero Was Made of a Metal America Didn&rsquo;t Have, Until It Captured One</i> <span class="x">4.9x &middot; 642K</span><span class="sep">/</span>Hidden Canada &mdash; <i>There&rsquo;s a Hidden Mountain Just Beneath Lake Superior&rsquo;s Surface</i> <span class="x">4.5x &middot; 193K</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>history &middot; disasters &middot; business stories &middot; science</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What time was it when everything changed?&rdquo;</span>
+    </div>
+  </article>
+
+  <article class="fmt" id="f11">
+    <div class="fmt-head">
+      <span class="fmt-num">11</span>
+      <h3>Show The Thing <span class="ko">사물 제시형</span></h3>
+      <span class="mult">5.3x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>The (Overdue) Collapse of Cadbury Chocolate</b> &middot; Food Crisis UK &middot; <span class="num">448K vs 채널 평균 84K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;Look at this. Palm oil, shea fat, cocoa solids at a 20% minimum.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>의견을 듣기 전에 성분표가 눈에 보인다. 설득할 필요 없이 포장지에 그대로 적혀 있다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>첫 1초에 들이민다.</b> 제품&middot;사진&middot;영수증&middot;부품.</li>
+          <li><b>어디를 볼지 알려준다.</b> &ldquo;Look at this&rdquo;, &ldquo;you&rsquo;re looking at&rdquo;.</li>
+          <li><b>이상한 디테일을 읽어준다.</b> 성분, 캡션, 숫자.</li>
+          <li><b>왜 중요한지 말한다.</b> 보는 사람에게 무엇을 뜻하는지.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Skyleryaps &mdash; <i>Wikipedia Editors Fought for a Decade Over This Photo</i> <span class="x">4.5x &middot; 263K</span><span class="sep">/</span>SMR SI &mdash; <i>Why Refueling Starship in Orbit Is Almost Impossible</i> <span class="x">3.0x &middot; 347K</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>food &middot; tech &middot; history &middot; investigations</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What could you hold up instead of explaining?&rdquo;</span>
+    </div>
+  </article>
+</section>
+
+<section id="belief">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 믿음을 깨는 훅</span>
+    <h2>자백&middot;반박&middot;모순 &mdash; 시청자가 믿고 있던 것을 먼저 세우고 무너뜨린다</h2>
+    <p class="sub">The Confession은 화자 자신을, The Wrong Belief는 시청자의 통념을, The Contradiction은 세계의 상식을 겨냥합니다.</p>
+  </div>
+
+  <article class="fmt" id="f02">
+    <div class="fmt-head">
+      <span class="fmt-num">02</span>
+      <h3>The Confession <span class="ko">자백형</span></h3>
+      <span class="mult">12.0x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>I Bought a $7000 GT3RS from China</b> &middot; Tj Hunt &middot; <span class="num">3.6M vs 채널 평균 302K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;I was dumb enough to spend $7,000 on a half scale mini go-kart&hellip;&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>이미 우스워 보이니 나머지를 거짓말할 이유가 없다. 그래서 바로 신뢰가 생긴다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>첫 문장에 인정한다.</b> 인사&middot;배경 설명 없이 숨기고 싶은 것 먼저.</li>
+          <li><b>숫자를 붙인다.</b> $7,000, 8년, 1년 전.</li>
+          <li><b>대가를 말한다.</b> 돈, 건강, 시간, 자존심.</li>
+          <li><b>정직한 답을 약속한다.</b> 값어치가 있었나? 뭘 바꿀 건가?</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Sleepy Suzy &mdash; <i>&ldquo;Normal&rdquo; Things I Didn&rsquo;t Know Were Schizophrenia</i> <span class="x">57.4x &middot; 1.3M</span><span class="sep">/</span>Josh Bridgman &mdash; <i>Steroids Aged Me 20 Years in 5</i> <span class="x">8.2x &middot; 522K</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>health &middot; money &middot; reviews &middot; storytime</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What would you only admit to a close friend?&rdquo;</span>
+    </div>
+  </article>
+
+  <article class="fmt" id="f07">
+    <div class="fmt-head">
+      <span class="fmt-num">07</span>
+      <h3>The Wrong Belief <span class="ko">통념 반박형</span></h3>
+      <span class="mult">3.6x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>The Only Animals That Are Impossible To Keep in Captivity</b> &middot; BeyondTheGreen &middot; <span class="num">1.6M vs 채널 평균 448K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;If it breathes, we can cage it. Except we can&rsquo;t.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>인간이 가둬 본 거대 동물을 먼저 늘어놓아 동의하게 만든 뒤, 세 마디로 뒤엎는다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>모두가 믿는 것을 말한다.</b> 자기도 믿는 것처럼.</li>
+          <li><b>예 2~3개로 뒷받침한다.</b> 시청자가 고개를 끄덕이게.</li>
+          <li><b>몇 마디로 깬다.</b> 한 줄, 그리고 말을 멈춘다.</li>
+          <li><b>안 맞는 것을 지목한다.</b> 한 집단, 한 사례, 한 예외.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Jerry&rsquo;s Takes &mdash; <i>The Monsters in FROM Are Lying to You</i> <span class="x">18.5x &middot; 561K</span><span class="sep">/</span>Hello Future Me &mdash; <i>Kings were not Dictators, a worldbuilding rant</i> <span class="x">2.9x &middot; 1.2M</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>science &middot; education &middot; history &middot; fandoms</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What does your viewer believe that isn&rsquo;t true?&rdquo;</span>
+    </div>
+  </article>
+
+  <article class="fmt" id="f08">
+    <div class="fmt-head">
+      <span class="fmt-num">08</span>
+      <h3>The Contradiction <span class="ko">모순/미스터리형</span></h3>
+      <span class="mult">4.7x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>They Left 9 Cows on an Island for Just a Few Days. No One Came Back for 50 Years</b> &middot; Terra Mira &middot; <span class="num">2.7M vs 채널 평균 599K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;Why do domestic cows&hellip; live better without people than with them?&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>섬에 남겨진 소는 잘 살았는데, 따뜻한 농장&middot;수의사가 있는 소는 죽었다. 말이 안 돼서 답이 필요해진다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>사실만 말한다.</b> 날짜&middot;장소&middot;무슨 일. 과장어 없이.</li>
+          <li><b>안 맞는 사실 하나를 더한다.</b> 예상의 반대여야 한다.</li>
+          <li><b>설명하지 않는다.</b> 빈틈을 열어 둔다. 그게 훅 전체다.</li>
+          <li><b>소리 내어 질문한다.</b> 영상이 그 답이 된다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Earth Lens &mdash; <i>Divers Finally Reached the Bottom of Lake Superior &mdash; What They Found Was Unreal</i> <span class="x">13.8x &middot; 531K</span><span class="sep">/</span>Tweqo &mdash; <i>I Fed the Brian Shaffer Case to AI. It Tested 5 Theories</i> <span class="x">3.5x &middot; 378K</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>mysteries &middot; nature &middot; science &middot; true crime</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What part of your story makes no sense?&rdquo;</span>
+    </div>
+  </article>
+</section>
+
+<section id="pov">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 시점을 비트는 훅</span>
+    <h2>기억&middot;목격자&middot;되감기 &mdash; 화자와 시간을 바꾸면 같은 사건도 다르게 들린다</h2>
+    <p class="sub">시청자 자신의 기억 속으로 들어가거나(The Remember This), 현장 사람의 입을 빌리거나(The Witness), 완성된 결과에서 과거로 되감습니다(The Flash Forward).</p>
+  </div>
+
+  <article class="fmt" id="f05">
+    <div class="fmt-head">
+      <span class="fmt-num">05</span>
+      <h3>The Remember This <span class="ko">향수형</span></h3>
+      <span class="mult">21.5x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>Why Every School Served the Same Pizza</b> &middot; Millennial History &middot; <span class="num">647K vs 채널 평균 30K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;It&rsquo;s 11:15 in the morning. You&rsquo;re 9 years old.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>시청자 자신의 기억이라, 시작하기 전에 이미 이야기 속에 들어가 있다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>&ldquo;you&rdquo;에게 말을 건다.</b> &ldquo;people&rdquo;&middot;&ldquo;we&rdquo;가 아니라.</li>
+          <li><b>작은 디테일 하나.</b> 쟁반, 목소리, 냄새 &mdash; 작은 게 크다.</li>
+          <li><b>&ldquo;맞아, 그거&rdquo; 하게 만든다.</b> 잊었던 디테일 2~3개를 쌓는다.</li>
+          <li><b>아무도 안 물은 것을 묻는다.</b> 왜 피자는 항상 네모였나?</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Evanit0 &mdash; <i>I Was Wrong About FNAF Music&hellip;</i> <span class="x">7.3x &middot; 277K</span><span class="sep">/</span>Tech Meter &mdash; <i>How Google Killed a $3 Billion GPS Empire Overnight</i> <span class="x">5.1x &middot; 429K</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>history &middot; brands &middot; games &middot; culture</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What did your viewer do every day and forget about?&rdquo;</span>
+    </div>
+  </article>
+
+  <article class="fmt" id="f06">
+    <div class="fmt-head">
+      <span class="fmt-num">06</span>
+      <h3>The Witness <span class="ko">당사자 목소리형</span></h3>
+      <span class="mult">18.6x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>I Investigated the City Ruined By Elon&rsquo;s Largest AI Data Center</b> &middot; Anthony Sistilli &middot; <span class="num">1.6M vs 채널 평균 90K</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;I&rsquo;m tortured by this 24/7 for over a year.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>&ldquo;이것&rdquo;이 뭔지 아직 모르는데 심각하게 들려서 계속 보게 된다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>그 자리에 있던 사람으로 시작한다.</b> 내레이터&middot;타이틀 없이, 말하는 모습만.</li>
+          <li><b>가장 강한 한마디를 쓴다.</b> 첫 말이 아니라, 친구에게 반복해 말할 그 한 줄.</li>
+          <li><b>맥락은 숨긴다.</b> 10~20초 동안 궁금하게 둔다.</li>
+          <li><b>그다음 위치를 설명한다.</b> 한 문장으로 장소&middot;사람&middot;문제.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Othram Studios &mdash; <i>A Fisherman Pulled Up Human Bones From 2,000 Feet Below the Surface.</i> <span class="x">4.3x &middot; 2.4M</span><span class="sep">/</span>Channel 5 &mdash; <i>Secretly Filming U.S. Marine War Crimes</i> <span class="x">3.9x &middot; 7.4M</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>documentaries &middot; true crime &middot; news &middot; interviews</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;Who can say it better than you can?&rdquo;</span>
+    </div>
+  </article>
+
+  <article class="fmt" id="f12">
+    <div class="fmt-head">
+      <span class="fmt-num">12</span>
+      <h3>The Flash Forward <span class="ko">되감기형</span></h3>
+      <span class="mult">2.9x</span>
+    </div>
+    <p class="fmt-case">대표 사례 &mdash; <b>I Rebuilt a Wrecked Smart Car Into a Mini Monster Truck</b> &middot; FrenchieFries &middot; <span class="num">5.8M vs 채널 평균 1.9M</span></p>
+    <div class="fmt-open">
+      <span class="lab">How it opens &middot; 실제 오프닝 첫 문장</span>
+      <p>&ldquo;But just one week ago, this thing didn&rsquo;t even run.&rdquo;</p>
+    </div>
+    <div class="fmt-grid">
+      <div>
+        <h4>Why it works &middot; 왜 먹히는가</h4>
+        <p>이미 다 고친 차로 시작한다. 그 사이 일주일을 보고 싶어진다.</p>
+      </div>
+      <div>
+        <h4>How to build it &middot; 4단계</h4>
+        <ol class="steps">
+          <li><b>가장 미친 순간으로 시작한다.</b> 완성본, 사고, 텐트 안의 무스.</li>
+          <li><b>10초 이내로 끊는다.</b> 보여주고 설명하지 않는다.</li>
+          <li><b>시간 표지와 함께 되감는다.</b> &ldquo;one week ago&rdquo;, &ldquo;2 months ago&rdquo;.</li>
+          <li><b>최악의 지점에서 시작한다.</b> 안 굴러갔다, 배송 안 됐다, 아무도 안 믿었다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fmt-alt"><b>같은 포맷</b> &nbsp;Dude Life &mdash; <i>Camping In a 2-STORY Inflatable Temu Tent</i> <span class="x">2.9x &middot; 3M</span><span class="sep">/</span>Adventure Cowboy &mdash; <i>I Asked a Filipino Fabricator to Build My Dream Adventure Motorcycle!</i> <span class="x">4.7x &middot; 155K</span></p>
+    <div class="fmt-foot">
+      <span class="best"><b>Best for</b>builds &middot; travel &middot; vlogs &middot; makeovers</span>
+      <span class="q"><b>다음 영상에 던지는 질문</b>&ldquo;What clip would you send a friend first?&rdquo;</span>
+    </div>
+  </article>
+</section>
+
+<section id="tools">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 이어진 답글</span>
+    <h2>카드 아래 답글 2개 &mdash; &lsquo;대본까지 써주는 도구&rsquo;와 &lsquo;Claude에 넣는 스킬&rsquo;</h2>
+    <p class="sub">작성자는 카드 뒤에 자기 답글로 두 가지 활용법을 붙였습니다. 하나는 자기 아이디어를 넣어 훅&middot;대본을 받는 도구, 다른 하나는 Claude&middot;Cursor&middot;Codex 등에서 쓰는 무료 오픈소스 스킬입니다.</p>
+  </div>
+
+  <blockquote class="follow">
+    <span class="tag">작성자 답글 1 &middot; TubeLab Scriptwriter</span>
+    <p>&ldquo;want one of these hooks written for your next video? give your idea to TubeLab&rsquo;s Scriptwriter. it does the research and writes the script in your voice:&rdquo;</p>
+    <footer>@TubeLabHQ &middot; 2026-12-24 &middot; <a href="https://tubelab.net/youtube-scriptwriter" target="_blank" rel="noopener" style="color:#0B4A43">tubelab.net/youtube-scriptwriter</a></footer>
+  </blockquote>
+
+  <p>링크 카드 제목은 &ldquo;YouTube Scriptwriter - AI Script Writing Agent by TubeLab&rdquo;(1,192 조회 &middot; 1 답글). 받은 아이디어로 조사까지 하고 <b>작성자의 말투로 대본을 써 주는</b> 도구라고 소개합니다. 다만 tubelab.net/youtube-scriptwriter 페이지는 난독화된 텍스트로 내려와 내용&middot;요금은 확인하지 못했습니다(카드 제목만 확인).</p>
+
+  <blockquote class="follow">
+    <span class="tag">작성자 답글 2 &middot; Claude용 오픈소스 스킬</span>
+    <p>&ldquo;prefer to do it in Claude? paste this link, add your video idea and ask &lsquo;which hook should i open with?&rsquo;&rdquo;</p>
+    <footer>@TubeLabHQ &middot; 2026-12-24 &middot; <a href="https://github.com/TubeLabHQ/youtube-research-skills" target="_blank" rel="noopener" style="color:#0B4A43">github.com/TubeLabHQ/youtube-research-skills</a></footer>
+  </blockquote>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">저장소</td><td><a href="https://github.com/TubeLabHQ/youtube-research-skills" target="_blank" rel="noopener">github.com/TubeLabHQ/youtube-research-skills</a></td></tr>
+        <tr><td class="k">라이선스&middot;규모</td><td>MIT &middot; 스타 1,806 &middot; 포크 215 &middot; 2026-11-04 생성 &middot; 주 기여자 antoniojps</td></tr>
+        <tr><td class="k">소개</td><td>&ldquo;AI agent skills for YouTube research. Outlier videos, niche finding &amp; validation, competitor research, comment mining, title formulas, thumbnail concepts, script breakdowns, monetization gaps &amp; sponsor prospecting. Powered by TubeLab.&rdquo; &mdash; Claude Code&middot;Cursor&middot;Codex&middot;ChatGPT&middot;Grok 등 에이전트 스킬 규격 지원</td></tr>
+        <tr><td class="k">설치</td><td><code>npx skills add TubeLabHQ/youtube-research-skills</code><span class="note">또는 Claude Code 플러그인: <code>claude plugin marketplace add TubeLabHQ/youtube-research-skills</code> &rarr; <code>claude plugin install youtube-research@tubelab</code></span></td></tr>
+        <tr><td class="k">데이터 연결</td><td>TubeLab MCP(<a href="https://public-api.tubelab.net/mcp" target="_blank" rel="noopener">https://public-api.tubelab.net/mcp</a>) &mdash; OAuth/API 키 필요</td></tr>
+        <tr><td class="k">비용</td><td>스킬은 무료 오픈소스, 데이터(검색&middot;니치 분석 크레딧)는 TubeLab 계정 과금 &middot; 채널&middot;영상&middot;자막&middot;댓글 읽기는 무료 &middot; 일부 스킬은 유료 플랜에서 최적 &middot; TubeLab 없이 포크해 쓸 수 있다고 README에 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout amber" style="margin-top:22px;">
+    <h3>이 리포트를 쓰는 법 &mdash; 12개 중 둘을 골라 첫 문장을 비교한다</h3>
+    <p>① 쇼츠&middot;롱폼의 첫 3~10초 훅을 쓸 때, 주제에 맞는 포맷 <b>둘</b>을 골라 각 카드의 4단계로 첫 문장을 써 보고 비교합니다. ② 각 카드의 마지막 질문(예: &ldquo;What number would make a stranger ask &lsquo;how?&rsquo;&rdquo;, &ldquo;What does the bad version of your topic look like?&rdquo;)이 곧 다음 영상 훅의 기획 질문이 됩니다. ③ Claude로 돌려보려면 위 GitHub 스킬을 설치한 뒤 영상 아이디어와 함께 &ldquo;which hook should i open with?&rdquo;라고 묻습니다. 단, 실데이터 검색은 TubeLab 계정&middot;크레딧이 필요합니다.</p>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="sec-head">
+    <span class="sec-num">09 &mdash; 반응과 확인 범위</span>
+    <h2>북마크 507, 좋아요 263 &mdash; &lsquo;저장해 두는&rsquo; 레퍼런스 글</h2>
+    <p class="sub">비로그인 화면에서 2026-12-26 12:00 KST에 확인한 값입니다. 보이지 않은 답글과 검증하지 않은 수치는 확인 한계로 남겼습니다.</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">26,607</span><span class="lab">조회</span></div>
+    <div class="metric"><span class="num">263</span><span class="lab">좋아요</span></div>
+    <div class="metric up"><span class="num">507</span><span class="lab">북마크</span></div>
+    <div class="metric"><span class="num">23</span><span class="lab">재게시</span></div>
+    <div class="metric"><span class="num">7</span><span class="lab">답글</span></div>
+  </div>
+
+  <blockquote>
+    <span class="tag">공개 답글 1 &middot; 다른 사용자(@isbkch) &middot; 2026-12-25</span>
+    <p>Blocked for using &ldquo;I&rsquo;m begging you&rdquo; 😭</p>
+    <footer>@isbkch &middot; 좋아요 2 &middot; 조회 266</footer>
+  </blockquote>
+
+  <div class="callout teal">
+    <h3>확인 한계 &mdash; 비로그인 화면에서 본 만큼만</h3>
+    <p>&#9312; 2026-12-26 12:00 KST 비로그인 상태로 포스트 본문&middot;이미지 12장&middot;작성자 답글 2개&middot;반응 지표를 확인했습니다. &#9313; 답글 7개 중 비로그인 화면에 보인 것은 1개(@isbkch)뿐이고, 나머지 6개는 로그인 유도(&ldquo;모든 답글 보기&rdquo;)에 가려져 있습니다. &#9314; 카드의 조회수&middot;아웃라이어 배수는 TubeLab 자체 데이터 기준이며, 개별 영상의 실제 조회수와 채널 평균 산정 방식은 별도로 검증하지 않았습니다. &#9315; tubelab.net/youtube-scriptwriter 페이지는 난독화 텍스트로 내려와 내용&middot;가격을 확인하지 못했습니다(카드 제목만 확인). &#9316; 3절의 네 묶음 분류와 &lsquo;빈칸&rsquo; 해석, 9절의 반응 해석은 리포트 정리자의 읽기입니다.</p>
+  </div>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://x.com/TubeLabHQ/status/2136112633027932459" target="_blank" rel="noopener">x.com/TubeLabHQ/status/2136112633027932459</a> &mdash; 2026-12-26 12:00 KST 비로그인 확인. 이미지 12장 + 작성자 답글 2개.</dd>
+    <dt>작성자</dt>
+    <dd>TubeLab &mdash; YouTube Strategy (@TubeLabHQ, 인증) &middot; &ldquo;YouTube &amp; AI inspiration, tools, insights and strategy based on real data by TubeLab. Building YT tools since 2013.&rdquo; &middot; tubelab.net &middot; 2023년 4월 가입 &middot; 팔로워 2.6만 &middot; 게시물 2,014 &middot; 자매 계정 @TubeLabNiches</dd>
+    <dt>게시 시각</dt>
+    <dd>2026-12-24 23:51:53 KST</dd>
+    <dt>지표</dt>
+    <dd>조회 26,607 &middot; 좋아요 263 &middot; 북마크 507 &middot; 재게시 23 &middot; 답글 7 &middot; 팔로워 2.6만 (2026-12-26 12:00 KST 비로그인 확인값, 이후 변동 가능)</dd>
+    <dt>첨부</dt>
+    <dd>이미지 12장 &mdash; 훅 포맷 카드 01~12 &middot; 카드 하단 표기 &ldquo;Outliers published since Dec 1, 2026&rdquo;</dd>
+    <dt>이어진 작성자 답글</dt>
+    <dd><a href="https://tubelab.net/youtube-scriptwriter" target="_blank" rel="noopener">tubelab.net/youtube-scriptwriter</a> &middot; <a href="https://github.com/TubeLabHQ/youtube-research-skills" target="_blank" rel="noopener">github.com/TubeLabHQ/youtube-research-skills</a> (MIT) &middot; TubeLab MCP <a href="https://public-api.tubelab.net/mcp" target="_blank" rel="noopener">public-api.tubelab.net/mcp</a></dd>
+    <dt>정리</dt>
+    <dd>2026-12-26 &middot; 콘텐츠 인사이트 아카이브 &middot; 인사이트 (#마케팅&middot;숏폼, #글쓰기&middot;작문, #AI 활용, #실전사례)</dd>
+  </dl>
+  <p class="fine">원문 카드의 영문 문장&middot;사례 제목&middot;채널 이름은 표기를 그대로 옮겼고, 한국어 설명&middot;4단계 요약은 카드 12장의 내용을 리포트용으로 정리한 것입니다. 3절의 네 묶음 분류&middot;그림 1&middot;해석이 들어간 문단은 리포트의 2차 정리입니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 비로그인 상태에서 2026-12-26 12:00 KST에 확인했습니다. ② 답글 7개 중 화면에 보인 것은 1개이고 나머지 6개는 로그인 벽에 가려져 있습니다. ③ 카드의 조회수&middot;배수는 TubeLab 자체 데이터 기준이며 산정 방식은 검증하지 않았습니다. ④ tubelab.net/youtube-scriptwriter의 내용&middot;가격은 난독화 페이지라 확인하지 못했습니다.</p>
+  <p class="fine">정리 &middot; 콘텐츠 인사이트 아카이브 &middot; 2026-12-26</p>
+</footer>
+
+</div>
+</body>
+</html>

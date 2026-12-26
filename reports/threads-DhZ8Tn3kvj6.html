@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>미술 스타일을 이해하기에 이정도로 훌륭한 작업은 없었던 듯 — 화풍마다 붓터치·공간 구조가 바뀌는 3D 산책을 Opus 5.6이 14시간·서브에이전트 215개로 (@lucas_flatwhite)</title>
+<meta name="description" content="2026-12-26 17:40 KST 스레드 — 미술 스타일을 이해하기에 이정도로 훌륭한 작업은 없었던 듯. @lucas_flatwhite가 공유한 Alex Zerntev의 'A Portal into the Artist's Mind · Claude Opus 5.6'. 화풍마다 붓터치와 공간 구조가 바뀌는 56개 스타일 3D 산책, Opus 5.6의 14시간 20분·서브에이전트 215개·응답 39,495회·토큰 100.8억과 같은 의뢰로 먼저 만든 GPT-6.3 Astra(27시간 25분·토큰 13.1억) 비교, 사이트·크레딧·영상 확인까지 정리한 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#C9E0DC;
+    --teal:#0F6B62;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --terra:#A83824;
+    --terra-soft:#F7EAE6;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE4E0;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.four{grid-template-columns:repeat(4,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .num small{font-size:.55em;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0;}
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--accent);}
+  .col-card.next{border-top:3px solid var(--teal);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+  .col-card .lbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase;display:block;margin:14px 0 4px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0 0 10px;}
+  ol.theses li p:last-child{margin-bottom:0;}
+  ol.theses li .mine{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;color:#0B4A43;background:var(--teal-soft);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;}
+
+  .stylegrid{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .stylegrid{grid-template-columns:1fr 1fr;} }
+  .stylebox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;box-shadow:var(--shadow);}
+  .stylebox .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px;font-weight:700;}
+  .stylebox h3{margin:0 0 8px;font-size:16px;}
+  .stylebox ol{margin:0;padding-left:22px;font-size:14px;line-height:1.78;columns:2;column-gap:20px;}
+  .stylebox li{break-inside:avoid;}
+  .stylebox.wide{grid-column:1 / -1;}
+  @media(max-width:520px){ .stylebox ol{columns:1;} }
+
+  .replies{display:grid;gap:12px;margin:22px 0 0;}
+  .reply{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px 14px;box-shadow:0 1px 2px rgba(16,23,32,.03);}
+  .reply.nested{margin-left:22px;}
+  .reply.soft{background:#FBFAF6;}
+  .reply .who{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12.5px;color:var(--muted-2);margin-bottom:7px;}
+  .reply .who b{color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:-0.01em;}
+  .reply .who .badge{background:var(--accent-soft);color:#0B4A43;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;}
+  .reply .who .badge.wr{background:#F1EEE7;color:#5F6B78;}
+  .reply p{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:var(--ink);letter-spacing:-0.015em;}
+  .reply p:last-child{margin-bottom:2px;}
+  @media(max-width:520px){ .reply.nested{margin-left:10px;} }
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #B9D6D1;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@lucas_flatwhite</b><span class="dot"></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>미술 스타일을 이해하기에<br>이정도로 훌륭한 작업은 없었던 듯
+    <span class="thin">화풍마다 붓터치와 공간 구조가 바뀌는 3D 산책 — Opus 5.6이 14시간 20분·서브에이전트 215개·100.8억 토큰으로</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@lucas_flatwhite</strong>(lucas · 팔로워 2,437명)가 2026-12-26 17:40 KST에 올린 짧은 감상입니다. 링크는 Alex Zerntev가 Claude Opus 5.6으로 만든 무료 3D 게임·영화 <strong>&ldquo;A Portal into the Artist&rsquo;s Mind · Claude Opus 5.6&rdquo;</strong>. 바다 옆 길을 강아지 &lsquo;Sol&rsquo;과 걷다가, 화면 속 액자(관문)를 지날 때마다 세계가 다음 화풍으로 다시 그려집니다. 작성자는 답글에 &ldquo;다운로드 받고 돌려볼 수도 있음&rdquo;이라며 사이트 주소를 붙였습니다.</p>
+  <ul class="metabar">
+    <li><span>좋아요</span> 5</li>
+    <li><span>댓글</span> 2</li>
+    <li><span>리포스트</span> 표시 없음</li>
+    <li><span>공유</span> 3</li>
+    <li class="hot"><span>확인</span> 2026-12-26 17:49 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@lucas_flatwhite/post/DhZ8Tn3kvj6" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#thread"><b>02</b>스레드 원문</a>
+    <a href="#site"><b>03</b>사이트 기록</a>
+    <a href="#diagram"><b>04</b>도해</a>
+    <a href="#styles"><b>05</b>화풍 56</a>
+    <a href="#numbers"><b>06</b>수치 읽기</a>
+    <a href="#insights"><b>07</b>인사이트</a>
+    <a href="#context"><b>08</b>반응·맥락</a>
+    <a href="#text"><b>09</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>필터가 아니라 다시 그리기 — 14시간 20분·서브에이전트 215개로 만든 56개 화풍의 산책</h2>
+  <ol>
+    <li><b>무엇을 말하나.</b> &ldquo;미술 스타일을 이해하기에 이정도로 훌륭한 작업은 없었던 듯.&rdquo; <em>단순 필터가 아니라 화풍마다 붓터치와 공간 구조 자체가 달라진다</em>는 감상입니다. 작성자는 Opus 5.6이 14시간 이상, &lsquo;화가·미술 평론가 역할을 맡긴&rsquo; 서브에이전트 200개 이상을 돌려 100억 토큰을 태운 작품이라고 소개합니다. &ldquo;리트리버가 다했다..&rdquo;</li>
+    <li><b>무엇을 보고 있나.</b> Alex Zerntev의 <em>A Portal into the Artist&rsquo;s Mind · Claude Opus 5.6</em>. 바다 옆 언덕길을 금빛 강아지 &lsquo;Sol&rsquo;이 앞서가고, 길 위의 액자(관문)를 지나면 다음 화풍으로 세계가 다시 그려집니다. 무료(Windows·macOS·Linux 약 1.7GB)이고, 짧은 영화 <em>2:59</em>, 56개 화풍을 모두 지나는 <em>The Whole Walk 14:38</em>도 사이트에 있습니다.</li>
+    <li><b>사이트가 공개한 빌드 기록.</b> 14시간 20분 · 출력을 낸 서브에이전트 215개 · 모델 응답 39,495회 · 캐시 포함 토큰 10,078,573,751개(100.8억). 같은 의뢰로 먼저 만든 <em>GPT-6.3 Astra</em> 원본은 27시간 25분 · 서브에이전트 0 · 응답 8,283회 · 토큰 1,306,457,136개(13.1억)였습니다.</li>
+    <li><b>읽는 법.</b> 시간은 27시간 25분→14시간 20분(0.52배)으로 줄었고, 응답은 4.8배, 캐시 제외 토큰은 2,034만→4.43억(21.8배), 출력은 442만→6,923만(15.7배)으로 늘었습니다. 다만 100.8억 가운데 96.4억(95.6%)이 <em>캐시 재읽기</em>이고, 작성자도 &ldquo;도구마다 토큰을 세는 방식이 달라 비용을 말해주지 못한다&rdquo;고 적어 두었습니다.</li>
+    <li><b>이 스레드 자체의 반응.</b> 올라온 지 약 10분 시점 비로그인 화면에서 좋아요 5 · 댓글 2(작성자 답글 1 + 다른 사용자 1) · 공유 3, 조회 수는 표시되지 않았습니다. 댓글 miniminim71의 &ldquo;와 직접 만드신건가요?!&rdquo;에 대한 작성자 답글은 &ldquo;다운로드 받고 돌려볼 수도 있음&rdquo; + 사이트 링크입니다.</li>
+  </ol>
+</section>
+
+<section id="thread">
+  <div class="sec-head">
+    <span class="sec-num">02 — 스레드 원문</span>
+    <h2>올라온 지 10분 — 좋아요 5 · 댓글 2 · 공유 3, 영상 한 편과 링크 하나</h2>
+    <p class="sub">2026-12-26 17:40:14 KST 게시. 공유 링크 <code>threads.com/share/GHTg3E---</code>가 이 게시물로 연결됩니다. 본문(텍스트 4줄)에 4분 50초 영상 한 편, 작성자 답글에 사이트 링크, 그리고 다른 사용자 댓글 한 개가 붙어 있습니다.</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">5</span><span class="lab">좋아요 (2026-12-26 17:49 KST, 비로그인)</span></div>
+    <div class="metric"><span class="num">2</span><span class="lab">댓글 — 작성자 답글 1 + 다른 사용자 1</span></div>
+    <div class="metric"><span class="num">3</span><span class="lab">공유</span></div>
+    <div class="metric"><span class="num">4:50</span><span class="lab">첨부 영상 길이 (290초, 1280×720)</span></div>
+    <div class="metric"><span class="num">2,437</span><span class="lab">작성자 팔로워</span></div>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 · @lucas_flatwhite · 2026-12-26 17:40:14 KST</span>
+    <p>미술 스타일을 이해하기에 이정도로 훌륭한 작업은 없었던 듯.<br>단순 필터가 아니라 화풍마다 붓터치와 공간 구조 자체가 달라짐.<br>Opus 5.6 14시간 이상 작업! 화가 미술 평론가 역할을 맡긴 200개 이상의 서브에이전트 돌리고, 100억 토큰 태워서 만든 작품.<br>리트리버가 다했다..</p>
+    <footer>@lucas_flatwhite · 좋아요 5 · 댓글 2 · 리포스트 표시 없음 · 공유 3 · 첨부 영상 1편(290초)</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">작성자 답글 · 2026-12-26 17:40:28 KST</span>
+    <p>다운로드 받고 돌려볼 수도 있음</p>
+    <p style="font-size:15px;"><a href="https://artists-mind.alexzerntev.chatgpt.site/opus" target="_blank" rel="noopener">artists-mind.alexzerntev.chatgpt.site/opus</a><br><span style="color:var(--muted);font-size:13.5px;">링크 카드 — &ldquo;A Portal into the Artist&rsquo;s Mind · Claude Opus 5.6&rdquo; · 미리보기 문구 &ldquo;How many styles can you name?&rdquo; (화풍 조각을 이어 붙인 강아지 그림)</span></p>
+    <footer>@lucas_flatwhite · 좋아요 표시 없음 · 답글 표시 없음</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 · miniminim71 · 2026-12-26 17:48:23 KST</span>
+    <p>와 직접 만드신건가요?!</p>
+    <footer>@miniminim71 · 좋아요 표시 없음 · 답글 표시 없음</footer>
+  </blockquote>
+
+  <h3>첨부 영상에서 확인한 화면 — 4분 50초, 다섯 지점 샘플링</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th class="num">시점</th><th>화면에 찍힌 화풍 라벨</th><th>그 장면</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">0:03</td><td class="k">Photorealism</td><td>해 질 무렵 언덕길, 붉은 양귀비와 초가집, 길 가운데 금빛 액자 안에 다른 화풍의 풍경이 열려 있고 강아지 Sol이 그 앞에 서 있음</td></tr>
+        <tr><td class="num">1:00</td><td class="k">Post-Impressionism</td><td>같은 길과 집이 굵은 붓터치와 활기찬 색면으로 다시 그려짐. 화가 옷차림의 인물이 캔버스를 든 채 지나가고 액자 안은 더 밝은 화풍</td></tr>
+        <tr><td class="num">2:30</td><td class="k">Rinpa</td><td>금박 바탕 위에 파란 물결과 꽃, 금빛 구름. 액자 안 풍경이 일본 린파 화풍의 평면으로 그려짐</td></tr>
+        <tr><td class="num">3:55</td><td class="k">RENAISSANCE</td><td>고전 기둥이 늘어선 길, 구름 낀 하늘과 푸른 산, 계단식 정원과 집</td></tr>
+        <tr><td class="num">4:47</td><td class="k">Rococo</td><td>분홍 꽃과 정자·회랑, 하늘에 그네 타는 인물, 부드러운 파스텔 톤</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">영상은 비로그인 화면에서 길이 290초(4분 50초)로 표시됐고, 위 다섯 시점을 멈춰 세어 읽었습니다. 라벨은 화면 왼쪽 아래에 화풍 이름으로, 나머지 구간의 화풍 이름은 읽지 않았습니다. 소리는 켜지 않고 확인했습니다.</p>
+
+  <h3>작성자 계정 — lucas, &lsquo;Art Threads&rsquo; 태그로 올린 글</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>프로필 화면 (2026-12-26 17:50~17:52 KST, 비로그인)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">표시 이름·핸들</td><td>lucas · @lucas_flatwhite</td></tr>
+        <tr><td class="k">소개</td><td>&ldquo;AI x Software Engineer / Art Enthusiast&rdquo;</td></tr>
+        <tr><td class="k">링크·태그</td><td>lucasflatwhite.com · 프로필 태그 AI Threads · AI · Software Engineer · Art Threads (게시물 머리에도 &lsquo;Art Threads&rsquo; 표시)</td></tr>
+        <tr><td class="k">팔로워</td><td>2,437명</td></tr>
+        <tr><td class="k">고정 글</td><td>2026-11-13 &ldquo;소식 하나 전해드려요! 위키북스에서 드디어 제 책이 나왔어요!&rdquo; — 《루카스의 쉽게 배우고 바로 써먹는 클로드 완벽 활용법》(아티팩트·스킬·MCP·코워크·클로드 코드·디자인 도구·옵시디언을 다룬 클로드 입문 가이드), 이어서 교보문고·위키북스 링크 글</td></tr>
+        <tr><td class="k">피드 범위</td><td>고정 글과 링크 글 뒤 &ldquo;로그인하여 lucas_flatwhite님의 소식을 더 확인해보세요&rdquo; 안내로 막힘</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="site">
+  <div class="sec-head">
+    <span class="sec-num">03 — 링크된 사이트</span>
+    <h2>&ldquo;One coast, painted by everybody.&rdquo; — 사이트가 스스로 공개한 빌드 기록</h2>
+    <p class="sub">작성자 답글이 가리킨 페이지(<code>artists-mind.alexzerntev.chatgpt.site/opus</code>)를 2026-12-26 17:52~17:56 KST에 열어 읽었습니다. 같은 사이트의 첫 화면은 먼저 만든 GPT-6.3 Astra 판(&ldquo;One coast. Fifty ways of seeing.&rdquo;)입니다.</p>
+  </div>
+
+  <div class="metrics four">
+    <div class="metric hl"><span class="num">14<small>h</small> 20<small>m</small></span><span class="lab">경과 시간 (Build stats · Opus)</span></div>
+    <div class="metric"><span class="num">215</span><span class="lab">출력을 낸 서브에이전트 (216회 출시 기록)</span></div>
+    <div class="metric"><span class="num">39,495</span><span class="lab">모델 응답</span></div>
+    <div class="metric"><span class="num">10.08<small>B</small></span><span class="lab">토큰 (캐시 포함)</span></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>사이트에 적힌 내용 (2026-12-26 확인)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">표제</td><td>A Portal into the Artist&rsquo;s Mind · Claude Opus 5.6</td></tr>
+        <tr><td class="k">한 줄 소개</td><td>&ldquo;One coast, painted by everybody. Sol knows the way. Mostly.&rdquo;</td></tr>
+        <tr><td class="k">영상</td><td>Watch the film <b>2:59</b> · The Whole Walk <b>14:38</b> · Open the map</td></tr>
+        <tr><td class="k">다운로드</td><td>Opus · Free · No install · v1.2.1 — Windows x86-64 ZIP 1.74 GB · macOS Apple silicon ZIP 1.72 GB · Linux x86-64 TAR.GZ 1.73 GB. &ldquo;Contains flashes and moving patterns.&rdquo; 압축 해제 5 GB 필요(Vulkan 그래픽), 계정 없이 오프라인 실행</td></tr>
+        <tr><td class="k">처음 장면</td><td>&ldquo;Can paint come alive? Start with a path, a house by the sea and a dog called Sol.&rdquo; 같은 브리프를 Claude Opus 5.6에 줬고, 이 판에서는 &ldquo;파도가 세계의 색을 씻어 낼 수 있고, 그림 속 여인이 신발을 잃을 수 있으며, 걸어 돌아가 어디에 떨어졌는지 볼 수 있다&rdquo;고 소개</td></tr>
+        <tr><td class="k">프롬프트 공개</td><td>&ldquo;From the prompts · Edited for clarity&rdquo; — &ldquo;Start with &lsquo;Where am I?&rsquo; Look at the map. Give each part the look of the painting it leads to.&rdquo;</td></tr>
+        <tr><td class="k">투표</td><td>&ldquo;Which world stayed with you?&rdquo; — ChatGPT 계정당 1표, 투표 뒤 결과 표시. &ldquo;이름·이메일·계정 ID는 저장하지 않는다&rdquo;고 안내</td></tr>
+        <tr><td class="k">Astra 판 (첫 화면)</td><td>&ldquo;One coast. Fifty ways of seeing.&rdquo; · &ldquo;A world made with GPT-6.3 Astra&rdquo; · Astra v1.4.1(macOS 1.00 GB · Linux 1.03 GB) · 24점의 역사 작품과 자체 습작을 짝지음 · 5음 모티프 &ldquo;A Light Left On&rdquo;이 16악장</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>&ldquo;Compare builds &amp; token use&rdquo; — 같은 의뢰, 두 모델의 원장</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th class="num">Original build · Astra</th><th class="num">Opus 5.6</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">빌드 시간</td><td class="num">27h 25m</td><td class="num">14h 20m</td></tr>
+        <tr><td class="k">출력을 낸 서브에이전트</td><td class="num">0</td><td class="num">215</td></tr>
+        <tr><td class="k">모델 응답</td><td class="num">8,283</td><td class="num">39,495</td></tr>
+        <tr><td class="k">입력 (캐시 제외)</td><td class="num">15,923,839</td><td class="num">373,600,625</td></tr>
+        <tr><td class="k">출력</td><td class="num">4,420,290</td><td class="num">69,233,718</td></tr>
+        <tr><td class="k">캐시 읽기</td><td class="num">1,286,113,007</td><td class="num">9,635,739,408</td></tr>
+        <tr><td class="k">총 토큰 (캐시 포함)</td><td class="num">1,306,457,136</td><td class="num">10,078,573,751</td></tr>
+        <tr><td class="k">캐시 제외</td><td class="num">20,344,129</td><td class="num">442,834,343</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">사이트 표의 &lsquo;Total tokens&rsquo;는 입력(캐시 제외)·출력·캐시 읽기의 합입니다(Opus: 373,600,625 + 69,233,718 + 9,635,739,408 = 10,078,573,751). &lsquo;캐시 제외&rsquo; 행은 입력(캐시 제외)과 출력의 합입니다.</p>
+
+  <div class="callout teal">
+    <h3>&ldquo;What counts?&rdquo; — 사이트가 붙인 기준</h3>
+    <p>시간은 <b>첫 빌드 프롬프트에서 맥 게임과 단편 영화가 둘 다 준비될 때까지</b>이고 일시중지·렌더링을 포함합니다. &ldquo;웹사이트와 이후의 데스크톱 포팅은 그 뒤의 일&rdquo;입니다. Astra는 <b>서브에이전트 없는 Codex 단일 세션</b>에서 돌았고, Claude Code는 서브에이전트 출시를 216회 기록해 그중 215개가 모델 출력을 냈으며, 응답은 서브에이전트 작업을 포함해 한 번씩 셉니다. &ldquo;입력 대부분은 앞선 맥락을 다시 읽은 것&rdquo;이라며 마지막 행(캐시 제외)을 함께 제시했고, <b>&ldquo;도구마다 토큰을 세는 방식이 달라, 이 수치로는 실행 비용을 알 수 없다&rdquo;</b>고 못 박았습니다.</p>
+    <p class="small">The Whole Walk까지 합치면 Opus는 경과 26시간 21분, 토큰 10,142,818,975개(캐시 제외 445,583,098개)가 된다고 사이트가 덧붙입니다.</p>
+  </div>
+
+  <h3>&ldquo;Under the paint&rdquo; — 무엇으로 만들었나</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>역할</th><th>도구</th><th>사이트 설명</th></tr></thead>
+      <tbody>
+        <tr><td class="k">기획·코드</td><td>Claude Opus 5.6</td><td>Alex가 Opus에 원래 브리프를 주고 산책을 시험. 처음부터 중요했던 디테일 하나 — &ldquo;방금 지나온 그림 속으로 돌아서 다시 걸어 들어갈 수 있어야 한다&rdquo;</td></tr>
+        <tr><td class="k">살아 있는 해안</td><td>Godot 4.8 &amp; GDScript</td><td>각 유파(school)가 자기만의 기하·글자·셰이더를 가짐. 맥에서는 커스텀 빌드가 걷는 동안 다음 그림을 백그라운드에서 준비</td></tr>
+        <tr><td class="k">인물·붓질</td><td>Blender · MakeHuman · Python</td><td>Blender가 인물을 빚고 Python이 풍경에 붓질을 배치. 돌아보는 인물들은 공공저작물 그림에서 가져옴</td></tr>
+        <tr><td class="k">음악·영화</td><td>Python · Godot · FFmpeg</td><td>단편 영화는 붓질 하나가 다음 그림으로 데려가는 방식, 멜로디는 8박마다 악기가 바뀌며 이어짐. The Whole Walk는 스크립트가 게임 속 56개 스타일을 모두 재생</td></tr>
+        <tr><td class="k">데스크톱 배포</td><td>3개 포터블 빌드</td><td>Apple silicon 맥, Intel·AMD 윈도·리눅스에서 같은 세계 실행. 가는 길 어디서든 사진 저장, 맥에서는 음악과 함께 걷기 녹화</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="diagram">
+  <div class="sec-head">
+    <span class="sec-num">04 — 도해</span>
+    <h2>한 번의 의뢰가 56개의 세계를 지나고, 두 모델의 원장이 나란히 놓인다</h2>
+    <p class="sub">위 패널은 원문·사이트·영상에서 확인한 흐름이고, 아래 패널은 사이트 표의 두 빌드를 항목별로 같은 너비에 맞춰 비교한 그림입니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 360 640" role="img" aria-label="도해. 위 패널은 바다 옆 집·길·강아지 Sol이라는 의뢰에서 Claude Opus 5.6이 14시간 20분, 서브에이전트 215개, 응답 39,495회, 100.8억 토큰으로 56개 화풍의 세계를 만들고, 영상에서 Photorealism, Post-Impressionism, Rinpa, Renaissance, Rococo 라벨이 차례로 찍히는 것을 보여준다. 아래 패널은 Astra와 Opus의 빌드 시간, 모델 응답, 캐시 제외 토큰, 캐시 포함 토큰을 비교한다.">
+      <!-- Panel A -->
+      <text x="12" y="17" font-size="11.6" font-weight="800" fill="#111820">① 한 번의 의뢰 — 56개의 세계를 지나는 길</text>
+      <rect x="8" y="25" width="344" height="306" rx="12" fill="#FFFFFF" stroke="#E6E0D4"/>
+
+      <rect x="66" y="37" width="228" height="42" rx="10" fill="#F9F7F2" stroke="#D9D1C0"/>
+      <text x="180" y="55" text-anchor="middle" font-size="10.6" font-weight="800" fill="#111820">의뢰 — 바다 옆 집, 갈 길, 강아지 &lsquo;Sol&rsquo;</text>
+      <text x="180" y="70" text-anchor="middle" font-size="7.6" fill="#5F6B78">Alex가 Opus 5.6에 건 원래 브리프 · 첫 프롬프트 인용 &ldquo;Where am I?&rdquo;</text>
+
+      <line x1="180" y1="79" x2="180" y2="92" stroke="#8A939C" stroke-width="1.4"/>
+      <polygon points="180,95 175.5,88 184.5,88" fill="#8A939C"/>
+
+      <rect x="30" y="97" width="300" height="52" rx="10" fill="#111820"/>
+      <text x="180" y="117" text-anchor="middle" font-size="11.4" font-weight="800" fill="#F3EFE7">Claude Opus 5.6 빌드 · 14시간 20분</text>
+      <text x="180" y="133" text-anchor="middle" font-size="7.8" fill="#B9B2A5">서브에이전트 215개(출력) · 모델 응답 39,495회 · 캐시 포함 토큰 100.8억</text>
+      <text x="180" y="143" text-anchor="middle" font-size="7.2" fill="#8FA3A1">캐시 제외 4.43억 토큰 · 출력 6,923만 토큰</text>
+
+      <line x1="180" y1="149" x2="180" y2="161" stroke="#8A939C" stroke-width="1.4"/>
+      <polygon points="180,164 175.5,157 184.5,157" fill="#8A939C"/>
+
+      <text x="18" y="177" font-size="9.4" font-weight="800" fill="#111820">액자(관문)를 지날 때마다 — 기하·글자·셰이더가 새로 그려진다</text>
+      <text x="342" y="177" text-anchor="end" font-size="7.2" fill="#8A939C">영상 라벨 5개</text>
+
+      <g text-anchor="middle">
+        <rect x="14" y="185" width="64" height="46" rx="8" fill="#E3EFEC" stroke="#C9E0DC"/>
+        <text x="46" y="204" font-size="6.9" font-weight="800" fill="#0B4A43">Photorealism</text>
+        <text x="46" y="221" font-size="7.4" font-weight="700" fill="#1E5F5B">0:03</text>
+
+        <rect x="83" y="185" width="64" height="46" rx="8" fill="#E3EFEC" stroke="#C9E0DC"/>
+        <text x="115" y="199" font-size="6.5" font-weight="800" fill="#0B4A43">Post-</text>
+        <text x="115" y="208" font-size="6.5" font-weight="800" fill="#0B4A43">Impressionism</text>
+        <text x="115" y="223" font-size="7.4" font-weight="700" fill="#1E5F5B">1:00</text>
+
+        <rect x="152" y="185" width="64" height="46" rx="8" fill="#F8EEDF" stroke="#EEDFC4"/>
+        <text x="184" y="204" font-size="7.6" font-weight="800" fill="#6E470D">Rinpa</text>
+        <text x="184" y="221" font-size="7.4" font-weight="700" fill="#8A5A12">2:30</text>
+
+        <rect x="221" y="185" width="64" height="46" rx="8" fill="#F7EAE6" stroke="#EED8D2"/>
+        <text x="253" y="204" font-size="6.8" font-weight="800" fill="#8A2C1C">RENAISSANCE</text>
+        <text x="253" y="221" font-size="7.4" font-weight="700" fill="#A83824">3:55</text>
+
+        <rect x="290" y="185" width="58" height="46" rx="8" fill="#F7EAE6" stroke="#EED8D2"/>
+        <text x="319" y="204" font-size="7.6" font-weight="800" fill="#8A2C1C">Rococo</text>
+        <text x="319" y="221" font-size="7.4" font-weight="700" fill="#A83824">4:47</text>
+      </g>
+
+      <text x="18" y="247" font-size="7.8" fill="#5F6B78">… 크레딧이 적은 화풍은 56개 — The Whole Walk 14:38은 56개 스타일을 모두 지난다</text>
+
+      <rect x="14" y="257" width="104" height="30" rx="15" fill="#F9F7F2" stroke="#D9D1C0"/>
+      <text x="66" y="276" text-anchor="middle" font-size="8.4" font-weight="700" fill="#111820">단편 영화 2:59</text>
+
+      <rect x="126" y="257" width="104" height="30" rx="15" fill="#F9F7F2" stroke="#D9D1C0"/>
+      <text x="178" y="276" text-anchor="middle" font-size="8.4" font-weight="700" fill="#111820">전체 산책 14:38</text>
+
+      <rect x="238" y="257" width="110" height="30" rx="15" fill="#F9F7F2" stroke="#D9D1C0"/>
+      <text x="293" y="276" text-anchor="middle" font-size="8.4" font-weight="700" fill="#111820">무료 · 3개 OS</text>
+
+      <text x="18" y="303" font-size="7.4" fill="#5F6B78">다운로드 — Windows 1.74 GB · macOS(Apple silicon) 1.72 GB · Linux 1.73 GB</text>
+      <text x="18" y="315" font-size="7.4" fill="#5F6B78">계정 없이 오프라인 실행 · 원본 Astra 판은 24점의 역사 작품과 짝지은 &lsquo;Fifty ways of seeing&rsquo;</text>
+      <text x="18" y="326" font-size="7.4" fill="#8A939C">근거 — 사이트 빌드 통계, &lsquo;Under the paint&rsquo;, 스레드 첨부 영상 라벨, opus-credits.txt</text>
+
+      <!-- Panel B -->
+      <text x="12" y="352" font-size="11.6" font-weight="800" fill="#111820">② 같은 의뢰, 두 빌드 — 항목마다 긴 쪽을 100%로 맞춘 막대</text>
+      <rect x="8" y="360" width="344" height="270" rx="12" fill="#FFFFFF" stroke="#E6E0D4"/>
+
+      <!-- legend -->
+      <rect x="236" y="368" width="9" height="9" rx="2" fill="#C9DCD8"/>
+      <text x="249" y="376" font-size="7.2" fill="#5F6B78">Astra</text>
+      <rect x="284" y="368" width="9" height="9" rx="2" fill="#1E5F5B"/>
+      <text x="297" y="376" font-size="7.2" fill="#5F6B78">Opus 5.6</text>
+
+      <!-- row: build time -->
+      <text x="18" y="396" font-size="9.4" font-weight="800" fill="#111820">빌드 시간</text>
+      <text x="336" y="396" text-anchor="end" font-size="9.2" font-weight="800" fill="#1E5F5B">0.52×</text>
+      <rect x="128" y="400" width="162" height="9" rx="3" fill="#C9DCD8"/>
+      <text x="296" y="408" font-size="7.2" fill="#5F6B78">Astra 27h 25m</text>
+      <rect x="128" y="413" width="85" height="9" rx="3" fill="#1E5F5B"/>
+      <text x="219" y="421" font-size="7.2" fill="#5F6B78">Opus 14h 20m</text>
+
+      <!-- row: responses -->
+      <text x="18" y="446" font-size="9.4" font-weight="800" fill="#111820">모델 응답</text>
+      <text x="336" y="446" text-anchor="end" font-size="9.2" font-weight="800" fill="#1E5F5B">4.8×</text>
+      <rect x="128" y="450" width="34" height="9" rx="3" fill="#C9DCD8"/>
+      <text x="168" y="458" font-size="7.2" fill="#5F6B78">Astra 8,283</text>
+      <rect x="128" y="463" width="162" height="9" rx="3" fill="#1E5F5B"/>
+      <text x="296" y="471" font-size="7.2" fill="#5F6B78">Opus 39,495</text>
+
+      <!-- row: tokens excl cache -->
+      <text x="18" y="496" font-size="9.4" font-weight="800" fill="#111820">캐시 제외 토큰</text>
+      <text x="336" y="496" text-anchor="end" font-size="9.2" font-weight="800" fill="#1E5F5B">21.8×</text>
+      <rect x="128" y="500" width="7.5" height="9" rx="2" fill="#C9DCD8"/>
+      <text x="141" y="508" font-size="7.2" fill="#5F6B78">Astra 2,034만</text>
+      <rect x="128" y="513" width="162" height="9" rx="3" fill="#1E5F5B"/>
+      <text x="296" y="521" font-size="7.2" fill="#5F6B78">Opus 4.43억</text>
+
+      <!-- row: tokens incl cache -->
+      <text x="18" y="546" font-size="9.4" font-weight="800" fill="#111820">캐시 포함 토큰</text>
+      <text x="336" y="546" text-anchor="end" font-size="9.2" font-weight="800" fill="#1E5F5B">7.7×</text>
+      <rect x="128" y="550" width="21" height="9" rx="3" fill="#C9DCD8"/>
+      <text x="155" y="558" font-size="7.2" fill="#5F6B78">Astra 13.1억</text>
+      <rect x="128" y="563" width="162" height="9" rx="3" fill="#1E5F5B"/>
+      <text x="296" y="571" font-size="7.2" fill="#5F6B78">Opus 100.8억</text>
+
+      <!-- row: subagents -->
+      <text x="18" y="596" font-size="9.4" font-weight="800" fill="#111820">서브에이전트(출력)</text>
+      <text x="336" y="596" text-anchor="end" font-size="9.2" font-weight="800" fill="#1E5F5B">0 → 215</text>
+      <text x="128" y="610" font-size="7.2" fill="#5F6B78">Astra — Codex 단일 세션, 서브에이전트 0</text>
+      <text x="128" y="621" font-size="7.2" fill="#5F6B78">Opus — Claude Code가 216회 출시를 기록, 215개가 출력</text>
+    </svg>
+    <figcaption><b>그림의 근거.</b> ①의 의뢰 문구(&ldquo;Start with a path, a house by the sea and a dog called Sol.&rdquo;), 빌드 수치, &lsquo;Under the paint&rsquo; 설명, 영화·산책 길이는 사이트의 Opus 페이지(2026-12-26 확인)에서, 화풍 라벨과 시점은 스레드 첨부 영상(290초)에서 읽었습니다. 화풍 타일 다섯 개는 영상에서 확인한 다섯 라벨만 골라 보여 준 것이며 56개의 순서 전체를 뜻하지 않습니다. ②의 막대는 사이트 표의 값을 항목별 최댓값=100%로 정규화한 것이라, 행끼리 길이를 비교할 수 없습니다.</figcaption>
+  </figure>
+
+  <p style="margin-top:22px;">위에서 아래로 읽으면 흐름이 분명합니다. <strong>의뢰</strong>는 경로 하나, 바다 옆 집 하나, 강아지 &lsquo;Sol&rsquo; 하나입니다. <strong>빌드</strong>에서 Opus 5.6은 14시간 20분 동안 215개의 서브에이전트를 돌려 응답 39,495회를 쌓았습니다. 그 결과가 <strong>관문</strong>입니다 — 길 위의 액자를 지날 때마다 세계가 다음 화풍으로 다시 그려지고, 끝에는 <strong>영화 2:59</strong>와 <strong>전체 산책 14:38</strong>, <strong>무료 게임</strong> 세 가지 형태로 나옵니다. 아래 패널은 같은 의뢰를 먼저 받은 Astra와의 차이를 항목별로 놓은 것입니다 — 시간은 Opus가 절반, 응답·토큰은 Opus가 몇 배에서 수십 배 많습니다.</p>
+</section>
+
+<section id="styles">
+  <div class="sec-head">
+    <span class="sec-num">05 — 화풍 56</span>
+    <h2>크레딧이 적어 둔 화풍 56개 — 고전 회화부터 &lsquo;펑크&rsquo; 9종까지</h2>
+    <p class="sub"><code>opus-credits.txt</code>의 항목 제목을 세면 정확히 56개이고, 사이트의 &ldquo;A script plays through all 56 styles in the game&rdquo;과 수가 맞습니다. 화풍마다 기하·글자·셰이더가 따로 있다고 사이트는 적었습니다.</p>
+  </div>
+
+  <div class="stylegrid">
+    <div class="stylebox wide">
+      <span class="tagl">1 — 고전·근대 이전 29</span>
+      <h3>재현에서 장식으로, 동양 화풍 포함</h3>
+      <ol>
+        <li>Photorealism &mdash; 사진처럼 그리기</li>
+        <li>Impressionism</li>
+        <li>Pointillism</li>
+        <li>Post-Impressionism</li>
+        <li>Fauvism</li>
+        <li>Expressionism</li>
+        <li>Naïve Art</li>
+        <li>Ukiyo-e &mdash; 우키요에</li>
+        <li>Ink Wash &mdash; 수묵</li>
+        <li>Rinpa &mdash; 린파</li>
+        <li>Persian Miniature</li>
+        <li>Art Nouveau</li>
+        <li>Symbolism</li>
+        <li>Byzantine &mdash; 비잔틴 모자이크</li>
+        <li>Illuminated Manuscript</li>
+        <li>Renaissance</li>
+        <li>Mannerism</li>
+        <li>Tenebrism</li>
+        <li>Baroque</li>
+        <li>Rococo</li>
+        <li>Neoclassicism</li>
+        <li>Pre-Raphaelite</li>
+        <li>Realism</li>
+        <li>Luminism</li>
+        <li>Romanticism</li>
+        <li>Tonalism</li>
+        <li>Gothic</li>
+        <li>Cave Painting &mdash; 동굴 벽화</li>
+        <li>Egyptian &mdash; 이집트</li>
+      </ol>
+    </div>
+    <div class="stylebox">
+      <span class="tagl">2 — 20세기 모더니즘 16</span>
+      <h3>입체·추상·반미술</h3>
+      <ol start="30">
+        <li>Cubism</li>
+        <li>Futurism</li>
+        <li>Art Deco</li>
+        <li>Constructivism</li>
+        <li>Suprematism</li>
+        <li>De Stijl</li>
+        <li>Bauhaus (크레딧 표기 bauhaus)</li>
+        <li>Geometric Abstraction</li>
+        <li>Dada</li>
+        <li>Surrealism</li>
+        <li>Neo-Expressionism</li>
+        <li>Abstract Expressionism</li>
+        <li>Art Informel</li>
+        <li>Op Art</li>
+        <li>Pop Art</li>
+        <li>Hard Edge</li>
+      </ol>
+    </div>
+    <div class="stylebox">
+      <span class="tagl">3 — 상상·공상과학 9</span>
+      <h3>&lsquo;펑크&rsquo; 9종</h3>
+      <ol start="46">
+        <li>Steampunk</li>
+        <li>Clockpunk</li>
+        <li>Dieselpunk</li>
+        <li>Raypunk</li>
+        <li>Atompunk</li>
+        <li>Cyberpunk</li>
+        <li>Biopunk</li>
+        <li>Lunarpunk</li>
+        <li>Solarpunk</li>
+      </ol>
+      <span class="tagl" style="margin-top:14px;">4 — 후기 추상 2</span>
+      <ol start="55">
+        <li>Color Field</li>
+        <li>Minimalism (크레딧 표기 minimalism)</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>크레딧 파일에서 눈에 띄는 것</h3>
+  <ol class="theses">
+    <li><b>참고한 그림은 이름과 출처가 붙어 있다.</b>
+      <p>&lsquo;People who look back at you&rsquo; 항목에는 돌아보는 인물의 얼굴·붓질을 가져온 공공저작물 그림이 하나씩 적혀 있습니다 — 브론치노 &lsquo;젊은 남자의 초상&rsquo;(Mannerism), 프란스 할스 &lsquo;웃는 기사&rsquo;(Baroque), 뭉크 &lsquo;절규&rsquo;(Expressionism), 쇠라 &lsquo;그랑드 자트 섬의 일요일 오후&rsquo;(Pointillism), 모네 &lsquo;파라솔을 든 여인&rsquo;(Impressionism), 베르메르 &lsquo;진주 귀걸이를 한 소녀&rsquo;(Dutch Golden Age), 렘브란트 자화상(Baroque), 레오나르도 다 빈치 자화상(Clockpunk), 마네 &lsquo;기차&rsquo;(Steampunk), 프리드리히 &lsquo;안개 바다 위의 방랑자&rsquo;(Romanticism), 프라고나르 &lsquo;그네&rsquo;(Rococo), 밀레 &lsquo;이삭 줍는 여인들&rsquo;(Realism), 무하 &lsquo;Reverie&rsquo;(Art Nouveau), 라투르 &lsquo;회개하는 막달라 마리아&rsquo;(Gothic) 등. &lsquo;Sol&rsquo; 항목에는 포드 대통령의 골든리트리버 &lsquo;Liberty&rsquo; 사진(Dada의 털 재질)과 1919년 신문 지면(Dada의 종이 인형)이 출처와 함께 있습니다.</p></li>
+    <li><b>빌려 온 것은 공공저작물·CC0·OFL뿐이라고 밝힌다.</b>
+      <p>크레딧 첫머리: &ldquo;Everything borrowed is in the public domain, CC0 or under the SIL Open Font License. Painters whose work is still protected are honoured in manner only; none of their pictures were copied.&rdquo; 세계·강아지 움직임·음악·소리·글자·지도·영화는 &ldquo;이 프로젝트를 위해 만들었다&rdquo;고 구분합니다. 서체는 Inter Tight(OFL), 스캔·모델·소리·폰트도 출처를 붙였습니다.</p></li>
+    <li><b>영상에서 확인한 라벨과 게시물 미리보기.</b>
+      <p>첨부 영상 290초에서 멈춰 세어 읽은 라벨은 Photorealism(0:03) → Post-Impressionism(1:00) → Rinpa(2:30) → RENAISSANCE(3:55) → Rococo(4:47)입니다. 작성자 답글의 링크 카드에는 &ldquo;How many styles can you name?&rdquo;라는 문구와 함께 점묘·흑백 줄무늬·표현주의·데 스테일·팝아트풍 조각을 이어 붙인 강아지 그림이 미리보기로 붙습니다.</p></li>
+  </ol>
+</section>
+
+<section id="numbers">
+  <div class="sec-head">
+    <span class="sec-num">06 — 수치 읽기</span>
+    <h2>스레드의 &ldquo;14시간·200개 이상·100억 토큰&rdquo;은 사이트 수치와 맞는다 — 단서를 붙여서</h2>
+    <p class="sub">작성자는 구체 숫자 대신 &lsquo;이상&rsquo;으로 말했고, 사이트의 Build stats와 대조하면 대부분 맞아떨어집니다. 다만 &lsquo;100억 토큰&rsquo;이 무엇을 세는 숫자인지는 함께 읽어야 합니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>스레드 글의 표현</th><th>사이트·원문에서 대응하는 값</th><th>판정</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">&ldquo;Opus 5.6 14시간 이상 작업!&rdquo;</td><td>Build time 14h 20m (첫 빌드 프롬프트~맥 게임·단편 영화 완성, 일시중지·렌더링 포함)</td><td>일치</td></tr>
+        <tr><td class="k">&ldquo;200개 이상의 서브에이전트&rdquo;</td><td>Subagents with output 215 (Claude Code 출시 기록 216회)</td><td>일치</td></tr>
+        <tr><td class="k">&ldquo;100억 토큰 태워서&rdquo;</td><td>Tokens incl. cache 10.08B = 10,078,573,751 (캐시 읽기 9,635,739,408 포함, 캐시 제외 442,834,343)</td><td>숫자는 일치, 캐시 포함 기준</td></tr>
+        <tr><td class="k">&ldquo;화가 미술 평론가 역할을 맡긴&rdquo;</td><td>사이트에 역할 구분은 없음. 공개 프롬프트 한 줄은 &ldquo;Start with &lsquo;Where am I?&rsquo; Look at the map. Give each part the look of the painting it leads to.&rdquo; &lsquo;Under the paint&rsquo;에는 각 유파가 자기 기하·글자·셰이더를 가진다고만 적힘</td><td>작성자 표현(사이트 미기재)</td></tr>
+        <tr><td class="k">&ldquo;단순 필터가 아니라 화풍마다 붓터치와 공간 구조 자체가 달라짐&rdquo;</td><td>&ldquo;Each school has its own geometry, lettering and shaders.&rdquo; · &ldquo;The earliest version looked like a filter over a camera. The breakthrough was to paint the surfaces themselves.&rdquo;(Astra 판 설명)</td><td>취지 일치</td></tr>
+        <tr><td class="k">&ldquo;리트리버가 다했다..&rdquo;</td><td>길잡이 강아지 &lsquo;Sol&rsquo; — 크레딧의 Sol 재질에 골든리트리버 &lsquo;Liberty&rsquo;(1974, 포드 대통령) 사진</td><td>일치(품종은 크레딧 참고자료 기준)</td></tr>
+        <tr><td class="k">&ldquo;다운로드 받고 돌려볼 수도 있음&rdquo;</td><td>Opus · Free · No install · v1.2.1 — Windows 1.74 GB · macOS Apple silicon 1.72 GB · Linux 1.73 GB, 계정 없이 오프라인</td><td>일치</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout amber">
+    <h3>&lsquo;100억 토큰&rsquo;을 청구서로 읽지 말 것</h3>
+    <p>Opus의 캐시 포함 토큰 10,078,573,751개 가운데 <b>9,635,739,408개(95.6%)</b>가 캐시 읽기입니다. 새로 읽은 입력(캐시 제외)은 373,600,625개(3.7%), 새로 쓴 출력은 69,233,718개(0.7%)입니다. 사이트는 &ldquo;입력 대부분은 앞선 맥락을 다시 읽은 것&rdquo;이라며 &lsquo;캐시 제외&rsquo; 행을 나란히 놓았고, &ldquo;도구마다 토큰을 세는 방식이 달라 이 수치로는 실행 비용을 알 수 없다&rdquo;고 적었습니다. 또 The Whole Walk(14:38)까지 합치면 경과 26시간 21분, 토큰 10,142,818,975개(캐시 제외 445,583,098개)로 숫자가 바뀝니다 — 즉 &lsquo;14시간 20분&rsquo;과 &lsquo;100.8억&rsquo;은 <b>단편 영화와 맥 게임까지</b>의 값입니다.</p>
+  </div>
+
+  <h3>두 빌드의 차이 — 비율로 다시 적으면</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th class="num">Astra</th><th class="num">Opus 5.6</th><th class="num">Opus / Astra</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">빌드 시간</td><td class="num">1,645분 (27h 25m)</td><td class="num">860분 (14h 20m)</td><td class="num">0.52×</td></tr>
+        <tr><td class="k">출력 서브에이전트</td><td class="num">0</td><td class="num">215</td><td class="num">&mdash;</td></tr>
+        <tr><td class="k">모델 응답</td><td class="num">8,283</td><td class="num">39,495</td><td class="num">4.8×</td></tr>
+        <tr><td class="k">응답당 평균 입력(캐시 제외)</td><td class="num">약 1,922</td><td class="num">약 9,459</td><td class="num">4.9×</td></tr>
+        <tr><td class="k">응답당 평균 출력</td><td class="num">약 534</td><td class="num">약 1,753</td><td class="num">3.3×</td></tr>
+        <tr><td class="k">입력 (캐시 제외)</td><td class="num">15,923,839</td><td class="num">373,600,625</td><td class="num">23.5×</td></tr>
+        <tr><td class="k">출력</td><td class="num">4,420,290</td><td class="num">69,233,718</td><td class="num">15.7×</td></tr>
+        <tr><td class="k">캐시 읽기</td><td class="num">1,286,113,007</td><td class="num">9,635,739,408</td><td class="num">7.5×</td></tr>
+        <tr><td class="k">총 토큰 (캐시 포함)</td><td class="num">1,306,457,136</td><td class="num">10,078,573,751</td><td class="num">7.7×</td></tr>
+        <tr><td class="k">캐시 제외 합계</td><td class="num">20,344,129</td><td class="num">442,834,343</td><td class="num">21.8×</td></tr>
+        <tr><td class="k">캐시 읽기 비중</td><td class="num">98.4%</td><td class="num">95.6%</td><td class="num">&mdash;</td></tr>
+        <tr><td class="k">분당 평균 출력 토큰</td><td class="num">약 2,687</td><td class="num">약 80,504</td><td class="num">30.0×</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">비율과 &lsquo;응답당 평균&rsquo;&middot;&lsquo;분당 평균&rsquo;은 사이트 표의 값을 나눠 계산한 리포트 정리자의 산술입니다(15,923,839/8,283=1,922.4, 373,600,625/39,495=9,459.5, 4,420,290/8,283=533.7, 69,233,718/39,495=1,753.0, 69,233,718/860=80,504, 4,420,290/1,645=2,687.1). 사이트는 이 비율을 제시하지 않았고, 시간에는 일시중지·렌더링·사람의 검토가 포함되므로 &lsquo;모델이 빠르다&rsquo;의 증거로 쓸 수 없습니다.</p>
+</section>
+
+<section id="insights">
+  <div class="sec-head">
+    <span class="sec-num">07 — 인사이트</span>
+    <h2>결과물보다 빌드 로그가 먼저 보이는 사례 — 옮겨 쓸 수 있는 다섯 가지</h2>
+    <p class="sub">아래 묶음과 해석은 리포트 정리자의 시각이며, 수치는 모두 위의 사이트 표·크레딧·영상에서 가져왔습니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>&ldquo;필터가 아니다&rdquo;라는 기준이 먼저다. <span class="mine">해석</span></b>
+      <p>같은 풍경에 색만 입히는 필터는 화풍이 바뀌는 게 아니라 색이 바뀌는 것입니다. 이 프로젝트는 화풍마다 기하·글자·셰이더를 따로 둡니다(&ldquo;Each school has its own geometry, lettering and shaders&rdquo;). 작성자가 꼽은 미덕도 결과의 화려함이 아니라 &ldquo;화풍마다 붓터치와 공간 구조 자체가 달라짐&rdquo;입니다. AI로 스타일 변주물을 만들 때 &lsquo;스타일이 바뀌었다&rsquo;고 말할 수 있는 최소 조건을 보여 줍니다.</p></li>
+    <li><b>같은 의뢰를 두 모델에 주고, 회계를 결과물 옆에 붙였다. <span class="mine">해석</span></b>
+      <p>Astra 판은 서브에이전트 없는 Codex 단일 세션, Opus 판은 Claude Code에서 216개 서브에이전트 출시(215개가 출력)로 응답 39,495회를 쌓았습니다. 사이트는 두 빌드를 시간·서브에이전트·응답·입출력·캐시로 나눠 한 표에 놓고, &lsquo;What counts?&rsquo;로 세는 기준까지 적었습니다. 모델이 다르므로 서브에이전트가 시간 단축의 원인이라고 단정할 수는 없지만, <b>비교 가능한 형태로 공개했다</b>는 점 자체가 따라 할 만한 방식입니다.</p></li>
+    <li><b>&lsquo;100억 토큰&rsquo;은 캐시 포함 값이고, 작성자도 비용으로 읽지 말라고 했다. <span class="mine">해석</span></b>
+      <p>화제가 되는 숫자는 보통 가장 큰 수(캐시 포함 100.8억)입니다. 그러나 실제 청구서에 가까운 칸은 &lsquo;캐시 제외 4.43억&rsquo;이고, 그 안에서도 새 출력은 6,923만 토큰입니다. 작성자는 &ldquo;도구마다 토큰을 세는 방식이 달라 비용을 말해주지 못한다&rdquo;고 명시했습니다. 공개된 AI 작업 사례의 숫자를 인용할 때는 <em>어느 칸의 숫자인지</em>를 함께 적어야 합니다.</p></li>
+    <li><b>검증 기준은 &lsquo;돌아설 수 있는가&rsquo; — 버그가 아니라 감각의 기준. <span class="mine">해석</span></b>
+      <p>사이트가 &ldquo;처음부터 중요했던 디테일&rdquo;로 꼽은 것은 &ldquo;방금 지나온 그림 속으로 돌아서 다시 걸어 들어갈 수 있어야 한다&rdquo;였습니다. 화풍이 관문에서만 교체되는 무대 장치가 아니라, 뒤로 걸어가면 이전 화풍이 여전히 살아 있어야 한다는 요구입니다. &lsquo;미술 스타일을 이해했는가&rsquo;를 묻는 시험이 설명문이 아니라 <b>되돌아가는 동작</b>으로 바뀐 셈입니다.</p></li>
+    <li><b>무료 배포·크레딧·프롬프트 공개 — 확인할 수 있는 형태로 남겼다. <span class="mine">해석</span></b>
+      <p>게임은 계정 없이 오프라인으로 실행되고 3개 OS 빌드를 내려받을 수 있으며, 사이트에는 프롬프트 한 줄과 빌드 통계, 56개 화풍과 참고 그림의 출처를 적은 크레딧 파일이 공개돼 있습니다. &ldquo;보호 중인 화가의 작품은 화풍만 빌렸고 그림은 복제하지 않았다&rdquo;는 문장은 AI가 화풍을 다룰 때의 선을 스스로 그어 둔 부분입니다. 이 스레드처럼 영상 한 편으로 화제가 될 때도, 받아서 직접 걸어 볼 수 있는 링크가 붙어 있어야 &lsquo;정말 그런가&rsquo;를 확인할 수 있습니다.</p></li>
+  </ol>
+</section>
+
+<section id="context">
+  <div class="sec-head">
+    <span class="sec-num">08 — 반응과 맥락</span>
+    <h2>원본은 X에 이틀 전 — OpenAI의 첫 소개는 12월 20일, 한국어 스레드는 26일</h2>
+    <p class="sub">이 스레드 글은 Alex Zerntev가 X에 Opus 5.6 판을 올린 지 이틀 뒤, 한국어 계정이 영상을 붙여 소개한 글입니다. 작성 시점의 지표와 앞선 확산을 나눠 적었습니다.</p>
+  </div>
+
+  <h3>이 스레드의 지표 — 2026-12-26 17:49~17:51 KST, 비로그인</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>항목</th><th class="num">값</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td class="k">좋아요</td><td class="num">5</td><td>본문 버튼 표시값</td></tr>
+        <tr><td class="k">댓글</td><td class="num">2</td><td>작성자 답글 1(17:40:28) + miniminim71 1(17:48:23)</td></tr>
+        <tr><td class="k">리포스트</td><td class="num">표시 없음</td><td>버튼에 숫자 없음</td></tr>
+        <tr><td class="k">공유</td><td class="num">3</td><td>본문 버튼 표시값</td></tr>
+        <tr><td class="k">조회</td><td class="num">표시 없음</td><td>비로그인 화면에 조회 수가 나오지 않음</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">2,437</td><td>프로필 표시</td></tr>
+        <tr><td class="k">게시 시각</td><td class="num">17:40:14</td><td>&lt;time&gt; 값 2026-12-26T08:40:14Z를 KST로 변환</td></tr>
+        <tr><td class="k">첨부</td><td class="num">영상 1편</td><td>290초 · 1280×720 · 해시태그 없음 · 링크 카드 1개(답글)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>앞선 확산 — 공개 기록에서 확인한 순서</h3>
+  <ol class="theses">
+    <li><b>2026-12-18 — OpenAI Developers의 공고.</b>
+      <p>OpenAI Developers(@OpenAIDevs)가 X에 &ldquo;You can just build worlds. GPT-6.3 Astra. 72 hours. Take us somewhere we&rsquo;ve never been.&rdquo;이라고 올렸습니다(제3자 아카이브 teapawt 기준 12-18 20:10 UTC).</p></li>
+    <li><b>2026-12-20 21:24 UTC (12-21 06:24 KST) — Alex Zerntev(@alexyz)의 원본 빌드.</b>
+      <p>&ldquo;I built a world that repaints itself as you walk through it. 🎨 A Portal into the Artist&rsquo;s Mind — Made with GPT-6.3 Astra @OpenAIDevs&rdquo;. BestLaunchVideos 집계는 첫 24시간 60K 조회·좋아요 851·리포스트 83, 계정 팔로워는 712명(12-20 무렵)으로 적었습니다.</p></li>
+    <li><b>2026-12-22 — OpenAI Developers가 소개.</b>
+      <p>커뮤니티 제출작을 묶은 글에서 &ldquo;Walk through art history in &lsquo;Portal into the Artist&rsquo;s Mind&rsquo; by @alexyz&rdquo;로 다시 언급됐습니다(teapawt 아카이브).</p></li>
+    <li><b>2026-12-24 — Opus 5.6 판 공개.</b>
+      <p>@alexyz가 X에 &ldquo;Claude Opus 5.6 took my request for a walk through art history very seriously.&rdquo;를 올렸습니다(status 2136026353879134719). 제3자 링크 모음(Otto Lehto)은 좋아요 8,205·리포스트 758을 기록했고, AgentPlugins는 12-24 &ldquo;14:38 영상·좋아요 9,964&rdquo;와 &ldquo;Opus 5.6이 Godot에서 600개 넘는 셰이더 파일을 썼다&rdquo;고 적었습니다. 두 수치와 셰이더 파일 수는 제3자 집계이고 사이트 본문에는 없습니다.</p></li>
+    <li><b>2026-12-26 17:40 KST — 이 스레드.</b>
+      <p>@lucas_flatwhite가 같은 영상을 붙여 한국어로 &ldquo;미술 스타일을 이해하기에 이정도로 훌륭한 작업은 없었던 듯&rdquo;이라고 소개하고, 답글에 사이트 주소를 달았습니다. 10분 뒤 miniminim71이 &ldquo;와 직접 만드신건가요?!&rdquo;라고 물었지만 작성자 답은 화면에 보이지 않았습니다.</p></li>
+  </ol>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">09 — 원문 전문</span>
+    <h2>본문 · 작성자 답글 · 댓글</h2>
+    <p class="sub">맞춤법·띄어쓰기(&lsquo;이정도로&rsquo;, &lsquo;리트리버가 다했다..&rsquo;)와 이모지를 포함해 적힌 그대로 옮겼습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 · @lucas_flatwhite · 2026-12-26 17:40:14 KST</span>
+    <p>미술 스타일을 이해하기에 이정도로 훌륭한 작업은 없었던 듯.<br>단순 필터가 아니라 화풍마다 붓터치와 공간 구조 자체가 달라짐.<br>Opus 5.6 14시간 이상 작업! 화가 미술 평론가 역할을 맡긴 200개 이상의 서브에이전트 돌리고, 100억 토큰 태워서 만든 작품.<br>리트리버가 다했다..</p>
+    <footer>@lucas_flatwhite · 좋아요 5 · 댓글 2 · 공유 3 · <a href="https://www.threads.com/@lucas_flatwhite/post/DhZ8Tn3kvj6" target="_blank" rel="noopener">원문 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">작성자 답글 · 2026-12-26 17:40:28 KST</span>
+    <p>다운로드 받고 돌려볼 수도 있음<br><a href="https://artists-mind.alexzerntev.chatgpt.site/opus" target="_blank" rel="noopener">artists-mind.alexzerntev.chatgpt.site/opus</a><br><span style="font-size:13.5px;color:var(--muted);">A Portal into the Artist&rsquo;s Mind · Claude Opus 5.6 — &ldquo;How many styles can you name?&rdquo;</span></p>
+    <footer>@lucas_flatwhite · <a href="https://www.threads.com/@lucas_flatwhite/post/DhZ8gqqEUqg" target="_blank" rel="noopener">원문 답글</a></footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 · miniminim71 · 2026-12-26 17:48:23 KST</span>
+    <p>와 직접 만드신건가요?!</p>
+    <footer>@miniminim71 · <a href="https://www.threads.com/@miniminim71/post/DhZ9askmGe6" target="_blank" rel="noopener">원문</a></footer>
+  </blockquote>
+
+  <h3>사이트에서 옮긴 문장 (영문 원문)</h3>
+  <blockquote>
+    <span class="tag">artists-mind.alexzerntev.chatgpt.site/opus · 2026-12-26 확인</span>
+    <p>&ldquo;One coast, painted by everybody. Sol knows the way. Mostly.&rdquo;<br>&ldquo;Can paint come alive? Start with a path, a house by the sea and a dog called Sol.&rdquo;<br>&ldquo;Start with &lsquo;Where am I?&rsquo; Look at the map. Give each part the look of the painting it leads to.&rdquo;<br>&ldquo;Each school has its own geometry, lettering and shaders.&rdquo;<br>&ldquo;Tools count tokens differently, so these figures can&rsquo;t tell you the cost of a run.&rdquo;</p>
+    <footer>Opus 5.6 페이지 · 빌드 통계 · 프롬프트 공개 · &lsquo;Under the paint&rsquo; · &lsquo;What counts?&rsquo;</footer>
+  </blockquote>
+
+  <div class="callout teal" style="margin-top:26px;">
+    <h3>확인 한계 — 비로그인 화면에서 본 만큼만</h3>
+    <p>&#9312; 로그아웃 상태에서 확인했고, 스레드 지표는 2026-12-26 17:49~17:51 KST 값입니다(게시 약 10분 뒤). &#9313; 게시물에 조회 수가 표시되지 않았고, 리포스트 버튼에도 숫자가 없었습니다. &#9314; 댓글은 화면에 보인 2개(작성자 답글 1 + miniminim71 1)뿐이며, &lsquo;댓글 더 보기&rsquo;는 로그인 안내로 막혔습니다. &#9315; 작성자 프로필 피드는 고정 글과 링크 글 뒤 로그인 안내로 막혀 더 보지 못했습니다. &#9316; 첨부 영상 290초는 다섯 지점만 멈춰 읽었고 소리는 들지 않았습니다. &#9317; 사이트의 56개 화풍·수치는 사이트와 크레딧 파일에서 읽은 것이며, 게임을 내려받아 직접 실행해 보지는 않았습니다. &#9318; X 지표(좋아요 8,205·리포스트 758 / 9,964)와 &lsquo;600개 넘는 셰이더 파일&rsquo;은 제3자 아카이브의 기록이고 집계 시점이 적혀 있지 않습니다. &#9319; &lsquo;화가·미술 평론가 역할&rsquo;은 작성자 표현이며 사이트에는 역할 구분이 없습니다. &#9320; 6~7절의 비율·해석은 리포트 정리자의 산술·판단입니다.</p>
+  </div>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@lucas_flatwhite/post/DhZ8Tn3kvj6" target="_blank" rel="noopener">threads.com/@lucas_flatwhite/post/DhZ8Tn3kvj6</a> — 공유 링크 threads.com/share/GHTg3E---에서 연결(2026-12-26 17:49 KST 확인). 이어진 작성자 답글 DhZ8gqqEUqg, 댓글 DhZ9askmGe6. 본문 1편 + 영상 1편 + 작성자 답글 1편 + 댓글 1개.</dd>
+    <dt>작성자</dt>
+    <dd>lucas (@lucas_flatwhite) · 팔로워 2,437명 · 소개 &ldquo;AI x Software Engineer / Art Enthusiast&rdquo; · lucasflatwhite.com · 프로필 태그 AI Threads · AI · Software Engineer · Art Threads</dd>
+    <dt>게시 시각</dt>
+    <dd>2026-12-26 17:40:14 KST (페이지 &lt;time&gt; 값 2026-12-26T08:40:14Z를 KST로 변환) · 작성자 답글 17:40:28 · 댓글 17:48:23</dd>
+    <dt>지표</dt>
+    <dd>좋아요 5 · 댓글 2 · 리포스트 표시 없음 · 공유 3 · 조회 표시 없음 · 팔로워 2,437 (2026-12-26 17:49~17:51 KST 비로그인 확인값, 이후 변동 가능)</dd>
+    <dt>첨부</dt>
+    <dd>영상 1편(290초, 1280×720, 화풍 라벨 자막) · 작성자 답글의 외부 링크 카드 &ldquo;A Portal into the Artist&rsquo;s Mind · Claude Opus 5.6&rdquo; · 해시태그 없음</dd>
+    <dt>참고한 공개 자료</dt>
+    <dd>
+      <a href="https://artists-mind.alexzerntev.chatgpt.site/opus" target="_blank" rel="noopener">A Portal into the Artist&rsquo;s Mind · Claude Opus 5.6 (2026-12-26 확인)</a> ·
+      <a href="https://artists-mind.alexzerntev.chatgpt.site/" target="_blank" rel="noopener">같은 사이트의 GPT-6.3 Astra 판 (2026-12-26 확인)</a> ·
+      <a href="https://artists-mind.alexzerntev.chatgpt.site/opus-credits.txt" target="_blank" rel="noopener">opus-credits.txt (화풍 56개 제목·참고 그림 출처)</a> ·
+      <a href="https://x.com/alexyz/status/2136026353879134719" target="_blank" rel="noopener">@alexyz X 게시 (2026-12-24)</a> ·
+      <a href="https://agentplugins.pro/ai-videos/claude-opus-5-6/a-walk-through-art-history/" target="_blank" rel="noopener">AgentPlugins &mdash; A walk through art history, with a dog (2026-12-24)</a> ·
+      <a href="https://bestlaunchvideos.com/l/alex-zerntev-2134761963599360244" target="_blank" rel="noopener">BestLaunchVideos &mdash; Astra 판 (2026-12-20)</a> ·
+      <a href="https://www.ottolehto.com/links-misc/" target="_blank" rel="noopener">Otto Lehto 링크 모음 (X 지표 기록)</a> ·
+      <a href="https://teapawt.org/OpenAIDevs/status/2134018484606509530" target="_blank" rel="noopener">OpenAI Developers X 게시 아카이브 (2026-12-18·22)</a>
+    </dd>
+    <dt>정리</dt>
+    <dd>2026-12-26 · 콘텐츠 인사이트 아카이브 · 인사이트 (#AI 활용, #AI·콘텐츠, #실전사례)</dd>
+  </dl>
+  <p class="fine">원문 본문·답글·댓글은 표기를 그대로 옮겼습니다(맞춤법·띄어쓰기·이모지 포함). 영문 사이트 문장은 원문 그대로 인용했습니다. 4~7절의 도해·비율·해석은 리포트 정리자의 정리이며, 제3자 수치는 해당 매체 이름과 함께 적었습니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 로그아웃 상태에서 확인했고 스레드 지표는 2026-12-26 17:49~17:51 KST 값입니다. ② 조회 수·리포스트 수는 화면에 표시되지 않았습니다. ③ 댓글은 화면에 보인 2개만 확인했습니다. ④ 영상은 다섯 지점만 멈춰 읽었고 소리는 듣지 않았습니다. ⑤ 게임을 내려받아 실행해 보지는 않았습니다.</p>
+  <p class="fine">정리 · 콘텐츠 인사이트 아카이브 · 2026-12-26</p>
+</footer>
+
+</div>
+</body>
+</html>

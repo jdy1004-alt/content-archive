@@ -2985,5 +2985,30 @@
     "url": "https://www.threads.com/@worldcup2026enjoy/post/DYgOLKJkxhE",
     "drive": "",
     "metrics": "조회 51만 · 좋아요 6.9천 · 댓글 162 · 리포스트 1.1천 · 공유 1.3천"
+  },
+  {
+    "slug": "threads-DhZ8Tn3kvj6",
+    "source": "archive/threads-DhZ8Tn3kvj6",
+    "kind": "인사이트",
+    "platform": "스레드",
+    "tags": [
+      "AI 활용",
+      "AI·콘텐츠",
+      "실전사례"
+    ],
+    "date": "2026-12-26",
+    "author": "lucas (@lucas_flatwhite · 팔로워 2,437명)",
+    "title": "미술 스타일을 이해하기에 이정도로 훌륭한 작업은 없었던 듯 — 화풍마다 붓터치·공간 구조가 바뀌는 3D 산책, Opus 5.6 14시간 20분·서브에이전트 215개·100.8억 토큰",
+    "summary": "lucas(@lucas_flatwhite · 팔로워 2,437명)가 2026-12-26 17:40 KST에 올린 감상 — Alex Zerntev가 Claude Opus 5.6으로 만든 'A Portal into the Artist's Mind · Claude Opus 5.6'. 바다 옆 길을 강아지 'Sol'과 걷고, 액자 모양 관문을 지날 때마다 세계가 다음 화풍으로 다시 그려지는 무료 3D 게임·영화다. 사이트가 공개한 빌드 기록은 14시간 20분·출력을 낸 서브에이전트 215개·모델 응답 39,495회·캐시 포함 토큰 10,078,573,751개(100.8억). 같은 의뢰로 먼저 만든 GPT-6.3 Astra 원본은 27시간 25분·서브에이전트 0·응답 8,283회·토큰 1,306,457,136개(13.1억)였다. 크레딧에 적힌 화풍은 56개(고전 회화부터 '펑크' 9종까지)로 'The Whole Walk'(14:38)가 모두 지나고 단편 영화는 2:59. 스레드 지표는 2026-12-26 17:49 KST 비로그인 기준 좋아요 5·댓글 2·공유 3(조회 수 미표시)이고, 작성자 답글은 '다운로드 받고 돌려볼 수도 있음'과 사이트 링크다.",
+    "points": [
+      "스레드 원문 — lucas(@lucas_flatwhite · 팔로워 2,437명, 소개 'AI x Software Engineer / Art Enthusiast', 태그 Art Threads)가 2026-12-26 17:40:14 KST에 올린 글. \"미술 스타일을 이해하기에 이정도로 훌륭한 작업은 없었던 듯. 단순 필터가 아니라 화풍마다 붓터치와 공간 구조 자체가 달라짐. Opus 5.6 14시간 이상 작업! 화가 미술 평론가 역할을 맡긴 200개 이상의 서브에이전트 돌리고, 100억 토큰 태워서 만든 작품. 리트리버가 다했다..\" 첨부 영상 290초(4분 50초)·1280×720에서 0:03 Photorealism·1:00 Post-Impressionism·2:30 Rinpa·3:55 RENAISSANCE·4:47 Rococo 라벨 확인",
+      "작성자 답글과 댓글 — 17:40:28 KST 작성자 답글 \"다운로드 받고 돌려볼 수도 있음\" + 링크 artists-mind.alexzerntev.chatgpt.site/opus(미리보기 카드 \"How many styles can you name?\"). 17:48:23 KST miniminim71 \"와 직접 만드신건가요?!\" 1개. 지표(17:49~17:51 KST 비로그인): 좋아요 5·댓글 2·공유 3·리포스트와 조회는 표시 없음",
+      "링크된 사이트 — 'A Portal into the Artist's Mind · Claude Opus 5.6', 한 줄 소개 \"One coast, painted by everybody. Sol knows the way. Mostly.\" 영화 2:59·The Whole Walk 14:38, 무료 v1.2.1(Windows 1.74GB·macOS Apple silicon 1.72GB·Linux 1.73GB, 계정 없이 오프라인). 빌드 기록: 14h 20m·서브에이전트 215(216회 출시 기록 중 출력 215)·응답 39,495·캐시 포함 토큰 10.08B. The Whole Walk까지 합치면 26h 21m·10,142,818,975 토큰(캐시 제외 445,583,098)",
+      "Astra 원본과 비교표 — 같은 의뢰로 먼저 만든 GPT-6.3 Astra(Codex 단일 세션, 서브에이전트 0): 27h 25m·응답 8,283·입력(캐시 제외) 15,923,839·출력 4,420,290·캐시 읽기 1,286,113,007·총 1,306,457,136(캐시 제외 20,344,129). Opus: 입력 373,600,625·출력 69,233,718·캐시 읽기 9,635,739,408·캐시 제외 442,834,343. 비율은 시간 0.52배·응답 4.8배·캐시 제외 토큰 21.8배·총 토큰 7.7배. 캐시 읽기가 Opus 총 토큰의 95.6%이고 작성자도 도구마다 토큰 계산이 달라 비용으로 읽지 말라고 명시",
+      "화풍 56개와 제작 — opus-credits.txt의 화풍 제목 56개(Photorealism…minimalism, Steampunk~Solarpunk 펑크 9종 포함)가 'all 56 styles in the game'과 일치. Godot 4.8 & GDScript·Blender·MakeHuman·Python·FFmpeg. 각 유파마다 기하·글자·셰이더가 따로 있고 '돌아서서 방금 지나온 그림 속으로 다시 걸어 들어갈 수 있어야 한다'가 처음부터 중요했던 요구. 공개 원문은 X @alexyz 2026-12-24(status 2136026353879134719), 제3자 아카이브 기준 좋아요 8,205·리포스트 758(다른 아카이브 9,964). 게임 실행·영상 소리 청취는 하지 않고 사이트·크레딧·영상 프레임으로만 확인"
+    ],
+    "url": "https://www.threads.com/@lucas_flatwhite/post/DhZ8Tn3kvj6",
+    "drive": "",
+    "metrics": "좋아요 5 · 댓글 2 · 공유 3 · 조회 미표시"
   }
 ]

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>파인만이 평생 쓴 ‘가짜 전문가’ 거르는 기준 &mdash; ‘이름표’를 아는 것과 아는 것, 그리고 AI 요약본 (@nextsapiens.kr)</title>
+<meta name="description" content="2026-12-25 21:47 KST 스레드 — NEXT SAPIENS | 천재들의 사고도구(@nextsapiens.kr)가 파인만의 ‘이름표와 앎’ 일화에서 출발해, ‘열두 살 설명 테스트’와 AI 요약본 시대의 착각을 2편에 정리한 글. 원문과 댓글, 파인만의 공개 기록을 함께 읽은 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@nextsapiens.kr</b><span class="dot"></span>
+    <span>2026-12-25</span>
+  </div>
+  <h1>파인만이 평생 쓴 &lsquo;가짜 전문가&rsquo; 거르는 기준
+    <span class="thin">&ldquo;이름표&rdquo;를 아는 것과 아는 것 &mdash; &lsquo;열두 살 설명 테스트&rsquo;가 AI 요약본 시대에 더 아픈 이유, 조회 9.6천&middot;좋아요 96&middot;댓글 15</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@nextsapiens.kr</strong>(NEXT SAPIENS | 천재들의 사고도구 &middot; 팔로워 14명)이 2026-12-25 21:47 KST에 3초 간격으로 올린 2편 텍스트 스레드. 사진&middot;영상&middot;외부 링크&middot;해시태그 없이 공백 제외 312자입니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 9.6천</li>
+    <li><span>좋아요</span> 96</li>
+    <li><span>댓글</span> 15</li>
+    <li><span>리포스트</span> 8</li>
+    <li><span>공유</span> 3</li>
+    <li><span>팔로워</span> 14</li>
+    <li class="hot"><span>확인</span> 2026-12-26 17:57 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@nextsapiens.kr/post/DhXz88uGPf6" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>스레드 한눈에</a>
+    <a href="#bird"><b>03</b>이름표와 앎</a>
+    <a href="#test"><b>04</b>열두 살 설명 테스트</a>
+    <a href="#ai"><b>05</b>AI 시대의 함정</a>
+    <a href="#comments"><b>06</b>댓글 세 갈래</a>
+    <a href="#author"><b>07</b>지표와 확인 범위</a>
+    <a href="#text"><b>08</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>&ldquo;이름을 아는 것&rdquo;과 &ldquo;아는 것&rdquo;은 다르다 &mdash; AI가 요약을 잘할수록 이 구분은 더 어려워진다</h2>
+  <ol>
+    <li><b>무슨 글.</b> NEXT SAPIENS | 천재들의 사고도구(@nextsapiens.kr &middot; 팔로워 14명)가 2026-12-25 21:47:12 KST에 첫 글을, 3초 뒤 21:47:15 KST에 작성자 답글을 올린 2편 스레드입니다. 텍스트만 있고 사진&middot;영상&middot;외부 링크&middot;해시태그는 없습니다(공백 제외 312자 = 첫 글 147자 + 답글 165자).</li>
+    <li><b>출발점.</b> 노벨 물리학상을 받은 리처드 파인만이 어릴 적 아버지에게 배운 이야기입니다. 아버지는 숲속의 새를 가리키며 &ldquo;저 새 이름을 영어, 포르투갈어, 중국어로 전부 외웠다고 해보자. 그렇다고 저 새를 아는 걸까? 아니, 사람들이 붙인 이름표만 알 뿐&rdquo;이라고 했습니다. 파인만은 &ldquo;이름을 아는 것과 아는 것의 차이를 어려서 배웠다&rdquo;고 회고합니다(1988년 책 「The Making of a Scientist」).</li>
+    <li><b>문제.</b> &ldquo;AI가 3초 만에 매끄러운 요약본과 화려한 보고서를 뽑아주는 요즘, 이 함정은 열 배 더 깊어졌습니다. 전문 용어를 읽고 고개를 끄덕이는 순간 &lsquo;이름을 본 것&rsquo;을 &lsquo;본질을 이해한 것&rsquo;으로 착각하거든요.&rdquo;</li>
+    <li><b>처방.</b> 업계 은어와 영어 약어를 전부 금지하고 열두 살 아이에게 일상 언어로 작동 원리를 설명해 보세요. 말이 막히거나 어려운 단어 뒤에 숨고 싶어지는 그 지점이 곧 &ldquo;내가 스스로를 속이고 있던 구멍&rdquo;이라는 것입니다.</li>
+    <li><b>반응과 맥락.</b> &lsquo;파인만 기법&rsquo;이라는 이름은 2011년 학습 작가 스콧 영이 붙인 것이고, 파인만이 그 네 단계를 쓴 적은 없습니다. 파인만이 실제로 남긴 것은 &ldquo;신입생에게 설명할 수 없다면 우리가 이해하지 못한 것&rdquo;이라는 &lsquo;신입생 강의 테스트&rsquo;입니다(동료 데이비드 굿스타인 회고, Physics Today 1989). 2026-12-26 17:57 KST 비로그인 기준 조회 9.6천&middot;좋아요 96(답글 51)&middot;댓글 15(화면 노출 13)&middot;리포스트 8&middot;공유 3. 댓글은 &ldquo;쉽게 설명하는 능력과 정확하게 이해하는 능력은 별개&rdquo;(yunwonbinyul), &ldquo;전문가끼리는 사소한 디테일 하나로 통한다&rdquo;(qtjumper), &ldquo;AI로 파고들되 도메인 데이터가 한계&rdquo;(jerry_js_park)로 갈렸습니다.</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 스레드 한눈에</span>
+    <h2>2편, 3문단, 공백 제외 312자 &mdash; 사진도 영상도 링크도 없는 짧은 텍스트 스레드</h2>
+    <p class="sub">첫 글 + 작성자 답글 1편이 3초 간격으로 이어집니다. 아래에는 댓글 13개(화면 노출분)와 &lsquo;관련 스레드&rsquo; 카드 6개가 붙습니다.</p>
+  </div>
+
+  <p class="lead">본문 상단에는 조회 수(&ldquo;조회 9.6천회&rdquo;)와 작성자 @nextsapiens.kr, &ldquo;20시간&rdquo; 표시가 있고, 첫 글이 도입부처럼 놓입니다. 첫 글은 두 문단, 이어서 같은 작성자의 글이 &ldquo;작성자&rdquo; 표시와 함께 한 편 더 붙습니다. 각 글은 짧은 텍스트 두 문단이고, 이미지&middot;영상&middot;링크 카드&middot;해시태그는 없습니다. 첫 글 아래 버튼은 좋아요 96&middot;댓글 15&middot;리포스트 8&middot;공유 3, 답글 아래 버튼은 좋아요 51&middot;댓글 1&middot;리포스트 4입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th>값</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문<span class="note">DhXz88uGPf6</span></td><td>2026-12-25 21:47:12 KST</td><td>텍스트 1편 + 작성자 답글 1편(21:47:15) &middot; 3문단&middot;공백 제외 312자(147 + 165)</td></tr>
+        <tr><td class="k">이미지&middot;영상</td><td>없음</td><td>2편 모두 첨부 0</td></tr>
+        <tr><td class="k">외부 링크&middot;해시태그</td><td>없음</td><td>본문&middot;답글에 링크&middot;해시태그 없음</td></tr>
+        <tr><td class="k">이어진 타래</td><td>1편</td><td>작성자 @nextsapiens.kr 본인의 답글 1편(2편)</td></tr>
+        <tr><td class="k">댓글</td><td class="num">15</td><td>화면에 보인 댓글 13개(다른 사용자 6명의 글 9개 + 작성자 답글 4개). 나머지 2개는 비로그인 화면에 표시되지 않음. 답글(2편)의 댓글 1개도 화면에 보이지 않음</td></tr>
+        <tr><td class="k">작성자</td><td>NEXT SAPIENS | 천재들의 사고도구 (@nextsapiens.kr)</td><td>팔로워 14명 &middot; 소개 &ldquo;제2의 인지혁명 시대, 천재들의 사고도구 매일 아침 7시&middot;저녁, 하루 2개 3분 노트 무료 뉴스레터 신청 ↓&rdquo;</td></tr>
+        <tr><td class="k">연결</td><td>threads.com/share/CVelEU8Rvb</td><td>&rarr; threads.com/@nextsapiens.kr/post/DhXz88uGPf6 (2026-12-26 17:57 KST 확인)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">게시 시각은 각 글의 &lt;time&gt; 값(2026-12-25T12:47:12Z&middot;12:47:15Z)을 KST로 옮긴 것입니다. 본문 페이지에는 &ldquo;20시간 전&rdquo;으로 표시됩니다(2026-12-26 17:57 KST 확인, 첫 글 게시 약 20시간 10분 뒤).</p>
+
+  <div class="pull">
+    <p>&ldquo;어릴 적 파인만의 아버지는 숲속의 새를 가리키며 말했습니다. &lsquo;저 새 이름을 영어, 포르투갈어, 중국어로 전부 외웠다고 해보자. 그렇다고 저 새를 아는 걸까?&rsquo;&rdquo;</p>
+    <cite>원문 &middot; 1편 (@nextsapiens.kr, 2026-12-25 21:47:12 KST)</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">9.6천</span><span class="lab">조회 (게시 약 20시간 뒤)</span></div>
+    <div class="metric"><span class="num">96</span><span class="lab">좋아요 (답글 51)</span></div>
+    <div class="metric"><span class="num">15</span><span class="lab">댓글 (표시 15 &middot; 확인 13)</span></div>
+    <div class="metric"><span class="num">8</span><span class="lab">리포스트 (답글 4)</span></div>
+    <div class="metric"><span class="num">3</span><span class="lab">공유</span></div>
+  </div>
+
+  <p>지표는 2026-12-26 17:52~17:58 KST, 비로그인 화면에서 확인한 값입니다. 같은 시간대에 두 번 읽는 사이 첫 글의 공유 수가 2에서 3으로 바뀌었고, 조회(9.6천)&middot;좋아요(96)&middot;댓글(15)&middot;리포스트(8)는 같았습니다. 작성자 팔로워는 프로필 화면의 표시값(14명)입니다.</p>
+
+  <p>규모가 눈에 띕니다. 팔로워 14명의 새 계정이 올린 312자짜리 글인데, 게시 약 20시간 만에 조회 9.6천과 좋아요 96을 기록했습니다. 페이지 하단 &lsquo;관련 스레드&rsquo;에 파인만&middot;플랑크&middot;러셀&middot;다빈치 같은 &lsquo;천재&rsquo; 이야기가 나란히 붙는 구조라, 팔로워보다 주제&middot;관련 스레드 노출이 이 글의 지표를 만든 것으로 보입니다(리포트 해석).</p>
+</section>
+
+<section id="bird">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 파인만의 &lsquo;이름표&rsquo;</span>
+    <h2>&ldquo;이름을 모든 언어로 알아도 그 새에 대해 아는 건 아무것도 없다&rdquo; &mdash; 아버지가 가르친 구분</h2>
+    <p class="sub">첫 글은 파인만의 일화 하나로 시작해, 이름과 지식이 다른 것이라는 문장을 세웁니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; 1편 &middot; 파인만의 기준</span>
+    <p>노벨 물리학상을 받은 리처드 파인만이 평생 '가짜 전문가'를 30초 만에 걸러내던 기준이 있습니다.</p>
+    <p>어릴 적 파인만의 아버지는 숲속의 새를 가리키며 말했습니다.<br>"저 새 이름을 영어, 포르투갈어, 중국어로 전부 외웠다고 해보자. 그렇다고 저 새를 아는 걸까? 아니, 사람들이 붙인 이름표만 알 뿐 저 새가 어떻게 사는지는 아무것도 모르는 거란다."</p>
+    <footer>@nextsapiens.kr &middot; 2026-12-25 21:47:12 KST</footer>
+  </blockquote>
+
+  <ol class="theses">
+    <li><b>일화의 출처 &mdash; 파인만의 1988년 책 「The Making of a Scientist」.</b>
+      <p>이 이야기는 파인만의 1988년 책 《What Do You Care What Other People Think?》 첫 장 「The Making of a Scientist(과학자로 자라는 법)」에 실려 있습니다. 책에서 아버지는 그 새를 &ldquo;a Spencer&rsquo;s warbler&rdquo;라고 부르며(파인만은 아버지도 진짜 이름은 몰랐다는 걸 알고 있었다고 씁니다) 이탈리아어&middot;포르투갈어&middot;중국어&middot;일본어 이름을 줄줄이 댄 뒤, &ldquo;You can know the name of that bird in all the languages of the world, but when you&rsquo;re finished, you&rsquo;ll know absolutely nothing whatever about the bird&rdquo;라고 말합니다. 스레드는 이 대목을 &ldquo;숲속의 새&rdquo;와 &ldquo;영어&middot;포르투갈어&middot;중국어&rdquo;로 줄여 옮겼습니다.</p></li>
+    <li><b>파인만의 요약 &mdash; &ldquo;이름을 아는 것과 아는 것의 차이&rdquo;.</b>
+      <p>같은 글에서 파인만은 &ldquo;So let&rsquo;s look at the bird and see what it&rsquo;s doing &mdash; that&rsquo;s what counts(새를 가만히 보며 무엇을 하는지 보라, 그게 중요한 것이다)&rdquo;라고 쓴 뒤, &ldquo;I learned very early the difference between knowing the name of something and knowing something(이름을 아는 것과 그것을 아는 것의 차이를 어려서 배웠다)&rdquo;이라고 마무리합니다. 스레드의 &lsquo;이름표 vs 앎&rsquo; 구도가 원문의 표현과 거의 그대로 맞아떨어집니다.</p></li>
+    <li><b>이름도 쓸모가 있다 &mdash; 이름은 대화의 좌표.</b>
+      <p>1973년 영국 요크셔TV 인터뷰(Caltech 《Engineering &amp; Science》 1973년 게재)에서 파인만은 &ldquo;이름은 지식을 구성하지 않는다(names don&rsquo;t constitute knowledge)&rdquo;고 말한 뒤 이렇게 덧붙입니다. &ldquo;What my father forgot to tell me was that knowing the names of things was useful if you want to talk to somebody else so you can tell them what you are talking about.&rdquo; 이름은 남과 이야기하기 위한 공용 좌표이고, 앎은 그 좌표 위에서 벌어지는 일이라는 구분입니다(리포트 해석).</p></li>
+    <li><b>&lsquo;30초 만에&rsquo;라는 포장.</b>
+      <p>제목 격인 첫 문장의 &ldquo;평생&rdquo;과 &ldquo;30초 만에 걸러내던 기준&rdquo;은 스레드 작성자의 요약입니다. 파인만 본인이 정해 놓은 30초짜리 공식이 있는 것은 아니고, 이름과 앎을 구분해 온 그의 태도를 압축한 표현으로 읽힙니다. 팝 퀴즈처럼 초를 재는 것이 아니라, 설명해 보게 했을 때 &lsquo;막히는가&rsquo;를 보는 기준 쪽이 원문에 가깝습니다.</p></li>
+  </ol>
+
+  <div class="pull">
+    <p>&ldquo;You can know the name of that bird in all the languages of the world, but when you're finished, you'll know absolutely nothing whatever about the bird.&rdquo;</p>
+    <cite>Richard P. Feynman &middot; 《What Do You Care What Other People Think?》(1988), The Making of a Scientist</cite>
+  </div>
+</section>
+
+<section id="test">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; &lsquo;열두 살 설명 테스트&rsquo;</span>
+    <h2>파인만이 실제로 남긴 것은 네 단계 기법이 아니라 &ldquo;설명할 수 없다면 이해하지 못한 것&rdquo;이라는 기준</h2>
+    <p class="sub">작성자 답글의 &lsquo;열두 살에게 일상 언어로 설명해 보라&rsquo;는 처방을, 파인만 본인의 기록과 그 이름의 유래로 따라갑니다.</p>
+  </div>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2편 &middot; 처방</span>
+    <p>AI가 3초 만에 매끄러운 요약본과 화려한 보고서를 뽑아주는 요즘, 이 함정은 열 배 더 깊어졌습니다. 전문 용어를 읽고 고개를 끄덕이는 순간 '이름을 본 것'을 '본질을 이해한 것'으로 착각하거든요.</p>
+    <p>업계 은어와 영어 약어를 전부 금지하고 열두 살 아이에게 일상 언어로 작동 원리를 설명해 보세요. 말이 막히거나 어려운 단어 뒤에 숨고 싶어지는 그 지점이 내가 스스로를 속이고 있던 구멍입니다.</p>
+    <footer>@nextsapiens.kr &middot; 2026-12-25 21:47:15 KST &middot; 좋아요 51 &middot; 댓글 1 &middot; 리포스트 4</footer>
+  </blockquote>
+
+  <ol class="theses">
+    <li><b>&lsquo;파인만 기법&rsquo;이라는 이름은 파인만 것이 아니다.</b>
+      <p>오늘날 &lsquo;파인만 테크닉&rsquo;으로 불리는 네 단계(개념을 적고 &rarr; 아이에게 설명하듯 쓰고 &rarr; 막히면 교재로 돌아가고 &rarr; 쉽게 다듬기)는 파인만이 쓴 방법이 아닙니다. 학습 작가 스콧 영(Scott H. Young)이 2011년 9월 자기 블로그에서 자기 설명법에 &ldquo;The Feynman Technique&rdquo;이라는 이름을 붙인 것이 처음이고, 그는 2023년 글에서 &ldquo;파인만이 그가 이름 붙인 그 기법을 썼을 가능성은 낮다&rdquo;고 스스로 밝혔습니다. 스레드의 &lsquo;열두 살&rsquo;이라는 나이도 파인만의 원문 표현이 아니라 오늘날의 포장입니다.</p></li>
+    <li><b>파인만이 남긴 것은 &lsquo;신입생 강의 테스트&rsquo;.</b>
+      <p>캘텍 동료 데이비드 굿스타인은 Physics Today 1989년 2월호 회고(&ldquo;Richard P. Feynman, Teacher&rdquo;)에서 이렇게 씁니다. 그가 파인만에게 스핀 1/2 입자가 왜 페르미&ndash;디랙 통계를 따르는지 설명해 달라고 하자 파인만은 &ldquo;신입생 강의를 준비해 오겠다&rdquo;고 했고, 며칠 뒤 돌아와 &ldquo;할 수 없었다. 신입생 수준으로 낮출 수 없었다. 그렇다면 우리가 정말 이해하지 못한 것&rdquo;이라고 말했습니다(Caltech Magazine 2018 &lsquo;Feynman at 100&rsquo; 재수록). 파인만은 설명을 &lsquo;잘 설명했는가&rsquo;가 아니라 &lsquo;아직 이해하지 못한 것은 무엇인가&rsquo;를 판정하는 기준으로 썼습니다.</p></li>
+    <li><b>설명하지 못하는 것도 정직하게 말했다.</b>
+      <p>1983년 BBC 《Fun to Imagine》에서 자석이 왜 서로 밀고 당기는지 묻자 파인만은 &ldquo;고무줄로 연결됐다고 말하면 속이는 셈&rdquo;이라며, &ldquo;I really can&rsquo;t do a good job&hellip; of explaining magnetic force in terms of something else that you&rsquo;re more familiar with, because I don&rsquo;t understand it in terms of anything else that you&rsquo;re more familiar with&rdquo;라고 말합니다. &lsquo;쉬운 말로 설명해 보라&rsquo;는 테스트는 무엇이든 쉬운 말로 설명된다는 보장이 아니라, 설명이 막히는 지점을 찾아내는 도구입니다(리포트 해석).</p></li>
+    <li><b>테스트의 두 조건 &mdash; 은어 금지, 그리고 &lsquo;영어 약어&rsquo; 금지.</b>
+      <p>작성자는 ① 업계 은어와 영어 약어를 전부 금지하고, ② 열두 살 아이에게 일상 언어로 작동 원리를 설명하라고 씁니다. 금지할 단어로 &ldquo;영어 약어&rdquo;를 콕 집은 것이 눈에 띕니다. 요즘 지식의 원문 상당수가 영어 논문&middot;기술 문서&middot;해외 발표에 있어, 약어를 풀지 못한 채 약어로만 소통하게 되기 쉽기 때문입니다(리포트 해석).</p></li>
+  </ol>
+
+  <div class="callout teal">
+    <h3>인사이트 &mdash; 이 테스트의 주어는 &lsquo;남&rsquo;이 아니라 &lsquo;나&rsquo;다</h3>
+    <p>원문의 문장은 &ldquo;말이 막히거나 어려운 단어 뒤에 숨고 싶어지는 그 지점이 <b>내가 스스로를 속이고 있던 구멍</b>&rdquo;이라고 적습니다. 목적어가 상대가 아니라 나 자신입니다. 이 테스트를 &lsquo;저 사람이 진짜 전문가인가&rsquo;를 채점하는 자로 쓰면, 바로 아래 댓글의 반론(&ldquo;쉬운 설명이 전문성의 증거는 아니다&rdquo;)에 부딪힙니다. 파인만이 말한 것도 &ldquo;신입생에게 설명할 수 없다면 <b>우리가</b> 정말 이해하지 못한 것&rdquo;이라는, 자기 쪽의 판정이었습니다.</p>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; AI 시대의 함정</span>
+    <h2>요약본은 &lsquo;이름표&rsquo;까지 매끄럽게 붙여 준다 &mdash; 읽고 고개를 끄덕이는 순간이 착각의 순간</h2>
+    <p class="sub">2편의 핵심 문장을 풀고, AI가 만든 요약을 &lsquo;설명 테스트&rsquo;에 놓는 법을 정리합니다.</p>
+  </div>
+
+  <div class="pull">
+    <p>&ldquo;전문 용어를 읽고 고개를 끄덕이는 순간 &lsquo;이름을 본 것&rsquo;을 &lsquo;본질을 이해한 것&rsquo;으로 착각하거든요.&rdquo;</p>
+    <cite>원문 &middot; 작성자 답글 (@nextsapiens.kr, 2026-12-25 21:47:15 KST)</cite>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 224" role="img" aria-label="파인만의 이름표와 앎 테스트를 AI 요약본에 적용한 4단계: 이름표(용어·영어 약어) → AI 요약본(3초) → 열두 살에게 설명(일상 언어) → 막히는 지점(내가 속인 구멍)">
+      <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+        <text x="24" y="34" font-size="13" font-weight="700" fill="#5F6B78">이름표 &rarr; 앎 테스트를 AI 요약본에 적용하면 &middot; 4단계 (리포트 재구성)</text>
+        <rect x="24" y="62" width="150" height="98" rx="12" fill="#FBFAF6" stroke="#E6E0D4" stroke-width="1.5"/>
+        <text x="99" y="92" font-size="14" font-weight="700" fill="#111820" text-anchor="middle">① 이름표</text>
+        <text x="99" y="116" font-size="12" fill="#5F6B78" text-anchor="middle">용어 &middot; 영어 약어</text>
+        <text x="99" y="136" font-size="12" fill="#5F6B78" text-anchor="middle">읽고 고개 끄덕임</text>
+        <line x1="176" y1="111" x2="192" y2="111" stroke="#D9D1C0" stroke-width="2"/>
+        <polygon points="192,105 200,111 192,117" fill="#D9D1C0"/>
+        <rect x="202" y="62" width="150" height="98" rx="12" fill="#E3EFEC" stroke="#CFE3DE" stroke-width="1.5"/>
+        <text x="277" y="92" font-size="14" font-weight="700" fill="#0B4A43" text-anchor="middle">② AI 요약본</text>
+        <text x="277" y="116" font-size="12" fill="#3F6F69" text-anchor="middle">3초, 매끄러운 요약</text>
+        <text x="277" y="136" font-size="12" fill="#3F6F69" text-anchor="middle">화려한 보고서</text>
+        <line x1="354" y1="111" x2="370" y2="111" stroke="#D9D1C0" stroke-width="2"/>
+        <polygon points="370,105 378,111 370,117" fill="#D9D1C0"/>
+        <rect x="380" y="62" width="150" height="98" rx="12" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.5"/>
+        <text x="455" y="92" font-size="14" font-weight="700" fill="#111820" text-anchor="middle">③ 열두 살 설명</text>
+        <text x="455" y="116" font-size="12" fill="#5F6B78" text-anchor="middle">은어&middot;약어 금지</text>
+        <text x="455" y="136" font-size="12" fill="#5F6B78" text-anchor="middle">일상 언어로 다시</text>
+        <line x1="532" y1="111" x2="548" y2="111" stroke="#D9D1C0" stroke-width="2"/>
+        <polygon points="548,105 556,111 548,117" fill="#D9D1C0"/>
+        <rect x="558" y="62" width="138" height="98" rx="12" fill="#111820"/>
+        <text x="627" y="92" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">④ 막히는 지점</text>
+        <text x="627" y="116" font-size="12" fill="#D6D0C4" text-anchor="middle">= 내가 속인 구멍</text>
+        <text x="627" y="136" font-size="12" fill="#D6D0C4" text-anchor="middle">여기만 원문 확인</text>
+        <text x="24" y="196" font-size="11.5" fill="#8A939C">원문 1편&middot;2편의 문장을 리포트 정리자가 단계로 나눠 재구성했습니다. ③에서 ④로 넘어갈 때 막히는 말이 곧 이해의 구멍입니다.</text>
+      </g>
+    </svg>
+    <figcaption><b>그림 1.</b> 파인만의 구분(이름표 vs 앎)을 AI 요약본에 적용한 4단계. AI는 ②에서 이름표를 빠르고 매끄럽게 정리하지만, ③에서 설명을 시도할 때 사람이 막히는 지점(④)은 대신 밟아 줄 수 없습니다. ③&rarr;④가 이 스레드의 처방입니다.</figcaption>
+  </figure>
+
+  <ol class="theses">
+    <li><b>왜 AI가 함정을 열 배 깊게 하는가 &mdash; 유창함이 &lsquo;아는 느낌&rsquo;을 만든다.</b>
+      <p>AI가 만든 요약은 문장이 매끄럽고 구조가 정돈돼 있습니다. 읽는 사람은 그 유창함을 &lsquo;이해한 느낌&rsquo;으로 받습니다. 파인만의 언어로 옮기면 이렇습니다. AI는 사람들이 붙인 이름표(용어&middot;약어&middot;분류&middot;프레임)를 대신 정리해 주지만, &ldquo;저 새가 어떻게 사는지&rdquo;는 대신 봐주지 않습니다. 작성자가 &ldquo;열 배 더 깊어졌다&rdquo;고 한 지점입니다(리포트 해석).</p></li>
+    <li><b>&ldquo;전문 용어를 읽고 고개를 끄덕이는 순간&rdquo; &mdash; 용어가 남아 있으면 이해도 빌려 온다.</b>
+      <p>AI 요약은 원문의 핵심 용어를 대개 그대로 유지합니다. 용어가 그대로 남아 있으면 읽는 사람은 그 용어의 뜻을 빌린 채 이해했다고 느끼기 쉽습니다. 처방이 &ldquo;업계 은어와 영어 약어를 전부 금지&rdquo;인 이유가 여기 있습니다. 단어를 빼는 순간, 빌려 온 이해가 버티지 못하고 드러납니다.</p></li>
+    <li><b>요약본을 &lsquo;설명 테스트&rsquo;에 놓는 세 번의 질문 (리포트 해석).</b>
+      <p>① &ldquo;이 요약을 용어 없이 열두 살에게 설명하듯 다시 써 줘.&rdquo; ② &ldquo;어디가 가장 설명하기 어려운지, 어떤 근거가 빠져 있는지 말해 줘.&rdquo; ③ ②에서 나온 지점만 원문&middot;정의&middot;데이터로 돌아가 직접 확인합니다. ③을 건너뛰면 다시 이름표만 외우게 됩니다. ①&middot;②는 AI에게 시킬 수 있지만, ③에서 내가 이해했는지를 판정하는 일은 내 몫으로 남습니다.</p></li>
+    <li><b>AI를 반대로 쓰는 법 &mdash; 막히는 지점을 찾는 도구로.</b>
+      <p>아래 댓글의 jerry_js_park는 &ldquo;AI 덕분에 모르는 분야의 공부와 연구를 편하게 하고 있다&rdquo;며 주제를 쉽게 설명해 달라고 한 뒤 더 자세히 묻고 들어간다고 적었습니다. 그러다 &ldquo;AI도 자기가 학습한 것은 여기까지&rdquo;라고 말하는 지점이 나오는데, 그곳이 도메인 데이터가 있어야 진도가 나가는 곳이라는 것입니다. 요약본을 결론으로 받는 용법과, 막히는 지점을 찾아 들어가는 용법의 차이입니다.</p></li>
+  </ol>
+
+  <div class="callout amber">
+    <h3>맥락 &mdash; 이 계정은 같은 주제를 영상&middot;책&middot;뉴스레터로 함께 굴린다</h3>
+    <p>2026-12-26 17:57 KST 프로필에는 같은 테마의 글이 같은 날 쏟아져 있습니다. &ldquo;아는 척과 아는 것은 다릅니다. 파인만의 12세 설명 테스트를 영상으로 만들었어요. 전문 용어를 빼고 일상 언어로 끝까지 설명해 보면, 내가 모르는 지점이 정확히 드러납니다&rdquo;라며 책 『파인만 씨, 농담도 잘하시네!』를 함께 소개하고, &ldquo;매일 아침&middot;저녁 3분 노트, 무료 뉴스레터 신청은 프로필에서&rdquo;라고 안내합니다. 같은 날 리만 차원 전환&middot;팃포탯 4원칙&middot;멍거의 역방향 사고 영상 글과 함께 『플랫랜드』&middot;『협력의 진화』&middot;『넥서스』 같은 &lsquo;함께 읽으면 좋은 책&rsquo; 글이 이어집니다. 이 스레드는 그 시리즈의 텍스트 버전으로 읽힙니다(리포트 해석).</p>
+  </div>
+</section>
+
+<section id="comments">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 댓글</span>
+    <h2>&ldquo;쉽게 설명하는 능력과 정확하게 이해하는 능력은 별개&rdquo; &mdash; 파인만 테스트를 둘러싼 세 갈래 반응</h2>
+    <p class="sub">화면에 노출된 댓글 13개(다른 사용자 6명의 글 9개 + 작성자 답글 4개)를 세 갈래와 곁가지로 묶었습니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>확장 &mdash; &lsquo;이름이 문제가 아니라 부름&rsquo;.</b>
+      <p>collectionner(좋아요 5, 2026-12-26 11:07 KST)는 &ldquo;하느님을 찿든 알라를 찿든 부처님을 찿든 어떻게 불러도 진짜 신이 있다면 자기를 찿는거 알거라는..&rdquo;이라고 적었습니다. 이름을 바꿔 불러도 본질은 통한다는 비유입니다. 작성자는 &ldquo;부르는 이름은 달라도, 결국 무엇을 향해 마음이 움직이는지가 본질에 더 가깝다는 말씀으로 들립니다&rdquo;라고 받았습니다.</p></li>
+    <li><b>반론과 경계 &mdash; 쉬운 설명이 전문성의 증거는 아니다.</b>
+      <p>yunwonbinyul(2026-12-26 16:16 KST)은 &ldquo;쉽게 설명하는 능력과 정확하게 이해하는 능력은 별개&rdquo;라며 &ldquo;명조 몇 글자만 보고 배우자복, 자식복, 재물복, 말년운까지 초등학생도 알아들을 만큼 쉽게 단정하는 술사들&rdquo;을 예로 들었습니다. 어려운 전문 용어 뒤에 숨는 사람도 경계해야 하지만, 쉬운 말로 복잡한 것을 함부로 재단하는 사람도 경계해야 한다는 것입니다. qtjumper(17:40 KST)도 &ldquo;12세 아이가 이해할 수 있는 수준으로 쉽게 풀이해 주는 것 같지만, 설명해 주는 그 사소한 디테일 안에서 엇나감이 생기는 경우, 그건 전문가가 아니다&rdquo;라며 &ldquo;1+1=2를 3이라고 이야기하는, 쉽게 설명해 주는 척하는 가짜 전문가&rdquo;를 경계하자고 보탰습니다.</p></li>
+    <li><b>활용 &mdash; AI로 모르는 분야를 파고들기, 그리고 도메인 데이터.</b>
+      <p>jerry_js_park(좋아요 2, 2026-12-26 13:10 KST)는 &ldquo;저는 AI 덕분에 모르는 분야의 공부와 연구를 편하게 하고 있습니다&rdquo;라며 주제를 쉽게 설명해 달라고 하고 더 자세히 알고 싶은 것을 하나씩 묻고 들어간다고 적었습니다. 그러다 &ldquo;어느 순간에 AI도 자기가 학습한 것은 여기까지&rdquo;라고 말하는 지점이 나오는데, 대부분은 도메인 데이터가 있어야 진도가 나가는 부분이고 &ldquo;빅테크가 쉽게 들어 올 수 없는 영역이 바로 여기&rdquo;라고 썼습니다(본인이 &lsquo;주제와 맞지 않을 수 있다&rsquo;며 단 자기 답글도 답니다).</p></li>
+    <li><b>곁가지 &mdash; 책 추천과 짧은 동의.</b>
+      <p>lutherzo(좋아요 1, 12:41 KST)는 &ldquo;발견하는 즐거움에 나온 책인데 백미는 쥐가 미로에서 먹이 찾는 메커니즘을 알아낸 영의실험&rdquo;이라며 읽어 보라고 권했습니다. 작성자는 &ldquo;쥐가 길을 외운 건지, 미로의 구조를 이해한 건지 가르는 실험이라니 파인만 아버지의 새 이야기가 그대로 이어지는 느낌&rdquo;이라고 답했고, lutherzo는 &ldquo;몇 개 더 인상적인 곳이 있었는데 이제 기억이 가물&hellip; 정독해 보세요&rdquo;라고 덧붙였습니다. jbirdy1230(&ldquo;동감합니다&rdquo;)과 pf4ce(&ldquo;좋은 글입니다&rdquo;)는 짧은 동의였고, 작성자는 각각 &ldquo;이름표만 본 건 아닌지 한 번 더 의심하게 되더라고요&rdquo;, &ldquo;짧은 글인데도 오래 남는 질문이었으면 좋겠습니다&rdquo;라고 답했습니다.</p></li>
+  </ol>
+
+  <div class="callout teal">
+    <h3>인사이트 &mdash; 댓글들이 같은 곳을 가리킨다</h3>
+    <p>반론(yunwonbinyul&middot;qtjumper)과 활용(jerry_js_park)은 서로 반대말처럼 보이지만, 실제로는 같은 결론으로 모입니다. &lsquo;쉬운 설명&rsquo;은 전문성의 증명도 아니고, &lsquo;어려운 용어&rsquo;도 전문성의 증명이 아니라는 것 &mdash; 판정 기준은 결국 해당 영역의 디테일과 데이터, 그리고 설명하다 막혔을 때 무엇이 빠졌는지 돌아갈 수 있는지에 있습니다. 파인만의 테스트도 그 판정을 &lsquo;내 쪽&rsquo;에서 먼저 돌려 보라는 도구로 읽을 때 가장 쓸모가 있습니다(리포트 해석).</p>
+  </div>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 지표와 확인 범위</span>
+    <h2>팔로워 14명, 게시 약 20시간 뒤 조회 9.6천 &middot; 좋아요 96 &middot; 댓글 15 &middot; 리포스트 8 &middot; 공유 3</h2>
+    <p class="sub">2026-12-26 17:52~17:58 KST, 비로그인 화면에서 확인한 값입니다. 댓글 15개 중 화면에 보인 것은 13개입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>확인 내용 (2026-12-26 17:52~17:58 KST, 비로그인)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">표시 이름</td><td>NEXT SAPIENS | 천재들의 사고도구</td></tr>
+        <tr><td class="k">핸들</td><td>@nextsapiens.kr</td></tr>
+        <tr><td class="k">소개</td><td>&ldquo;제2의 인지혁명 시대, 천재들의 사고도구 매일 아침 7시&middot;저녁, 하루 2개 3분 노트 무료 뉴스레터 신청 ↓&rdquo;</td></tr>
+        <tr><td class="k">외부 링크</td><td>muse.ai/s/next-sapiens-nyuseureteo-&hellip; (프로필 소개 링크 &middot; 뉴스레터 신청 경로)</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">14명</td></tr>
+        <tr><td class="k">프로필 글</td><td>최근 8건은 모두 같은 날(2026-12-26 오후) 올라온 영상&middot;책 소개 글 &mdash; &ldquo;파인만의 12세 설명 테스트를 영상으로&rdquo;, &ldquo;팃포탯 4원칙&rdquo;, &ldquo;리만의 차원 전환&rdquo;, &ldquo;멍거의 역방향 사고&rdquo;, &ldquo;함께 읽으면 좋은 책&rdquo;(『파인만 씨, 농담도 잘하시네!』&middot;『넥서스』 등). 그 아래는 &ldquo;로그인하여 nextsapiens.kr님의 소식을 더 확인해보세요&rdquo; 안내로 막혀 더 보지 못함</td></tr>
+        <tr><td class="k">이 스레드</td><td>텍스트 2편(첫 글 + 작성자 답글 1편) &middot; 이미지&middot;영상 0 &middot; 외부 링크&middot;해시태그 0 &middot; 공백 제외 312자</td></tr>
+        <tr><td class="k">관련 스레드</td><td>페이지 하단 카드 6개 &mdash; eonmun_poongwol(2026-12-07, 막스 플랑크의 운전기사 일화&middot;좋아요 6&middot;댓글 1&middot;리포스트 1), paris_529(2026-12-16, &lsquo;INTP&rsquo; 태그&middot;눈에 보이지 않는 것을 믿는 능력&middot;좋아요 1), eclatbora(2026-11-27, 다빈치의 딱따구리 혀&middot;폴리매스&middot;좋아요 4&middot;댓글 1&middot;리포스트 1), baeksu2521(2026-12-03, 버트런드 러셀&middot;햄릿과 유니콘&middot;좋아요 1&middot;댓글 3), jessie.in.yvr(2026-12-21, &lsquo;박사 연구&rsquo; 태그&middot;동방박사 디펜스 농담), ghr_wingman(2025-12-15, &lsquo;오늘의 논쟁 동방박사의 연구비는 누가 댔을까?&rsquo;&middot;좋아요 245&middot;댓글 156&middot;리포스트 11&middot;공유 16)</td></tr>
+        <tr><td class="k">연결</td><td>공유 링크 threads.com/share/CVelEU8Rvb &rarr; threads.com/@nextsapiens.kr/post/DhXz88uGPf6 (2026-12-26 17:57 KST 확인)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>지표 &mdash; 2026-12-26 17:52~17:58 KST 확인</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th class="num">값</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">조회</td><td class="num">9.6천</td><td>본문 상단 표시(&ldquo;조회 9.6천회&rdquo;). 두 번 확인 모두 같음</td></tr>
+        <tr><td class="k">좋아요</td><td class="num">96</td><td>첫 글 기준 (작성자 답글 51)</td></tr>
+        <tr><td class="k">댓글</td><td class="num">15</td><td>첫 글 표시. 화면에 보인 댓글 13개(작성자 답글 4개 포함) &middot; 나머지 2개는 비로그인 화면에 표시되지 않음 &middot; 답글(2편)의 댓글 1개도 미표시</td></tr>
+        <tr><td class="k">리포스트</td><td class="num">8</td><td>첫 글 기준 (작성자 답글 4)</td></tr>
+        <tr><td class="k">공유</td><td class="num">3</td><td>첫 글 기준. 17:52 첫 확인에는 2였다가 17:58 확인에서 3 &middot; 답글 공유 수는 미표시</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">14</td><td>프로필 표시</td></tr>
+        <tr><td class="k">본문 길이</td><td class="num">약 312자</td><td>2편&middot;3문단, 공백 제외 기준 (첫 글 147 + 답글 165)</td></tr>
+        <tr><td class="k">게시 시각</td><td class="num">21:47:12</td><td>2026-12-25 KST (&lt;time&gt; 2026-12-25T12:47:12Z &middot; 답글 12:47:15Z)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">댓글 수 15는 첫 글에 표시된 값입니다. 화면에서 읽은 댓글은 13개(다른 사용자 6명의 글 9개 + 작성자 답글 4개)이고, 로그인 유도 오버레이 때문에 &ldquo;댓글 더 보기&rdquo;나 숨겨진 답글은 열리지 않았습니다. 스레드 2편은 &lsquo;본문 + 작성자 답글 1편&rsquo; 구조로, 화면에 댓글 영역이 아니라 하나의 타래로 이어집니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 원문 전문</span>
+    <h2>본문 2편, 화면에 보인 댓글 13개 &mdash; 표기와 줄바꿈 그대로</h2>
+    <p class="sub">맞춤법&middot;띄어쓰기&middot;오타(&lsquo;찿든&rsquo;, &lsquo;에이 2플&rsquo;, &lsquo;꼭ㅈ읽어보세요&rsquo; 등)를 포함해 적힌 그대로 옮겼습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; 1편 &middot; @nextsapiens.kr &middot; 2026-12-25 21:47:12 KST</span>
+    <p>노벨 물리학상을 받은 리처드 파인만이 평생 '가짜 전문가'를 30초 만에 걸러내던 기준이 있습니다.<br>어릴 적 파인만의 아버지는 숲속의 새를 가리키며 말했습니다.<br>"저 새 이름을 영어, 포르투갈어, 중국어로 전부 외웠다고 해보자. 그렇다고 저 새를 아는 걸까? 아니, 사람들이 붙인 이름표만 알 뿐 저 새가 어떻게 사는지는 아무것도 모르는 거란다."</p>
+    <footer>@nextsapiens.kr &middot; 2026-12-25 21:47:12 KST &middot; <a href="https://www.threads.com/@nextsapiens.kr/post/DhXz88uGPf6" target="_blank" rel="noopener" style="color:#0B4A43">원문 스레드</a> &middot; 텍스트만</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2편 &middot; 2026-12-25 21:47:15 KST</span>
+    <p>AI가 3초 만에 매끄러운 요약본과 화려한 보고서를 뽑아주는 요즘, 이 함정은 열 배 더 깊어졌습니다. 전문 용어를 읽고 고개를 끄덕이는 순간 '이름을 본 것'을 '본질을 이해한 것'으로 착각하거든요.<br>업계 은어와 영어 약어를 전부 금지하고 열두 살 아이에게 일상 언어로 작동 원리를 설명해 보세요. 말이 막히거나 어려운 단어 뒤에 숨고 싶어지는 그 지점이 내가 스스로를 속이고 있던 구멍입니다.</p>
+    <footer>@nextsapiens.kr &middot; 좋아요 51 &middot; 댓글 1 &middot; 리포스트 4</footer>
+  </blockquote>
+
+  <h3>댓글 &mdash; 화면에 보인 순서대로</h3>
+
+  <blockquote>
+    <span class="tag">댓글 1 &middot; collectionner &middot; 2026-12-26 11:07:26 KST</span>
+    <p>그래서 하느님을 찿든 알라를 찿든 부처님을 찿든 어떻게 불러도 진짜 신이 있다면<br>자기를 찿는거 알거라는..</p>
+    <footer>@collectionner &middot; 좋아요 5 &middot; 답글 1</footer>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2026-12-26 14:21:49 KST</span>
+    <p>그렇게도 읽히네요. 부르는 이름은 달라도, 결국 무엇을 향해 마음이 움직이는지가 본질에 더 가깝다는 말씀으로 들립니다. 좋은 확장 감사합니다.</p>
+    <footer>@nextsapiens.kr &middot; 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; jbirdy1230 &middot; 2026-12-26 11:46:26 KST</span>
+    <p>동감합니다</p>
+    <footer>@jbirdy1230 &middot; 좋아요 1</footer>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2026-12-26 13:08:04 KST</span>
+    <p>동감해 주셔서 감사합니다. 저도 요즘은 뭔가를 안다고 느낄 때일수록, 이름표만 본 건 아닌지 한 번 더 의심하게 되더라고요.</p>
+    <footer>@nextsapiens.kr &middot; 좋아요 1</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; lutherzo &middot; 2026-12-26 12:41:41 KST</span>
+    <p>발견하는 즐거움에 나온책인데 백미는 쥐가 미로에서 먹이 찾는 메커니즘을 알아낸 영의실험에 그는 에이 2플 준다내요....꼭ㅈ읽어보세요</p>
+    <footer>@lutherzo &middot; 좋아요 1 &middot; 답글 1</footer>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2026-12-26 13:03:56 KST</span>
+    <p>오, 그 대목은 저도 꼭 읽어봐야겠네요. 쥐가 길을 외운 건지, 미로의 구조를 이해한 건지 가르는 실험이라니 파인만 아버지의 새 이야기가 그대로 이어지는 느낌입니다. 추천 감사합니다.</p>
+    <footer>@nextsapiens.kr &middot; 좋아요 1</footer>
+  </blockquote>
+  <blockquote>
+    <span class="tag">댓글 &middot; lutherzo &middot; 2026-12-26 13:13:55 KST</span>
+    <p>네 몇개 더 인상적인 곳이 있었는데 이제 기억이 가물...정독해 보세요.</p>
+    <footer>@lutherzo</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; pf4ce &middot; 2026-12-26 09:37:32 KST</span>
+    <p>좋은 글입니다.</p>
+    <footer>@pf4ce &middot; 좋아요 1</footer>
+  </blockquote>
+  <blockquote class="follow">
+    <span class="tag">답글 &middot; 작성자 &middot; 2026-12-26 14:22:20 KST</span>
+    <p>읽어주셔서 감사합니다. 짧은 글인데도 오래 남는 질문이었으면 좋겠습니다. 다음 이야기도 천천히 이어 가 볼게요.</p>
+    <footer>@nextsapiens.kr</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; qtjumper &middot; 2026-12-26 17:40:23 KST</span>
+    <p>동일한 지식선을 가진 상태가 아니라면 가짜 전문가 걸러내는건 저런 형태로도 가능해보입니다만, 전문가-전문가의 영역에서는 이야기하는 사소한 디테일 하나로도 파악이 되는 경우도 많더군요. 때론 어렵게 때론 쉽고 정확하게가 사람에 따라 맞추는게 좋았던 경험이 많네요.<br>12세 아이가 이해할수 있는 수준으로 정보를 쉽게 풀이해주는 것이라고 생각하기 쉽지만, 설명해주는 그 사소한 디테일안에서 엇나감이 생기는 경우. 그건 전문가가 아니더군요. 당연히라는게 점점 빠르게 변화되는 세상이지만 1+1=2를 3이라고 이야기하는 쉽게 설명해주는 척 하는 가짜 전문가들도 필드에 많더군요.</p>
+    <footer>@qtjumper</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; yunwonbinyul &middot; 2026-12-26 16:16:17 KST</span>
+    <p>쉽게 설명하는 능력과 정확하게 이해하는 능력은 별개입니다. 역술판에는 명조 몇 글자만 보고 배우자복, 자식복, 재물복, 말년운까지 초등학생도 알아들을 만큼 쉽게 단정하는 술사들이 있습니다. 어려운 전문 용어 뒤에 숨는 사람도 경계해야 하지만, 쉬운 말로 복잡한 인간의 삶을 함부로 재단하는 사람도 경계해야 합니다. 명조를 읽는 것과 사람의 인생을 아는 것은 다릅니다. 쉬운 설명이 전문성의 증거는 아닙니다.</p>
+    <footer>@yunwonbinyul</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; jerry_js_park &middot; 2026-12-26 13:10:53 KST</span>
+    <p>저는 AI 덕분에 모르는 분야의 공부와 연구를 편하게 하고 있습니다.<br>어떤 주제가 있으면 해당 주제에 대해서 알기쉽게 설명 해달라고 하고..<br>설명중에서 더 자세히 알고 싶은 것을 하나씩 물어 보면서 안 쪽으로 들어갑니다.<br>그러다 보면 어느 순간에 AI도 자기가 학습한 것은 여기까지 이고, 더 이상 알지 못 한다고 하는 부분이 나오는데 대부분은 도메인 데이터가 있어야 진도가 나갈 수 있는 부분 입니다.<br>빅테크가 쉽게 들어 올 수 없는 영역이 바로 여기에 있습니다. 하지만 빅테크들이 도메인 데이터들까지 사들이거나 수집하면 이 또한 안심 할 수 없는 영역이 됩니다.<br>그런면에서 앤트로픽과는 다르게 NVIDIA는 CUDA 생태계 중심으로 어느정도 경계를 지킬려고 하는 것 같습니다(제 개인적인 생각).</p>
+    <footer>@jerry_js_park &middot; 좋아요 2 &middot; 답글 1</footer>
+  </blockquote>
+  <blockquote>
+    <span class="tag">댓글 &middot; jerry_js_park(본인 답글) &middot; 2026-12-26 13:14:30 KST</span>
+    <p>답글이 글의 주제와 맞지 않을 수 있으나.. 좋은 글 아래 올려보고 싶었습니다.</p>
+    <footer>@jerry_js_park</footer>
+  </blockquote>
+
+  <div class="callout teal" style="margin-top:26px;">
+    <h3>확인 한계 &mdash; 비로그인 화면에서 본 만큼만</h3>
+    <p>&#9312; 로그아웃 상태에서 확인했으며 지표는 2026-12-26 17:52~17:58 KST 값입니다(첫 글 게시 약 20시간 10분 뒤). &#9313; 조회 9.6천&middot;좋아요 96&middot;댓글 15&middot;리포스트 8은 확인 동안 같았고, 공유는 2&rarr;3으로 바뀌었습니다. &#9314; 댓글 표시는 15개인데 화면에서 읽은 것은 13개(작성자 답글 4개 포함)이고 2개는 표시되지 않았습니다. 답글(2편)에 표시된 댓글 1개도 보이지 않았습니다. 로그인 유도 오버레이로 댓글 더 보기&middot;숨긴 답글은 열리지 않았습니다. &#9315; 작성자 프로필 글 목록은 최근 8건 뒤 &ldquo;로그인하여 nextsapiens.kr님의 소식을 더 확인해보세요&rdquo; 안내로 막혀 더 보지 못했습니다. &#9316; 파인만의 새 일화&middot;굿스타인 회고&middot;스콧 영의 명명&middot;BBC 《Fun to Imagine》 자석 발언은 아래 링크한 공개 자료로 확인했고, &lsquo;30초 만에&rsquo;&middot;&lsquo;열두 살&rsquo; 같은 표현은 스레드 작성자의 요약입니다. &#9317; 5~6절의 해석&middot;인사이트 표시가 있는 부분은 리포트 정리자의 읽기입니다.</p>
+  </div>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@nextsapiens.kr/post/DhXz88uGPf6" target="_blank" rel="noopener">threads.com/@nextsapiens.kr/post/DhXz88uGPf6</a> &mdash; 공유 링크 threads.com/share/CVelEU8Rvb에서 연결 (2026-12-26 17:57 KST 확인). 텍스트 2편.</dd>
+    <dt>작성자</dt>
+    <dd>NEXT SAPIENS | 천재들의 사고도구 (@nextsapiens.kr) &middot; 팔로워 14명 &middot; 소개 &ldquo;제2의 인지혁명 시대, 천재들의 사고도구 매일 아침 7시&middot;저녁, 하루 2개 3분 노트 무료 뉴스레터 신청 ↓&rdquo;</dd>
+    <dt>게시 시각</dt>
+    <dd>2026-12-25 21:47:12 KST 첫 글 &middot; 21:47:15 KST 작성자 답글 (페이지 &lt;time&gt; 값 2026-12-25T12:47:12Z&middot;12:47:15Z를 KST로 변환)</dd>
+    <dt>지표</dt>
+    <dd>조회 9.6천 &middot; 좋아요 96 &middot; 댓글 15 &middot; 리포스트 8 &middot; 공유 3 &middot; 팔로워 14 (2026-12-26 17:52~17:58 KST 비로그인 확인값, 이후 변동 가능)</dd>
+    <dt>댓글</dt>
+    <dd>표시 15개 중 화면에 보인 13개(작성자 답글 4개 포함) &middot; 나머지 2개는 비로그인 화면에 표시되지 않음 &middot; 답글(2편)의 댓글 1개도 미표시</dd>
+    <dt>첨부</dt>
+    <dd>없음 &mdash; 이미지&middot;영상&middot;외부 링크&middot;해시태그 없음</dd>
+    <dt>참고한 공개 자료</dt>
+    <dd>
+      <a href="https://magazine.caltech.edu/post/feynman-at-100" target="_blank" rel="noopener">Caltech Magazine 2018 &lsquo;Feynman at 100&rsquo;(데이비드 굿스타인 회고, Physics Today 1989 재수록)</a> &middot;
+      <a href="https://calteches.library.caltech.edu/35/02/PointofView.htm" target="_blank" rel="noopener">Caltech 《Engineering &amp; Science》 1973 &lsquo;Take the World from Another Point of View&rsquo;</a> &middot;
+      <a href="https://feynman.com/science/what-is-science/" target="_blank" rel="noopener">feynman.com &lsquo;What is Science?&rsquo;(새 일화 변형)</a> &middot;
+      <a href="https://www.bbc.co.uk/programmes/p00b6djp" target="_blank" rel="noopener">BBC &lsquo;Fun to Imagine&rsquo;(1983) 소개</a> &middot;
+      <a href="https://www.scotthyoung.com/blog/2023/11/21/influences-2/" target="_blank" rel="noopener">Scott H. Young 2023 &lsquo;The 15 People Who Have Most Influenced My Thinking&rsquo;</a> &middot;
+      <a href="https://www.scotthyoung.com/blog/2024/03/26/5-keys-feynman-technique/" target="_blank" rel="noopener">Scott H. Young 2024 &lsquo;5 Keys to Get the Most out of the Feynman Technique&rsquo;</a>
+    </dd>
+    <dt>정리</dt>
+    <dd>2026-12-26 &middot; 콘텐츠 인사이트 아카이브 &middot; 인사이트 (#AI 활용, #일하는 방식, #밈&middot;호기심)</dd>
+  </dl>
+  <p class="fine">원문 본문&middot;댓글은 표기를 그대로 옮겼습니다(맞춤법&middot;띄어쓰기&middot;오타&middot;줄바꿈 포함). 2절의 구성 표, 3~6절의 해설&middot;인사이트&middot;그림, 7절의 확인 내용은 리포트의 2차 정리이며, 파인만 관련 공개 기록으로 보충한 부분은 날짜와 출처를 함께 적었습니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 로그아웃 상태에서 확인했으며 지표는 2026-12-26 17:52~17:58 KST 값입니다(첫 글 게시 약 20시간 10분 뒤). ② 댓글 표시는 15개인데 화면에서 읽은 것은 13개이고 2개는 표시되지 않았습니다. ③ 프로필 글 목록은 최근 8건 뒤 로그인 안내로 막혀 더 보지 못했습니다. ④ &lsquo;30초 만에&rsquo;, &lsquo;열두 살&rsquo;, &lsquo;열 배&rsquo; 같은 표현은 스레드 작성자의 요약&middot;비유입니다. ⑤ 파인만의 새 일화는 1988년 책의 「The Making of a Scientist」 원문(영문)과 여러 공개 인용으로 확인했고, 스레드의 번역은 원문을 줄인 것입니다.</p>
+  <p class="fine">정리 &middot; 콘텐츠 인사이트 아카이브 &middot; 2026-12-26</p>
+</footer>
+
+</div>
+</body>
+</html>

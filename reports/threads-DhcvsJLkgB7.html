@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>일본 봄날을 상상한 AI 룩북 2화 &lsquo;신호등과 육교&rsquo; &mdash; 손글씨 기획 노트와 7컷 (@eyema_studio)</title>
+<meta name="description" content="2026-12-27 19:46 KST 스레드 — @eyema_studio가 올린 일본 배경 AI 룩북 시리즈 2화 '신호등과 육교'. 손글씨 기획 노트(키워드·컨셉·장소·무드·4개 스케치)와 사진 7장, 같은 날 올린 1화 '작은 서점'과 뉴욕 편, 제작 도구 답글, 반응을 함께 읽은 매거진 리포트.">
+<style>
+
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --rose:#9A4A63;
+    --rose-soft:#F6E8EC;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@eyema_studio</b><span class="dot"></span>
+    <span>2026-12-27</span>
+  </div>
+  <h1>일본 봄날을 상상한 AI 룩북, 2화 &lsquo;신호등과 육교&rsquo;
+    <span class="thin">손글씨 기획 노트와 함께 올린 7컷 &mdash; 분홍 니트&middot;회색 플리츠&middot;육교 계단, 조회 1.4천&middot;좋아요 13</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@eyema_studio</strong>(AI &middot; Video &middot; Director &middot; Stylist &middot; Photo &middot; 팔로워 88명)가 2026-12-27 19:46:09 KST에 올린 일본 배경 AI 룩북 2화입니다. 완성된 사진 7장과 함께, 공책에 펜으로 끄적인 <strong>기획 노트 한 장</strong>을 같이 붙였습니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 1.4천</li>
+    <li><span>좋아요</span> 13</li>
+    <li><span>댓글</span> 5</li>
+    <li><span>리포스트</span> 3</li>
+    <li><span>공유</span> 4</li>
+    <li><span>팔로워</span> 88</li>
+    <li class="hot"><span>확인</span> 2026-12-28 00:16 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@eyema_studio/post/DhcvsJLkgB7" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>게시물 한눈에</a>
+    <a href="#note"><b>03</b>기획 노트 읽기</a>
+    <a href="#frames"><b>04</b>7컷의 시각 언어</a>
+    <a href="#series"><b>05</b>시리즈로 보기</a>
+    <a href="#stack"><b>06</b>제작 스택과 비용</a>
+    <a href="#comments"><b>07</b>댓글 반응</a>
+    <a href="#scope"><b>08</b>확인 범위</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>&ldquo;일본의 작은 도시에서 보내는 어느 봄날&rdquo; &mdash; 결과 7컷보다 먼저 <em>기획 노트</em>를 공개한 AI 룩북</h2>
+  <ol>
+    <li><b>무슨 글.</b> @eyema_studio(AI &middot; Video &middot; Director &middot; Stylist &middot; Photo &middot; AI Threads &middot; 룩북촬영 &middot; 팔로워 88명)가 2026-12-27 19:46:09 KST에 올린 사진 7장짜리 스레드입니다(&lsquo;수정됨&rsquo; 표시, &lsquo;AI 콘텐츠&rsquo; 라벨, 영상&middot;외부 링크 없음). 본문은 &ldquo;일본을 배경으로 기획한 AI 룩북, 두 번째 이야기는 신호등과 육교야. 흔한 일상의 공간이지만 일본 특유의 감성을 담은 룩북에서는 빠질 수 없는 장소인 것 같아. 따뜻한 봄의 색감과 자연스러운 일상의 모습을 담아봤어.&rdquo; 세 문장입니다.</li>
+    <li><b>기획 노트.</b> 두 번째 사진은 공책에 펜으로 쓴 기획 메모입니다. <em>키워드</em> &ldquo;일본배경 룩, 일상, 따뜻함&rdquo;, <em>컨셉</em> &ldquo;일상속 자연스러움&rdquo;, <em>장소</em> &ldquo;주택가, 학교, 시장, 철길, 자판기&rdquo;, <em>무드</em> &ldquo;아시아인, 브라운톤 or 블랙 베이지 (자연스러운 느낌)&middot;여성스러움&rdquo;, &ldquo;담백하게, 편안한 느낌&rdquo;. 그 아래 <em>횡단선&middot;길&middot;횡단보도 / 가게 앞 / 기찻길&middot;전봇대&middot;기차 / 예쁜 가게&middot;쇼핑몰&middot;시장</em> 네 칸 스케치가 있습니다.</li>
+    <li><b>7컷.</b> 빨간 보행자 신호등과 押ボタン式 표지, 주황 기둥의 볼록거울이 있는 길모퉁이 &rarr; 작업 노트 &rarr; 분홍 램스울 니트와 흰 셔츠 레이스 카라 클로즈업 &rarr; 가게 유리문 앞 흰 의자 &rarr; 자판기&middot;계단&middot;철길 건널목(초록빛 열차) 3컷 콜라주 &rarr; 창가 타일 벽에 기댄 미디엄 컷 &rarr; 육교 계단을 내려오는 부감 컷. 의상은 분홍 니트+흰 셔츠+회색 플리츠 스커트+검은 양말&middot;로퍼+흰 토트백으로 이어집니다.</li>
+    <li><b>시리즈.</b> 같은 날 19:31:44 KST에 올린 1화 &lsquo;작은 서점&rsquo;(조회 1천&middot;좋아요 11&middot;댓글 1&middot;공유 2, 사진 6장+영상 1편)이 &ldquo;오늘부터는 완성된 이미지와 함께 작업 노트도 올려보려고 해&hellip; 세 가지 룩북을 기획해 봤어&rdquo;라며 시리즈를 열었고, 15분 뒤 2화가 이어졌습니다. 세 번째 이야기는 아직 비공개. 이전 룩북은 2026-12-25 뉴욕 거리 편(조회 1.1천&middot;좋아요 9)과 2026-12-16 뉴욕 회전문 AI 패션 캠페인 영상(조회 73)입니다.</li>
+    <li><b>제작과 반응.</b> 뉴욕 편 댓글 &ldquo;모델은 뭘로 만들었어?&rdquo;에 작성자가 &ldquo;미드저니, 나노바나나, 블렌더, 씨댄스로 만들었어~&rdquo;라고 답했습니다(2화 본문에는 도구 표기 없음). 같은 계정은 &ldquo;실제로 해외 로케이션 촬영을 진행해 보니 천만 원 이상의 비용이 들었는데, 기존 촬영과 함께 AI를 활용해서 브랜드의 무드에 맞는 키 비주얼 컷을 제작하는 것도 좋은 방법&rdquo;이라고 썼고, 2화에서는 &ldquo;일본여행에 기억을 더듬더듬해서 만들었어!&rdquo;라고 답했습니다. 2026-12-28 00:04~00:16 KST 비로그인 기준 조회 1.4천회&middot;좋아요 13&middot;댓글 5(노출: 댓글 2+작성자 답글 2)&middot;리포스트 3&middot;공유 4.</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 게시물 한눈에</span>
+    <h2>본문 세 문장, 사진 일곱 장, 그리고 손으로 쓴 노트 한 장</h2>
+    <p class="sub">공유 링크 threads.com/share/GZvenJlb2는 @eyema_studio의 이 게시물(&lsquo;DhcvsJLkgB7&rsquo;)로 연결됩니다. 미디어 뷰어에서 사진 7장을 차례로 넘길 수 있습니다.</p>
+  </div>
+
+  <p class="lead">게시물은 2026-12-27 19:46:09 KST에 올라왔습니다. &lsquo;수정됨&rsquo; 표시가 붙어 있고 &lsquo;AI 콘텐츠&rsquo; 라벨이 자동으로 달렸습니다. 첨부는 세로형 사진 7장(1080&times;1350, 노트 사진은 3024&times;3780)이고, 영상&middot;외부 링크는 없습니다. 첫 장은 일본 길모퉁이의 룩북 컷, 둘째 장은 기획 노트, 셋째 장부터는 다시 룩북 컷들입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th>값</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문<span class="note">DhcvsJLkgB7</span></td><td>2026-12-27 19:46:09 KST</td><td>세 문장(공백 포함 121자, 공백 제외 91자). 페이지 &lt;time&gt; 값 2026-12-27T10:46:09Z. &lsquo;수정됨&rsquo; 표시</td></tr>
+        <tr><td class="k">첨부</td><td>사진 7장</td><td>세로형. 2번째가 손글씨 기획 노트, 5번째가 3컷 콜라주. 영상&middot;오디오 없음. &lsquo;AI 콘텐츠&rsquo; 라벨</td></tr>
+        <tr><td class="k">외부 링크</td><td>없음</td><td>본문&middot;이미지에 출처 URL&middot;해시태그 없음</td></tr>
+        <tr><td class="k">이어진 타래</td><td>없음</td><td>작성자 답글 2개가 댓글에만 달림(03&middot;07절)</td></tr>
+        <tr><td class="k">댓글</td><td class="num">5</td><td>화면 노출: 일반 댓글 2 + 작성자 답글 2. 1개는 비로그인 화면에 미표시</td></tr>
+        <tr><td class="k">작성자</td><td>eyema_studio</td><td>소개 &ldquo;AI, Video, Director, Stylist, Photo / 컨셉과 디테일의 차이를 통한 브랜딩을 제안합니다.&rdquo; &middot; 토픽 AI Threads&middot;룩북촬영 &middot; 팔로워 88명 &middot; Instagram 링크</td></tr>
+        <tr><td class="k">연결</td><td>threads.com/share/GZvenJlb2</td><td>&rarr; threads.com/@eyema_studio/post/DhcvsJLkgB7 (xmt&middot;slof 파라미터가 붙은 채 리다이렉트)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">게시 시각은 페이지의 &lt;time&gt; 값(2026-12-27T10:46:09Z)을 KST로 옮긴 것입니다. 2026-12-28 00:15 KST 화면에는 &ldquo;4시간 전&rdquo;으로 표시됩니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;일본을 배경으로 기획한 AI 룩북, 두 번째 이야기는 신호등과 육교야. 흔한 일상의 공간이지만 일본 특유의 감성을 담은 룩북에서는 빠질 수 없는 장소인 것 같아. 따뜻한 봄의 색감과 자연스러운 일상의 모습을 담아봤어.&rdquo;</p>
+    <cite>원문 게시문 &middot; @eyema_studio, 2026-12-27 19:46:09 KST</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">1.4천</span><span class="lab">조회 (게시 약 4시간 30분 뒤)</span></div>
+    <div class="metric"><span class="num">13</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">5</span><span class="lab">댓글 (노출 4)</span></div>
+    <div class="metric"><span class="num">3</span><span class="lab">리포스트</span></div>
+    <div class="metric"><span class="num">4</span><span class="lab">공유</span></div>
+  </div>
+
+  <p>지표는 2026-12-28 00:04~00:16 KST 비로그인 화면에서 확인한 값입니다. 00:04 KST에는 조회 1.3천회, 00:10 KST에는 1.4천회였고 좋아요 13&middot;댓글 5&middot;리포스트 3&middot;공유 4는 그대로였습니다.</p>
+
+  <p>계정 @eyema_studio는 프로필에 &ldquo;AI, Video, Director, Stylist, Photo&rdquo;와 &ldquo;컨셉과 디테일의 차이를 통한 브랜딩을 제안합니다.&rdquo;를 걸고 AI Threads&middot;룩북촬영 토픽을 단 계정입니다. 팔로워 88명인데 게시 네 시간 반 만에 조회 1.4천회로, 팔로워 수의 약 16배에 해당합니다. 비로그인 프로필 화면에는 이 2화와 1화, 뉴욕 거리 편까지 세 편만 노출된 뒤 로그인 안내가 나옵니다.</p>
+</section>
+
+<section id="note">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 기획 노트 읽기</span>
+    <h2>&ldquo;일본배경 룩, 일상, 따뜻함&rdquo; &mdash; 공책 한 장에 적힌 다섯 줄과 네 칸 스케치</h2>
+    <p class="sub">2번째 사진(3024&times;3780)은 줄 공책에 펜으로 쓴 한 쪽짜리 기획 메모입니다. 1화 &lsquo;작은 서점&rsquo;에도 같은 노트가 각도만 달리해 들어가 있습니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 520" role="img" aria-label="손글씨 기획 노트의 네 칸 장소 스케치: 횡단선·길·횡단보도, 가게 앞, 기찻길·전봇대·기차, 예쁜 가게·쇼핑몰·시장">
+      <rect x="0" y="0" width="760" height="520" fill="#FFFFFF"/>
+      <text x="40" y="30" font-size="12" fill="#8A939C">손글씨 노트의 네 칸 스케치를 옮긴 도해 (캡션은 노트 판독)</text>
+
+      <!-- ① 횡단선·길·횡단보도 -->
+      <rect x="60" y="50" width="290" height="150" rx="18" fill="#FBFAF6" stroke="#1C1917" stroke-width="2.4"/>
+      <path d="M100 160 L140 100 L180 160 M180 160 L220 100 L260 160" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="100" y1="160" x2="260" y2="160" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="150" y1="140" x2="210" y2="140" stroke="#1C1917" stroke-width="2"/>
+      <line x1="160" y1="122" x2="200" y2="122" stroke="#1C1917" stroke-width="2"/>
+      <circle cx="180" cy="84" r="7" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="180" y1="91" x2="180" y2="112" stroke="#1C1917" stroke-width="2.2"/>
+      <text x="205" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#111820">① 횡단선, 길, 횡단보도</text>
+      <text x="205" y="245" text-anchor="middle" font-size="12" fill="#5F6B78">계단처럼 그린 그림</text>
+
+      <!-- ② 가게 앞 -->
+      <rect x="410" y="50" width="290" height="150" rx="18" fill="#FBFAF6" stroke="#1C1917" stroke-width="2.4"/>
+      <path d="M440 84 Q456 70 472 84 Q488 70 504 84 Q520 70 536 84 Q552 70 568 84 Q584 70 600 84" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <rect x="468" y="98" width="64" height="92" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <circle cx="524" cy="146" r="3" fill="#1C1917"/>
+      <circle cx="590" cy="128" r="7" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="590" y1="135" x2="590" y2="160" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="590" y1="144" x2="612" y2="132" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="590" y1="160" x2="578" y2="180" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="590" y1="160" x2="602" y2="180" stroke="#1C1917" stroke-width="2.2"/>
+      <text x="555" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#111820">② 가게 앞</text>
+      <text x="555" y="245" text-anchor="middle" font-size="12" fill="#5F6B78">구경하는 느낌 &middot; 지나가는 느낌</text>
+
+      <!-- ③ 기찻길 -->
+      <rect x="60" y="280" width="290" height="150" rx="18" fill="#FBFAF6" stroke="#1C1917" stroke-width="2.4"/>
+      <rect x="92" y="304" width="122" height="66" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <circle cx="128" cy="398" r="10" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <circle cx="178" cy="398" r="10" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="264" y1="300" x2="264" y2="410" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="236" y1="322" x2="292" y2="322" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="236" y1="322" x2="264" y2="300" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="292" y1="322" x2="264" y2="300" stroke="#1C1917" stroke-width="2.2"/>
+      <circle cx="228" cy="392" r="7" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="228" y1="399" x2="228" y2="422" stroke="#1C1917" stroke-width="2.2"/>
+      <text x="205" y="456" text-anchor="middle" font-size="14" font-weight="700" fill="#111820">③ 기찻길 &middot; 전봇대, 기차</text>
+      <text x="205" y="475" text-anchor="middle" font-size="12" fill="#5F6B78">차체·바퀴·전봇대</text>
+
+      <!-- ④ 예쁜 가게, 쇼핑몰 -->
+      <rect x="410" y="280" width="290" height="150" rx="18" fill="#FBFAF6" stroke="#1C1917" stroke-width="2.4"/>
+      <rect x="446" y="300" width="220" height="110" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="540" y1="300" x2="540" y2="410" stroke="#1C1917" stroke-width="2.2"/>
+      <rect x="460" y="324" width="56" height="62" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="474" y1="324" x2="474" y2="386" stroke="#1C1917" stroke-width="2"/>
+      <line x1="488" y1="324" x2="488" y2="386" stroke="#1C1917" stroke-width="2"/>
+      <line x1="502" y1="324" x2="502" y2="386" stroke="#1C1917" stroke-width="2"/>
+      <circle cx="600" cy="346" r="8" fill="none" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="600" y1="354" x2="600" y2="382" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="600" y1="362" x2="622" y2="350" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="600" y1="382" x2="588" y2="404" stroke="#1C1917" stroke-width="2.2"/>
+      <line x1="600" y1="382" x2="612" y2="404" stroke="#1C1917" stroke-width="2.2"/>
+      <text x="555" y="456" text-anchor="middle" font-size="14" font-weight="700" fill="#111820">④ 예쁜 가게, 쇼핑몰 &middot; 시장</text>
+      <text x="555" y="475" text-anchor="middle" font-size="12" fill="#5F6B78">구경하는 느낌</text>
+    </svg>
+    <figcaption><b>그림 1.</b> 노트 아래쪽 2&times;2 칸에 펜으로 그린 장소 스케치와 그 밑에 적은 메모를 옮긴 도해. ②의 &ldquo;가게 앞&rdquo; 뒤 단어는 필체가 흐려 판독하지 못했습니다.</figcaption>
+  </figure>
+
+  <p>노트 위쪽에는 다섯 줄이 적혀 있습니다. &ldquo;키워드: 일본배경 룩, 일상, 따뜻함&rdquo;으로 시작해 &ldquo;컨셉: 일상속 자연스러움&rdquo;, &ldquo;장소: 주택가, 학교, 시장, 철길, 자판기&rdquo;, &ldquo;무드: 아시아인, 브라운톤 or 블랙 베이지 (자연스러운 느낌)&rdquo;와 그 아래 &ldquo;여성스러움&rdquo;, 마지막으로 &ldquo;담백하게, 편안한 느낌&rdquo;입니다. 색과 소재를 먼저 정한 메모(&ldquo;브라운톤 or 블랙 베이지&rdquo;)와 실제 컷의 분홍 니트는 서로 다른 결이라, 노트의 무드와 최종 결과물을 나란히 보는 재미가 있습니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>노트 항목</th><th>노트에 적힌 말</th><th>2화 사진에서 대응되는 대목</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">키워드</td><td>일본배경 룩, 일상, 따뜻함</td><td>지명&middot;랜드마크 없이 주택가 길모퉁이와 육교 계단. 낮 빛이 길게 드는 배경</td></tr>
+        <tr><td class="k">컨셉</td><td>일상속 자연스러움</td><td>걷거나 앉거나 기대는 동작만. 1화 게시문도 &ldquo;일상 속 자연스러운 순간들&rdquo;</td></tr>
+        <tr><td class="k">장소</td><td>주택가, 학교, 시장, 철길, 자판기</td><td>신호등 있는 주택가 길(1컷), 철길 건널목&middot;전선&middot;자판기(5컷 콜라주), 육교 계단(7컷)</td></tr>
+        <tr><td class="k">무드 &middot; 인물</td><td>아시아인, 여성스러움</td><td>긴 흑발의 아시아 모델 1인. 분홍 크루넥 니트&middot;플리츠 스커트&middot;로퍼</td></tr>
+        <tr><td class="k">무드 &middot; 색</td><td>브라운톤 or 블랙 베이지 (자연스러운 느낌)</td><td>회색 스커트, 검은 양말, 흰 셔츠&middot;흰 가방, 베이지&middot;회색 건물. 여기에 분홍 니트가 포인트</td></tr>
+        <tr><td class="k">마지막 줄</td><td>담백하게, 편안한 느낌</td><td>정면 응시보다 시선을 옆으로 두거나 고개를 숙인 컷(4&middot;6&middot;7컷)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>네 칸 스케치를 지금까지 공개된 편에 견주면 ①횡단선&middot;길&middot;횡단보도는 2화의 신호등 컷과 육교 계단 컷에, ③기찻길&middot;전봇대&middot;기차는 5컷 콜라주의 철길 건널목에 대응합니다. ②가게 앞은 1화 서점과 2화 4&middot;6컷에, ④예쁜 가게&middot;쇼핑몰&middot;시장은 아직 어느 편에도 똑같이 나타나지 않았습니다(리포트 해석 &mdash; 1화에서 예고한 세 번째 이야기의 재료일 수 있습니다).</p>
+</section>
+
+<section id="frames">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 7컷의 시각 언어</span>
+    <h2>신호등 &rarr; 노트 &rarr; 니트 &rarr; 의자 &rarr; 콜라주 &rarr; 창가 &rarr; 계단</h2>
+    <p class="sub">미디어 뷰어에서 사진 7장을 차례로 넘기며 확인한 구성입니다. 노트를 2번째에 끼워 &lsquo;결과물 사이에 과정&rsquo;을 놓았습니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th class="num">컷</th><th>화면에 보이는 것</th><th>옷 &middot; 소품 &middot; 표정</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="k">길모퉁이, 빨간 보행자 신호등 &mdash; 기둥에 押ボタン式 안내판과 주황 프레임의 볼록거울, 뒤편에 止まれ 표지</td><td>신호등 옆에 서서 정면을 바라봄. 흰 토트백</td></tr>
+        <tr><td class="num">2</td><td class="k">손글씨 기획 노트 한 장(공책 위에 빵 부스러기 같은 소품이 얹힘)</td><td>&mdash;</td></tr>
+        <tr><td class="num">3</td><td class="k">상반신 클로즈업 &mdash; 니트 파일과 셔츠 깃&middot;커프스가 화면 대부분</td><td>분홍 램스울 크루넥 니트, 흰 셔츠의 레이스 카라&middot;커프스</td></tr>
+        <tr><td class="num">4</td><td class="k">가게 유리문 앞 &mdash; 타일 벽, 화분, 흰 플라스틱 의자. 문 위 간판은 글자가 뭉개져 읽히지 않음</td><td>의자에 앉아 흰 가방을 무릎에 두고 씩 웃음</td></tr>
+        <tr><td class="num">5</td><td class="k">흰 바탕 3컷 콜라주 &mdash; 자판기에 손을 얹은 컷, 계단을 오르는 발, 초록&middot;크림색 열차가 지나는 철길 건널목</td><td>같은 의상. 사선&middot;부감으로 구도를 바꿈</td></tr>
+        <tr><td class="num">6</td><td class="k">건물 창가와 타일 벽에 기대선 미디엄 컷. 유리에 거리 풍경이 비침</td><td>시선은 옆으로, 표정은 담백하게</td></tr>
+        <tr><td class="num">7</td><td class="k">육교 계단을 내려오는 부감 컷 &mdash; 흰 난간, 주택가 지붕, 전봇대와 전선</td><td>흰 가방을 든 채 고개를 살짝 숙이고 계단을 내려옴</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ol class="theses">
+    <li><b>장소를 &lsquo;명소&rsquo;가 아니라 &lsquo;생활 공간&rsquo;으로 골랐다.</b>
+      <p>본문 그대로 &ldquo;흔한 일상의 공간이지만 일본 특유의 감성을 담은 룩북에서는 빠질 수 없는 장소&rdquo;. 신호등의 押ボタン式 표지, 볼록거울, 止まれ 표지, 전선이 얽힌 주택가 풍경처럼 현지의 생활감이 드러나는 사물을 프레임에 남겼습니다. 노트의 장소 목록(&ldquo;주택가, 학교, 시장, 철길, 자판기&rdquo;)도 같은 결입니다.</p></li>
+    <li><b>사진 사이에 &lsquo;과정의 증거&rsquo;를 끼워 넣었다.</b>
+      <p>2번째 장의 공책 사진은 완성 이미지와 화풍이 완전히 다른 실제 촬영물로, 그려 둔 네 칸 스케치와 다섯 줄 메모가 그대로 보입니다. 1화 게시문의 &ldquo;AI를 활용한 작업도 어떤 생각에서 시작하고 어떤 분위기를 담고 싶었는지 그 과정까지 보여주고 싶었어&rdquo;라는 말이 이 배치를 설명합니다.</p></li>
+    <li><b>의상은 세 덩어리로 고정했다.</b>
+      <p>분홍 크루넥 니트 &middot; 흰 셔츠(레이스 카라&middot;커프스) &middot; 회색 플리츠 미디 스커트 &middot; 검은 양말과 로퍼 &middot; 흰 토트백. 7장 모두 같은 옷으로, 클로즈업(3컷)&middot;전신(1&middot;7컷)&middot;앉은 자세(4컷)&middot;콜라주(5컷)로 거리와 몸의 거리만 바꿉니다.</p></li>
+    <li><b>AI 생성 이미지의 흔적도 그대로 남아 있다.</b>
+      <p>4컷 가게 문 위 간판의 글자는 획이 뭉개져 읽을 수 없고, 게시물에는 &lsquo;AI 콘텐츠&rsquo; 라벨이 붙습니다. 반대로 보행자 신호등&middot;押ボタン式 표지&middot;볼록거울&middot;철길 열차처럼 일본 거리의 특징적 사물은 형태가 비교적 또렷해, 장소의 &lsquo;일본감성&rsquo;을 만드는 장치로 쓰였습니다(리포트 관찰).</p></li>
+  </ol>
+</section>
+
+<section id="series">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 시리즈로 보기</span>
+    <h2>&ldquo;오늘부터는 완성된 이미지와 함께 작업 노트도&rdquo; &mdash; 15분 간격으로 올라온 1화와 2화</h2>
+    <p class="sub">2화는 1화에서 예고한 &ldquo;일본의 작은 도시에서 보내는 어느 봄날&rdquo; 3부작 중 두 번째 편입니다. 1화는 2화보다 14분 25초 먼저 올라왔습니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>편</th><th>게시(KST)</th><th class="num">첨부</th><th class="num">조회</th><th class="num">좋아요</th><th class="num">댓글</th><th class="num">리포스트</th><th class="num">공유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">2026-12-16 뉴욕 회전문 AI 패션 캠페인 영상</td><td>2026-12-16</td><td class="num">영상</td><td class="num">73</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">&mdash;</td></tr>
+        <tr><td class="k">2026-12-25 뉴욕 거리 AI 룩북</td><td>2026-12-25 21:58:25</td><td class="num">사진 5</td><td class="num">1.1천</td><td class="num">9</td><td class="num">2+</td><td class="num">2</td><td class="num">4</td></tr>
+        <tr><td class="k">1화 &lsquo;작은 서점&rsquo;</td><td>2026-12-27 19:31:44</td><td class="num">사진 6+영상 1</td><td class="num">1천</td><td class="num">11</td><td class="num">1</td><td class="num">0</td><td class="num">2</td></tr>
+        <tr><td class="k">2화 &lsquo;신호등과 육교&rsquo;</td><td>2026-12-27 19:46:09</td><td class="num">사진 7</td><td class="num">1.4천</td><td class="num">13</td><td class="num">5</td><td class="num">3</td><td class="num">4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">2026-12-28 00:04~00:16 KST 비로그인 기준. &lsquo;&mdash;&rsquo;는 화면에 숫자가 표시되지 않은 경우이고, 뉴욕 편 댓글 &lsquo;2+&rsquo;는 답글 탭에서 확인한 일반 댓글 1개(도구 질문)와 작성자 답글 1개를 근거로 한 최소값입니다.</p>
+
+  <blockquote class="answer">
+    <span class="tag">1화 &lsquo;작은 서점&rsquo; 게시문 (2026-12-27 19:31:44 KST)</span>
+    <p>&ldquo;오늘부터는 완성된 이미지와 함께 작업 노트도 올려보려고 해. 혼자 끄적이며 정리한 노트라 보여주기 조금 부끄럽지만, AI를 활용한 작업도 어떤 생각에서 시작하고 어떤 분위기를 담고 싶었는지 그 과정까지 보여주고 싶었어. 이번에는 일본의 작은 도시에서 보내는 어느 봄날을 상상하면서 세 가지 룩북을 기획해 봤어. 첫 번째 이야기는 작은 서점이야. 따뜻한 햇살과 골목길, 일상 속 자연스러운 순간들을 담아봤어. 두 번째, 세 번째 이야기도 차근차근 올려볼게 :)&rdquo;</p>
+    <footer>@eyema_studio &middot; 스레드 &lsquo;DhcuCehkiwH&rsquo; &middot; 공백 포함 256자</footer>
+  </blockquote>
+
+  <p>1화는 사진 6장과 세로형 영상 1편, 모두 7개 미디어로 구성됩니다. 2번째가 2화와 같은 기획 노트 사진이고, 3번째 영상은 분홍 니트가 아니라 베이지 오버사이즈 재킷과 아이보리 자수 스커트 차림의 클로즈업이었습니다. 4~6번째 사진은 서점 유리창 앞&middot;창문 너머&middot;가게 문 입구 컷이고, 마지막은 4컷을 흰 바탕에 붙인 콜라주입니다. 2화가 이 콜라주 형식을 5번째 컷으로 이어받았습니다.</p>
+
+  <p>그 전의 두 편을 보면 계정의 실험이 읽힙니다. 2026-12-16 &ldquo;뉴욕의 클래식한 회전문을 배경으로 7가지 아웃핏을 담은 AI 패션 캠페인 영상&rdquo;은 &ldquo;흔히 사용되는 엘리베이터나 에스컬레이터 대신 뉴욕 도심의 회전문을 활용&rdquo;했다고 밝힌 영상 한 편(조회 73)이었고, 12-25 뉴욕 거리 편은 서구 모델과 차가운 도시 배경에 따뜻한 소재의 옷을 대비시킨 사진 5장(조회 1.1천)이었습니다. 반면 일본 편은 &ldquo;아시아인&rdquo;과 &ldquo;담백하게&rdquo;를 노트에 적어 두고 분홍 니트&middot;회색 스커트로 톤을 눌렀습니다. 같은 계정에서 조회가 73 &rarr; 1.1천 &rarr; 1.4천으로 올라간 구간이 &lsquo;작업 노트 공개&rsquo; 전환과 겹칩니다(리포트 해석, 수치 자체는 확인값).</p>
+
+  <div class="callout teal">
+    <h3>아직 안 올라온 세 번째 이야기</h3>
+    <p>1화 게시문은 &ldquo;세 가지 룩북&rdquo;을 예고했고 노트에는 네 칸 장소 스케치가 있습니다. 2026-12-28 00:16 KST 기준 계정에는 1화&middot;2화&middot;뉴욕 편 세 편만 보입니다. 세 번째 편이 나오면 노트의 &ldquo;예쁜 가게, 쇼핑몰&middot;시장&rdquo; 칸과 견줘 볼 수 있습니다.</p>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 제작 스택과 비용</span>
+    <h2>&ldquo;미드저니, 나노바나나, 블렌더, 씨댄스&rdquo; &mdash; 해외 로케이션 촬영 &ldquo;천만 원 이상&rdquo;과 AI 키 비주얼</h2>
+    <p class="sub">2화 게시문에는 도구 이름이 없습니다. 도구 목록은 같은 계정 뉴욕 편 댓글에서 작성자가 직접 답한 내용입니다.</p>
+  </div>
+
+  <blockquote class="follow">
+    <span class="tag">뉴욕 편 댓글 &middot; 2일 전</span>
+    <p><b>junhuks:</b> 모델은 뭘로 만들었어?</p>
+    <p><b>eyema_studio(작성자):</b> 미드저니, 나노바나나, 블렌더, 씨댄스로 만들었어~</p>
+    <footer>스레드 &lsquo;DhX1PHcEgpF&rsquo; 댓글 스레드 &middot; 작성자 답글 탭에서 확인</footer>
+  </blockquote>
+
+  <p>작성자가 적은 이름을 그대로 옮기면 &ldquo;미드저니, 나노바나나, 블렌더, 씨댄스&rdquo; 네 가지입니다. 일반적으로 미드저니는 이미지 생성 모델, 나노바나나는 구글의 이미지 생성&middot;편집 모델을 가리키는 통칭, 블렌더는 3D 제작 도구, 씨댄스는 바이트댄스의 영상 생성 모델(Seedance)을 음차한 이름으로 알려져 있습니다(리포트 주석 &mdash; 2화 기준 각 컷에 어느 도구가 쓰였는지 작성자는 밝히지 않음). 1화&middot;2화에 한 편씩 들어간 세로 영상과 뉴욕 회전문 캠페인 영상이 &lsquo;씨댄스&rsquo; 등 영상 도구와 엮일 수 있지만, 2화의 7장은 모두 정지 사진으로 표시되어 있습니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;실제로 해외 로케이션 촬영을 진행해 보니 천만 원 이상의 비용이 들었는데, 기존 촬영과 함께 AI를 활용해서 브랜드의 무드에 맞는 키 비주얼 컷을 제작하는 것도 좋은 방법인 것 같아.&rdquo;</p>
+    <cite>@eyema_studio &middot; 2026-12-25 뉴욕 거리 편 게시문</cite>
+  </div>
+
+  <p>작성자는 실제 촬영을 해 본 사람의 관점으로 &ldquo;기존 촬영과 함께 AI를 활용&rdquo;하는 방식을 제안합니다. 촬영의 대체가 아니라, 촬영과 나란히 두는 브랜드 키 비주얼 컷이라는 위치 설정입니다. 2화 댓글에 남긴 &ldquo;일본여행에 기억을 더듬더듬해서 만들었어!&rdquo;라는 답 역시, 현장에서 본 경험을 그대로 생성의 재료로 쓴다는 태도를 보여줍니다.</p>
+
+  <ul class="chips">
+    <li>#AI 활용</li>
+    <li>#브랜딩&middot;SNS</li>
+    <li>#실전사례</li>
+    <li>#AI&middot;콘텐츠</li>
+  </ul>
+</section>
+
+<section id="comments">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 댓글 반응</span>
+    <h2>&ldquo;기획한 의도대로&rdquo;라는 댓글, &ldquo;일본여행 기억&rdquo;이라는 답 &mdash; 댓글 5개 중 4개가 보였다</h2>
+    <p class="sub">비로그인 화면에 노출된 순서대로 옮겼습니다. &lsquo;3시간 전&rsquo;은 2026-12-28 00:15 KST 기준 약 21:10 KST입니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">일반 댓글 &middot; 좋아요 1</span>
+    <p><b>zitadelle_3 (3시간 전):</b> 기획한 의도대로 멋진작품이 나온 것 같은데!! 분위기가 너무 예뻐</p>
+    <footer>2026-12-27 약 21:10 KST</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">작성자 답글 &middot; 2시간 전</span>
+    <p><b>eyema_studio:</b> 고마워! 일본여행에 기억을 더듬더듬해서 만들었어!</p>
+    <footer>2026-12-27 약 22:10 KST</footer>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">일반 댓글 &middot; 좋아요 1</span>
+    <p><b>min_haru_of (2시간 전):</b> 와&hellip;가서 배우고싶다 ..</p>
+    <footer>2026-12-27 약 22:10 KST</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">작성자 답글 &middot; 약 1시간 전</span>
+    <p><b>eyema_studio:</b> 고마워! 좋게봐줘서!</p>
+    <footer>2026-12-27 약 23:10 KST</footer>
+  </blockquote>
+
+  <p>댓글 5개 중 화면에서 확인한 것은 일반 댓글 2개와 작성자 답글 2개입니다. 첫 댓글의 &ldquo;기획한 의도대로&rdquo;는 앞서 공개한 노트를 본 사람의 반응으로, 1화부터 이어 온 &lsquo;작업 노트 공개&rsquo;가 그대로 읽힌 대목입니다. 1화에는 612noroo가 &ldquo;너무 너무 자연스럽다 필카색감도 넘좋아 ㅠ&rdquo;(31분 전, 좋아요&middot;답글 없음)라고 한 줄을 남겼고, 뉴욕 편에는 도구를 묻는 질문이 달렸습니다. 팔로워 88명 계정의 댓글이 두 편 모두 한 자릿수인 것은 그 자체로는 작은 반응 규모이지만, 조회 1.4천회&middot;리포스트 3&middot;공유 4와 함께 보면 &lsquo;저장&middot;공유하는 시청자&rsquo;가 조회의 상당 부분을 차지하는 구조로 읽힙니다.</p>
+</section>
+
+<section id="scope">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 확인 범위</span>
+    <h2>어디까지 확인했고, 무엇이 비로그인 화면 밖에 있나</h2>
+    <p class="sub">2026-12-28 00:04~00:16 KST, 로그인하지 않은 상태의 스레드 웹 화면에서 확인한 내용입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>확인한 것.</b>
+      <p>공유 링크의 실제 리다이렉트 대상(&lsquo;DhcvsJLkgB7&rsquo;), &lt;time&gt; 값(2026-12-27T10:46:09Z), 본문 전문, 사진 7장 전체(미디어 뷰어 차례 넘김), &lsquo;수정됨&rsquo;&middot;&lsquo;AI 콘텐츠&rsquo; 라벨, 조회&middot;좋아요&middot;댓글&middot;리포스트&middot;공유 수치, 노출된 댓글 4개, 프로필의 세 게시물과 팔로워 88명, 1화와 뉴욕 편&middot;12/16 영상의 본문&middot;미디어&middot;지표, 댓글 답글의 작성자 발언(도구 목록&middot;일본여행 기억).</p></li>
+    <li><b>화면 밖에 있는 것.</b>
+      <p>프로필은 세 편 뒤에 로그인 안내로 막혀 더 오래된 게시물은 보이지 않습니다(12/16 영상은 &lsquo;관련 스레드&rsquo;에서 찾았습니다). 댓글 5개 중 1개는 비로그인 화면에 뜨지 않았습니다. 조회수는 &ldquo;1.4천회&rdquo;처럼 반올림된 단위로만 표시되고, 프로필의 Instagram 계정 주소는 링크만 보이고 아이디가 드러나지 않았습니다.</p></li>
+    <li><b>판독&middot;해석의 한계.</b>
+      <p>손글씨 노트의 ②번 스케치에서 &ldquo;가게 앞&rdquo; 뒤 단어와 다섯 줄 앞부분의 항목 이름 몇 글자는 필체가 흐려 판독하지 못했습니다. 도구 목록은 2화가 아니라 뉴욕 편 댓글의 작성자 답을 근거로 한 것이고, 각 컷의 제작 도구 배분&middot;프롬프트&middot;생성 횟수는 공개되지 않았습니다. &lsquo;천만 원 이상&rsquo; 비용도 작성자 본인의 진술입니다. &lsquo;조회 상승이 작업 노트 공개 때문&rsquo;이라는 연결은 리포트의 해석입니다.</p></li>
+  </ol>
+</section>
+
+<div class="hr-orn">&bull; &bull; &bull;</div>
+
+<footer class="foot">
+  <h4>출처 &middot; 메타</h4>
+  <dl>
+    <dt>원문 스레드</dt>
+    <dd><a href="https://www.threads.com/@eyema_studio/post/DhcvsJLkgB7">threads.com/@eyema_studio/post/DhcvsJLkgB7</a> (공유 링크 threads.com/share/GZvenJlb2)</dd>
+    <dt>같은 시리즈</dt>
+    <dd>1화 &lsquo;작은 서점&rsquo; <a href="https://www.threads.com/@eyema_studio/post/DhcuCehkiwH">threads.com/@eyema_studio/post/DhcuCehkiwH</a> &middot; 뉴욕 거리 편 <a href="https://www.threads.com/@eyema_studio/post/DhX1PHcEgpF">threads.com/@eyema_studio/post/DhX1PHcEgpF</a> &middot; 12/16 회전문 캠페인 영상 <a href="https://www.threads.com/@eyema_studio/post/DhATXOhk4QX">threads.com/@eyema_studio/post/DhATXOhk4QX</a></dd>
+    <dt>작성자</dt>
+    <dd>eyema_studio &middot; AI Threads &middot; 룩북촬영 &middot; 팔로워 88명</dd>
+    <dt>지표 확인 시점</dt>
+    <dd>2026-12-28 00:04~00:16 KST (비로그인)</dd>
+  </dl>
+  <p class="fine">이 리포트는 공개 스레드 게시물과 그 미디어를 직접 확인해 정리한 것입니다. 인용문은 원문 표기를 따랐고, 도구 설명&middot;시리즈 해석처럼 원문에 없는 부분은 본문에 &lsquo;리포트 주석&middot;해석&rsquo;으로 표시했습니다.</p>
+</footer>
+</div>
+</body>
+</html>

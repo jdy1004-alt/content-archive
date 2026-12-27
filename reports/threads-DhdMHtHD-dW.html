@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>일론 머스크가 말하는 2027년 AI로 부자가 되는 방법 &mdash; 제1원리 사고 카드 10장·19섹션 한글 정리 (@topreal_js)</title>
+<meta name="description" content="2026-12-27 23:54 KST 스레드 — @topreal_js가 올린 카드 10장 영문 가이드 「Elon Musk on How to Get Rich with AI in 2027 — First Principles Thinking」(@0xCodard 워터마크) 19개 섹션을 한국어로 옮긴 매거진 리포트. 2027년의 창, 제1원리 머니 공식, 다섯 개의 머니 도어, 멍청이 지수, 10배 사고, 스킬 스택, Grok 프롬프트, 4분기 플랜과 첫 7일.">
+<style>
+
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --rose:#9A4A63;
+    --rose-soft:#F6E8EC;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;word-break:keep-all;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;word-break:keep-all;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .en{display:block;font-size:14.5px;line-height:1.68;color:var(--ink-2);background:#fff;border:1px dashed var(--line-strong);border-radius:10px;padding:14px 16px;margin:6px 0 12px;letter-spacing:-0.005em;}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .rulebox{margin:14px 0 22px;padding:14px 18px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:12px;font-size:15px;line-height:1.65;color:#0B4A43;}
+  .rulebox b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5E9B92;margin-bottom:4px;font-family:var(--mono);}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  ol.steps{list-style:none;counter-reset:st;margin:14px 0 18px;padding:0;}
+  ol.steps li{counter-increment:st;position:relative;padding:0 0 10px 36px;font-size:15.3px;line-height:1.72;}
+  ol.steps li::before{
+    content:counter(st);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;
+    background:var(--accent-soft);border:1px solid var(--accent-line);color:#0B4A43;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+  }
+  ol.steps li b{color:var(--ink);font-weight:650;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@topreal_js</b><span class="dot"></span>
+    <span>2026-12-27</span>
+  </div>
+  <h1>일론 머스크가 말하는 2027년 AI로 부자가 되는 방법
+    <span class="thin">제1원리 사고(First Principles) 카드 10장&middot;19섹션 한글 정리 &mdash; 조회 2.0만&middot;좋아요 281&middot;공유 836</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@topreal_js</strong>(뉴재빨 &mdash; 뉴스는 재밌고 빨라야지 &middot; 팔로워 1.6만 명)가 2026-12-27 23:54:35 KST에 올린 카드 10장짜리 스레드입니다. 본문은 &ldquo;다들 AI 쓸줄 아니까 이 문서 분석하고, 자기 분야에 적용시켜 달라고 해봐&rdquo;라고 권하고, 카드 10장에는 <strong>@0xCodard</strong> 워터마크가 찍힌 영문 가이드 「Elon Musk on How to Get Rich with AI in 2027 &mdash; First Principles Thinking」 19개 섹션이 담겨 있습니다. 이 리포트는 카드 10장의 영문 내용을 한국어로 옮겨 정리한 것입니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 2.0만</li>
+    <li><span>좋아요</span> 281</li>
+    <li><span>댓글</span> 6</li>
+    <li><span>리포스트</span> 132</li>
+    <li><span>공유</span> 836</li>
+    <li><span>팔로워</span> 1.6만</li>
+    <li class="hot"><span>확인</span> 2026-12-28 02:21 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@topreal_js/post/DhdMHtHD-dW" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>게시물 한눈에</a>
+    <a href="#window"><b>03</b>왜 2027년인가</a>
+    <a href="#method"><b>04</b>속도와 제1원리</a>
+    <a href="#doors"><b>05</b>다섯 개의 머니 도어</a>
+    <a href="#tools"><b>06</b>멍청이 지수와 10배</a>
+    <a href="#warning"><b>07</b>창과 가짜 부</a>
+    <a href="#prompt"><b>08</b>스킬 스택과 프롬프트</a>
+    <a href="#plan"><b>09</b>플랜과 첫 7일</a>
+    <a href="#next"><b>10</b>다음에 오는 것</a>
+    <a href="#scope"><b>11</b>확인 범위&middot;출처</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>&ldquo;AI가 싼 부분은 AI에게, 돈은 희소한 쪽으로&rdquo; &mdash; 머스크의 제1원리로 쓴 2027년 부의 지도</h2>
+  <ol>
+    <li><b>무슨 글.</b> @topreal_js(뉴재빨 &mdash; 뉴스는 재밌고 빨라야지 &middot; 뉴스&middot;테슬라&middot;주식&middot;코인&middot;AI 계정 &middot; 팔로워 1.6만 명)가 2026-12-27 23:54:35 KST에 사진 10장과 함께 올린 스레드입니다. 본문은 &ldquo;🇺🇸일론 머스크가 말하는 2027년 AI로 부자가 되는 방법 &mdash; 좋은 내용이다. 다들 AI 쓸줄 아니까 이 문서 분석하고, 자기 분야에 적용시켜 달라고 해봐.&rdquo; 네 줄이고, 카드 10장은 각 장 아래에 <em>@0xCodard</em> 워터마크가 찍힌 영문 가이드 「Elon Musk on How to Get Rich with AI in 2027 &mdash; First Principles Thinking」(섹션 01~19)입니다.</li>
+    <li><b>왜 2027년인가.</b> 카드는 17세 시급 18달러 보일러 일&middot;24세 학자금 빚 10만 달러&middot;27세 2,200만 달러로 이어지는 머스크의 이력을 먼저 깝니다. 그리고 <em>샘 올트먼</em>의 &ldquo;주어진 수준의 AI 사용 비용은 매년 약 10배 떨어진다&rdquo;(&#36;1,000 &rarr; &#36;100), <em>갤럽 2026년 8월</em> 조사 &ldquo;미국 노동자 16%만 매일 AI를 쓴다&rdquo;를 근거로, 도구는 싸고 그 도구를 쓰는 기술이 드물다고 말합니다.</li>
+    <li><b>사고법과 다섯 문.</b> 멤피스 콜로수스 슈퍼컴퓨터를 통상 &ldquo;약 2년&rdquo;에서 <em>122일</em>에 만들고(이후 92일 만에 두 배) &ldquo;물리학만이 한계, 나머지 규칙은 습관&rdquo;이라고 말합니다. 돈의 공식은 <em>AI가 싸게 만든 것</em>(초안&middot;코드&middot;리서치&middot;디자인)과 <em>여전히 희소한 것</em>(무엇을 말할지&middot;무엇을 만들지&middot;옳은 판단&middot;취향과 신뢰)의 교환. 부의 문은 다섯 개 &mdash; ① 기술 ② 서비스 ③ 제품 ④ 오디언스 ⑤ 소유입니다.</li>
+    <li><b>판단 도구와 경고.</b> 완성품 가격&divide;원자재 비용을 <em>&lsquo;멍청이 지수&rsquo;</em>라 부르며 배터리 팩 &#36;600/kWh vs 금속 &#36;80(7배 격차)을 예로 듭니다. 10%가 아니라 <em>10배</em>를 목표하라, 초기 창은 닫히기 전에 움직이라, 딥페이크 &lsquo;가짜 머스크 AI 트레이딩 플랫폼&rsquo;과 &lsquo;AI 수입&rsquo; 강좌를 조심하라고 경고합니다. 스킬 스택 5종과 Grok에 붙여 넣는 12개월 계획 프롬프트, 4분기 플랜, 첫 7일 실행표가 뒤를 받칩니다.</li>
+    <li><b>마무리와 반응.</b> 다보스 2026년 1월 발언(2026년 말~2027년 최고 지능, 2030~31년 인류 합산 초월, 10~20년 뒤 일은 선택), xAI의 SpaceX 합병과 우주 데이터센터, 2008년 파산 3일 전의 테슬라로 끝납니다. 원문 말미에 &ldquo;교육용이며 투자 조언이 아니다, 예시 숫자는 약속이 아니다&rdquo;라고 명시. 2026-12-28 02:21 KST 비로그인 기준 조회 2.0만회&middot;좋아요 281&middot;댓글 6&middot;리포스트 132&middot;공유 836.</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 게시물 한눈에</span>
+    <h2>본문 네 줄, 카드 열 장 &mdash; &ldquo;문서 분석하고 자기 분야에 적용해 봐&rdquo;</h2>
+    <p class="sub">공유 링크 threads.com/share/GKXJmAk_Z는 @topreal_js의 이 게시물(&lsquo;DhdMHtHD-dW&rsquo;)로 연결됩니다. 미디어 뷰어에서 카드 10장을 차례로 넘길 수 있습니다.</p>
+  </div>
+
+  <p class="lead">게시물은 2026-12-27 23:54:35 KST에 올라왔습니다. 본문은 미국 국기 이모지로 시작하는 소개 두 줄과, 이 문서를 AI에게 분석시켜 자기 분야에 적용해 보라는 권유 두 줄로 끝납니다. 첨부는 세로형 카드 10장이고, 각 장은 영문 인포그래픽의 섹션 01~19를 두 칸 신문 레이아웃으로 담고 있습니다. 카드 1의 왼쪽 칼럼은 머스크의 이력, 오른쪽은 섹션 01, 나머지 카드 2~10은 섹션 02~19가 두 개씩 들어갑니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th>값</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문<span class="note">DhdMHtHD-dW</span></td><td>2026-12-27 23:54:35 KST</td><td>&ldquo;🇺🇸일론 머스크가 말하는 2027년 AI로 부자가 되는 방법 / 좋은 내용이다. / 다들 AI 쓸줄 아니까 이 문서 분석하고, 자기 분야에 적용시켜 달라고 해봐.&rdquo; 페이지 &lt;time&gt; 값 2026-12-27T14:54:35Z</td></tr>
+        <tr><td class="k">첨부</td><td>사진 10장</td><td>세로형 카드(표시 크기 730&times;912). 영문 가이드 「Elon Musk on How to Get Rich with AI in 2027 &mdash; First Principles Thinking」, 섹션 01~19, 각 장 하단 <code>@0xCodard</code> 워터마크. 영상&middot;오디오 없음</td></tr>
+        <tr><td class="k">외부 링크</td><td>없음</td><td>본문&middot;카드에 출처 URL&middot;해시태그 없음. 카드 10 마지막에 참고 문헌 목록만 글자로 표기</td></tr>
+        <tr><td class="k">이어진 타래</td><td>없음</td><td>작성자 답글 2개가 댓글에만 달림(작성자 고정 댓글 포함)</td></tr>
+        <tr><td class="k">댓글</td><td class="num">6</td><td>화면 노출 6개 = 작성자 고정 댓글 1 + 일반 댓글 3 + 작성자 답글 2</td></tr>
+        <tr><td class="k">작성자</td><td>topreal_js</td><td>표시 이름 &ldquo;뉴재빨- 뉴스는 재밌고 빨라야지&rdquo;. 소개 &ldquo;미국 브레이킹 및 국내 뉴스, 테슬라 뉴스, 주식, 코인 AI 관련뉴스 &lsquo;그 누구보다 빠르게 업로드.&rsquo;&rdquo; &middot; 링크 litt.ly/jsnews &middot; 토픽 경제뉴스&middot;Btc&middot;TSLA&middot;뉴스요약&middot;부동산 &middot; 팔로워 1.6만 명</td></tr>
+        <tr><td class="k">연결</td><td>threads.com/share/GKXJmAk_Z</td><td>&rarr; threads.com/@topreal_js/post/DhdMHtHD-dW (xmt&middot;slof 파라미터가 붙은 채 리다이렉트)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">게시 시각은 페이지의 &lt;time&gt; 값(2026-12-27T14:54:35Z)을 KST로 옮긴 것입니다. 2026-12-28 02:19 KST 화면에는 &ldquo;2시간 전&rdquo;으로 표시됩니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;🇺🇸일론 머스크가 말하는 2027년 AI로 부자가 되는 방법<br>좋은 내용이다.<br>다들 AI 쓸줄 아니까 이 문서 분석하고, 자기 분야에 적용시켜 달라고 해봐.&rdquo;</p>
+    <cite>원문 게시문 &middot; @topreal_js, 2026-12-27 23:54:35 KST</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">2.0만</span><span class="lab">조회 (게시 약 2시간 25분 뒤)</span></div>
+    <div class="metric"><span class="num">281</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">6</span><span class="lab">댓글 (노출 6)</span></div>
+    <div class="metric"><span class="num">132</span><span class="lab">리포스트</span></div>
+    <div class="metric"><span class="num">836</span><span class="lab">공유</span></div>
+  </div>
+
+  <p>지표는 2026-12-28 02:19~02:21 KST 비로그인 화면에서 확인한 값입니다. 02:19 KST에는 조회 2.0만회&middot;좋아요 273&middot;댓글 6&middot;리포스트 130&middot;공유 826이었고, 02:21 KST에는 좋아요 281&middot;리포스트 132&middot;공유 836으로 2분 사이에 더 올랐습니다. 게시 두 시간 반이 안 된 시점에 조회 2만&middot;공유 836으로, 좋아요(281)보다 공유(836)가 약 3배 많습니다. &ldquo;저장해 두고 두고 보는&rdquo; 문서형 콘텐츠의 반응 구조로 읽힙니다(리포트 해석).</p>
+
+  <p>@topreal_js는 &ldquo;미국 브레이킹 및 국내 뉴스, 테슬라 뉴스, 주식, 코인 AI 관련뉴스&rdquo;를 &ldquo;그 누구보다 빠르게 업로드&rdquo;한다고 소개하는 뉴스 큐레이션 계정입니다. 같은 시각 프로필에는 방금 올린 테슬라 로보택시&middot;옵티머스 관련 영상, &ldquo;오늘 미국이 쿠바 치겠다&rdquo;는 한 줄, &ldquo;스레드 계속 키워라. 웬만하면 X까지&hellip; 한자 한자 타이핑 치는 계정 운영해&rdquo;라는 운영 조언 글이 보였고, 고정 글은 2026-07-09에 올린 &ldquo;프로필 링크의 책을 일주일만 5천원에&rdquo;라는 홍보 글(좋아요 56&middot;댓글 36)입니다. 비로그인 프로필은 최근 글 몇 개 뒤 로그인 안내로 막힙니다.</p>
+
+  <div class="callout teal">
+    <h3>문서의 출처 표기: 워터마크 @0xCodard</h3>
+    <p>게시문은 원문 제작자를 밝히지 않습니다. 카드 10장 아래에 <code>@0xCodard</code> 워터마크가 일관되게 찍혀 있고, 이 게시물 아래 &lsquo;관련 스레드&rsquo;에 놓인 hypermin의 글(2026-12-25 07:26 KST)이 &ldquo;일론 머스크식 AI로 첫 100만 달러 만들기 &mdash; 제1원리 사고 가이드 (@0xCodard 원문 기반)&rdquo;이라고 적습니다. 카드 말미의 참고 문헌에는 Musk on X(2018&middot;2024&middot;2026), USC(2014)&middot;Bloomberg(2020), xAI(Colossus), Reuters&middot;Bloomberg&middot;Fortune(2025~26), Gallup(2026.08), PwC 2026 Global AI Jobs Barometer, Carta(2025), TechCrunch(Base44, 2025), Sam Altman &lsquo;Three Observations&rsquo;(2025), Davos(2026.01), Walter Isaacson &lsquo;Elon Musk&rsquo;(2023)가 적혀 있습니다.</p>
+  </div>
+</section>
+
+<section id="window">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 왜 2027년인가 (카드 1)</span>
+    <h2>17세 시급 18달러에서 27세 2,200만 달러 &mdash; 그리고 2027년의 당신</h2>
+    <p class="sub">카드 1 왼쪽 칼럼의 머스크 이력과, 오른쪽의 섹션 01 &ldquo;Why 2027 Is the Window&rdquo;를 옮긴 것입니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 250" role="img" aria-label="머스크의 이력 타임라인: 17세 2,000달러, 24세 학자금 빚 10만 달러, 27세 2,200만 달러, 2027년 당신 차례">
+      <rect x="0" y="0" width="760" height="250" fill="#FFFFFF"/>
+      <line x1="70" y1="118" x2="690" y2="118" stroke="#D9D1C0" stroke-width="3"/>
+      <circle cx="120" cy="118" r="9" fill="#FFFFFF" stroke="#111820" stroke-width="2.6"/>
+      <circle cx="300" cy="118" r="9" fill="#FFFFFF" stroke="#111820" stroke-width="2.6"/>
+      <circle cx="480" cy="118" r="9" fill="#FFFFFF" stroke="#111820" stroke-width="2.6"/>
+      <circle cx="650" cy="118" r="11" fill="#1E5F5B"/>
+      <text x="120" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#111820">17세</text>
+      <text x="300" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#111820">24세</text>
+      <text x="480" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#111820">27세</text>
+      <text x="650" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#1E5F5B">2027년</text>
+      <text x="120" y="152" text-anchor="middle" font-size="13.5" fill="#5F6B78">약 $2,000</text>
+      <text x="300" y="152" text-anchor="middle" font-size="13.5" fill="#5F6B78">학자금 빚 $10만</text>
+      <text x="480" y="152" text-anchor="middle" font-size="13.5" fill="#5F6B78">$2,200만</text>
+      <text x="650" y="152" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E5F5B">당신 차례</text>
+      <text x="120" y="180" text-anchor="middle" font-size="11.5" fill="#8A939C">배낭 하나, 책 든 가방 하나</text>
+      <text x="300" y="180" text-anchor="middle" font-size="11.5" fill="#8A939C">형과 컴퓨터 한 대로 창업</text>
+      <text x="480" y="180" text-anchor="middle" font-size="11.5" fill="#8A939C">첫 회사 매각</text>
+      <text x="380" y="226" text-anchor="middle" font-size="12.5" fill="#5F6B78">&ldquo;그는 컴퓨터 한 대와 AI 없이 해냈다&rdquo; &mdash; 원문 도해 옮김</text>
+    </svg>
+    <figcaption><b>그림 1.</b> 카드 1의 타임라인(17세 &rarr; 24세 &rarr; 27세 &rarr; 2027)을 옮긴 도해. 원문은 각 지점을 &ldquo;Age 17 / Age 24 / Age 27 / 2027 your turn&rdquo;으로 표기합니다.</figcaption>
+  </figure>
+
+  <p>카드는 1989년 17살에 캐나다에 도착한 머스크가 배낭 하나, 책이 든 가방 하나와 약 2,000달러를 가지고 있었다고 씁니다. 그가 가장 많은 돈을 받던 일은 제재소 보일러에서 뜨거운 슬러지를 방호복 입고 삽으로 퍼내는 일이었고, 시급은 18달러였다고 합니다. 대부분의 동료는 며칠 안에 그만뒀다고 합니다. 그는 학비를 스스로 벌어 대학을 마쳤고 약 10만 달러의 학자금 빚을 안고 졸업했으며, 24살에 형과 컴퓨터 한 대로 회사를 세워 사무실에서 자고 YMCA에서 샤워했다고 합니다. 27살에 그 회사를 팔아 2,200만 달러를 손에 쥐었습니다.</p>
+
+  <blockquote>
+    <span class="tag">카드 1 왼쪽 칼럼</span>
+    <p>&ldquo;그는 AI가 없었다. 오늘 당신에게는 그가 없던 것이 있다: 글을 쓰고, 코드를 짜고, 디자인하고, 리서치해 주는 AI, 바로 당신의 휴대폰 안에.&rdquo;</p>
+    <footer>카드 1 &middot; 머스크 이력 칼럼 마지막 문단</footer>
+  </blockquote>
+
+  <h3>섹션 01 &mdash; Why 2027 Is the Window</h3>
+  <p>&ldquo;제1원리로 생각하라&rdquo;로 시작합니다. 부자가 되는 것은 사람들이 돈을 내는 문제를 푸는 일이고, AI는 그런 문제를 푸는 비용을 급락시키고 있으며, 가장 먼저 그것을 더 싸고 빠르게 풀 수 있는 사람이 이긴다는 것입니다. 근거로 두 숫자를 듭니다.</p>
+  <p>첫째, OpenAI의 샘 올트먼은 주어진 수준의 AI를 쓰는 비용이 매년 약 10배씩 떨어진다고 말한다고 카드는 적습니다. 작년에 1,000달러가 들던 작업이 지금은 약 100달러일 수 있다는 계산입니다. 둘째, 2026년 8월 갤럽 조사에서 미국인 노동자 중 매일 AI를 쓰는 사람은 16%뿐이었습니다. 카드는 &ldquo;도구는 싸다. 그 도구를 쓰는 기술이 드물다. 그 격차가 기회다&rdquo;라고 정리합니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>원문 도해</th><th>대부분의 노동자 84%</th><th>16%</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">행동</td><td>기다리며 지켜본다 &mdash; &ldquo;AI happens to them&rdquo;</td><td>매일 AI를 쓴다 &mdash; &ldquo;AI works for them&rdquo;</td></tr>
+        <tr><td class="k">한 줄</td><td colspan="2">&ldquo;Be in the 16%, not the 84%.&rdquo; &mdash; 84%가 아니라 16% 안에 있어라</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">위 두 수치(올트먼 발언, 갤럽 2026년 8월)는 카드가 인용한 값입니다. 이 리포트가 별도로 원 보고서를 확인한 값은 아닙니다(11절 참고).</p>
+</section>
+
+<section id="method">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 속도와 제1원리 (카드 2)</span>
+    <h2>&ldquo;시작부터 끝까지 122일&rdquo; &mdash; 시간에 관한 규칙은 습관이고, 물리학만이 한계다</h2>
+    <p class="sub">섹션 02 &ldquo;How Musk Thinks: Speed Wins&rdquo;와 섹션 03 &ldquo;The First Principles Money Formula&rdquo;.</p>
+  </div>
+
+  <p>머스크가 거대한 AI 슈퍼컴퓨터를 원했을 때, 통상적인 답은 &ldquo;약 2년&rdquo;이었다고 카드는 적습니다. 그는 그것을 받아들이지 않고, 그 일이 실제로 무엇을 필요로 하는지 물었습니다. 그의 팀은 멤피스의 빈 공장을 차지해 테슬라 메가팩 배터리를 포함한 자체 전력을 끌어와 24시간 작업했고, &ldquo;시작부터 끝까지 122일 만에 끝났다&rdquo;고 머스크는 썼습니다. 그 후 92일 만에 두 배로 늘렸습니다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 216" role="img" aria-label="소요 기간 비교: 통상 타임라인 약 2년, 콜로수스 122일, 92일 만에 두 배">
+      <rect x="0" y="0" width="760" height="216" fill="#FFFFFF"/>
+      <text x="40" y="58" font-size="14" font-weight="700" fill="#111820">통상 타임라인</text>
+      <rect x="180" y="38" width="500" height="30" rx="6" fill="#F1EEE7" stroke="#D9D1C0"/>
+      <text x="694" y="58" font-size="14" fill="#5F6B78">약 2년</text>
+      <text x="40" y="116" font-size="14" font-weight="700" fill="#111820">콜로수스</text>
+      <rect x="180" y="96" width="104" height="30" rx="6" fill="#E3EFEC" stroke="#1E5F5B" stroke-width="2"/>
+      <text x="302" y="116" font-size="14" font-weight="700" fill="#1E5F5B">122일</text>
+      <text x="40" y="174" font-size="14" font-weight="700" fill="#5F6B78">두 배 확장</text>
+      <rect x="180" y="154" width="78" height="30" rx="6" fill="#E3EFEC" stroke="#9CC4BD" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="276" y="174" font-size="14" fill="#5F6B78">+92일</text>
+      <text x="40" y="206" font-size="11.5" fill="#8A939C">원문 도해(통상 vs 122일)에 92일 확장 행을 더함</text>
+    </svg>
+    <figcaption><b>그림 2.</b> &ldquo;Same job, a fraction of the time.&rdquo; 같은 일을 몇 분의 1의 시간에. 맨 아래 행은 카드 2 본문의 &ldquo;그 후 92일 만에 두 배로&rdquo;를 더해 그린 것입니다.</figcaption>
+  </figure>
+
+  <p>카드의 핵심 문장은 이렇습니다. &ldquo;시간이 얼마나 걸리는지에 관한 대부분의 &lsquo;규칙&rsquo;은 그저 습관이다. 물리학이 실제 한계를 정한다. 나머지는 모두 의심할 수 있다.&rdquo; 이것을 독자의 목표에 적용해 보라고 말합니다. 누군가 사업을 세우는 데 5년이 걸린다고 하면 왜인지 물어라, AI가 리서치하고 쓰고 만든다면 많은 타임라인이 줄어들 수 있다는 것입니다.</p>
+  <div class="rulebox"><b>Rule 02</b>일이 실제로 무엇을 필요로 하는지 물어라. 사람들이 보통 얼마나 걸리는지가 아니라. <span style="color:#5E9B92;">(&ldquo;Ask what the job truly needs, not how long people usually take.&rdquo;)</span></div>
+
+  <h3>섹션 03 &mdash; The First Principles Money Formula</h3>
+  <p>부자가 되는 일을 &lsquo;기본 부품&rsquo;으로 쪼갭니다. 사람들은 가치에 돈을 냅니다: 풀린 문제, 절약된 시간, 벌어들인 돈. 더 많은 사람을 도울수록 더 많이 법니다. 그러면 AI는 무엇의 비용을 무너뜨리는가. 글쓰기&middot;코딩&middot;디자인&middot;리서치가 예전의 일부 비용밖에 안 들게 만듭니다. 그래서 돈은 &ldquo;여전히 희소한 것&rdquo;으로 이동합니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>AI가 싸게 만든 것<br><span style="font-weight:400;text-transform:none;letter-spacing:0;">AI made cheap</span></th><th>여전히 희소해 돈이 되는 것<br><span style="font-weight:400;text-transform:none;letter-spacing:0;">Still rare, pays more</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">글 초안 쓰기</td><td>무엇을 말할지 아는 것</td></tr>
+        <tr><td class="k">코드 쓰기</td><td>무엇을 만들지 아는 것</td></tr>
+        <tr><td class="k">리서치</td><td>옳은 판단을 내리는 것</td></tr>
+        <tr><td class="k">디자인</td><td>취향과 신뢰</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:18px;">카드는 PwC의 2026년 연구(10억 개가 넘는 채용 광고)를 인용합니다. &ldquo;AI가 필요한 전문성을 높여 주는 일자리는 다른 일자리보다 두 배 빠르게 성장하고 있으며, 2021년 이후 임금 성장률은 42% 더 빠르다&rdquo;는 내용입니다. 그리고 &ldquo;다시 말해: AI는 사람을 쓸모없게 만들지 않는다. AI를 잘 쓰는 사람을 훨씬 더 가치 있게 만든다&rdquo;로 정리합니다.</p>
+  <div class="rulebox"><b>Rule 03</b>AI에게 싼 부분을 시키고, 희소한 부분으로 돈을 받아라. <span style="color:#5E9B92;">(&ldquo;Let AI do the cheap part. Get paid for the rare part.&rdquo;)</span></div>
+</section>
+
+<section id="doors">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 다섯 개의 머니 도어 (카드 3~5)</span>
+    <h2>부의 문은 다섯 개, 열쇠는 하나 &mdash; &ldquo;AI + 제1원리&rdquo;</h2>
+    <p class="sub">섹션 04 &ldquo;The 5 Money Doors of 2027&rdquo;에서 한 문씩 들어갑니다(섹션 05~09). 카드 3 오른쪽&middot;4 왼쪽&middot;5 왼쪽&middot;5 오른쪽&middot;6 왼쪽 순서입니다.</p>
+  </div>
+
+  <p>섹션 04는 부자가 되는 길을 다섯 가지로 압축합니다. &ldquo;기술에 더 높은 값을 받거나, 서비스를 팔거나, 제품을 팔거나, 오디언스를 만들거나, 성장하는 자산을 소유하거나.&rdquo; AI는 이 다섯 문을 여는 것을 모두 쉽게 만듭니다. 다만 다섯 개를 다 열 필요는 없습니다. 대부분은 문 1이나 2로 시작해 첫 AI 소득을 얻고, 그다음 문을 엽니다. 각 문은 서로를 먹여 살립니다 &mdash; 기술이 고객을 데려오고, 고객이 오디언스에 줄 이야기를 주고, 오디언스가 제품을 사고, 그 수익으로 더 많이 소유하게 됩니다. 머스크도 같은 식이었다고 카드는 말합니다: 기술을 팔았고, 제품을 만들었고, X에서 가장 큰 오디언스를 모았고, 거의 모든 것을 자기 회사 소유로 옮겼습니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th class="num">문</th><th>이름</th><th>원문 한 줄</th><th>이 리포트의 한 줄</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="k">기술 (Skills)</td><td>get paid more at work</td><td>직장에서 AI 스킬로 더 높은 몸값</td></tr>
+        <tr><td class="num">2</td><td class="k">서비스 (Services)</td><td>sell results to businesses</td><td>기업에 &lsquo;결과&rsquo;를 팔기</td></tr>
+        <tr><td class="num">3</td><td class="k">제품 (Products)</td><td>build apps without code</td><td>코드 없이 앱&middot;도구 만들기</td></tr>
+        <tr><td class="num">4</td><td class="k">오디언스 (Audience)</td><td>own people&rsquo;s attention</td><td>사람들의 주목을 소유하기</td></tr>
+        <tr><td class="num">5</td><td class="k">소유 (Ownership)</td><td>own a piece of the future</td><td>미래의 한 조각을 소유하기</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">원문 도해의 캡션: &ldquo;Five doors, one key: AI plus first principles.&rdquo; 섹션 04의 규칙: &ldquo;한 번에 문 하나를 열어라. 그런 다음 그 돈으로 다음 문을 열어라.&rdquo;</p>
+
+  <h3>문 1 &mdash; AI 스킬로 더 많이 받기 (섹션 05)</h3>
+  <p>&ldquo;가장 빠른 문&rdquo;입니다. PwC 2026 AI Jobs Barometer에 따르면 AI 스킬을 가진 노동자는 평균 62%의 임금 프리미엄을 받고, 이는 1년 전의 57%에서 오른 수치입니다. 같은 연구에서 AI 스킬을 요구하는 일자리는 69% 늘었고, 전체 일자리 시장은 9% 늘었습니다. &ldquo;회사는 AI를 쓸모 있게 만들 수 있는 사람에게 돈을 낸다&rdquo;는 것입니다.</p>
+  <ol class="steps">
+    <li><b>직장에서 고통스러운 작업 하나를 고르고, AI가 더 빨리 하게 하라.</b></li>
+    <li><b>결과를 측정하라:</b> 절약한 시간, 벌어들인 돈.</li>
+    <li><b>상사에게 보여 주고, 팀을 가르쳐라.</b></li>
+    <li><b>증거를 들고 더 큰 역할이나 인상을 요구하라.</b></li>
+  </ol>
+  <p>사업을 시작하지 않더라도 이 문 하나로 2027년의 소득을 바꿀 수 있고, 대체되기 어려워지며, 여기서 배우는 모든 것이 다른 네 문을 먹여 살린다고 카드는 덧붙입니다.</p>
+  <div class="rulebox"><b>Rule 05</b>직장에서 AI가 통하게 만드는 사람이 되어라. <span style="color:#5E9B92;">(&ldquo;Be the person who makes AI pay off at work.&rdquo;)</span></div>
+
+  <h3>문 2 &mdash; 시간이 아니라 결과를 팔기 (섹션 06)</h3>
+  <p>수백만 소기업이 AI를 필요로 하지만 배울 시간이 없습니다. &ldquo;그것이 두 번째 문이다: 그들을 대신해 해주고 매월 급여를 받아라.&rdquo; &lsquo;AI&rsquo;를 팔지 말고, 그들이 이미 원하는 결과를 팔라고 합니다. 카드가 든 예시 네 가지는 이렇습니다.</p>
+  <ol class="steps">
+    <li><b>모든 신규 리드를 5분 안에 답변</b>해 주기</li>
+    <li><b>영상 하나로 월 30개 게시물</b> 만들기</li>
+    <li><b>그들이 자는 동안 작성되는 주간 리포트</b></li>
+    <li><b>미납 인보이스를 정중하게 독촉</b>해 주기</li>
+  </ol>
+  <p>가격은 당신이 걸리는 시간이 아니라 그들에게 결과가 갖는 가치로 매깁니다. 월 500달러 고객 5곳이면 월 2,500달러, 20곳이면 월 10,000달러입니다. &ldquo;예시 숫자지만 계산은 단순하다&rdquo;고 카드는 말합니다. 첫 고객이 가장 어렵습니다. 이미 아는 사람(친구의 가게, 단골 치과, 동네 헬스장)부터 시작해 작은 유료 시범을 제안하고, 빠르게 납품하고, 소개를 요청하십시오. 행복한 고객 하나가 보통 다음 고객을 데려옵니다.</p>
+  <div class="rulebox"><b>Rule 06</b>기업은 도구를 사지 않는다. 결과를 산다. <span style="color:#5E9B92;">(&ldquo;Businesses don't buy tools. They buy results.&rdquo;)</span></div>
+
+  <h3>문 3 &mdash; 코드 없이 앱 만들기 (섹션 07)</h3>
+  <p>이제 평문으로 앱을 설명하면 AI가 첫 버전을 만듭니다. 카드는 2025년, 마오르 슐로모(Maor Shlomo)가 6개월밖에 안 된 AI 앱 빌더 Base44를 Wix에 8,000만 달러 현금에 팔았다고 적습니다. 더 많은 사람이 혼자 만듭니다. Carta에 따르면 1인 창업자로 시작한 신규 스타트업 비중은 2019년 23.7%에서 2025년 초 36.3%로 올랐고, Carta는 그 이유로 AI를 꼽습니다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 190" role="img" aria-label="Carta 1인 창업자 비중: 2019년 23.7%, 2025년 초 36.3%">
+      <rect x="0" y="0" width="760" height="190" fill="#FFFFFF"/>
+      <text x="40" y="56" font-size="14" font-weight="700" fill="#5F6B78">2019</text>
+      <rect x="130" y="34" width="237" height="34" rx="6" fill="#F1EEE7" stroke="#D9D1C0"/>
+      <text x="382" y="57" font-size="15" font-weight="700" fill="#5F6B78">23.7%</text>
+      <text x="40" y="124" font-size="14" font-weight="700" fill="#111820">2025년 초</text>
+      <rect x="130" y="102" width="363" height="34" rx="6" fill="#E3EFEC" stroke="#1E5F5B" stroke-width="2"/>
+      <text x="508" y="125" font-size="15" font-weight="700" fill="#1E5F5B">36.3%</text>
+      <text x="40" y="172" font-size="11.5" fill="#8A939C">New startups with a solo founder (Carta) &mdash; 1인 창업 스타트업 비중</text>
+    </svg>
+    <figcaption><b>그림 3.</b> 카드 4의 Carta 막대 도해를 옮긴 것. 카드는 &ldquo;AI를 그 이유로 꼽는다&rdquo;고 적습니다.</figcaption>
+  </figure>
+
+  <p>작게 시작하라고 합니다. 사람들의 짜증을 일으키는 일 하나를 찾아라(예: 과외 수업을 기록하는 교사들), 그리고 그것을 고치는 가장 단순한 앱을 만들어라. 슐로모는 운이 좋았던 게 아니라 경험 많은 빌더로 많은 사람이 가진 문제를 골랐고, 빠르게 출시하고 공개적으로 진척을 공유했다고 카드는 짚습니다. &ldquo;그 레시피를 더 작은 규모로 복사할 수 있다.&rdquo;</p>
+  <div class="rulebox"><b>Rule 07</b>짜증 나는 일 하나를 찾고, 그것을 고치는 가장 작은 앱을 만들어라. <span style="color:#5E9B92;">(&ldquo;Find one painful task. Build the smallest app that fixes it.&rdquo;)</span></div>
+
+  <h3>문 4 &mdash; 오디언스 만들기 (섹션 08)</h3>
+  <p>카드는 머스크의 회사 다음으로 가장 큰 자산이 그의 오디언스일지도 모른다고 씁니다. X에서 가장 많은 팔로워를 가진 계정이고, 그가 한 번 게시하면 시장을 움직이고 제품을 출시하고 인재를 채용할 수 있습니다. 수백만 팔로워는 필요 없습니다. 한 주제에서 당신을 신뢰하는 수천 명이면, 출시하는 모든 제품&middot;서비스에 구매 대기가 있으므로 월급보다 가치 있을 수 있습니다.</p>
+  <ol class="steps">
+    <li><b>수년간 이야기할 수 있는 주제 하나</b>를 골라라.</li>
+    <li><b>AI로 리서치하고 초안을 쓰되, 자기 목소리를 더하라.</b></li>
+    <li><b>매일 게시하고, 배우고 만든 것을 공유하라.</b></li>
+    <li><b>주목을 소득으로 전환하라:</b> 서비스, 제품, 강좌.</li>
+  </ol>
+  <p>머스크는 거의 매일, 수년간 자신이 만드는 것을 공유합니다. &ldquo;당신 수준에서 똑같이 하라. 작업, 결과, 교훈을 보여라. 사람들은 빌더를 신뢰한다.&rdquo;</p>
+  <div class="rulebox"><b>Rule 08</b>주목은 자산이다. 필요해지기 전에 쌓아라. <span style="color:#5E9B92;">(&ldquo;Attention is an asset. Build it before you need it.&rdquo;)</span></div>
+
+  <h3>문 5 &mdash; 미래의 한 조각 소유하기 (섹션 09)</h3>
+  <p>머스크는 월급으로 부자가 되지 않았습니다. 소유함으로 부자가 되었습니다. 재산 거의 전부가 그가 세우고 수십 년간 보유한 회사에 있습니다. 같은 규칙이 어떤 규모에서도 통합니다. AI가 더 벌게 해 줄 때 전부 소비로 사라지게 두지 말고, 고정된 몫을 남겨 이해하고 믿는 것에 장기간 넣으라고 합니다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 150" role="img" aria-label="머스크 패턴: AI 스킬로 벌기, 고정 비율 저축, 수십 년 보유">
+      <rect x="0" y="0" width="760" height="150" fill="#FFFFFF"/>
+      <rect x="30" y="34" width="200" height="66" rx="12" fill="#FBFAF6" stroke="#D9D1C0" stroke-width="2"/>
+      <text x="130" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#111820">벌기 Earn</text>
+      <text x="130" y="84" text-anchor="middle" font-size="12" fill="#5F6B78">AI 스킬로</text>
+      <path d="M240 67 L282 67 M272 57 L282 67 L272 77" fill="none" stroke="#8A939C" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="290" y="34" width="200" height="66" rx="12" fill="#FBFAF6" stroke="#D9D1C0" stroke-width="2"/>
+      <text x="390" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#111820">저축 Save</text>
+      <text x="390" y="84" text-anchor="middle" font-size="12" fill="#5F6B78">고정된 몫</text>
+      <path d="M500 67 L542 67 M532 57 L542 67 L532 77" fill="none" stroke="#8A939C" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="550" y="34" width="200" height="66" rx="12" fill="#E3EFEC" stroke="#1E5F5B" stroke-width="2"/>
+      <text x="650" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#0B4A43">소유 Own</text>
+      <text x="650" y="84" text-anchor="middle" font-size="12" fill="#0B4A43">수십 년 보유</text>
+      <text x="380" y="132" text-anchor="middle" font-size="12" fill="#5F6B78">The billionaire pattern, at your size &mdash; 억만장자의 패턴, 당신 규모로</text>
+    </svg>
+    <figcaption><b>그림 4.</b> 카드 5의 &ldquo;Earn with AI skills &rarr; Save a fixed share &rarr; Own for decades&rdquo; 도해를 옮긴 것. 오른쪽 상자 글자는 가운데 정렬입니다.</figcaption>
+  </figure>
+
+  <p>&ldquo;도박이 아니다. 유행에 베팅하는 것도 아니다. 해마다 꾸준히 소유하는 것뿐이다. 소득은 당신의 시간을 산다. 소유는 자유를 산다.&rdquo; 시간이 비밀 재료입니다. 머스크는 가장 큰 베팅을 20년 넘게 들었고, 수십 년간 계속 자라는 돈은 1년에 버는 어떤 것보다 훨씬 커질 수 있습니다. 순서는 &ldquo;비상금 먼저, 그다음 천천히, 인내심 있게 소유하라&rdquo;입니다.</p>
+  <div class="rulebox"><b>Rule 09</b>AI로 벌고, 인내심으로 소유하라. <span style="color:#5E9B92;">(&ldquo;Earn with AI. Own with patience.&rdquo;)</span></div>
+</section>
+
+<section id="tools">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 멍청이 지수와 10배 사고 (카드 6)</span>
+    <h2>&#36;600 vs &#36;80, 같은 금속의 7배 격차 &mdash; 그리고 10%가 아니라 10배</h2>
+    <p class="sub">섹션 10 &ldquo;Use Musk&rsquo;s Idiot Index&rdquo;와 섹션 11 &ldquo;Think 10x, Not 10%&rdquo;.</p>
+  </div>
+
+  <p>머스크는 어떤 제품이든 간단한 숫자로 판단합니다. 그가 &lsquo;멍청이 지수(idiot index)&rsquo;라 부르는 값, 즉 완성품 가격을 원자재 비용으로 나눈 것입니다. 숫자가 크면 공정 어딘가가 멍청하다는 뜻입니다. 2012년 그는 배터리를 이렇게 설명했습니다. 배터리 팩은 킬로와트시당 약 600달러지만, 그 안의 금속은 시장에서 사면 약 80달러입니다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 190" role="img" aria-label="멍청이 지수: 배터리 팩 kWh당 600달러 vs 원자재 약 80달러, 7배 격차">
+      <rect x="0" y="0" width="760" height="190" fill="#FFFFFF"/>
+      <text x="40" y="58" font-size="14" font-weight="700" fill="#111820">배터리 팩</text>
+      <rect x="180" y="34" width="480" height="36" rx="6" fill="#F1EEE7" stroke="#D9D1C0"/>
+      <text x="674" y="58" font-size="15" font-weight="700" fill="#111820">$600 / kWh</text>
+      <text x="40" y="124" font-size="14" font-weight="700" fill="#111820">원자재</text>
+      <rect x="180" y="100" width="64" height="36" rx="6" fill="#E3EFEC" stroke="#1E5F5B" stroke-width="2"/>
+      <text x="258" y="124" font-size="15" font-weight="700" fill="#1E5F5B">약 $80</text>
+      <text x="40" y="174" font-size="12" fill="#8A939C">Same metals, a 7x price gap &mdash; 같은 금속, 7배 가격 격차</text>
+    </svg>
+    <figcaption><b>그림 5.</b> 카드 6의 배터리 멍청이 지수 도해를 옮긴 것. 카드는 이 격차가 테슬라의 기회가 되었다고 씁니다.</figcaption>
+  </figure>
+
+  <p>&ldquo;이제 그것을 당신의 세계에 적용하라. AI가 있는 지금, 사업이 일을 실제 비용보다 10배 더 비싸게 받는 곳은 어디인가? 모든 큰 격차는 당신을 기다리는 사업이다.&rdquo; 카드가 든 예는 이렇습니다: 하루 만에 AI가 만들어 줄 수 있는 3,000달러짜리 웹사이트, 몇 분 만에 초안이 나오는 500달러짜리 리포트, 이제 몇 푼밖에 안 드는 시간당 200달러 작업. 옛 가격보다 적게 받고, 더 빨리 납품하고, 그래도 잘 버는 방법입니다.</p>
+  <div class="rulebox"><b>Rule 10</b>사람들이 과하게 내는 곳을 찾아라. 그런 다음 더 적게 받고도 이겨라. <span style="color:#5E9B92;">(&ldquo;Find where people overpay. Then charge less and still win.&rdquo;)</span></div>
+
+  <h3>섹션 11 &mdash; Think 10x, Not 10%</h3>
+  <p>머스크는 조금 더 나아지는 방법을 묻지 않습니다. 무엇이 그것을 10배 더 낫게 만들지 묻습니다. 재사용 로켓, 122일 만에 끝난 슈퍼컴퓨터, AI 에이전트가 돌리는 회사가 그 예입니다. &ldquo;10% 목표는 옛 방법을 유지하게 한다. 10배 목표는 새 도구를 찾게 한다. 바로 그곳에 AI가 들어온다.&rdquo;</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>원문 도해</th><th>10% thinking</th><th>10x thinking</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">태도</td><td>조금 더 열심히 &mdash; 같은 도구, 작은 이득</td><td>방식을 바꿈 &mdash; 새 도구, 큰 도약</td></tr>
+        <tr><td class="k">캡션</td><td colspan="2">&ldquo;Big goals force better methods.&rdquo; &mdash; 큰 목표가 더 나은 방법을 부른다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:18px;">이번 주에 스스로에게 던질 세 질문:</p>
+  <ol class="steps">
+    <li><b>같은 시간에 고객을 10배 더 많이</b> 도울 방법은?</li>
+    <li><b>AI가 일의 90%를 해 준다면 무엇을 만들겠는가?</b></li>
+    <li><b>더 나은 결과로 10배 더 받을 수 있는 것</b>은 무엇인가?</li>
+  </ol>
+  <p>&ldquo;10배를 맞추지 못할 수도 있다. 그러나 거기 겨냥하면 3배는 얻을 수 있고, 그 3배는 10%보다 낫다.&rdquo;</p>
+  <div class="rulebox"><b>Rule 11</b>작은 목표는 옛 습관을 지킨다. 큰 목표는 새 도구를 찾는다. <span style="color:#5E9B92;">(&ldquo;Small goals keep old habits. Big goals find new tools.&rdquo;)</span></div>
+</section>
+
+<section id="warning">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 초기 창과 가짜 부의 함정 (카드 7)</span>
+    <h2>매일 AI를 쓰는 미국 노동자는 16% &mdash; 그리고 딥페이크 &lsquo;머스크 트레이딩&rsquo; 경고</h2>
+    <p class="sub">섹션 12 &ldquo;Your Unfair Advantage: Be Early&rdquo;와 섹션 13 &ldquo;Don&rsquo;t Fall for Fake Riches&rdquo;.</p>
+  </div>
+
+  <p>섹션 12는 &ldquo;이 가이드에서 가장 좋은 소식&rdquo;이라며 갤럽의 미국 직장 내 AI 사용 추적을 들이밉니다. 2026년 8월 기준, 대부분의 노동자가 AI를 거의 쓰지 않습니다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 200" role="img" aria-label="미국 노동자 AI 사용 빈도: 1년에 몇 번 53%, 주 1회 이상 32%, 매일 16%">
+      <rect x="0" y="0" width="760" height="200" fill="#FFFFFF"/>
+      <text x="40" y="56" font-size="13.5" font-weight="600" fill="#111820">1년에 몇 번</text>
+      <rect x="190" y="34" width="450" height="30" rx="6" fill="#F1EEE7" stroke="#D9D1C0"/>
+      <text x="650" y="55" font-size="14" font-weight="700" fill="#5F6B78">53%</text>
+      <text x="40" y="108" font-size="13.5" font-weight="600" fill="#111820">주 1회 이상</text>
+      <rect x="190" y="86" width="272" height="30" rx="6" fill="#F1EEE7" stroke="#D9D1C0"/>
+      <text x="472" y="107" font-size="14" font-weight="700" fill="#5F6B78">32%</text>
+      <text x="40" y="160" font-size="13.5" font-weight="600" fill="#111820">매일</text>
+      <rect x="190" y="138" width="136" height="30" rx="6" fill="#E3EFEC" stroke="#1E5F5B" stroke-width="2"/>
+      <text x="336" y="159" font-size="14" font-weight="700" fill="#1E5F5B">16%</text>
+      <text x="40" y="190" font-size="11.5" fill="#8A939C">How often US workers use AI at work (Gallup, Aug 2026) &mdash; 직장에서 AI를 쓰는 빈도</text>
+    </svg>
+    <figcaption><b>그림 6.</b> 카드 7의 갤럽 막대 도해(53&middot;32&middot;16%)를 옮긴 것. 같은 조사가 카드 1&middot;7에서 두 번 인용됩니다.</figcaption>
+  </figure>
+
+  <p>&ldquo;매일 쓰는 사람은 16%뿐이다. 돈을 더 벌기 위해 쓰는 사람은 더 적다. 매일 AI로 돈을 벌기 시작하면 이미 대부분보다 앞서 있다.&rdquo; 그리고 군중이 오고 있습니다. 갤럽이 2023년에 처음 묻기 시작했을 때는 미국 노동자의 21%만이 가끔이라도 AI를 썼지만, 지금은 절반이 넘습니다. &ldquo;그러나 초기 창은 닫힌다. 모두가 AI를 잘 쓰게 되면 쉬운 승리는 줄어든다. 지금이 움직일 때다, 대부분이 아직 지켜보고 있을 때.&rdquo;</p>
+  <div class="rulebox"><b>Rule 12</b>일찍 움직이는 사람이 큰 보상을 받는다. 늦게 움직이는 사람은 남은 것을 받는다. <span style="color:#5E9B92;">(&ldquo;Early movers get the big rewards. Late movers get the leftovers.&rdquo;)</span></div>
+
+  <h3>섹션 13 &mdash; Don&rsquo;t Fall for Fake Riches</h3>
+  <p>&ldquo;돈이 있는 곳에 사기가 있다.&rdquo; 카드는 가짜 &lsquo;머스크 AI 트레이딩 플랫폼&rsquo;이 딥페이크 영상으로 그가 매일 쉬운 수익을 약속하는 것처럼 쓴다고 경고합니다. 규제 기관이 그런 것들에 대해 경고해 왔고, 머스크는 그런 것을 출시한 적이 없습니다. 카드가 정리한 네 가지 적신호는 이렇습니다.</p>
+  <ol class="steps">
+    <li><b>보장된 수익</b> 또는 매일 수익</li>
+    <li><b>가입하라고 말하는 유명인 영상</b></li>
+    <li><b>일도 기술도 없이</b> 부자가 된다는 말</li>
+    <li><b>암호화폐나 송금으로 즉시 지불</b>하라는 압박</li>
+  </ol>
+  <p>카드는 &ldquo;AI로 만든 진짜 부는 진짜 가치에서 온다: 기술, 서비스, 제품, 인내 있는 소유. 사기 약속보다 느리지만 진짜다&rdquo;라고 씁니다. &lsquo;AI 수입&rsquo; 강좌에도 조심하라고 합니다. &ldquo;이걸 한 뒤 나는 무엇을 할 수 있게 되는가? 실제로 해낸 사람이 누구인가? 자동차와 스크린샷만 보여 준다면 돈을 지켜라.&rdquo;</p>
+  <div class="rulebox"><b>Rule 13</b>공짜 돈처럼 들리면, 그것은 누군가 당신의 돈을 노리는 계획이다. <span style="color:#5E9B92;">(&ldquo;If it sounds like free money, it's someone else's plan for your money.&rdquo;)</span></div>
+</section>
+
+<section id="prompt">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 스킬 스택과 Grok 프롬프트 (카드 8)</span>
+    <h2>학위 대신 다섯 가지 스킬 &mdash; 그리고 그대로 붙여 넣는 12개월 계획 프롬프트</h2>
+    <p class="sub">섹션 14 &ldquo;The 2027 Skill Stack&rdquo;과 섹션 15 &ldquo;Paste This Into Grok&rdquo;. 게시문의 &ldquo;이 문서 분석해서 자기 분야에 적용해 봐&rdquo;라는 권유를 실행하는 부분입니다.</p>
+  </div>
+
+  <p>컴퓨터 공학 학위는 필요 없습니다. &ldquo;함께 작동하는 단순한 기술의 스택&rdquo;이 필요합니다. 카드가 꼽은 다섯 가지와 각각이 돈이 되는 이유는 이렇습니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>스킬</th><th>돈이 되는 이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">명확한 지시<br><span class="note">Clear instructions</span></td><td>AI는 당신이 물은 만큼만 좋다</td></tr>
+        <tr><td class="k">에이전트와 자동화<br><span class="note">Agents and automation</span></td><td>한 사람이 전체 워크플로를 돌린다</td></tr>
+        <tr><td class="k">판매<br><span class="note">Selling</span></td><td>들어본 적 없는 것에는 아무도 돈을 내지 않는다</td></tr>
+        <tr><td class="k">잘 아는 한 분야<br><span class="note">One field you know</span></td><td>AI + 실제 지식은 AI 단독을 이긴다</td></tr>
+        <tr><td class="k">판단<br><span class="note">Judgment</span></td><td>AI의 일을 검사하는 곳에서 신뢰가 나온다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:18px;">카드는 PwC를 인용해 &ldquo;AI가 퍼질수록 판단, 창의성, 리더십 같은 인간 기술이 더 가치 있어진다. AI가 하는 일을 하고, 당신이 결정한다&rdquo;고 씁니다. 첫 기술부터 시작하십시오. 한 달간 매일, AI에게 실제 작업 하나를 주고 &ldquo;무엇을, 누구를 위해, 어떤 형식으로, 어떤 한계로&rdquo; 묻는 연습을 하십시오. 그런 다음 매달 기술을 하나씩 더하라고 합니다.</p>
+  <div class="rulebox"><b>Rule 14</b>AI와 경쟁하지 말고, AI를 지휘하는 법을 배워라. <span style="color:#5E9B92;">(&ldquo;Learn to direct AI, not compete with it.&rdquo;)</span></div>
+
+  <h3>섹션 15 &mdash; Paste This Into Grok</h3>
+  <p>이 프롬프트를 Grok 또는 어떤 AI에 붙여 넣어 제1원리로 당신의 2027년 계획을 세우라고 합니다. 원문은 다음과 같고, 아래에 한국어 옮김을 달았습니다.</p>
+
+  <blockquote class="answer">
+    <span class="tag">COPY-PASTE PROMPT &middot; 원문</span>
+    <span class="en">Act as my wealth coach for 2027. My skills are [skills], I have [hours] hours a week and [amount] to start. Using first principles: list the 5 ways I could earn money with AI this year, ranked by how fast I could get my first income. Pick the best one and explain why. Find one &ldquo;idiot index&rdquo; gap in my field, where people pay far more than the work costs with AI. Give me a 12-month plan with monthly goals, and the first 7 actions for this week. Be honest about risks.</span>
+    <p>&ldquo;2027년 나의 재테크 코치 역할을 해 줘. 내 스킬은 [스킬], 일주일에 쓸 수 있는 시간은 [시간], 시작 자금은 [금액]이야. 제1원리로, 올해 AI로 돈을 벌 수 있는 5가지 방법을 첫 수입까지 걸리는 속도 순으로 정리해 줘. 가장 좋은 하나를 고르고 이유를 설명해. 내 분야에서 사람들이 AI로 드는 작업 비용보다 훨씬 더 내고 있는 &lsquo;멍청이 지수&rsquo; 격차 하나를 찾아 줘. 월별 목표가 있는 12개월 계획과, 이번 주 첫 7개 행동을 알려 줘. 위험에 대해서는 솔직하게.&rdquo;</p>
+    <footer>카드 8 &middot; 섹션 15 &middot; 원문과 한국어 옮김</footer>
+  </blockquote>
+
+  <p>실제 결과를 넣고 매달 다시 실행하라고 합니다. 계획은 배우면서 더 날카로워져야 합니다. 그런 다음 두 가지 후속 질문을 던지십시오. &ldquo;무엇이 나를 막을 수 있고, 각각을 어떻게 고치나?&rdquo; &ldquo;내 분야 최고의 사람은 무엇을 다르게 할까?&rdquo; 답을 머릿속 아이디어가 아니라 달력 위의 작업으로 바꾸라고 합니다.</p>
+  <div class="rulebox"><b>Rule 15</b>AI로 계획하고, 손으로 시작하라. <span style="color:#5E9B92;">(&ldquo;Use AI to plan. Use your hands to start.&rdquo;)</span></div>
+</section>
+
+<section id="plan">
+  <div class="sec-head">
+    <span class="sec-num">09 &mdash; 2027 플랜과 첫 7일 (카드 9)</span>
+    <h2>1분기 첫 1달러에서 4분기 소유까지 &mdash; 그리고 이번 주 7일 실행표</h2>
+    <p class="sub">섹션 16 &ldquo;Your 2027 Money Plan&rdquo;과 섹션 17 &ldquo;Your First 7 Days&rdquo;.</p>
+  </div>
+
+  <p>부자가 되는 것은 한 번의 큰 움직임이 아닙니다. &ldquo;쌓이는 네 개의 분기&rdquo;입니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>시기</th><th>목표</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">1~3월</td><td>AI를 매일 쓰고, AI로 첫 1달러를 벌라</td></tr>
+        <tr><td class="k">4~6월</td><td>고객 5곳을 확보하거나 작은 제품 하나를 출시하라</td></tr>
+        <tr><td class="k">7~9월</td><td>에이전트로 업무를 자동화하라. 가격을 올려라</td></tr>
+        <tr><td class="k">10~12월</td><td>오디언스를 키워라. 매달 소유 자산을 늘려라</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:18px;">각 분기는 이전 분기 위에 쌓입니다. 기술이 소득으로, 소득이 시스템으로, 시스템이 시간을 줍니다. 시간과 돈으로 더 많이 만들고 소유합니다. 매달 세 숫자를 추적하라고 합니다: <b>AI로 번 돈</b>, <b>도운 사람 수</b>, <b>소유 자산에 넣은 돈</b>. 셋 다 오르면 느려 보여도 부자가 되는 중입니다. 분기 첫날에 계획을 검토해 통하는 것은 유지하고 안 통하는 것은 버리며 다음 목표를 조금 더 높게 잡습니다.</p>
+  <div class="rulebox"><b>Rule 16</b>좋은 분기 네 개를 쌓으면 2027년이 당신의 인생을 바꿀 수 있다. <span style="color:#5E9B92;">(&ldquo;Stack four good quarters and 2027 can change your life.&rdquo;)</span></div>
+
+  <h3>섹션 17 &mdash; Your First 7 Days</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th class="num">날</th><th>할 일</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Grok 프롬프트를 실행한다. 첫 번째 머니 도어를 고른다</td></tr>
+        <tr><td class="num">2</td><td>아는 분야에서 멍청이 지수 격차 하나를 찾는다</td></tr>
+        <tr><td class="num">3</td><td>AI로 그 작업을 더 빠르고 더 낫게 해 본다</td></tr>
+        <tr><td class="num">4</td><td>하나의 명확한 결과로 묶어 가격을 붙인다</td></tr>
+        <tr><td class="num">5</td><td>돈을 낼 수 있는 20명에게 메시지를 보낸다</td></tr>
+        <tr><td class="num">6</td><td>만드는 것을 공개적으로 게시한다</td></tr>
+        <tr><td class="num">7</td><td>첫 작업을 납품한다. 피드백을 요청한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:18px;">&ldquo;7일이 당신을 부자로 만들지는 않는다. 기다리는 84%와 당신을 다르게 만들 것이다. 모든 운은 누군가 움직이는 데서 시작된다.&rdquo; 8일째에는 무슨 일이 있었는지 보라고 합니다. 누가 답했나, 누가 냈나, 무엇을 물었나. 하나를 바꿔 일주일을 다시 돌리십시오. &ldquo;대부분의 사람은 두세 번째에 첫 유료 고객을 찾는다.&rdquo; 모든 메시지, 답, 결과를 간단히 기록해 두면 몇 달 뒤 가장 값진 노트가 됩니다.</p>
+  <div class="rulebox"><b>Rule 17</b>이번 주에 시작하라. 월요일도, 다음 달도 아니다. <span style="color:#5E9B92;">(&ldquo;Start this week. Not on Monday. Not next month.&rdquo;)</span></div>
+</section>
+
+<section id="next">
+  <div class="sec-head">
+    <span class="sec-num">10 &mdash; 다음에 오는 것, 그리고 오늘 (카드 10)</span>
+    <h2>&ldquo;2027년 말, 최상위 디지털 노동&rdquo; &mdash; 머스크의 예측과 2008년의 기억</h2>
+    <p class="sub">섹션 18 &ldquo;What Musk Says Comes Next&rdquo;와 섹션 19 &ldquo;The Last Thing&rdquo;.</p>
+  </div>
+
+  <p>2026년 1월 다보스에서 머스크는 AI가 2026년 말, 늦어도 2027년에는 어떤 인간보다 똑똑해질 수 있고, 2030년이나 2031년에는 모든 인류를 합한 것보다 똑똑해질 수 있다고 말했다고 카드는 적습니다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 180" role="img" aria-label="머스크 예측 타임라인: 2027년 말 대부분의 디지털 노동, 2030~31년 인류 합산 초월, 10~20년 뒤 일은 선택">
+      <rect x="0" y="0" width="760" height="180" fill="#FFFFFF"/>
+      <line x1="60" y1="78" x2="700" y2="78" stroke="#D9D1C0" stroke-width="3"/>
+      <circle cx="160" cy="78" r="9" fill="#FFFFFF" stroke="#111820" stroke-width="2.6"/>
+      <circle cx="390" cy="78" r="9" fill="#FFFFFF" stroke="#111820" stroke-width="2.6"/>
+      <circle cx="620" cy="78" r="11" fill="#1E5F5B"/>
+      <text x="160" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#111820">2027년 말</text>
+      <text x="390" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#111820">2030~31년</text>
+      <text x="620" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#1E5F5B">10~20년 뒤</text>
+      <text x="160" y="112" text-anchor="middle" font-size="13" fill="#5F6B78">대부분의 디지털 노동</text>
+      <text x="390" y="112" text-anchor="middle" font-size="13" fill="#5F6B78">인류 합산을 넘어</text>
+      <text x="620" y="112" text-anchor="middle" font-size="13" fill="#5F6B78">일은 선택</text>
+      <text x="380" y="160" text-anchor="middle" font-size="12" fill="#8A939C">Musk&rsquo;s predictions, not guarantees &mdash; 머스크의 예측이지 보장이 아님</text>
+    </svg>
+    <figcaption><b>그림 7.</b> 카드 10의 예측 타임라인(2027년 말 &middot; 2030~31년 &middot; 10~20년 뒤)을 옮긴 것.</figcaption>
+  </figure>
+
+  <p>&ldquo;그의 타임라인은 자주 미뤄진다. 그러나 방향은 분명하고, 그는 언젠가 일하는 것이 선택이 될 수 있다고 말해 왔다.&rdquo; 그는 자기 제국을 걸고 있습니다. xAI를 SpaceX에 합병했고, 태양으로 전력을 공급하는 AI 데이터센터를 우주에 두려고 밀고 있습니다. 가장 부유한 사람이 한 아이디어에 이렇게 크게 베팅하면 주목할 만합니다. &ldquo;앞으로 몇 년이 우리 삶에서 가장 중요한 돈의 창이 될 수 있다. 지금 AI를 배우는 사람들이 회사를 세우고 자산을 소유하고 변화를 이끌 것이다.&rdquo;</p>
+  <div class="rulebox"><b>Rule 18</b>미래를 기다리지 마라. 미래를 만드는 쪽이 되어 부자가 되라. <span style="color:#5E9B92;">(&ldquo;Don't wait for the future. Get rich building it.&rdquo;)</span></div>
+
+  <h3>섹션 19 &mdash; The Last Thing</h3>
+  <p>머스크는 시급 18달러짜리 보일러 일에서 지금 살아 있는 가장 부유한 사람이 되었습니다. 모든 규칙에 의문을 던지고, 남들이 가능하다고 생각하는 것보다 빠르게 움직여서입니다. 카드는 독자에게 같은 생각을 자기 규모로 쓰라고 합니다. &ldquo;문제를 쪼개라. 사람들이 과하게 내는 곳을 찾아라. AI가 싼 부분을 하게 하라. 결과를 팔라. 오디언스를 쌓아라. 만든 것의 한 조각을 소유하라. 그리고 지금 시작하라.&rdquo;</p>
+  <p>머스크조차 이길 수 있을지 확신하지 못했습니다. 2008년 테슬라는 파산까지 3일이 남아 있었고, 그는 살아남는다는 보장 없이 가진 돈을 전부 넣었고, 그래도 움직였습니다. &ldquo;지금부터 1년 뒤, 당신은 두 사람 중 하나다: AI가 세상을 바꾸는 것을 지켜본 사람, 혹은 그것을 도구로 진짜 무언가를 만든 사람.&rdquo;</p>
+  <div class="rulebox"><b>Rule 19</b>2027년은 먼저 움직이는 사람들에게 보상할 것이다. 그중 하나가 되어라. <span style="color:#5E9B92;">(&ldquo;2027 will reward people who move first. Be one of them.&rdquo;)</span></div>
+
+  <div class="callout amber">
+    <h3>원문이 스스로 붙인 단서</h3>
+    <p>&ldquo;This is education, not financial advice. Example numbers are illustrations, not promises. Predictions may not come true.&rdquo; &mdash; 교육용이며 투자 조언이 아닙니다. 예시 숫자는 설명을 위한 것이고 약속이 아니며, 예측은 맞지 않을 수도 있습니다.</p>
+    <p class="small">카드 10 하단 &middot; 카드 10장 모두 하단에 <code>@0xCodard</code> 워터마크</p>
+  </div>
+
+  <h3>한 장으로 줄인 19개의 규칙</h3>
+  <ol class="steps">
+    <li>(섹션 01) &mdash; 별도 규칙 상자 없음 &middot; &ldquo;Be in the 16%, not the 84%.&rdquo;</li>
+    <li>일이 실제로 무엇을 필요로 하는지 물어라.</li>
+    <li>AI에게 싼 부분을 시키고, 희소한 부분으로 돈을 받아라.</li>
+    <li>한 번에 문 하나를 열어라. 그 돈으로 다음 문을 열어라.</li>
+    <li>직장에서 AI가 통하게 만드는 사람이 되어라.</li>
+    <li>기업은 도구가 아니라 결과를 산다.</li>
+    <li>짜증 나는 일 하나를 찾고, 고치는 가장 작은 앱을 만들어라.</li>
+    <li>주목은 자산이다. 필요해지기 전에 쌓아라.</li>
+    <li>AI로 벌고, 인내심으로 소유하라.</li>
+    <li>사람들이 과하게 내는 곳을 찾아라. 더 적게 받고도 이겨라.</li>
+    <li>작은 목표는 옛 습관을 지킨다. 큰 목표는 새 도구를 찾는다.</li>
+    <li>일찍 움직이는 사람이 큰 보상을 받는다.</li>
+    <li>공짜 돈처럼 들리면, 누군가 당신의 돈을 노리는 계획이다.</li>
+    <li>AI와 경쟁하지 말고, AI를 지휘하는 법을 배워라.</li>
+    <li>AI로 계획하고, 손으로 시작하라.</li>
+    <li>좋은 분기 네 개를 쌓으면 2027년이 인생을 바꿀 수 있다.</li>
+    <li>이번 주에 시작하라. 월요일도, 다음 달도 아니다.</li>
+    <li>미래를 기다리지 마라. 미래를 만드는 쪽이 되어 부자가 되라.</li>
+    <li>2027년은 먼저 움직이는 사람들에게 보상할 것이다.</li>
+  </ol>
+</section>
+
+<section id="scope">
+  <div class="sec-head">
+    <span class="sec-num">11 &mdash; 확인 범위 &middot; 출처</span>
+    <h2>어디까지 확인했고, 무엇이 원문 밖에 있나</h2>
+    <p class="sub">2026-12-28 02:19~02:21 KST, 로그인하지 않은 상태의 스레드 웹 화면에서 확인한 내용입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>확인한 것.</b>
+      <p>공유 링크의 실제 리다이렉트 대상(&lsquo;DhdMHtHD-dW&rsquo;), &lt;time&gt; 값(2026-12-27T14:54:35Z), 본문 전문, 카드 10장 전체(미디어 뷰어 차례 넘김, 표시 크기 730&times;912), 각 장의 <code>@0xCodard</code> 워터마크, 조회&middot;좋아요&middot;댓글&middot;리포스트&middot;공유 수치(02:19&middot;02:21 두 번), 노출된 댓글 6개와 작성 시각, 작성자 프로필(표시 이름&middot;소개&middot;링크&middot;토픽&middot;팔로워 1.6만 명&middot;최근 글), 관련 스레드 두 개(hypermin &lsquo;DhWRegHmQmG&rsquo;, tomorrowinsight077 &lsquo;DgjqlOCk0lh&rsquo;).</p></li>
+    <li><b>화면 밖에 있는 것.</b>
+      <p>작성자 프로필은 최근 글 몇 개 뒤 로그인 안내로 막혀 더 오래된 게시물은 보이지 않습니다. 카드 원본 해상도(1080&times;1350 계열로 보이는 비율)는 로그인 없이 730&times;912 사본까지만 받을 수 있어, 아주 작은 글자는 이 사본으로 판독했습니다. 게시문과 카드에는 원문 제작자&middot;발행처를 밝히는 링크가 없고, <code>@0xCodard</code>가 X에서 같은 문서를 올렸는지는 확인하지 않았습니다(&lsquo;관련 스레드&rsquo;의 hypermin 글 표기와 워터마크만 근거).</p></li>
+    <li><b>수치와 해석의 한계.</b>
+      <p>카드가 인용한 수치(샘 올트먼 &lsquo;매년 10배&rsquo;, 갤럽 2026년 8월 16%&middot;53%&middot;32%&middot;2023년 21%, PwC 2026 AI Jobs Barometer 62%&middot;57%&middot;69%&middot;9%&middot;42%, Carta 23.7%&rarr;36.3%, Base44 &lsquo;8,000만 달러&rsquo;, 콜로수스 122일&middot;92일, 배터리 &#36;600 vs &#36;80)는 원문에 적힌 그대로 옮긴 것이며, 이 리포트가 원 보고서&middot;기사를 따로 열어 검증한 값은 아닙니다. 머스크의 다보스 발언과 2008년 테슬라 일화도 카드의 서술입니다. &lsquo;조회 대비 공유가 많아 저장형 콘텐츠&rsquo;라는 해석은 이 리포트의 판단입니다.</p></li>
+  </ol>
+
+  <ul class="chips">
+    <li>#AI 활용</li>
+    <li>#수익화&middot;N잡</li>
+    <li>#일하는 방식</li>
+    <li>#브랜딩&middot;SNS</li>
+  </ul>
+
+  <div class="callout">
+    <h3>카드 10이 적은 참고 문헌 (원문 그대로)</h3>
+    <p style="font-size:13.5px;line-height:1.75;">Musk on X (Jun 2018, Sep 2024, Aug 2026); Musk at USC (2014) and to Bloomberg (2020); xAI (Colossus); Reuters, Bloomberg and Fortune on xAI and SpaceX (2025&ndash;26); Gallup AI at work indicator (Aug 2026); PwC 2026 Global AI Jobs Barometer; Carta (2025); TechCrunch on Base44 (2025); Sam Altman, &ldquo;Three Observations&rdquo; (2025); Musk at Davos (Jan 2026); Walter Isaacson, Elon Musk (2023).</p>
+  </div>
+</section>
+
+<div class="hr-orn">&bull; &bull; &bull;</div>
+
+<footer class="foot">
+  <h4>출처 &middot; 메타</h4>
+  <dl>
+    <dt>원문 스레드</dt>
+    <dd><a href="https://www.threads.com/@topreal_js/post/DhdMHtHD-dW">threads.com/@topreal_js/post/DhdMHtHD-dW</a> (공유 링크 threads.com/share/GKXJmAk_Z)</dd>
+    <dt>관련 스레드</dt>
+    <dd>hypermin &lsquo;일론 머스크식 AI로 첫 100만 달러 만들기 &mdash; 제1원리 사고 가이드 (@0xCodard 원문 기반)&rsquo; <a href="https://www.threads.com/@hypermin/post/DhWRegHmQmG">threads.com/@hypermin/post/DhWRegHmQmG</a> &middot; tomorrowinsight077 &lsquo;일론머스크의 AI 미래전망&rsquo; <a href="https://www.threads.com/@tomorrowinsight077/post/DgjqlOCk0lh">threads.com/@tomorrowinsight077/post/DgjqlOCk0lh</a></dd>
+    <dt>작성자</dt>
+    <dd>topreal_js &middot; &ldquo;뉴재빨- 뉴스는 재밌고 빨라야지&rdquo; &middot; 미국 브레이킹&middot;국내 뉴스&middot;테슬라&middot;주식&middot;코인&middot;AI 뉴스 &middot; 팔로워 1.6만 명</dd>
+    <dt>지표 확인 시점</dt>
+    <dd>2026-12-28 02:19~02:21 KST (비로그인) &mdash; 조회 2.0만&middot;좋아요 281&middot;댓글 6&middot;리포스트 132&middot;공유 836</dd>
+  </dl>
+  <p class="fine">이 리포트는 공개 스레드 게시물과 첨부 카드 10장을 직접 확인해 옮긴 것입니다. 카드의 영문 제목&middot;표기는 필요할 때 괄호로 병기했고, 카드가 인용한 통계는 원문의 인용을 그대로 따른 것이며 이 리포트가 별도 검증한 값이 아닙니다.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>온톨로지가 뭐라고 생각해? — 지식 그래프가 아니라 &ldquo;세상을 이해하는 방식&rdquo;, 노하우를 AI에 이식하는 수단 (@mcgrawww.feathers)</title>
+<meta name="description" content="@mcgrawww.feathers의 스레드 「온톨로지가 뭐라고 생각해?」 — 온톨로지를 지식 그래프·Neo4j가 아닌 &lsquo;세상을 이해하는 방식&rsquo;으로, 같은 데이터를 보는 &lsquo;해상도의 차이&rsquo;와 &lsquo;노하우의 이식&rsquo;, 팔란티어와 &lsquo;추론의 자동화&rsquo;, 고성장·저고용 시대의 일자리까지 9개 글과 댓글 토론을 담은 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#C5DBD6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CBE0DC;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#1B2650;}
+  .metabar li.hot span{color:#6C7BA8;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  pre.prompt{
+    margin:0 0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 24px;font-family:var(--mono);
+    font-size:13.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    box-shadow:var(--shadow);
+  }
+  pre.prompt .pt{color:var(--accent);font-weight:700;}
+  .code-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    font-size:12.5px;color:var(--muted);margin:0 0 10px;
+  }
+  .code-head .badge{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .code-head .src{color:var(--muted-2);font-size:12px;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#1B2650;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#1B2650;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .step{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--line);}
+  .step:last-of-type{border-bottom:0;}
+  .step h3{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step h3 .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:0 0 auto;
+  }
+  .step .quote{
+    margin:0 0 12px;padding:14px 16px;background:#FBFAF6;border:1px solid var(--line);
+    border-radius:10px;font-size:14.6px;line-height:1.78;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .step .quote span{display:block;}
+  .step .quote .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin-bottom:6px;}
+  .step p{font-size:15.5px;line-height:1.75;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#1B2650;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #B7D3CE;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,pre.prompt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,pre.prompt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@mcgrawww.feathers</b><span class="dot"></span>
+    <span>2026-12-28</span>
+  </div>
+  <h1>온톨로지가 뭐라고 생각해?
+    <span class="thin">&ldquo;지식 그래프 &middot; Neo4j&rdquo;가 아니라 &lsquo;세상을 이해하는 방식&rsquo; &mdash; 개인의 노하우를 AI에 이식하는 수단, 그리고 고성장&middot;저고용의 일자리</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@mcgrawww.feathers</strong>(AI Threads 토픽 &middot; 프로필 &ldquo;나 대신 일하는 ai 만들어드려요&rdquo; &middot; 팔로워 934명)가 2026-12-28 10:49~10:50 KST, 26초 사이에 연달아 올린 <strong>9개 글 스레드</strong>입니다. 온톨로지를 기술 구현이 아니라 <strong>&lsquo;세상을 이해하는 방식&rsquo;</strong>으로 정의하고, 같은 데이터를 보는 <strong>&lsquo;해상도의 차이&rsquo;</strong>에서 출발해, 경력 10년 차의 노하우를 AI에 옮기는 <strong>&lsquo;노하우의 이식&rsquo;</strong>과 <strong>고성장&middot;저고용</strong> 시대의 일자리까지 밀고 갑니다. 올린 지 11시간여 만에 조회 6.1천&middot;좋아요 32가 붙었고, 댓글에서는 프런티어 모델 시대에도 온톨로지가 필요한지를 두고 작성자와 문답이 오갔습니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 6.1천</li>
+    <li><span>좋아요</span> 32</li>
+    <li><span>댓글</span> 12</li>
+    <li><span>리포스트</span> 2</li>
+    <li><span>공유</span> 28</li>
+    <li class="hot"><span>확인</span> 2026-12-28 22:38 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@mcgrawww.feathers/post/DheXHQFHx1Q" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#define"><b>02</b>세상을 이해하는 방식</a>
+    <a href="#resolution"><b>03</b>해상도의 차이</a>
+    <a href="#transfer"><b>04</b>추론 사슬과 노하우의 이식</a>
+    <a href="#shift"><b>05</b>추론의 자동화</a>
+    <a href="#debate"><b>06</b>댓글 토론</a>
+    <a href="#author"><b>07</b>작성자와 지표</a>
+    <a href="#text"><b>08</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>&ldquo;온톨로지&rdquo;를 지식 그래프가 아니라 &lsquo;세상을 이해하는 방식&rsquo;으로 읽는 9개 글</h2>
+  <ol>
+    <li><b>무엇을 올렸나.</b> AX 컨설팅을 하는 대표님들과 이야기하다 보면 &lsquo;온톨로지&rsquo;가 자주 등장하는데, 막상 물으면 지식 그래프 &middot; 객체와 관계 &middot; Neo4j 같은 기술 구현 얘기로 흐른다며 &ldquo;조금 다른 관점&rdquo;에서 출발한 <em>9개 글</em>입니다. 2026-12-28 10:49:53부터 10:50:19까지 <em>26초</em> 사이에 올렸습니다.</li>
+    <li><b>온톨로지 = &lsquo;세상을 이해하는 방식&rsquo;.</b> 정치&middot;주식시장&middot;탁구&middot;롤을 &ldquo;이해하는 방식&rdquo;이 모두 다르듯, 같은 롤 화면을 보고도 페이커와 내가 보는 세상이 다르다는 것을 <em>&lsquo;해상도의 차이&rsquo;</em>라고 부릅니다. 회계법인 업무 자동화 프로젝트에서 같은 서류를 본 회계사는 중요한 정보&middot;연결&middot;예외를 더 읽어냈고, 철수&middot;영희&middot;민수 가족 예시에서는 공유된 개념&middot;용어&middot;관계&middot;규칙 덕에 &lsquo;외할아버지&rsquo;가 유추됩니다. <em>이런 개념과 관계를 명시적으로 정의한 체계가 온톨로지</em>입니다.</li>
+    <li><b>왜 AI 시대인가.</b> 회사의 일은 <em>비정형 데이터 &rarr; 사람의 추론 &rarr; 정형 데이터 &rarr; 사람의 추론 &rarr; 의사결정 &rarr; 실행</em>의 반복이고, 여기서 가장 비싼 자원은 사람의 추론입니다. 경력 10년 차의 고연봉은 그 영역의 높은 해상도(경험&middot;직관&middot;노하우&middot;암묵지)에 대한 값이며, 그 판단 기준을 AI가 쓸 수 있게 하는 것이 <em>&lsquo;노하우의 이식&rsquo;</em>입니다. 팔란티어는 고객&middot;제품&middot;계약의 관계 위에 결정&middot;행동까지 연결해 회사의 생각과 행동을 소프트웨어에 담는다고 봅니다.</li>
+    <li><b>일자리 경고.</b> 구글&middot;아마존&middot;우버의 &lsquo;연결의 혁신&rsquo; 다음은 <em>&lsquo;추론의 자동화&rsquo;</em>이며, &ldquo;기업이 성장하면 고용이 늘어난다&rdquo;는 공식이 깨지는 <em>고성장&middot;저고용</em> 시대가 상당 기간 이어질 것이라 봅니다. &ldquo;온톨로지는 개인의 노하우를 AI에 이식하기 위한 핵심 수단&rdquo;, &ldquo;노하우가 이식될수록 회사 운영 전반이 자동화&rdquo;, &ldquo;고용주가 더 적은 사람으로 더 많은 일을 할 수 있다고 판단하는 순간 너를 해고할 수도 있어&rdquo;. 그리고 &ldquo;회사에서 일하면서 쌓은 업무 노하우가 회사의 자산일까?&rdquo;</li>
+    <li><b>반응과 토론.</b> 2026-12-28 22:38 KST 비로그인 기준 조회 6.1천회 &middot; 좋아요 32 &middot; 댓글 12 &middot; 리포스트 2 &middot; 공유 28. kooooo0ka가 &ldquo;온톨로지화는 노동 집약적인데 프런티어 모델이 더 똑똑해지면 온톨로지화가 필요한가&rdquo;라고 묻자, 작성자는 &ldquo;범용 온톨로지 설계의 효용은 줄겠지만 기업이 축적해 온 의사결정의 맥락과 노하우는 고유한 경쟁력&rdquo;이라며 기업 내부의 온톨로지화는 빠를수록 좋다고 답했습니다. lavely_haevely_kim은 &ldquo;여태까지 읽어본 글 중 온톨로지가 젤 잘 이해되는 글&rdquo;이라고 남겼습니다.</li>
+  </ol>
+</section>
+
+<section id="define">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 세상을 이해하는 방식</span>
+    <h2>온톨로지는 기술이 아니라 &lsquo;세상을 이해하는 방식&rsquo; &mdash; 첫 글은 왜 이렇게 묻나</h2>
+    <p class="sub">원문은 온톨로지를 지식 그래프 &middot; 객체와 관계 &middot; Neo4j의 동의어처럼 말하는 흐름에서 한 발 물러섭니다. &lsquo;구현&rsquo;이 아니라 &lsquo;이해&rsquo;를 보는 관점입니다.</p>
+  </div>
+
+  <p>첫 글은 이렇게 시작합니다. <strong>&ldquo;요즘 AX 컨설팅을 하는 대표님들과 이야기하다 보면 &lsquo;온톨로지&rsquo;라는 단어가 정말 자주 등장해.&rdquo;</strong> 그러면서 막상 온톨로지가 뭐냐고 물으면 &ldquo;지식 그래프, 객체와 관계, Neo4j 등등 대부분 기술적인 구현에 관한 이야기로 이어져&rdquo;라고 짚습니다. 작성자는 &ldquo;조금 다른 관점에서 온톨로지에 대해 이야기해 보려고 해. 그리고 이게 왜 결국 우리의 일자리와 연결되는지도&rdquo;라고 예고합니다.</p>
+
+  <p>두 번째 글의 답은 한 문장입니다. <strong>온톨로지 = &lsquo;세상을 이해하는 방식&rsquo;.</strong> 여기서 &lsquo;세상&rsquo; 자리에는 다양한 단어가 들어갑니다.</p>
+
+  <ul class="chips" aria-label="원문이 든 예시">
+    <li>정치를 이해하는 방식</li>
+    <li>주식시장을 이해하는 방식</li>
+    <li>탁구를 이해하는 방식</li>
+    <li>롤을 이해하는 방식</li>
+  </ul>
+
+  <div class="pull">
+    <p>&ldquo;같은 롤 화면을 보고 있어도 페이커와 내가 보고 있는 세상은 전혀 다르겠지? 나는 이걸 &lsquo;해상도의 차이&rsquo;라고 표현해.&rdquo;</p>
+    <cite>원문 &middot; @mcgrawww.feathers &middot; 2번째 글 (2026-12-28 10:49:56 KST)</cite>
+  </div>
+
+  <p>기술적인 구현(그래프, 객체, 관계)은 같은 화면을 어떻게 &lsquo;저장&rsquo;할까의 문제인데, 첫 글의 질문은 같은 화면을 어떻게 &lsquo;다르게 이해&rsquo;하는지의 문제입니다. 이 리포트에서 키워드 <strong>온톨로지</strong>가 나오는 지점도 모두 이 축 위에 있습니다 &mdash; 온톨로지는 &ldquo;세상을 이해하는 방식&rdquo;을 남에게 옮길 수 있게 <strong>개념과 관계를 명시적으로 정의</strong>한 것입니다.</p>
+
+  <div class="callout amber">
+    <h3>리포트 보충 &mdash; 공개 자료가 정의하는 온톨로지</h3>
+    <p>컴퓨터과학에서의 온톨로지는 Tom Gruber가 1993년 논문에서 정리한 <strong>&ldquo;개념화의 명시적 명세(explicit specification of a conceptualization)&rdquo;</strong>가 널리 인용됩니다. 곧 관심 영역의 객체&middot;개념&middot;관계를 클래스(개념), 속성, 관계 같은 어휘로 정의하고, 그 의미와 제약을 명시한다는 뜻입니다(이후 W3C의 OWL 같은 표준으로도 표현). 원문의 &ldquo;개념과 관계를 명시적으로 정의한 체계&rdquo;라는 표현이 이 정의와 맞닿아 있습니다.</p>
+    <p class="small">다만 원문은 구현 formalism(그래프 DB &middot; OWL &middot; Neo4j 등)이 아니라 &lsquo;이해의 방식&rsquo;과 &lsquo;해상도&rsquo;를 강조하며, 사람&middot;AI가 같은 것을 다르게 읽지 않도록 옮기는 문제로 끌고 갑니다. 출처: tomgruber.org &ldquo;A Translation Approach to Portable Ontology Specifications&rdquo;(1993), &ldquo;Ontology (Definition)&rdquo;.</p>
+  </div>
+</section>
+
+<section id="resolution">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 해상도의 차이</span>
+    <h2>같은 서류를 봐도 회계사는 더 읽는다 &mdash; &lsquo;해상도의 차이&rsquo;와 외할아버지 문제</h2>
+    <p class="sub">원문은 롤(게임)의 비유를 현업으로 옮긴 뒤, 누구나 아는 가족 관계 예시로 &lsquo;온톨로지&rsquo;의 최소 정의를 만듭니다.</p>
+  </div>
+
+  <p>세 번째 글은 작성자의 경험입니다. 회계법인의 업무 자동화 프로젝트에서 &ldquo;나와 회계사님은 분명 같은 서류를 보고 있는데 회계사님은 내가 발견하지 못하는 수많은 정보를 읽어내고 계셨어&rdquo; &mdash; 어떤 정보가 중요하고, 어떤 정보들이 서로 연결되어 있고, 어떤 경우에 예외가 발생하는지. 같은 데이터를 <strong>서로 다른 해상도</strong>로 보고 있었던 것입니다. 글은 질문으로 닫힙니다. <strong>&ldquo;그런데 이 해상도를 어떻게 다른 사람에게 전달할 수 있을까?&rdquo;</strong></p>
+
+  <blockquote>
+    <span class="tag">원문 &middot; 3번째 글 &middot; 2026-12-28 10:50:00 KST</span>
+    <p>최근 회계법인의 업무 자동화 프로젝트를 진행하면서 이걸 정말 많이 느꼈어.<br>
+    나와 회계사님은 분명 같은 서류를 보고 있는데 회계사님은 내가 발견하지 못하는 수많은 정보를 읽어내고 계셨어.<br>
+    어떤 정보가 중요하고 어떤 정보들이 서로 연결되어 있고 어떤 경우에 예외가 발생하는지.<br>
+    우리는 같은 데이터를 서로 다른 해상도로 보고 있었던 거야.<br>
+    그런데 이 해상도를 어떻게 다른 사람에게 전달할 수 있을까?</p>
+  </blockquote>
+
+  <div class="callout teal">
+    <h3>외할아버지 문제 &mdash; 공유된 규칙이 만드는 추론</h3>
+    <p><strong>철수는 영희의 아버지야. 영희는 민수의 어머니야.</strong> 그럼 철수는 민수에게 어떤 사람일까요? 원문에는 &ldquo;철수가 민수의 외할아버지&rdquo;라고 한 적이 없는데도 우리는 이미 압니다. 작성자의 답은 이렇습니다.</p>
+    <p>&ldquo;우리가 가족이라는 영역에 대해 <strong>공통된 개념과 용어, 관계와 규칙</strong>을 공유하고 있기 때문이야. 이런 개념과 관계를 <strong>명시적으로 정의한 체계</strong>가 온톨로지야.&rdquo;</p>
+    <p class="small">&mdash; 이어서 작성자는 &ldquo;이 해상도를 어떻게 다른 사람에게 전달할 수 있을까?&rdquo;라는 질문의 답으로 온톨로지를 놓습니다. 말로 풀어 공유하던 개념&middot;관계&middot;예외를 명시적으로 정의해 두면, 다른 사람도(그리고 AI도) 같은 &lsquo;해상도&rsquo;로 읽을 수 있다는 것입니다.</p>
+  </div>
+
+  <h3>9개 글 한눈에 &mdash; 26초 동안 이어진 이야기</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>글</th><th>시각 (KST)</th><th>한 줄 요지</th></tr></thead>
+      <tbody>
+        <tr><td class="k">①</td><td>10:49:53</td><td>&ldquo;온톨로지가 뭐라고 생각해?&rdquo; &mdash; 지식 그래프&middot;객체와 관계&middot;Neo4j로 흐르는 답에 다른 관점을 제안하고, 일자리와 잇겠다고 예고</td></tr>
+        <tr><td class="k">②</td><td>10:49:56<span class="note">수정됨 표시</span></td><td>온톨로지 = &lsquo;세상을 이해하는 방식&rsquo;. 정치&middot;주식시장&middot;탁구&middot;롤 &rarr; &lsquo;해상도의 차이&rsquo;</td></tr>
+        <tr><td class="k">③</td><td>10:50:00</td><td>회계법인 업무 자동화 프로젝트 &mdash; 같은 서류를 보는 회계사는 더 높은 해상도로 읽는다</td></tr>
+        <tr><td class="k">④</td><td>10:50:03</td><td>철수&middot;영희&middot;민수 &mdash; 공유된 개념&middot;용어&middot;관계&middot;규칙이 &lsquo;외할아버지&rsquo;를 유추하게 한다 = 온톨로지</td></tr>
+        <tr><td class="k">⑤</td><td>10:50:07</td><td>회사의 추론 사슬(비정형 데이터 &rarr; 사람의 추론 &rarr; 정형 데이터 &rarr; 사람의 추론 &rarr; 의사결정 &rarr; 실행), 가장 비싼 자원은 사람의 추론</td></tr>
+        <tr><td class="k">⑥</td><td>10:50:10</td><td>경력 10년 차의 고연봉 = 높은 해상도(경험&middot;직관&middot;노하우&middot;암묵지)의 값, 판단 기준을 AI가 쓰게 하는 &lsquo;노하우의 이식&rsquo;</td></tr>
+        <tr><td class="k">⑦</td><td>10:50:13</td><td>팔란티어 &mdash; 고객&middot;제품&middot;계약의 관계 위에 &lsquo;누가 무엇을 근거로 어떤 결정과 행동을&rsquo;까지 연결</td></tr>
+        <tr><td class="k">⑧</td><td>10:50:16</td><td>&lsquo;연결의 혁신&rsquo;(구글&middot;아마존&middot;우버) 다음은 &lsquo;추론의 자동화&rsquo;, 성장=고용 증가 공식이 깨지는 고성장&middot;저고용</td></tr>
+        <tr><td class="k">⑨</td><td>10:50:19</td><td>세 줄 요약 + 질문 &ldquo;회사에서 일하면서 쌓은 업무 노하우가 회사의 자산일까?&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">시각은 Threads 페이지 time 태그의 UTC 값을 KST로 환산한 값입니다. ②에는 &lsquo;수정됨&rsquo; 표시가 붙어 있습니다.</p>
+</section>
+
+<section id="transfer">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 추론 사슬과 &lsquo;노하우의 이식&rsquo;</span>
+    <h2>회사에서 가장 비싼 자원은 &lsquo;사람의 추론&rsquo; &mdash; 노하우를 AI에 이식한다는 것</h2>
+    <p class="sub">원문은 온톨로지가 토큰 절약이나 정확한 답변용이 아니라, 회사가 돌아가는 과정 자체를 겨냥한다고 말합니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 126" role="img" aria-label="비정형 데이터에서 사람의 추론, 정형 데이터, 사람의 추론, 의사결정, 실행으로 이어지는 흐름">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#8A939C"></path>
+        </marker>
+      </defs>
+      <g style="font-family:var(--sans);font-size:15px;font-weight:600;">
+        <rect x="0" y="28" width="104" height="58" rx="12" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.5"></rect>
+        <text x="52" y="62" text-anchor="middle" fill="#28323D">비정형 데이터</text>
+        <line x1="107" y1="57" x2="126" y2="57" stroke="#8A939C" stroke-width="2" marker-end="url(#ar)"></line>
+        <rect x="131" y="28" width="104" height="58" rx="12" fill="#1E5F5B"></rect>
+        <text x="183" y="62" text-anchor="middle" fill="#FFFFFF">사람의 추론</text>
+        <line x1="238" y1="57" x2="257" y2="57" stroke="#8A939C" stroke-width="2" marker-end="url(#ar)"></line>
+        <rect x="262" y="28" width="104" height="58" rx="12" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.5"></rect>
+        <text x="314" y="62" text-anchor="middle" fill="#28323D">정형 데이터</text>
+        <line x1="369" y1="57" x2="388" y2="57" stroke="#8A939C" stroke-width="2" marker-end="url(#ar)"></line>
+        <rect x="393" y="28" width="104" height="58" rx="12" fill="#1E5F5B"></rect>
+        <text x="445" y="62" text-anchor="middle" fill="#FFFFFF">사람의 추론</text>
+        <line x1="500" y1="57" x2="519" y2="57" stroke="#8A939C" stroke-width="2" marker-end="url(#ar)"></line>
+        <rect x="524" y="28" width="104" height="58" rx="12" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.5"></rect>
+        <text x="576" y="62" text-anchor="middle" fill="#28323D">의사결정</text>
+        <line x1="631" y1="57" x2="650" y2="57" stroke="#8A939C" stroke-width="2" marker-end="url(#ar)"></line>
+        <rect x="656" y="28" width="104" height="58" rx="12" fill="#FFFFFF" stroke="#E6E0D4" stroke-width="1.5"></rect>
+        <text x="708" y="62" text-anchor="middle" fill="#28323D">실행</text>
+      </g>
+      <g style="font-family:var(--sans);font-size:12px;fill:#5F6B78;">
+        <text x="183" y="108" text-anchor="middle">가장 비싼 자원</text>
+        <text x="445" y="108" text-anchor="middle">가장 비싼 자원</text>
+        <text x="576" y="108" text-anchor="middle">CS &middot; 영업 &middot; 회계 &middot; 생산 &middot; 물류 &middot; 기획</text>
+      </g>
+    </svg>
+    <figcaption><b>원문 5번째 글의 흐름.</b> &ldquo;비정형 데이터 &rarr; 사람의 추론 &rarr; 정형 데이터 &rarr; 사람의 추론 &rarr; 의사결정 &rarr; 실행&rdquo;. CS, 영업, 회계, 생산, 물류, 기획 등 수많은 업무에서 이 과정이 반복되고, 여기서 가장 비싼 자원 중 하나가 사람의 추론이라는 설명입니다.</figcaption>
+  </figure>
+
+  <p>원문은 &ldquo;이게 AI 시대에 왜 중요할까? 토큰을 아끼려고? 정확한 답변을 얻으려고?&rdquo;라고 되묻습니다. 온톨로지의 값어치를 RAG&middot;프롬프트 같은 &lsquo;토큰 절약&rsquo;이나 &lsquo;정확한 답변&rsquo;의 수준에 두지 않습니다. 회사가 돌아가는 과정에서 <strong>사람이 하는 추론</strong>이 어디에, 얼마나 비싸게 들어가는지를 먼저 봅니다.</p>
+
+  <blockquote>
+    <span class="tag">원문 &middot; 5번째 글 &middot; 2026-12-28 10:50:07 KST</span>
+    <p>그런데 이게 AI 시대에 왜 중요할까?<br>
+    토큰을 아끼려고? 정확한 답변을 얻으려고?<br>
+    회사가 어떻게 돌아가는지 한번 살펴보자.<br>
+    비정형 데이터 &darr; 사람의 추론 &darr; 정형 데이터 &darr; 사람의 추론 &darr; 의사결정 &darr; 실행<br>
+    CS, 영업, 회계, 생산, 물류, 기획 등 수많은 업무에서 이런 과정이 반복돼.<br>
+    여기서 가장 비싼 자원 중 하나가 사람의 추론이야.</p>
+  </blockquote>
+
+  <h3>&lsquo;노하우의 이식&rsquo; &mdash; 경력 10년 차의 연봉은 무엇의 값인가</h3>
+  <p>이어지는 질문은 &ldquo;기업은 왜 경력 10년 차 직원에게 높은 연봉을 지급할까?&rdquo;입니다. 답은 출근한 연수에 대한 보상이 아니라 <strong>그 사람이 10년 동안 쌓아온 해당 영역에 대한 높은 해상도</strong>입니다. 우리는 이걸 경험, 직관, 노하우 또는 <strong>암묵지</strong>라고 부릅니다. 그런데 &ldquo;그 사람이 무엇을 보고 어떻게 판단하는지 구체적으로 정의할 수 있다면?&rdquo; 그리고 &ldquo;그 판단 기준을 AI가 활용할 수 있다면?&rdquo; &mdash; 작성자는 이걸 <strong>&lsquo;노하우의 이식&rsquo;</strong>이라고 부릅니다.</p>
+
+  <blockquote class="follow">
+    <span class="tag">원문 &middot; 6번째 글 &middot; 2026-12-28 10:50:10 KST</span>
+    <p>기업은 왜 경력 10년 차 직원에게 높은 연봉을 지급할까?<br>
+    10년 동안 출근한 것에 대한 보상일까?<br>
+    그 사람이 10년 동안 쌓아온 해당 영역에 대한 높은 해상도가 필요하기 때문이야.<br>
+    우리는 이걸 경험, 직관, 노하우 또는 암묵지라고 불러.<br>
+    그런데 그 사람이 무엇을 보고 어떻게 판단하는지 구체적으로 정의할 수 있다면?<br>
+    그리고 그 판단 기준을 AI가 활용할 수 있다면?<br>
+    나는 이걸 &lsquo;노하우의 이식&rsquo;이라고 표현하고 싶어.</p>
+  </blockquote>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">26초</span><span class="lab">9개 글 게시 간격</span></div>
+    <div class="metric hl"><span class="num">6단계</span><span class="lab">회사의 추론 사슬</span></div>
+    <div class="metric"><span class="num">10년</span><span class="lab">고연봉의 근거로 든 경력</span></div>
+    <div class="metric"><span class="num">3</span><span class="lab">해상도를 옮기는 예시 (롤 &middot; 회계 &middot; 가족)</span></div>
+    <div class="metric"><span class="num">6.1천</span><span class="lab">조회 (11시간여)</span></div>
+  </div>
+
+  <h3>팔란티어 &mdash; 관계 위에 &lsquo;결정과 행동&rsquo;까지</h3>
+  <p>&ldquo;팔란티어가 흥미로운 이유도 여기에 있어.&rdquo; 원문은 회사에 어떤 고객이 있고 어떤 제품이 있고 어떤 계약이 있고 이들이 서로 어떤 관계를 맺고 있는지에 더해, <strong>&ldquo;어떤 상황에서 누가 무엇을 근거로 어떤 의사결정을 내리고 어떤 행동을 해야 하는지&rdquo;</strong>까지 연결한다고 설명합니다. &ldquo;결국 회사가 어떻게 생각하고 행동하는지를 소프트웨어에 담아내는 거야.&rdquo;</p>
+
+  <blockquote>
+    <span class="tag">원문 &middot; 7번째 글 &middot; 2026-12-28 10:50:13 KST</span>
+    <p>팔란티어가 흥미로운 이유도 여기에 있어.<br>
+    회사에 어떤 고객이 있고 어떤 제품이 있고 어떤 계약이 있고 이들이 서로 어떤 관계를 맺고 있는지.<br>
+    여기에<br>
+    어떤 상황에서 누가 무엇을 근거로 어떤 의사결정을 내리고 어떤 행동을 해야 하는지까지 연결해.<br>
+    결국 회사가 어떻게 생각하고 행동하는지를 소프트웨어에 담아내는 거야.</p>
+  </blockquote>
+
+  <div class="callout amber">
+    <h3>리포트 보충 &mdash; Palantir가 공개한 Foundry Ontology 정의</h3>
+    <p>Palantir의 공식 문서는 Foundry Ontology를 &ldquo;조직의 디지털 트윈&rdquo;이자 &ldquo;조직을 위한 운영 레이어&rdquo;로 설명합니다. 데이터셋&middot;모델을 <strong>객체 타입(object type) &middot; 속성(property) &middot; 링크 타입(link type) &middot; 액션 타입(action type)</strong>에 매핑하고, <strong>의미 요소(objects &middot; properties &middot; links)</strong>와 <strong>운동 요소(actions &middot; functions &middot; 동적 보안)</strong>로 이루어져 있다고 적습니다. 원문이 말한 &lsquo;고객&middot;제품&middot;계약의 관계&rsquo;는 의미 요소에, &lsquo;누가 무엇을 근거로 어떤 의사결정을 내리고 어떤 행동을 해야 하는지&rsquo;는 액션&middot;함수 쪽에 대응합니다.</p>
+    <p class="small">위는 원문에 없는 배경 설명으로, Palantir Docs &ldquo;Ontology &middot; Core concepts&rdquo;와 &ldquo;Ontology building &middot; Overview&rdquo;에서 확인한 정의를 요약한 것입니다. 원문은 Palantir 제품의 세부 구조를 언급하지 않고 &lsquo;회사의 생각과 행동을 소프트웨어에 담는다&rsquo;는 관점에서만 다룹니다.</p>
+  </div>
+</section>
+
+<section id="shift">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 추론의 자동화</span>
+    <h2>&ldquo;기업이 성장하면 고용이 늘어난다&rdquo;는 공식이 깨진다 &mdash; 연결의 혁신에서 추론의 자동화로</h2>
+    <p class="sub">원문이 온톨로지를 일자리와 연결하는 지점입니다. AI 이전의 디지털 혁신을 &lsquo;연결의 혁신&rsquo;으로 묶고, 지금을 &lsquo;추론의 자동화&rsquo;로 대비합니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>회사 (원문 예시)</th><th>무엇을 연결했나</th><th>성장하면</th></tr></thead>
+      <tbody>
+        <tr><td class="k">구글</td><td>사람 &harr; 정보</td><td>더 많은 사람이 필요</td></tr>
+        <tr><td class="k">아마존</td><td>판매자 &harr; 소비자</td><td>더 많은 사람이 필요</td></tr>
+        <tr><td class="k">우버</td><td>운전자 &harr; 승객</td><td>더 많은 사람이 필요</td></tr>
+        <tr><td class="k">지금</td><td><strong>&lsquo;추론의 자동화&rsquo;</strong></td><td>&ldquo;기업이 성장하면 고용이 늘어난다&rdquo;는 공식이 깨지기 시작</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <blockquote style="margin-top:18px;">
+    <span class="tag">원문 &middot; 8번째 글 &middot; 2026-12-28 10:50:16 KST</span>
+    <p>나는 AI 이전의 디지털 혁신을 &lsquo;연결의 혁신&rsquo;이라고 생각해.<br>
+    구글은 사람과 정보를 아마존은 판매자와 소비자를 우버는 운전자와 승객을 연결했어.<br>
+    그 과정에서 기업이 성장하면 더 많은 사람이 필요했지.<br>
+    그런데 지금은 &lsquo;추론의 자동화&rsquo;가 일어나고 있어.<br>
+    기업이 성장하면 고용이 늘어난다는 공식이 깨지기 시작한 거야.<br>
+    나는 앞으로 고성장&middot;저고용의 시대가 상당 기간 지속될 거라고 생각해.</p>
+  </blockquote>
+
+  <div class="callout soft">
+    <h3>세 줄 요약과 마지막 질문 (9번째 글 &middot; 10:50:19 KST)</h3>
+    <p><strong>1.</strong> 온톨로지는 개인의 노하우를 AI에 이식하기 위한 핵심 수단 중 하나야.<br>
+    <strong>2.</strong> 직원들의 노하우가 AI에 이식될수록 회사 운영 전반이 자동화될 거야.<br>
+    <strong>3.</strong> 너의 고용주는 더 적은 사람으로 더 많은 일을 할 수 있다고 판단하는 순간 너를 해고할 수도 있어.</p>
+    <p>&ldquo;그래서 요즘 이런 생각이 들어. <strong>회사에서 일하면서 쌓은 업무 노하우가 회사의 자산일까?</strong>&rdquo;</p>
+  </div>
+
+  <div class="pull">
+    <p>&ldquo;너의 고용주는 더 적은 사람으로 더 많은 일을 할 수 있다고 판단하는 순간 너를 해고할 수도 있어.&rdquo;</p>
+    <cite>원문 &middot; @mcgrawww.feathers &middot; 9번째 글 (2026-12-28 10:50:19 KST)</cite>
+  </div>
+
+  <p>이 대목에서 원문이 온톨로지를 &lsquo;기술 개념&rsquo;이 아니라 <strong>누구의 노하우가 누구의 자산이 되는가</strong>의 문제로 옮긴다는 점이 드러납니다. 앞의 회계사처럼 높은 해상도를 가진 사람의 판단 기준을 명시적으로 정의해 AI가 쓸 수 있게 되면, 그 해상도가 개인의 몸에만 머물지 않고 회사의 시스템에 남습니다. 원문의 마지막 질문은 그 결과를 &lsquo;회사의 자산&rsquo;이라고 불러도 되는지에 대한 물음입니다.</p>
+</section>
+
+<section id="debate">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 댓글 토론</span>
+    <h2>&ldquo;프런티어 모델이 똑똑해지면 온톨로지가 필요한가&rdquo; &mdash; 원문 댓글의 질문과 작성자 답변</h2>
+    <p class="sub">비로그인 화면에서 확인된 댓글은 4개(작성자 답글 1개 포함)입니다. 표시된 댓글 수는 12개이며, 나머지는 로그인 없이 펼칠 수 없었습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; kooooo0ka &middot; 2026-12-28 19:52:12 KST</span>
+    <p>온톨로지화 하는 작업이 굉장히 노동 집약적이잖아요.. 프론티어 모델들이 너무 지능화되어 요즘은 맥락이 부족해도 추론 능력이 너무 높아 그럴싸 하거나 or 온톨로지 작업화 또한 필요한가 라는 생각도 드는데 어떻게 생각 하시나요?</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">작성자 답글 &middot; mcgrawww.feathers &middot; 2026-12-28 20:05:38 KST &middot; 좋아요 1</span>
+    <p>저 역시 프런티어 모델이 고도화될수록 범용적인 온톨로지를 직접 설계하는 일의 효용은 감소할 거라고 생각합니다. 오히려 모델의 추론 능력과 확장성을 제한할 수도 있겠죠.<br>
+    다만 AX 관점에서는 이야기가 조금 달라집니다.<br>
+    동일한 시장 상황을 보고도 투자회사마다 다른 의사결정을 내립니다. 어떤 회사는 매수를 하고 어떤 회사는 매도를 합니다.<br>
+    아무리 뛰어난 모델이라도 어제 이사회에서 결정된 경영 기조까지 스스로 알아낼 수는 없으니까요.<br>
+    프런티어 모델의 지능은 모든 기업이 공유할 수 있지만, 기업이 축적해 온 의사결정의 맥락과 노하우는 고유한 경쟁력으로 남을 거라고 생각합니다.<br>
+    그런 의미에서 저는 기업 내부의 온톨로지화는 빠르게 시작할수록 좋다고 생각합니다.</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; kooooo0ka &middot; 2026-12-28 20:48:33 KST &middot; 좋아요 1</span>
+    <p>결국 어떤 용도이느냐에 따라 많이 갈리지 않을까요? Knowledge base를 데이터화 할 수 있는 방법은 온톨로지화 말고도 많을 것 같아서요. 그럼에도 정말 크리티컬하고 데이터의 정확도가 높은 task일 수록 온톨로지화를 하는게 좋을 것 같아서 여쭤봤습니다. 설명 해주셔서 감사드려요~!</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; lavely_haevely_kim &middot; 2026-12-28 14:58:24 KST &middot; 좋아요 1 &middot; 작성자가 좋아함</span>
+    <p>와 여태까지 읽어본 글 중 온톨로지가 젤 잘 이해되는 글이네여!!! 감사합니다ㅠㅠ</p>
+  </blockquote>
+
+  <p>댓글의 질문은 원문의 주장과 정면으로 맞닙니다. <strong>온톨로지화는 노동 집약적인 작업인데, 프런티어 모델이 맥락 없이도 그럴싸하게 추론하는 시대에 여전히 필요한가?</strong> 작성자의 답은 <strong>범용 온톨로지와 기업 내부 온톨로지를 나눠</strong> 봅니다.</p>
+
+  <ol class="theses">
+    <li><b>인정 &mdash; 범용 온톨로지 설계의 효용은 줄어든다</b>
+      <p>프런티어 모델이 고도화될수록 범용적인 온톨로지를 직접 설계하는 일의 효용은 감소하고, 오히려 모델의 추론 능력과 확장성을 제한할 수도 있다고 작성자도 동의합니다.</p></li>
+    <li><b>AX 관점 &mdash; 같은 시장을 봐도 매수와 매도가 갈린다</b>
+      <p>동일한 시장 상황을 보고도 투자회사마다 다른 의사결정을 내립니다. 어떤 회사는 매수하고 어떤 회사는 매도합니다. 아무리 뛰어난 모델이라도 &ldquo;어제 이사회에서 결정된 경영 기조&rdquo;까지 스스로 알아낼 수는 없다는 설명입니다.</p></li>
+    <li><b>결론 &mdash; 기업이 축적한 맥락·노하우는 고유한 경쟁력</b>
+      <p>프런티어 모델의 지능은 모든 기업이 공유할 수 있지만, 기업이 축적해 온 의사결정의 맥락과 노하우는 고유한 경쟁력으로 남습니다. &ldquo;그런 의미에서 저는 기업 내부의 온톨로지화는 빠르게 시작할수록 좋다&rdquo;고 봅니다. kooooo0ka는 &ldquo;용도에 따라&rdquo;, &ldquo;크리티컬하고 데이터 정확도가 높은 task일수록&rdquo; 온톨로지화가 좋다는 입장으로 정리했습니다.</p></li>
+  </ol>
+
+  <div class="callout soft">
+    <h3>같은 페이지의 &lsquo;관련 스레드&rsquo; &mdash; 반대&middot;회의론도 함께 노출</h3>
+    <p>Threads는 이 글 아래에 다른 작성자들의 관련 글을 &lsquo;관련 스레드&rsquo;로 함께 보여 줍니다(본 스레드의 댓글이 아닙니다). 눈에 띄는 것은 회의론입니다.</p>
+    <p><strong>gptaku_ai</strong>(2026-11-27 &middot; 좋아요 533 &middot; 댓글 63 &middot; 리포스트 177 &middot; 공유 242) &mdash; &ldquo;온톨로지를 보면 초전도체가 떠오름 &hellip; 온톨로지를 구축했다고 하는 사람들 중 체감상 95% 정도는 사기꾼이거나 온톨로지를 제대로 이해하지 못한 사람일거야 &hellip; 개인 레벨에서 제대로 구축하고 운영할 수 있는 수준의 기술이 아니라는 거임&rdquo;. 같은 계정의 2026-05-12 글(좋아요 44 &middot; 댓글 20)은 &ldquo;문서에서 노드 뽑고 관계 연결하고 검색 되게 만든 게 온톨로지는 아니라는 거야 &hellip; 온톨로지는 그래프로 연결된 상태가 아니라 그 연결을 해석하는 규칙을 정의하는 거야&rdquo;라고 구분합니다.</p>
+    <p><strong>ilhyukahn</strong>(12/23 &middot; 온톨로지&middot;지식그래프 화제 글 Top 5 정리) &middot; <strong>iyen.io</strong>(2026-12-07 &middot; 좋아요 7 &middot; &ldquo;조직에 온톨로지를 도입하려면 너무 관계가 복잡해집니다 &hellip; 결정권자가 빌더 한 명이면 정책으로 관계의 복잡도를 줄일 수가 있어서 &hellip; 개인이 오히려 유리할 수도&rdquo;) &middot; <strong>bryanaiphd_</strong>(2026-12-21 &middot; &ldquo;온톨로지씬에서 만난 다섯 가지 속내&rdquo; 유튜브 링크) &middot; <strong>the.patone</strong>(2026-11-28 &middot; 좋아요 5 &middot; &ldquo;고객 현장에서 구축 중인데 실 사례가 아직 많아보이지 않아서요&rdquo;) &middot; <strong>iyen.io</strong> 외. 원문의 &lsquo;이해의 방식&rsquo; 관점은 이 회의론과 정면으로 부딪히는 지점이라, 두 글을 나란히 읽으면 논점이 선명해집니다.</p>
+  </div>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 작성자와 지표</span>
+    <h2>&ldquo;나 대신 일하는 ai 만들어드려요&rdquo; &mdash; @mcgrawww.feathers</h2>
+    <p class="sub">프로필 소개는 &ldquo;나 대신 일하는 ai 만들어드려요&rdquo;, 링크는 직접 운영하는 서비스 페이지 yaap.life, 관심 주제는 AI Threads, 팔로워 934명입니다(2026-12-28 22:40 KST 비로그인 확인).</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>확인 항목 (2026-12-28 22:38~22:45 KST)</th><th>값</th></tr></thead>
+      <tbody>
+        <tr><td class="k">계정</td><td>@mcgrawww.feathers &middot; AI Threads &middot; 팔로워 934명</td></tr>
+        <tr><td class="k">프로필 소개</td><td>나 대신 일하는 ai 만들어드려요</td></tr>
+        <tr><td class="k">링크</td><td>yaap.life &mdash; &ldquo;We&rsquo;ll build the AI that does your company&rsquo;s work for you&rdquo;(기업 업무를 대신하는 AI 스킬 빌드 서비스 소개 페이지, 2026-12-28 확인)</td></tr>
+        <tr><td class="k">이 글 게시</td><td>2026-12-28 10:49:53~10:50:19 KST, 9개 글 (11시간 전 표시)</td></tr>
+        <tr><td class="k">이 글 지표</td><td>조회 6.1천회 &middot; 좋아요 32 &middot; 댓글 12 &middot; 리포스트 2 &middot; 공유 28</td></tr>
+        <tr><td class="k">주제 태그</td><td>AI Threads (게시물 상단 토픽 태그)</td></tr>
+        <tr><td class="k">다른 글</td><td>2026-11-16 &ldquo;요즘 개발을 하다보면 동료 개발자들과 이런식의 대화를 자주해 &hellip; &lsquo;그건 클로드가 알아서&hellip;&rsquo; &hellip; 난 여전히 클로드 코드가 작년에 나왔다는 사실이 정말 놀랍고 무서워&rdquo;(좋아요 6 &middot; 댓글 2 &middot; 리포스트 1)</td></tr>
+        <tr><td class="k">형식</td><td>한 편의 글을 1~2문단짜리 9개 글로 쪼개 연달아 올리는 연작 스레드. 비유(롤 &rarr; 회계 &rarr; 가족) &rarr; 회사 업무 흐름 &rarr; 산업 구조 &rarr; 3줄 요약 &rarr; 질문 순</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:16px;">작성자는 프로필에서 &ldquo;나 대신 일하는 ai 만들어드려요&rdquo;라고 밝히고 있고, 링크된 yaap.life는 &ldquo;업무를 한 번 자세히 설명하면 그다음부터는 한 줄로 끝난다&rdquo;는 식의 <strong>업무 자동화&middot;AI 스킬 빌드 서비스</strong>를 소개합니다. 이번 9개 글도 &lsquo;AX 컨설팅을 하는 대표님들과의 대화&rsquo;에서 출발해 &lsquo;기업 내부의 온톨로지화&rsquo;로 끝난다는 점에서, 작성자가 말하는 &lsquo;노하우의 이식&rsquo;이 곧 자신이 하는 일의 문제의식과 맞닿아 있음을 보여 줍니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 원문 전문</span>
+    <h2>본문 9개 글과 댓글 &mdash; 표기를 그대로 옮겼다</h2>
+    <p class="sub">본문은 게시 원문을 줄바꿈 그대로 옮겼습니다. 시각은 Threads time 태그의 UTC 값을 KST로 환산했고, 첨부 이미지&middot;영상&middot;외부 링크는 없습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">글 ① &middot; @mcgrawww.feathers &middot; 2026-12-28 10:49:53 KST</span>
+    <p>온톨로지가 뭐라고 생각해?<br><br>
+    요즘 AX 컨설팅을 하는 대표님들과 이야기하다 보면 &lsquo;온톨로지&rsquo;라는 단어가 정말 자주 등장해.<br><br>
+    그런데 막상 온톨로지가 뭐라고 생각하시냐고 여쭤보면<br>
+    지식 그래프, 객체와 관계, Neo4j 등등<br>
+    대부분 기술적인 구현에 관한 이야기로 이어져.<br><br>
+    그래서 오늘은 조금 다른 관점에서 온톨로지에 대해 이야기해 보려고 해.<br>
+    그리고 이게 왜 결국 우리의 일자리와 연결되는지도.</p>
+    <footer>@mcgrawww.feathers &middot; <a href="https://www.threads.com/@mcgrawww.feathers/post/DheXHQFHx1Q" target="_blank" rel="noopener" style="color:#1E5F5B">원문 스레드</a> &middot; 2026-12-28 10:49:53 KST &middot; 좋아요 32 &middot; 댓글 12 &middot; 리포스트 2 &middot; 공유 28</footer>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">글 ② &middot; 2026-12-28 10:49:56 KST &middot; 수정됨 표시 &middot; 좋아요 2 &middot; 댓글 1 &middot; 공유 1</span>
+    <p>온톨로지를 한마디로 표현하면<br>
+    &lsquo;세상을 이해하는 방식&rsquo;이야<br>
+    여기서 세상이라는 자리에는 다양한 단어가 들어갈 수 있어.<br>
+    정치를 이해하는 방식 주식시장을 이해하는 방식 탁구를 이해하는 방식 롤을 이해하는 방식<br>
+    같은 롤 화면을 보고 있어도 페이커와 내가 보고 있는 세상은 전혀 다르겠지?<br>
+    나는 이걸 &lsquo;해상도의 차이&rsquo;라고 표현해.</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">글 ③ &middot; 2026-12-28 10:50:00 KST &middot; 좋아요 2 &middot; 댓글 1</span>
+    <p>최근 회계법인의 업무 자동화 프로젝트를 진행하면서 이걸 정말 많이 느꼈어.<br>
+    나와 회계사님은 분명 같은 서류를 보고 있는데 회계사님은 내가 발견하지 못하는 수많은 정보를 읽어내고 계셨어.<br>
+    어떤 정보가 중요하고 어떤 정보들이 서로 연결되어 있고 어떤 경우에 예외가 발생하는지.<br>
+    우리는 같은 데이터를 서로 다른 해상도로 보고 있었던 거야.<br>
+    그런데 이 해상도를 어떻게 다른 사람에게 전달할 수 있을까?</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">글 ④ &middot; 2026-12-28 10:50:03 KST &middot; 좋아요 2 &middot; 댓글 1</span>
+    <p>철수는 영희의 아버지야. 영희는 민수의 어머니야.<br>
+    그럼 철수는 민수에게 어떤 사람일까?<br>
+    나는 철수가 민수의 외할아버지라고 이야기한 적이 없어.<br>
+    그런데 너는 이미 알고 있지.<br>
+    왜일까?<br>
+    우리가 가족이라는 영역에 대해 공통된 개념과 용어, 관계와 규칙을 공유하고 있기 때문이야.<br>
+    이런 개념과 관계를 명시적으로 정의한 체계가 온톨로지야.</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">글 ⑤ &middot; 2026-12-28 10:50:07 KST &middot; 좋아요 2 &middot; 댓글 1</span>
+    <p>그런데 이게 AI 시대에 왜 중요할까?<br>
+    토큰을 아끼려고? 정확한 답변을 얻으려고?<br>
+    회사가 어떻게 돌아가는지 한번 살펴보자.<br>
+    비정형 데이터 &darr; 사람의 추론 &darr; 정형 데이터 &darr; 사람의 추론 &darr; 의사결정 &darr; 실행<br>
+    CS, 영업, 회계, 생산, 물류, 기획 등 수많은 업무에서 이런 과정이 반복돼.<br>
+    여기서 가장 비싼 자원 중 하나가 사람의 추론이야.</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">글 ⑥ &middot; 2026-12-28 10:50:10 KST &middot; 좋아요 3 &middot; 댓글 1</span>
+    <p>기업은 왜 경력 10년 차 직원에게 높은 연봉을 지급할까?<br>
+    10년 동안 출근한 것에 대한 보상일까?<br>
+    그 사람이 10년 동안 쌓아온 해당 영역에 대한 높은 해상도가 필요하기 때문이야.<br>
+    우리는 이걸 경험, 직관, 노하우 또는 암묵지라고 불러.<br>
+    그런데 그 사람이 무엇을 보고 어떻게 판단하는지 구체적으로 정의할 수 있다면?<br>
+    그리고 그 판단 기준을 AI가 활용할 수 있다면?<br>
+    나는 이걸 &lsquo;노하우의 이식&rsquo;이라고 표현하고 싶어.</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">글 ⑦ &middot; 2026-12-28 10:50:13 KST &middot; 좋아요 2 &middot; 댓글 1</span>
+    <p>팔란티어가 흥미로운 이유도 여기에 있어.<br>
+    회사에 어떤 고객이 있고 어떤 제품이 있고 어떤 계약이 있고 이들이 서로 어떤 관계를 맺고 있는지.<br>
+    여기에<br>
+    어떤 상황에서 누가 무엇을 근거로 어떤 의사결정을 내리고 어떤 행동을 해야 하는지까지 연결해.<br>
+    결국 회사가 어떻게 생각하고 행동하는지를 소프트웨어에 담아내는 거야.</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">글 ⑧ &middot; 2026-12-28 10:50:16 KST &middot; 좋아요 1 &middot; 댓글 1</span>
+    <p>나는 AI 이전의 디지털 혁신을 &lsquo;연결의 혁신&rsquo;이라고 생각해.<br>
+    구글은 사람과 정보를 아마존은 판매자와 소비자를 우버는 운전자와 승객을 연결했어.<br>
+    그 과정에서 기업이 성장하면 더 많은 사람이 필요했지.<br>
+    그런데 지금은 &lsquo;추론의 자동화&rsquo;가 일어나고 있어.<br>
+    기업이 성장하면 고용이 늘어난다는 공식이 깨지기 시작한 거야.<br>
+    나는 앞으로 고성장&middot;저고용의 시대가 상당 기간 지속될 거라고 생각해.</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">글 ⑨ &middot; 2026-12-28 10:50:19 KST &middot; 좋아요 4</span>
+    <p>세 줄로 요약하면 1. 온톨로지는 개인의 노하우를 AI에 이식하기 위한 핵심 수단 중 하나야. 2. 직원들의 노하우가 AI에 이식될수록 회사 운영 전반이 자동화될 거야. 3. 너의 고용주는 더 적은 사람으로 더 많은 일을 할 수 있다고 판단하는 순간 너를 해고할 수도 있어. 그래서 요즘 이런 생각이 들어.<br>
+    회사에서 일하면서 쌓은 업무 노하우가 회사의 자산일까?</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; lavely_haevely_kim &middot; 2026-12-28 14:58:24 KST &middot; 좋아요 1 &middot; 작성자가 좋아함</span>
+    <p>와 여태까지 읽어본 글 중 온톨로지가 젤 잘 이해되는 글이네여!!! 감사합니다ㅠㅠ</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; kooooo0ka &middot; 2026-12-28 19:52:12 KST</span>
+    <p>온톨로지화 하는 작업이 굉장히 노동 집약적이잖아요.. 프론티어 모델들이 너무 지능화되어 요즘은 맥락이 부족해도 추론 능력이 너무 높아 그럴싸 하거나 or 온톨로지 작업화 또한 필요한가 라는 생각도 드는데 어떻게 생각 하시나요?</p>
+  </blockquote>
+
+  <blockquote class="follow">
+    <span class="tag">작성자 답글 &middot; mcgrawww.feathers &middot; 2026-12-28 20:05:38 KST &middot; 좋아요 1 &middot; 댓글 1</span>
+    <p>저 역시 프런티어 모델이 고도화될수록 범용적인 온톨로지를 직접 설계하는 일의 효용은 감소할 거라고 생각합니다. 오히려 모델의 추론 능력과 확장성을 제한할 수도 있겠죠.<br>
+    다만 AX 관점에서는 이야기가 조금 달라집니다.<br>
+    동일한 시장 상황을 보고도 투자회사마다 다른 의사결정을 내립니다. 어떤 회사는 매수를 하고 어떤 회사는 매도를 합니다.<br>
+    아무리 뛰어난 모델이라도 어제 이사회에서 결정된 경영 기조까지 스스로 알아낼 수는 없으니까요.<br>
+    프런티어 모델의 지능은 모든 기업이 공유할 수 있지만, 기업이 축적해 온 의사결정의 맥락과 노하우는 고유한 경쟁력으로 남을 거라고 생각합니다.<br>
+    그런 의미에서 저는 기업 내부의 온톨로지화는 빠르게 시작할수록 좋다고 생각합니다.</p>
+  </blockquote>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; kooooo0ka &middot; 2026-12-28 20:48:33 KST &middot; 좋아요 1 &middot; 작성자가 좋아함</span>
+    <p>결국 어떤 용도이느냐에 따라 많이 갈리지 않을까요? Knowledge base를 데이터화 할 수 있는 방법은 온톨로지화 말고도 많을 것 같아서요. 그럼에도 정말 크리티컬하고 데이터의 정확도가 높은 task일 수록 온톨로지화를 하는게 좋을 것 같아서 여쭤봤습니다. 설명 해주셔서 감사드려요~!</p>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@mcgrawww.feathers/post/DheXHQFHx1Q" target="_blank" rel="noopener">threads.com/@mcgrawww.feathers/post/DheXHQFHx1Q</a> &mdash; 공유 링크 threads.com/share/GVVuFexLE에서 리디렉션 (2026-12-28 22:38 KST 확인). 첨부 이미지&middot;영상&middot;외부 링크 없음(텍스트 9개 글)</dd>
+    <dt>작성자</dt>
+    <dd>@mcgrawww.feathers &middot; AI Threads &middot; 팔로워 934명 &middot; 프로필 소개 &ldquo;나 대신 일하는 ai 만들어드려요&rdquo; &middot; 링크 yaap.life</dd>
+    <dt>게시 시각</dt>
+    <dd>2026-12-28 10:49:53 KST (첫 글, Threads time 태그 UTC 2026-12-28T01:49:53Z를 KST로 환산) &middot; 9개 글 전체 10:49:53~10:50:19 KST &middot; 2번째 글은 &lsquo;수정됨&rsquo; 표시</dd>
+    <dt>지표</dt>
+    <dd>조회 6.1천회 &middot; 좋아요 32 &middot; 댓글 12 &middot; 리포스트 2 &middot; 공유 28 (2026-12-28 22:38 KST 비로그인 확인값, 이후 변동 가능)</dd>
+    <dt>댓글 확인 범위</dt>
+    <dd>비로그인 상태에서 페이지에 보인 댓글 4개(작성자 답글 1개 포함)를 확인. 표시된 댓글 수는 12개로, 나머지는 로그인 없이 확인할 수 없었습니다.</dd>
+    <dt>리포트 보충</dt>
+    <dd>Tom Gruber, &ldquo;A Translation Approach to Portable Ontology Specifications&rdquo;(1993) &middot; &ldquo;Ontology (Definition)&rdquo;(tomgruber.org), Palantir Docs &ldquo;Ontology &middot; Core concepts&rdquo; &middot; &ldquo;Ontology building &middot; Overview&rdquo;, yaap.life 첫 화면(2026-12-28). &lsquo;관련 스레드&rsquo; 절의 다른 작성자 글은 Threads가 같은 페이지에 노출한 글이며 이 스레드의 댓글이 아닙니다.</dd>
+    <dt>정리</dt>
+    <dd>2026-12-28 &middot; 콘텐츠 인사이트 아카이브 &middot; 인사이트 (#AI&middot;자동화, #커리어&middot;조직, #일하는&nbsp;방식)</dd>
+  </dl>
+  <p class="fine">원문 9개 글과 댓글은 표기를 그대로 옮겼습니다(맞춤법&middot;띄어쓰기 포함). 2절의 공개 자료 정의, 4절의 Palantir 문서 보충, 6절의 답변 구조 정리와 &lsquo;관련 스레드&rsquo; 소개, 7절의 프로필&middot;서비스 설명은 리포트의 2차 정리이며 원문 주장이 아닙니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 로그아웃 상태에서 확인했으며 지표&middot;댓글 수는 2026-12-28 22:38~22:45 KST 값입니다. ② 댓글 12개 중 비로그인 화면에 보인 4개만 확인했고, 나머지는 로그인 없이 확인할 수 없습니다. ③ 작성자 프로필과 다른 글(2026-11-16)은 비로그인 화면에 보인 것만 확인했습니다. ④ 원문 9개 글은 모두 텍스트이며 이미지&middot;영상 첨부는 없습니다. ⑤ &lsquo;관련 스레드&rsquo;의 다른 작성자 글은 Threads가 함께 노출한 참고 글로, 이 스레드의 일부가 아닙니다.</p>
+  <p class="fine">정리 &middot; 콘텐츠 인사이트 아카이브 &middot; 2026-12-28</p>
+</footer>
+
+</div>
+</body>
+</html>

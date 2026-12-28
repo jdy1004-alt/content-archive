@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>30대가 될수록 ‘저점이 높은 집단’에 들어가야 하는 이유 — 커뮤니티 선택의 네 가지 진입장벽 (@yoonyongnyong)</title>
+<meta name="description" content="2026-12-28 08:37 KST 스레드 — 윤뇽(@yoonyongnyong)이 올린 두 글짜리 스레드. ‘저점이 높은 집단’에 들어가야 한다는 문제 제기, 커뮤니티를 고를 때 보는 네 가지 진입장벽(금전적·선별적·지적·관계적), 그리고 ‘탐색 비용’과 ‘옆자리 경험’에 대한 운영자 관점을 정리한 매거진 리포트.">
+<style>
+
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#CFE3DE;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --rose:#9A4A63;
+    --rose-soft:#F6E8EC;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE3DE;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;word-break:keep-all;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#0B4A43;}
+  .metabar li.hot span{color:#5E9B92;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;word-break:keep-all;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#0B4A43;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #BFDCD6;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap{break-inside:avoid;}
+    a{color:inherit;}
+  }
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@yoonyongnyong</b><span class="dot"></span>
+    <span>2026-12-28</span>
+  </div>
+  <h1>30대가 될수록 ‘저점이 높은 집단’에 들어가야 하는 이유
+    <span class="thin">커뮤니티를 고를 때 보는 네 가지 진입장벽 — 금전적·선별적·지적·관계적, 그리고 ‘탐색 비용’</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>윤뇽(@yoonyongnyong)</strong>(‘회사 밖 나로 존재하며, 낭만적 돈벌기’ · 직장인 졸업 후 1인 기업으로 생존 · 커뮤니티 운영 · 팔로워 3,531명)이 2026-12-28 08:37 KST에 올린 두 글짜리 스레드입니다. 첫 글은 문제 제기, 이어진 작성자 답글이 네 가지 필터와 운영자로서의 결론입니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 492 (원글) · 134 (답글)</li>
+    <li><span>좋아요</span> 27 · 11</li>
+    <li><span>댓글</span> 1 (작성자 답글)</li>
+    <li><span>리포스트</span> 1</li>
+    <li><span>공유</span> 1</li>
+    <li><span>팔로워</span> 3,531</li>
+    <li class="hot"><span>확인</span> 2026-12-28 09:49 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@yoonyongnyong/post/DheIA38mLJA" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>게시물 한눈에</a>
+    <a href="#text"><b>03</b>본문 전문</a>
+    <a href="#filters"><b>04</b>네 가지 진입장벽</a>
+    <a href="#insight"><b>05</b>운영자의 시선</a>
+    <a href="#around"><b>06</b>주변 담론</a>
+    <a href="#scope"><b>07</b>확인 범위</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>“필터는 사람을 판단하는 잣대가 아니라, <em>탐색 비용</em>을 줄여 주는 장치”</h2>
+  <ol>
+    <li><b>무슨 글.</b> 윤뇽(@yoonyongnyong · 소개 “회사 밖 나로 존재하며, 낭만적 돈벌기 ✧･ﾟ: *✧･ﾟ:* 직장인 졸업하고 1인 기업으로 생존 중 🐈‍⬛ 인스타그램 시작해써요” · 토픽 wellness·1인사업자 · 링크 m.blog.naver.com/imyoonyong · 팔로워 3,531명)이 2026-12-28 08:37:56 KST에 올린 두 글짜리 텍스트 스레드입니다. 공유 링크 threads.com/share/GiVs5VwUJ → threads.com/@yoonyongnyong/post/DheIA38mLJA. 사진·영상·외부 링크·해시태그 없음. 두 글 모두 ‘커뮤니티’ 토픽이 붙었습니다.</li>
+    <li><b>첫 글 — 문제 제기.</b> “30대가 될수록 저점이 높은 집단에 들어가는 게 중요하다는 생각이 듦… 결국 시간이 곧 돈이라는 걸 체감할수록 누구를 만나고 어떤 대화를 나누는지가 굉장히 중요해짐. 좋은 사람을 발견하기 위해 수많은 사람을 만나는 것에도 비용이 들고, 나에게 유의미한 정보를 선별하는 데에도 에너지가 들기 때문임.” 이어 “새로운 커뮤니티나 모임을 선택할 때 보는 필터는 크게 네 가지”라며 답글을 예고합니다.</li>
+    <li><b>네 가지 필터 — 작성자 답글.</b> ① <em>금전적 진입장벽</em> — 일정 수준의 돈을 지불할 만큼 해당 주제에 관심과 의지가 있는가 ② <em>선별적 진입장벽</em> — 운영자가 명확한 기준을 가지고 구성원을 선별하는가 ③ <em>지적 진입장벽</em> — 주제 자체가 일정 수준 이상의 경험이나 지식을 요구하는가 ④ <em>관계적 진입장벽</em> — 기존 구성원의 추천이나 신뢰를 기반으로 진입하는가.</li>
+    <li><b>단서와 결론.</b> “비싼 모임이라고 좋은 모임은 아니고, 진입장벽이 높다고 구성원의 수준이 반드시 높은 것도 아님. 다만 이런 필터들은 내가 직접 사람과 정보를 검증하는 데 들이는 시간과 에너지를 줄여줌.” 커뮤니티 운영자로서 “커뮤니티의 가치는 가장 뛰어난 구성원이 누구인지보다, 랜덤하게 옆자리에 앉은 사람과 대화를 나눴을 때 얼마나 유의미한 시간을 보낼 수 있는지”에서 결정된다고 보고, “좋은 커뮤니티에 돈을 지불한다는 건 사람을 만날 기회뿐만 아니라, 탐색 비용을 줄이고 밀도 높은 경험을 할 확률을 사는 것에 가깝다”고 닫습니다.</li>
+    <li><b>반응.</b> 2026-12-28 09:44~09:49 KST 비로그인 기준 원글 조회 492·좋아요 27(09:44 25 → 09:47 26 → 09:49 27)·댓글 1·리포스트 1·공유 1, 작성자 답글 조회 134·좋아요 11(09:44 10). 댓글 1개는 작성자 답글 자체라 외부인 댓글은 없습니다. 페이지 아래 ‘관련 스레드’에 커뮤니티·모임을 다룬 다른 글 다섯 편이 플랫폼 추천으로 붙습니다.</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 게시물 한눈에</span>
+    <h2>본문 두 문단, 이어진 답글 네 문단 &mdash; 첨부 없이 글만 있는 스레드</h2>
+    <p class="sub">공유 링크 threads.com/share/GiVs5VwUJ는 @yoonyongnyong의 게시물 ‘DheIA38mLJA’로 리다이렉트됩니다. 첫 글 밑에 이어 붙은 작성자 글은 ‘DheIA3dGHU9’ 하나뿐입니다.</p>
+  </div>
+
+  <p class="lead">게시물은 2026-12-28 08:37:56 KST에 올라왔습니다. 첫 글은 두 문단, 이어진 답글은 네 문단이며, 사진·영상·외부 링크·해시태그·멘션은 없습니다. 두 글 모두 계정 이름 옆에 ‘커뮤니티’ 토픽 링크가 붙어 있습니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th>값</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">첫 글<span class="note">DheIA38mLJA</span></td><td>2026-12-28 08:37:56 KST</td><td>2문단(공백 포함 235자, 공백 제외 176자). 페이지 &lt;time&gt; 값 2026-12-27T23:37:56Z. ‘수정됨’ 표시 없음</td></tr>
+        <tr><td class="k">이어진 답글<span class="note">DheIA3dGHU9</span></td><td>2026-12-28 08:37:56 KST</td><td>‘작성자’ 표시. 4문단(공백 포함 481자, 공백 제외 364자). &lt;time&gt; 값이 첫 글과 초까지 같아 한 번에 이어 쓴 스레드로 보임(리포트 관찰)</td></tr>
+        <tr><td class="k">첨부</td><td>없음</td><td>사진·영상·오디오 없음. ‘AI 콘텐츠’ 라벨 없음</td></tr>
+        <tr><td class="k">외부 링크 · 태그</td><td>없음</td><td>본문·답글에 URL·해시태그·멘션 없음</td></tr>
+        <tr><td class="k">토픽</td><td>커뮤니티</td><td>두 글 모두 계정 이름 옆에 ‘커뮤니티’ 토픽 링크가 붙음</td></tr>
+        <tr><td class="k">댓글</td><td class="num">1</td><td>화면에 보이는 1개가 작성자 답글 자체. 외부인 댓글 없음</td></tr>
+        <tr><td class="k">작성자</td><td>yoonyongnyong (윤뇽)</td><td>소개 “회사 밖 나로 존재하며, 낭만적 돈벌기 ✧･ﾟ: *✧･ﾟ:* 직장인 졸업하고 1인 기업으로 생존 중 🐈‍⬛ 인스타그램 시작해써요” · 링크 m.blog.naver.com/imyoonyong(+1) · 토픽 wellness·1인사업자 · 팔로워 3,531명</td></tr>
+        <tr><td class="k">연결</td><td>threads.com/share/GiVs5VwUJ</td><td>&rarr; threads.com/@yoonyongnyong/post/DheIA38mLJA (xmt·slof 파라미터가 붙은 채 리다이렉트)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">게시 시각은 페이지의 &lt;time&gt; 값(2026-12-27T23:37:56Z)을 KST로 옮긴 것입니다. 2026-12-28 09:47 KST 화면에는 “1시간”으로 표시됩니다.</p>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">492</span><span class="lab">원글 조회 (게시 약 1시간 뒤)</span></div>
+    <div class="metric"><span class="num">27 · 11</span><span class="lab">좋아요 (원글 · 답글)</span></div>
+    <div class="metric"><span class="num">1</span><span class="lab">댓글 (작성자 답글)</span></div>
+    <div class="metric"><span class="num">1</span><span class="lab">리포스트</span></div>
+    <div class="metric"><span class="num">1</span><span class="lab">공유</span></div>
+  </div>
+
+  <p>지표는 2026-12-28 09:44~09:49 KST 비로그인 화면에서 확인한 값입니다. 게시 약 1시간 뒤 값으로, 확인하는 사이에도 원글 좋아요가 09:44 25 → 09:47 26 → 09:49 27, 답글 좋아요가 10 → 11로 오르는 중이었습니다. 작성자 답글의 조회는 134회이고 댓글·리포스트·공유 숫자는 표시되지 않았습니다(0으로 표시).</p>
+
+  <p>계정 @yoonyongnyong은 프로필에 소개와 함께 네이버 블로그 링크(+1), wellness·1인사업자 토픽을 걸었고 팔로워는 3,531명입니다. 같은 시각 프로필 상단 고정 글 “낭만적 돈벌기를 제안합니다..”(2026-08-22)는 좋아요 2.8천·댓글 137·리포스트 478·공유 199를 받았습니다. 이 글의 좋아요 27은 게시 한 시간 뒤 값이고, 계정의 평소 반응 규모와는 별개입니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 본문 전문</span>
+    <h2>“시간이 곧 돈이라는 걸 체감할수록, 누구를 만나고 어떤 대화를 나누는지가 굉장히 중요해짐”</h2>
+    <p class="sub">첫 글 두 문단과 작성자 답글 네 문단 전문입니다. 맞춤법·띄어쓰기·줄바꿈은 원문 표기를 따랐습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">첫 글 &middot; 2026-12-28 08:37:56 KST &middot; 좋아요 27</span>
+    <p>30대가 될수록 저점이 높은 집단에 들어가는 게 중요하다는 생각이 듦. 어찌 보면 너무 당연한 이야기인데, 결국 시간이 곧 돈이라는 걸 체감할수록 누구를 만나고 어떤 대화를 나누는지가 굉장히 중요해짐. 좋은 사람을 발견하기 위해 수많은 사람을 만나는 것에도 비용이 들고, 나에게 유의미한 정보를 선별하는 데에도 에너지가 들기 때문임.</p>
+    <p>그런 관점에서 내가 새로운 커뮤니티나 모임을 선택할 때 보는 필터는 크게 네 가지임.</p>
+    <footer>@yoonyongnyong &middot; 스레드 ‘DheIA38mLJA’ &middot; 공백 포함 235자</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">작성자 답글 &middot; 2026-12-28 08:37:56 KST &middot; 좋아요 11</span>
+    <p>금전적 진입장벽: 일정 수준의 돈을 지불할 만큼 해당 주제에 관심과 의지가 있는가. 선별적 진입장벽: 운영자가 명확한 기준을 가지고 구성원을 선별하는가. 지적 진입장벽: 주제 자체가 일정 수준 이상의 경험이나 지식을 요구하는가. 관계적 진입장벽: 기존 구성원의 추천이나 신뢰를 기반으로 진입하는가.</p>
+    <p>물론 비싼 모임이라고 좋은 모임은 아니고, 진입장벽이 높다고 구성원의 수준이 반드시 높은 것도 아님. 다만 이런 필터들은 내가 직접 사람과 정보를 검증하는 데 들이는 시간과 에너지를 줄여줌.</p>
+    <p>요즘 내가 커뮤니티를 운영하면서도 가장 많이 고민하는 지점임. 커뮤니티의 가치는 가장 뛰어난 구성원이 누구인지보다, 랜덤하게 옆자리에 앉은 사람과 대화를 나눴을 때 얼마나 유의미한 시간을 보낼 수 있는지에서 결정된다고 생각함.</p>
+    <p>결국 좋은 커뮤니티에 돈을 지불한다는 건 사람을 만날 기회뿐만 아니라, 탐색 비용을 줄이고 밀도 높은 경험을 할 확률을 사는 것에 가까움.</p>
+    <footer>@yoonyongnyong &middot; 스레드 ‘DheIA3dGHU9’(작성자 답글) &middot; 공백 포함 481자</footer>
+  </blockquote>
+
+  <div class="callout">
+    <h3>글의 짜임새</h3>
+    <p>첫 글은 “무엇을 볼 것인가”로 끝을 맺고, 답글이 “어떻게 거를 것인가 → 그래도 장벽이 보장하지 않는 것 → 운영자로서의 결론” 순서로 받습니다. 네 장벽을 한 문단에 네 문장으로 나열한 뒤, 바로 다음 문단에서 반론(“비싼 모임이라고 좋은 모임은 아니고…”)을 먼저 꺼내는 구성이 이 글의 특징입니다.</p>
+  </div>
+</section>
+
+<section id="filters">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 네 가지 진입장벽</span>
+    <h2>“금전적·선별적·지적·관계적” &mdash; 네 장벽은 각각 무엇을 거르는가</h2>
+    <p class="sub">작성자는 네 장벽을 ‘수준 높은 사람’의 증거가 아니라, 직접 검증할 시간과 에너지를 줄여 주는 필터로 설명합니다.</p>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 760 400" role="img" aria-label="커뮤니티를 고를 때 보는 네 가지 진입장벽: 금전적, 선별적, 지적, 관계적, 그리고 탐색 비용을 줄여 주는 필터">
+      <rect x="0" y="0" width="760" height="400" fill="#FFFFFF"/>
+      <text x="30" y="28" font-size="12" fill="#8A939C">원문 답글의 네 가지 진입장벽을 옮긴 도해</text>
+
+      <!-- ① 금전적 -->
+      <rect x="30" y="48" width="169" height="262" rx="16" fill="#FBFAF6" stroke="#1E5F5B" stroke-width="1.6"/>
+      <circle cx="56" cy="78" r="13" fill="#1E5F5B"/>
+      <text x="56" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+      <text x="78" y="84" font-size="17" font-weight="700" fill="#111820">금전적</text>
+      <text x="46" y="120" font-size="12.5" fill="#28323D">일정 수준의 돈을</text>
+      <text x="46" y="142" font-size="12.5" fill="#28323D">지불할 만큼 해당</text>
+      <text x="46" y="164" font-size="12.5" fill="#28323D">주제에 관심과</text>
+      <text x="46" y="186" font-size="12.5" fill="#28323D">의지가 있는가</text>
+      <line x1="46" y1="210" x2="183" y2="210" stroke="#E6E0D4" stroke-width="1.5"/>
+      <text x="46" y="236" font-size="11.5" font-weight="700" fill="#1E5F5B">거르는 것</text>
+      <text x="46" y="258" font-size="12" fill="#5F6B78">참여 의사 · 지불 의지</text>
+
+      <!-- ② 선별적 -->
+      <rect x="208" y="48" width="169" height="262" rx="16" fill="#FBFAF6" stroke="#1E5F5B" stroke-width="1.6"/>
+      <circle cx="234" cy="78" r="13" fill="#1E5F5B"/>
+      <text x="234" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+      <text x="256" y="84" font-size="17" font-weight="700" fill="#111820">선별적</text>
+      <text x="224" y="120" font-size="12.5" fill="#28323D">운영자가 명확한</text>
+      <text x="224" y="142" font-size="12.5" fill="#28323D">기준을 가지고</text>
+      <text x="224" y="164" font-size="12.5" fill="#28323D">구성원을</text>
+      <text x="224" y="186" font-size="12.5" fill="#28323D">선별하는가</text>
+      <line x1="224" y1="210" x2="361" y2="210" stroke="#E6E0D4" stroke-width="1.5"/>
+      <text x="224" y="236" font-size="11.5" font-weight="700" fill="#1E5F5B">거르는 것</text>
+      <text x="224" y="258" font-size="12" fill="#5F6B78">운영 기준 · 큐레이션</text>
+
+      <!-- ③ 지적 -->
+      <rect x="386" y="48" width="169" height="262" rx="16" fill="#FBFAF6" stroke="#1E5F5B" stroke-width="1.6"/>
+      <circle cx="412" cy="78" r="13" fill="#1E5F5B"/>
+      <text x="412" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+      <text x="434" y="84" font-size="17" font-weight="700" fill="#111820">지적</text>
+      <text x="402" y="120" font-size="12.5" fill="#28323D">주제 자체가 일정</text>
+      <text x="402" y="142" font-size="12.5" fill="#28323D">수준 이상의 경험</text>
+      <text x="402" y="164" font-size="12.5" fill="#28323D">이나 지식을</text>
+      <text x="402" y="186" font-size="12.5" fill="#28323D">요구하는가</text>
+      <line x1="402" y1="210" x2="539" y2="210" stroke="#E6E0D4" stroke-width="1.5"/>
+      <text x="402" y="236" font-size="11.5" font-weight="700" fill="#1E5F5B">거르는 것</text>
+      <text x="402" y="258" font-size="12" fill="#5F6B78">경험 · 지식의 문턱</text>
+
+      <!-- ④ 관계적 -->
+      <rect x="564" y="48" width="166" height="262" rx="16" fill="#FBFAF6" stroke="#1E5F5B" stroke-width="1.6"/>
+      <circle cx="590" cy="78" r="13" fill="#1E5F5B"/>
+      <text x="590" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+      <text x="612" y="84" font-size="17" font-weight="700" fill="#111820">관계적</text>
+      <text x="580" y="120" font-size="12.5" fill="#28323D">기존 구성원의</text>
+      <text x="580" y="142" font-size="12.5" fill="#28323D">추천이나 신뢰를</text>
+      <text x="580" y="164" font-size="12.5" fill="#28323D">기반으로</text>
+      <text x="580" y="186" font-size="12.5" fill="#28323D">진입하는가</text>
+      <line x1="580" y1="210" x2="714" y2="210" stroke="#E6E0D4" stroke-width="1.5"/>
+      <text x="580" y="236" font-size="11.5" font-weight="700" fill="#1E5F5B">거르는 것</text>
+      <text x="580" y="258" font-size="12" fill="#5F6B78">추천 · 기존 신뢰</text>
+
+      <!-- bottom bar -->
+      <rect x="30" y="334" width="700" height="42" rx="12" fill="#1E5F5B"/>
+      <text x="380" y="361" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">→ 사람과 정보를 직접 검증하는 데 드는 시간·에너지, 즉 ‘탐색 비용’을 줄여줌</text>
+    </svg>
+    <figcaption><b>그림 1.</b> 답글에 적힌 네 문장을 그대로 옮기고, 각 장벽이 ‘거르는 것’을 리포트가 한 줄로 정리했습니다. 네 항목의 순서·명칭·정의는 원문과 같습니다.</figcaption>
+  </figure>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>장벽</th><th>원문이 묻는 것</th><th>통과해야 하는 것 (리포트 해설)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">금전적</td><td>“일정 수준의 돈을 지불할 만큼 해당 주제에 관심과 의지가 있는가”</td><td>돈의 액수 자체보다 ‘지불할 만큼의 관심·의지’. 참여 비용이 낮으면 주제에 관심 없는 사람도 섞이기 쉽다</td></tr>
+        <tr><td class="k">선별적</td><td>“운영자가 명확한 기준을 가지고 구성원을 선별하는가”</td><td>운영자의 기준과 큐레이션. 기준이 무엇인지, 일관되게 적용되는지가 관건이다</td></tr>
+        <tr><td class="k">지적</td><td>“주제 자체가 일정 수준 이상의 경험이나 지식을 요구하는가”</td><td>주제의 문턱. 기초 경험·지식 없이는 대화 자체가 성립하지 않는 주제인가</td></tr>
+        <tr><td class="k">관계적</td><td>“기존 구성원의 추천이나 신뢰를 기반으로 진입하는가”</td><td>기존 구성원의 평판·추천. 모르는 사람이 돈만 내고 바로 들어오기 어려운 구조인가</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout teal">
+    <h3>작성자가 먼저 달아 둔 단서</h3>
+    <p>“물론 비싼 모임이라고 좋은 모임은 아니고, 진입장벽이 높다고 구성원의 수준이 반드시 높은 것도 아님. 다만 이런 필터들은 내가 직접 사람과 정보를 검증하는 데 들이는 시간과 에너지를 줄여줌.”</p>
+    <p class="small">네 장벽은 ‘구성원의 수준’을 보장하는 지표가 아니라, 검증 비용을 대신 줄여 주는 장치로 제시됩니다. 비싼 회비나 높은 문턱 자체가 목적이 아니라, 그 조건을 통과한 사람들이 모일 확률을 높이는 신호라는 설명입니다(리포트 해석).</p>
+  </div>
+</section>
+
+<section id="insight">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 운영자의 시선 · 인사이트</span>
+    <h2>“커뮤니티의 가치는 가장 뛰어난 구성원이 아니라, 랜덤하게 옆자리에 앉은 사람이 결정한다”</h2>
+    <p class="sub">작성자는 ‘커뮤니티를 운영하는’ 입장의 고민으로 글을 닫습니다. 숫자보다 문장 자체가 옮겨 읽을 만한 대목입니다.</p>
+  </div>
+
+  <div class="pull">
+    <p>“결국 좋은 커뮤니티에 돈을 지불한다는 건 사람을 만날 기회뿐만 아니라, 탐색 비용을 줄이고 밀도 높은 경험을 할 확률을 사는 것에 가까움.”</p>
+    <cite>@yoonyongnyong &middot; 2026-12-28 08:37:56 KST</cite>
+  </div>
+
+  <ol class="theses">
+    <li><b>‘저점이 높은 집단’ — 30대의 감각에서 출발한다.</b>
+      <p>시간이 곧 돈이라는 걸 체감할수록 ‘누구를 만나고 어떤 대화를 나누는지’가 비용·수익의 문제로 들어옵니다. 무작위로 많이 만나는 대신, 운이 나빠도 최소한의 경험은 보장되는 쪽(“저점이 높은 집단”)을 고르겠다는 말로 읽힙니다. 원문에는 ‘저점’의 정의가 따로 없어 이 해석은 리포트의 것이고요, 글의 문맥은 ‘만남의 기대값 아래쪽을 올린다’에 가깝습니다.</p></li>
+    <li><b>비용은 ‘만남’이 아니라 ‘선별’에 든다.</b>
+      <p>“좋은 사람을 발견하기 위해 수많은 사람을 만나는 것에도 비용이 들고, 나에게 유의미한 정보를 선별하는 데에도 에너지가 들기 때문임.” 첫 글이 먼저 꺼내는 비용은 회비가 아니라 시간과 에너지입니다. 그래서 네 장벽은 사람을 판단하는 잣대라기보다, 직접 검증해야 할 대상을 줄이는 ‘대리 지표’가 됩니다.</p></li>
+    <li><b>장벽은 품질의 보증이 아니라 ‘확률’의 문제다.</b>
+      <p>비싼 모임이라고 좋은 모임은 아니고, 진입장벽이 높다고 구성원의 수준이 반드시 높은 것도 아니라고 작성자는 먼저 못 박습니다. 그럼에도 필터를 쓰는 이유는 결과를 보장하려는 게 아니라, 검증할 시간과 에너지를 아끼려는 것. 회비·선별 기준·주제의 문턱·추천은 모두 ‘좋은 사람을 만날 확률’을 올리는 조건으로 다뤄집니다.</p></li>
+    <li><b>운영자에게 남는 질문 — 스타 한 사람이 아니라 ‘옆자리 경험’.</b>
+      <p>커뮤니티의 가치는 가장 뛰어난 구성원이 누구인지보다, 랜덤하게 옆자리에 앉은 사람과 대화를 나눴을 때 얼마나 유의미한 시간을 보낼 수 있는지에서 결정된다는 것. 최고의 멤버를 내세우는 운영과, 평균적인 옆자리 경험의 하한을 올리는 운영은 준비하는 일이 다릅니다. 커뮤니티를 ‘상품’으로 만드는 사람에게는 이 문장이 사실상 품질 기준이 됩니다(리포트 해석).</p></li>
+  </ol>
+
+  <div class="callout amber">
+    <h3>읽는 한계</h3>
+    <p>이 글은 데이터나 조사가 아니라 작성자 개인의 경험·견해입니다. 수치·출처·특정 커뮤니티의 사례·가격은 원문에 없습니다. 게시 약 1시간 뒤 반응은 조회 492·좋아요 27로 아직 작은 규모이고, 인용한 문장들이 어떤 조사에 근거한 것은 아닙니다.</p>
+  </div>
+</section>
+
+<section id="around">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 주변 담론</span>
+    <h2>“좋은 사람의 기준은 몹시 주관적” &mdash; 같은 화제를 다룬 스레드 다섯 편</h2>
+    <p class="sub">게시물 아래 ‘관련 스레드’는 플랫폼이 주제가 가깝다고 붙인 추천 글이고, 이 글에 달린 댓글이 아닙니다. 지표는 2026-12-28 09:47~09:49 KST 비로그인 화면 값입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>작성자</th><th>게시</th><th class="num">반응</th><th>한 줄</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">bam.bam_2</td><td>2026-12-23 13:50 KST <span class="note">4일 전 표시</span></td><td class="num">좋아요 10 · 댓글 4</td><td>“커뮤니티 프로듀서입니다. [좋은사람]이 모이는 커뮤니티가 중요합니다. 근데, 좋은 사람의 기준은 몹시 주관적입니다.” 좋은 사람의 다섯 가지 예를 묻고 “어떻게 정의하느냐에 따라서 비즈니스가 될수도, 친목이 될수도 그냥 존재만하는 커뮤니티가 될수도 있습니다”</td></tr>
+        <tr><td class="k">pickypablo_</td><td>2026-12-08</td><td class="num">좋아요 3</td><td>“다들 정기적으로 참여하는 모임 있어? … 다들 어떤 기준으로 모임을 선택해?” 시간과 돈을 투자할 만한 메리트를 묻는 질문</td></tr>
+        <tr><td class="k">sylas.shin</td><td>2026-12-16</td><td class="num">좋아요 13 · 댓글 3 · 리포스트 7</td><td>모임을 사교·협업·‘형성적 모임(formative community)’ 세 가지로 나눈 글. “서로 더 나은 사람이 되어가는 것”이 목적인 희소한 모임</td></tr>
+        <tr><td class="k">nak_seo_in</td><td>2026-12-10</td><td class="num">좋아요 44 · 댓글 12 · 리포스트 2</td><td>“아무나 받고 싶지 않다. 모임을 열수록 좋은 사람들을 만날수록 느낀다.” 성장과 열망이 가득한 사람들로 모임을 채우고 싶다는 글</td></tr>
+        <tr><td class="k">yul.a_design</td><td>2026-12-09</td><td class="num">좋아요 32 · 댓글 8 · 리포스트 1</td><td>“‘너 어떤 커뮤니티에 속해있어?’ … 어떤 학교 다녀? 어떤 회사 다녀? 이 질문이 이제 커뮤니티로 대체된다”</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>답글 페이지의 ‘관련 스레드’에는 다섯 편이 더 붙어 있었습니다. newspaper81(2026-12-17, sylas.shin의 ‘형성적 모임’에 이어 붙인 글), connecting.log(2026-12-11, 유료 시즌제 커뮤니티의 ‘보증금 환급제도’를 권하지 않는 이유), marlogholmes(2026-12-13, ‘[모임의 법칙]’), dr_art_jinwoo(2026-11-26, 헤겔의 양질전환 법칙과 ‘삼성동 대화해요’ 100명), assresume(2026-12-15, 잘 운영된 커뮤니티의 파괴력). 이 열 편 모두 이 게시물의 댓글이 아니라 플랫폼이 주제가 가깝다고 골라 보여 준 글입니다.</p>
+
+  <p>윤뇽의 네 가지 장벽을 이 추천 글들에 견주면, bam.bam_2와 nak_seo_in은 ‘누구를 받을 것인가’(선별적·관계적 장벽)를, pickypablo_와 yul.a_design은 ‘어떤 기준으로 고를 것인가’를 묻고, sylas.shin과 newspaper81은 모임의 목적 자체를 따집니다. 윤뇽의 글은 그 가운데 ‘고르는 사람이 치르는 비용’에 초점을 맞춘 두 글짜리 짧은 글입니다(리포트 해석).</p>
+</section>
+
+<section id="scope">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 확인 범위</span>
+    <h2>어디까지 확인했고, 무엇이 비로그인 화면 밖에 있나</h2>
+    <p class="sub">2026-12-28 09:44~09:50 KST, 로그인하지 않은 상태의 스레드 웹 화면에서 확인한 내용입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>확인한 것.</b>
+      <p>공유 링크의 실제 리다이렉트 대상(‘DheIA38mLJA’), &lt;time&gt; 값(2026-12-27T23:37:56Z), 첫 글 두 문단·작성자 답글 네 문단 전문, 댓글 1개가 작성자 답글 자체임, 원글·답글의 조회·좋아요·댓글·리포스트·공유 수치, 두 글의 ‘커뮤니티’ 토픽 표시, 작성자 프로필(소개·링크·토픽·팔로워 3,531명·고정 글 지표), ‘관련 스레드’ 열 편의 작성자·게시일·본문과 일부 지표.</p></li>
+    <li><b>화면 밖에 있는 것.</b>
+      <p>프로필 링크는 첫 번째(m.blog.naver.com/imyoonyong)와 ‘+1’ 표시만 보이고, 두 번째 링크의 주소는 펼침이 로그인 안내에 막혀 확인하지 못했습니다. 프로필의 최근 글 몇 편 뒤에는 로그인 벽이 떠 더 오래된 글·게시물 수·팔로잉 수는 보이지 않습니다. ‘관련 스레드’ 목록 밖의 글과 공유·리포스트·프로필 방문·링크 클릭 같은 추가 지표는 비로그인 화면에 없습니다.</p></li>
+    <li><b>한계.</b>
+      <p>원문은 사진·영상 없는 글 두 개가 전부입니다. 수치·출처·특정 커뮤니티 사례·가격은 원문에 없고, ‘저점이 높은 집단’의 정의도 원문에 없어 05절의 해석은 리포트가 문맥으로 풀었습니다. 지표는 게시 약 1시간 뒤 값이라 계속 변합니다(09:44→09:49 사이 원글 좋아요 25→27, 답글 좋아요 10→11).</p></li>
+  </ol>
+</section>
+
+<div class="hr-orn">&bull; &bull; &bull;</div>
+
+<footer class="foot">
+  <h4>출처 &middot; 메타</h4>
+  <dl>
+    <dt>원문 스레드</dt>
+    <dd><a href="https://www.threads.com/@yoonyongnyong/post/DheIA38mLJA">threads.com/@yoonyongnyong/post/DheIA38mLJA</a> (공유 링크 threads.com/share/GiVs5VwUJ)</dd>
+    <dt>작성자 답글</dt>
+    <dd><a href="https://www.threads.com/@yoonyongnyong/post/DheIA3dGHU9">threads.com/@yoonyongnyong/post/DheIA3dGHU9</a></dd>
+    <dt>작성자</dt>
+    <dd>yoonyongnyong (윤뇽) &middot; wellness &middot; 1인사업자 &middot; 팔로워 3,531명 &middot; m.blog.naver.com/imyoonyong</dd>
+    <dt>지표 확인 시점</dt>
+    <dd>2026-12-28 09:44~09:49 KST (비로그인)</dd>
+  </dl>
+  <p class="fine">이 리포트는 공개 스레드 게시물을 직접 확인해 정리한 것입니다. 인용문은 원문 표기를 따랐고, 해석처럼 원문에 없는 부분은 본문에 ‘리포트 해석’으로 표시했습니다. ‘관련 스레드’ 수치는 플랫폼이 보여 준 값이며 댓글 반응과는 별개입니다.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>클로드 영상 편집 5단계 — 세팅부터 편집까지 프롬프트 전부, 수정 7번을 1번으로 줄인 스토리보드 A/B/C</title>
+<meta name="description" content="콘텐츠 마케터 이평화(투피스 에이전시)가 공개 노션 「투피스 인스타 자료 정리」에 올린 클로드 영상 편집 가이드. 폴더 열기 → 무료 도구 4종(HyperFrames·FFmpeg·Whisper·yt-dlp) 설치 → 레퍼런스 3개로 스타일 가이드 → 러프컷 확인 → 스토리보드 A/B/C 선택까지 5단계와 복붙 프롬프트 전부, 꿀팁 3개, 참고한 해외 자료 4개, 투피스 에듀 2기·확인 한계 정리.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#C5DBD6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CBE0DC;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  h1,h1 .thin,h2,h3,p,li,figcaption,blockquote p,dt,dd{word-break:keep-all;overflow-wrap:anywhere;}
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#12453F;}
+  .metabar li.hot span{color:#5E8E88;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout.blue{background:#F7F8FC;border-color:#D6DAEA;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout.blue h3{color:#27325A;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  ul.dots{margin:0 0 18px;padding-left:20px;font-size:15.4px;line-height:1.76;}
+  ul.dots li{margin-bottom:9px;}
+  ul.dots li b{color:var(--ink);font-weight:680;}
+
+  .terms{display:grid;gap:10px;margin:18px 0 6px;}
+  @media(min-width:640px){ .terms{grid-template-columns:1fr 1fr;} }
+  .term{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 17px 12px;box-shadow:var(--shadow);}
+  .term .jp{font-size:17px;font-weight:750;color:var(--ink);letter-spacing:-0.01em;line-height:1.45;}
+  .term .rd{font-family:var(--mono);font-size:10.8px;letter-spacing:.06em;color:var(--accent);margin:2px 0 7px;}
+  .term p{font-size:14px;line-height:1.7;margin:0;color:var(--ink-2);}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#12453F;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #B7D3CE;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,.term{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,.term{break-inside:avoid;}
+    a{color:inherit;}
+  }
+
+  pre.cmd{margin:14px 0 18px;padding:16px 18px;background:#FBFAF6;border:1px solid var(--line);border-radius:12px;overflow-x:auto;font-family:var(--mono);font-size:12.6px;line-height:1.72;color:#3B3026;white-space:pre;}
+  pre.cmd code{background:none;border:0;padding:0;font-size:inherit;color:inherit;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <b>인사이트</b><span class="dot"></span>
+    <span>리서치</span><span class="dot"></span>
+    <span>투피스 인스타 자료 정리 · 공개 노션</span><span class="dot"></span>
+    <span>2026-12-29 확인</span>
+  </div>
+  <h1>클로드 영상 편집 5단계
+    <span class="thin">세팅부터 편집까지 프롬프트 전부 — 폴더 하나 열고, 무료 도구 4종을 클로드에게 맡기고, 스토리보드 A/B/C에서 수정 7번을 1번으로</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck">콘텐츠 마케터 <strong>이평화</strong>(투피스 에이전시)가 공개 노션 「투피스 인스타 자료 정리」에 올린 가이드. 해외에서 100만 조회를 넘긴 "클로드로 영상 편집하는 법" 영상 4개의 댓글 자료를 받아 비교해, 겹치는 것을 빼고 <strong>5단계</strong>로 정리했다. 폴더 열기부터 러프컷·스타일 학습·스토리보드까지, 복붙 프롬프트가 전부 들어 있다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> 이평화 · 투피스 에이전시 (콘텐츠 마케터)</li>
+    <li><span>원문</span> smart-jumper-b33.notion.site/5-58232bb…</li>
+    <li><span>게시일</span> 페이지 표기 없음</li>
+    <li><span>기준</span> 2026-12-29</li>
+    <li class="hot"><span>키워드</span> 영상</li>
+  </ul>
+  <a class="cta" href="https://smart-jumper-b33.notion.site/5-58232bbce8f9455995fa2540a2e24a62" target="_blank" rel="noopener">원문 노션 페이지 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#what"><b>02</b>무엇·누가</a>
+    <a href="#prep"><b>03</b>준비물</a>
+    <a href="#flow"><b>04</b>5단계 흐름</a>
+    <a href="#setup"><b>05</b>STEP 1~2 세팅</a>
+    <a href="#edit"><b>06</b>STEP 3~4 스타일·러프컷</a>
+    <a href="#storyboard"><b>07</b>STEP 5 스토리보드</a>
+    <a href="#funnel"><b>08</b>비용·퍼널</a>
+    <a href="#source"><b>09</b>출처와 한계</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>영상 먼저 받고 고치지 마라 — 5단계는 '스토리보드 A/B/C' 하나로 수정 7번을 1번으로 줄인다</h2>
+  <ol>
+    <li><b>무엇.</b> 콘텐츠 마케터 이평화(투피스 에이전시)가 공개 노션 「투피스 인스타 자료 정리」에 올린 「클로드 영상 편집 5단계: 세팅부터 편집까지 프롬프트 전부」. 해외에서 <em>100만 조회</em>를 넘긴 "클로드로 영상 편집하는 법" 영상 4개의 댓글 세팅 자료를 견줘 겹치는 것을 빼고 <em>5단계</em>로 정리했다고 소개한다. 2026-12-29 열람.</li>
+    <li><b>준비물.</b> <em>클로드 데스크톱 앱 + 클로드 Pro 이상 구독</em>(클로드 코드는 유료 구독에서만 된다고 적음) + 편집할 촬영본 1개. 걸리는 시간은 처음 세팅의 설치뿐, 한 번만 하면 다음부터는 영상만 넣으면 된다.</li>
+    <li><b>5단계.</b> ① 바탕화면 <code>AI 영상편집</code> 폴더를 클로드 앱 <em>Code 탭</em>에서 열기 → ② 무료 도구 4종(<em>HyperFrames·FFmpeg·Whisper·yt-dlp</em>)을 클로드가 설치·테스트 → ③ 레퍼런스 영상 3개로 <code>스타일 가이드.md</code> 만들기 → ④ '원본' 폴더 촬영본으로 <em>러프컷만 먼저</em> 받고 확인 뒤 자막·배경음·모션 넣기 → ⑤ 뽑기 전 <em>스토리보드</em>에서 폰트·모션·효과를 <em>A/B/C</em>로 고르기.</li>
+    <li><b>왜 5단계.</b> 작성자는 영상을 다 받은 뒤 고치니 하나를 고치면 다른 데가 틀어져 한 편에 <em>수정 7번</em>을 했다고 한다. 스토리보드에서 미리 고르면 <em>수정 1번</em>에 끝났다. "고르는 데 10분이 수정 여러 번을 없앤다."</li>
+    <li><b>값·주의.</b> 가이드는 무료 공개 노션. 도구 4종은 오픈소스 무료(HyperFrames Apache-2.0 · Whisper MIT · yt-dlp Unlicense · FFmpeg), 클로드 Pro 이상 구독은 필요. 페이지 아래엔 <em>투피스 에듀 2기</em>(오프라인 59만 원·온라인 49만 원, VAT 포함)와 대행·1:1 진단 퍼널이 붙어 있다. 게시·수정일은 페이지에 표기돼 있지 않다.</li>
+  </ol>
+</section>
+
+<div class="metrics">
+  <div class="metric hl"><span class="num">5단계</span><span class="lab">폴더→도구→스타일→러프컷→스토리보드</span></div>
+  <div class="metric"><span class="num">4종</span><span class="lab">무료 도구 (HyperFrames·FFmpeg·Whisper·yt-dlp)</span></div>
+  <div class="metric up"><span class="num">7→1번</span><span class="lab">수정 횟수 (스토리보드 A/B/C)</span></div>
+  <div class="metric"><span class="num">10분</span><span class="lab">스토리보드 고르는 시간</span></div>
+  <div class="metric"><span class="num">1080×1920</span><span class="lab">릴스 세로 규격</span></div>
+</div>
+
+<section id="what">
+  <div class="sec-head">
+    <span class="sec-num">02 — 무엇·누가</span>
+    <h2>"해외 100만 영상 4개의 댓글 자료를 비교해 5단계만 남겼다"</h2>
+    <p class="sub">'투피스 인스타 자료 정리' 허브의 '✂️ 클로드로 릴스 편집하기 (시리즈)'에 1편~5편과 나란히 링크된 공개 노션 문서다.</p>
+  </div>
+
+  <p class="lead">글은 <strong>"안녕하세요, 콘텐츠 마케터 ㅣ 투피스 에이전시 이평화입니다."</strong>로 시작한다. 인스타·마케팅·AI 활용 자료를 무료로 모아 둔 공개 노션 <strong>「🚀 투피스 인스타 자료 정리」</strong>의 '✂️ 클로드로 릴스 편집하기 (시리즈)' 목록 맨 끝에 이 페이지가 걸려 있다. 상위로 <strong>「💡 투피스 영상 기획안」</strong>이 있고, 같은 시리즈에 1~5편과 '클로드 효과음 무료 툴 3개', '클로드 vs GPT 편집 대결', '클로드 코드 영상 효과 7가지', '클로드 편집 스킬 7가지'가 함께 놓여 있다.</p>
+
+  <blockquote>
+    <span class="tag">원문 첫머리</span>
+    <p class="line">"요즘 해외에서 '클로드로 영상 편집하는 법' 영상이 연달아 100만 조회수를 넘겼어요. 그 영상들이 댓글로 나눠준 세팅 자료를 4개 전부 받아서 하나씩 비교해 봤어요."</p>
+    <p class="line">"겹치는 건 빼고, 꼭 필요한 것만 5단계로 정리했어요. 마지막 5단계는 해외 자료에는 없는, 제가 수정 7번을 1번으로 줄인 방법이에요."</p>
+    <footer>「클로드 영상 편집 5단계: 세팅부터 편집까지 프롬프트 전부」 도입부</footer>
+  </blockquote>
+
+  <h3>이 페이지와 이어진 공개 노션 페이지</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>관계</th><th>페이지</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="k">시리즈 허브</td><td>🚀 투피스 인스타 자료 정리</td><td>'🎬 릴스 기획·조회수'와 '✂️ 클로드로 릴스 편집하기 (시리즈)' 두 묶음. 이 페이지는 시리즈 목록의 마지막 항목</td></tr>
+        <tr><td class="k">같은 시리즈</td><td>클로드로 릴스 편집하기 1편~4편</td><td>1편 촬영부터 업로드까지 · 2편 처음부터 이렇게 주세요 · 3편 실제로 쓴 프롬프트 그대로 · 4편 이 3가지만 입력하세요</td></tr>
+        <tr><td class="k">상세 프롬프트</td><td>클로드로 릴스 편집하기 5편: 수정 7번을 1번으로 줄인 한 줄</td><td>이 페이지 5단계의 <b>자세한 버전</b>. 폰트 3개 샘플 이미지, 장면 표, 얼굴 가림 금지·머리 위 빈 공간·자막 고정·배경 유지 규칙 포함</td></tr>
+        <tr><td class="k">형제 글</td><td>클로드 효과음 무료 툴 3개 · 클로드 vs GPT 편집 대결 · 클로드 코드 영상 효과 7가지 · 클로드 편집 스킬 7가지</td><td>같은 시리즈에 나란히 링크된 실전 가이드</td></tr>
+        <tr><td class="k">상위</td><td>💡 투피스 영상 기획안</td><td>사이트 맨 위 문서. "[공유용] 투피스 에이전시 기획"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">2026-12-29 비로그인 열람. 페이지 안 본문은 이 문서 하나만 담고, 아래 퍼널(투피스 에듀 2기·포트폴리오·1:1 진단)도 같은 페이지 하단에 붙어 있다.</p>
+</section>
+
+<section id="prep">
+  <div class="sec-head">
+    <span class="sec-num">03 — 준비물</span>
+    <h2>클로드 데스크톱 앱 + Pro 이상 구독 + 촬영본 1개</h2>
+    <p class="sub">원문 "준비물"과 "걸리는 시간" 두 줄 그대로다. 클로드 코드는 터미널이 아니라 클로드 앱의 Code 탭에서도 된다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>페이지 표기</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td class="k">클로드 데스크톱 앱</td><td>필수 — 왼쪽 위 <code>Code</code> 탭 사용</td><td>설치 링크는 페이지에 없음. 클로드 계정 로그인 전제</td></tr>
+        <tr><td class="k">요금제</td><td>클로드 <b>Pro 이상 구독</b> — "클로드 코드는 유료 구독에서만 돼요"</td><td>요금·플랜별 한도는 페이지에 없음</td></tr>
+        <tr><td class="k">재료</td><td>편집할 <b>촬영본 1개</b></td><td>'원본' 폴더에 넣고 파일 이름만 바꿔 지시</td></tr>
+        <tr><td class="k">걸리는 시간</td><td>처음 세팅은 설치 때문에 시간이 좀 걸림. "한 번만 하면 다음부터는 영상만 넣으면 돼요."</td><td>1~3단계(폴더·도구·스타일)는 최초 1회</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="sec-head">
+    <span class="sec-num">04 — 5단계 흐름</span>
+    <h2>세 단계로 세팅하고, 네 번째에 러프컷 확인, 다섯 번째에 A/B/C 선택</h2>
+    <p class="sub">1~3단계는 처음 한 번. 그 뒤로는 '원본' 폴더에 촬영본을 넣고 프롬프트 하나만 보내면 된다.</p>
+  </div>
+
+  <figure class="art" style="margin-bottom:22px">
+    <svg viewBox="0 0 760 310" role="img" aria-label="클로드 영상 편집 5단계 흐름. 1 폴더 열기(AI 영상편집 폴더를 클로드 앱 Code 탭에서 열기), 2 도구 설치(HyperFrames·FFmpeg·Whisper·yt-dlp를 클로드가 설치·테스트), 3 스타일 학습(레퍼런스 영상 3개로 스타일 가이드.md 만들기), 4 러프컷 확인(말실수·반복·0.1초 넘는 무음만 잘라 보여주기), 5 스토리보드 A/B/C(폰트·모션·효과를 먼저 고르고)를 거쳐 최종본 릴스 1080×1920.">
+      <text x="8" y="20" font-size="13" font-weight="800" fill="#111820">5단계 — 한 번 세팅하고(1~3), 촬영본 넣고 프롬프트 하나(4~5)</text>
+      <text x="8" y="37" font-size="10.5" fill="#5F6B78">확인 지점은 두 곳: ④ 러프컷(소리 있는 영상)과 ⑤ 스토리보드 선택. 고르기 전에는 최종본을 뽑지 않는다.</text>
+
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1E5F5B"/>
+        </marker>
+      </defs>
+
+      <rect x="8" y="56" width="220" height="76" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+      <text x="118" y="78" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111820">1 · 폴더 열기</text>
+      <text x="118" y="95" text-anchor="middle" font-size="9.8" fill="#5F6B78">바탕화면 'AI 영상편집' 폴더</text>
+      <text x="118" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#1E5F5B">클로드 앱 Code 탭 → Local</text>
+
+      <line x1="228" y1="94" x2="262" y2="94" stroke="#1E5F5B" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <rect x="266" y="56" width="220" height="76" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+      <text x="376" y="78" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111820">2 · 도구 설치</text>
+      <text x="376" y="95" text-anchor="middle" font-size="9.8" fill="#5F6B78">HyperFrames · FFmpeg · Whisper · yt-dlp</text>
+      <text x="376" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#1E5F5B">클로드가 설치하고 테스트까지</text>
+
+      <line x1="486" y1="94" x2="520" y2="94" stroke="#1E5F5B" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <rect x="524" y="56" width="228" height="76" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+      <text x="638" y="78" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111820">3 · 스타일 학습</text>
+      <text x="638" y="95" text-anchor="middle" font-size="9.8" fill="#5F6B78">레퍼런스 영상 3개 (서로 다르게)</text>
+      <text x="638" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#1E5F5B">→ '스타일 가이드.md'</text>
+
+      <path d="M638,132 L638,152 L118,152 L118,174" fill="none" stroke="#1E5F5B" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <rect x="8" y="178" width="220" height="76" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+      <text x="118" y="200" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111820">4 · 러프컷 → 확인</text>
+      <text x="118" y="217" text-anchor="middle" font-size="9.8" fill="#5F6B78">'원본' 폴더의 촬영본</text>
+      <text x="118" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#8A5A12">말실수·반복·0.1초↑ 무음만 컷</text>
+
+      <line x1="228" y1="216" x2="262" y2="216" stroke="#1E5F5B" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <rect x="266" y="178" width="220" height="76" rx="10" fill="#1E5F5B"/>
+      <text x="376" y="200" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">5 · 스토리보드 A/B/C</text>
+      <text x="376" y="217" text-anchor="middle" font-size="9.8" fill="#CBE0DC">폰트·모션·효과를 먼저 고르고</text>
+      <text x="376" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">수정 7번 → 1번</text>
+
+      <line x1="486" y1="216" x2="520" y2="216" stroke="#1E5F5B" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <rect x="524" y="178" width="228" height="76" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+      <text x="638" y="200" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111820">최종본</text>
+      <text x="638" y="217" text-anchor="middle" font-size="9.8" fill="#5F6B78">'스타일 가이드.md'대로 릴스</text>
+      <text x="638" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#1E5F5B">1080×1920 · 자막·배경음·모션</text>
+
+      <text x="8" y="286" font-size="9.5" fill="#8A939C">"도구는 클로드가 깔고, 스타일은 레퍼런스가 정하고, 마지막 선택만 내가 해요. 영상 먼저 받고 고치지 말고, 고르고 나서 받으세요."</text>
+    </svg>
+    <figcaption>원문 1️⃣~5️⃣ 절과 "세팅 끝난 다음부터는 이것 하나만" 절 기준으로 정리한 개념도.</figcaption>
+  </figure>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>단계</th><th>하는 일</th><th>프롬프트 / 확인</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="k">폴더 열기</td><td>바탕화면에 <code>AI 영상편집</code> 폴더 → 클로드 앱 <code>Code</code> 탭 → <code>Local</code> → 폴더 버튼 → 데스크탑 → 열기</td><td>①~⑤ 화면 캡처 4장으로 안내. 앞으로 편집은 전부 이 폴더에서</td></tr>
+        <tr><td class="num">2</td><td class="k">도구 설치</td><td>폴더 안에 <code>원본</code>·<code>레퍼런스</code>·<code>완성본</code> 3개를 만들고 무료 도구 4종 설치·테스트</td><td>설치 프롬프트 1개(아래 05). 결과는 '된 것 / 안 된 것'으로 보고</td></tr>
+        <tr><td class="num">3</td><td class="k">스타일 학습</td><td>원하는 느낌의 레퍼런스 영상 3개(서로 다르게) 링크를 주고 공통점을 <code>스타일 가이드.md</code>로</td><td>저장 전에 먼저 보여주고 승인받게 되어 있음</td></tr>
+        <tr><td class="num">4</td><td class="k">러프컷 → 확인</td><td>촬영본을 '원본' 폴더에 넣고 릴스(1080×1920) 편집 지시. 먼저 러프컷만 소리 있는 영상으로 받아 확인</td><td>확인 뒤 자막·배경음·모션 그래픽. 배경음은 목소리보다 작게</td></tr>
+        <tr><td class="num">5</td><td class="k">스토리보드 A/B/C</td><td>뽑기 전에 장면 표+실제 프레임 위 정지 화면으로 폰트·모션·효과 A/B/C를 고르게 함</td><td>고르기 전에는 최종본을 만들지 않게 지시. 고른 뒤 최종본</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="sec-head">
+    <span class="sec-num">05 — STEP 1~2 세팅</span>
+    <h2>도구는 직접 깔지 않는다 — 설치 프롬프트를 통째로 붙여넣는다</h2>
+    <p class="sub">STEP 1은 폴더를 여는 5개 동작(화면 캡처 4장), STEP 2는 설치 프롬프트 하나와 확인 포인트다.</p>
+  </div>
+
+  <h3>1️⃣ 폴더 하나 만들고 클로드에서 열기</h3>
+  <ul class="dots">
+    <li><b>①</b> 바탕화면 빈 곳을 우클릭하고 <b>새로운 폴더</b>.</li>
+    <li><b>②</b> 폴더 이름을 <code>AI 영상편집</code>으로.</li>
+    <li><b>③</b> 클로드 앱 왼쪽 위의 <b>Code 탭</b> → <b>④</b> 입력창 아래 첫 번째 버튼에서 <b>Local</b>을 고르고, 바로 옆 폴더 버튼.</li>
+    <li><b>⑤</b> 창이 뜨면 데스크탑 → <code>AI 영상편집</code> → 열기.</li>
+  </ul>
+  <p><b>💡 원문 팁:</b> 앞으로 편집은 전부 이 폴더에서 하세요. 클로드가 내 스타일과 이전 작업을 여기서 찾아요.</p>
+  <p style="font-size:13.5px;color:var(--muted);">페이지에 붙은 화면 캡처는 4장(900×520 두 장, 1800×1040 한 장, 900×470 한 장). ①②의 Finder 우클릭·이름 변경, ③④의 Code 탭·Local, ⑤의 폴더 선택 창을 보여 준다.</p>
+
+  <h3>2️⃣ 편집 도구는 클로드한테 설치시키기 — 설치 프롬프트</h3>
+  <pre class="cmd"><code>이 폴더에서 영상 편집을 할 거야. 먼저 이 폴더 안에 '원본', '레퍼런스', '완성본' 폴더 3개를 만들어줘.
+그다음 아래 무료 도구를 설치하고, 하나씩 실제로 돌아가는지 테스트해줘.
+
+1. HyperFrames (모션 그래픽, 자막): https://github.com/heygen-com/hyperframes  (에이전트 스킬도 같이 설치)
+2. FFmpeg (컷 편집, 내보내기): https://ffmpeg.org/download.html
+3. Whisper (자막용 받아쓰기): https://github.com/openai/whisper
+4. yt-dlp (레퍼런스 영상 받기): https://github.com/yt-dlp/yt-dlp
+
+- 먼저 내 컴퓨터 운영체제와 이미 설치된 걸 확인하고, 있는 건 다시 깔지 마.
+- 필요한 것(Node.js 22 이상, Python 등)은 먼저 깔아줘.
+- 내 비밀번호가 필요한 단계는 실행 전에 물어봐.
+- 유료 서비스(음성, 아바타, 클라우드 렌더)는 연결하지 마.
+- 끝나면 도구별 버전과 테스트 결과를 '된 것 / 안 된 것'으로 나눠서 알려줘.</code></pre>
+  <p><b>💡 원문 팁:</b> 설치가 중간에 멈추면 에러 문장을 그대로 복사해서 "이거 고쳐줘"라고 하면 돼요.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>도구</th><th>맡는 일</th><th>설치 출처 (원문)</th><th>GitHub 확인 (2026-12-29)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">HyperFrames</td><td>모션 그래픽, 자막</td><td><code>github.com/heygen-com/hyperframes</code> · 에이전트 스킬도 같이 설치</td><td>Apache-2.0 · 별 116,003 · 2026-12-29 푸시. "Open-source AI video editor … Write HTML, render MP4. By HeyGen."</td></tr>
+        <tr><td class="k">FFmpeg</td><td>컷 편집, 내보내기</td><td><code>ffmpeg.org/download.html</code></td><td>공식 페이지 200 확인. GitHub 메타 확인은 안 함</td></tr>
+        <tr><td class="k">Whisper</td><td>자막용 받아쓰기</td><td><code>github.com/openai/whisper</code></td><td>MIT · 별 116,770 · "Robust Speech Recognition via Large-Scale Weak Supervision"</td></tr>
+        <tr><td class="k">yt-dlp</td><td>레퍼런스 영상 받기</td><td><code>github.com/yt-dlp/yt-dlp</code></td><td>Unlicense · 별 219,273 · "A feature-rich command-line audio/video downloader"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">원문 STEP 2 프롬프트의 도구 4줄과 괄호 설명을 그대로 옮기고, GitHub 리포 메타는 2026-12-29 API로 확인해 덧붙였다.</p>
+
+  <div class="callout amber">
+    <h3>🔍 원문 토글 — "해외 자료에 있던 Remotion은 왜 뺐어요?"</h3>
+    <p>원문: <b>"해외 자료 일부는 Remotion도 같이 깔라고 해요. Remotion은 개인이나 3명 이하 팀만 무료라서, 이 정리에서는 뺐어요. 모션 그래픽은 HyperFrames 하나로 충분하고, HyperFrames는 회사 규모 상관없이 무료(Apache 2.0)예요."</b></p>
+    <p class="small">확인: remotion.dev 라이선스·가격 페이지(2026-12-29 갱신)도 "개인과 3명 이하 회사는 무료 라이선스, 그 이상은 회사 라이선스(렌더당 $0.01·월 $100 하한, 크리에이터 좌석 $25/월)"로 같은 취지다. HyperFrames의 Apache-2.0 표기도 GitHub API에서 확인된다.</p>
+  </div>
+</section>
+
+<section id="edit">
+  <div class="sec-head">
+    <span class="sec-num">06 — STEP 3~4 스타일·러프컷</span>
+    <h2>레퍼런스 3개로 '내 스타일'을 만들고, 러프컷부터 확인받는다</h2>
+    <p class="sub">스타일은 레퍼런스가 정하고, 컷은 사람이 먼저 보는 두 단계다.</p>
+  </div>
+
+  <h3>3️⃣ 내 스타일 알려주기</h3>
+  <p>원하는 느낌의 영상 <b>3개</b>를 고른다(서로 다른 영상). 링크 자리만 바꿔서 보낸다.</p>
+  <pre class="cmd"><code>아래 영상들을 보고 내 편집 스타일을 정리해줘.
+[영상 링크 1]
+[영상 링크 2]
+[영상 링크 3]
+
+1. 받을 수 있는 영상은 '레퍼런스' 폴더에 저장해줘. 못 받는 링크는 다른 영상으로 바꾸지 말고 알려줘.
+2. 폰트, 색, 자막 위치와 크기, 컷 속도, 줌, 모션 그래픽, 효과음, 배경음을 보고 공통점을 정리해줘.
+3. 똑같이 베끼지 말고, 참고만 해서 우리 스타일로 만들어줘.
+4. '스타일 가이드.md'로 저장하기 전에 먼저 보여주고, 내가 승인하면 앞으로 모든 편집에 기본으로 써줘.</code></pre>
+  <p><b>💡 원문 팁:</b> <b>"똑같이 베끼지 말고 참고만"</b> 이 한 줄이 중요해요. 100만 넘은 영상의 자료도 이 한 줄이 편집을 내 것으로 지켜준다고 따로 짚었어요.</p>
+
+  <h3>4️⃣ 촬영본 넣고 편집 시키기</h3>
+  <p>촬영본을 <code>'원본'</code> 폴더에 넣고, 파일 이름만 바꿔서 보낸다.</p>
+  <pre class="cmd"><code>'원본' 폴더의 [파일 이름.mp4]를 릴스(1080×1920)로 편집해줘. '스타일 가이드.md'를 따라줘.
+
+1. 먼저 러프컷만: 말실수, 반복한 부분, 0.1초보다 긴 무음을 잘라줘. 말 앞뒤는 잘라먹지 마.
+2. 러프컷을 소리 있는 영상으로 보여주고 내 확인을 기다려줘.
+3. 확인하면 자막, 배경음, 모션 그래픽을 넣어줘. 배경음은 목소리보다 작게.</code></pre>
+  <p><b>💡 원문 팁:</b> 컷 편집부터 확인받는 게 핵심이에요. 다 꾸민 다음에 컷이 틀리면 처음부터 다시 해야 하거든요.</p>
+</section>
+
+<section id="storyboard">
+  <div class="sec-head">
+    <span class="sec-num">07 — STEP 5 스토리보드 A/B/C</span>
+    <h2>"해외 자료에 없는 단계" — 뽑기 전에 폰트·모션·효과를 A/B/C로 고른다</h2>
+    <p class="sub">작성자가 수정 7번을 1번으로 줄인 방법. 스토리보드 프롬프트의 자세한 버전은 같은 사이트의 「클로드로 릴스 편집하기 5편」에 따로 있다.</p>
+  </div>
+
+  <p class="lead">원문: <strong>"여기가 해외 자료에 없는 단계예요. 저는 이걸 몰라서 영상 하나에 수정만 7번 했어요. 영상을 다 받고 나서 고치니까, 하나 고치면 다른 데가 또 틀어지더라고요."</strong> 영상을 만들기 전에 이 프롬프트를 보낸다.</p>
+
+  <pre class="cmd"><code>영상 만들기 전에 스토리보드부터 보여줘.
+폰트, 효과, 모션 그래픽은 내가 A, B, C 중에서 고를 수 있게 해줘.
+
+- 장면 표: 번호(S1, S2…) / 시간 / 대사 / 모션 그래픽 A·B·C / 효과 A·B·C
+- A는 심플, B는 보통, C는 과감하게. 셋이 확실히 다르게
+- 글로만 말고, 실제 영상 프레임 위에 합성한 정지 화면으로 보여줘
+- 내가 고르기 전에는 영상을 만들지 마. 내가 고르면 그때 최종본을 뽑아줘.</code></pre>
+
+  <p>그러면 장면마다 표로 먼저 보여준다. 이렇게 한 줄씩 고르기만 하면 된다.</p>
+  <pre class="cmd"><code>폰트 C
+S1 모션 B, 효과 A
+S2 모션 A, 효과 B
+나머지는 전부 A로. 이대로 최종본 뽑아줘.</code></pre>
+  <p><b>💡 원문 팁:</b> 이렇게 바꾸고 나서 수정 한 번으로 끝났어요. 스토리보드 고르는 데 10분 정도 더 쓰지만, 그 10분이 수정 여러 번을 없애줘요.</p>
+
+  <div class="callout teal">
+    <h3>📚 「클로드로 릴스 편집하기 5편」에 있는 자세한 버전</h3>
+    <p>이 페이지가 링크한 <b>5편</b>(수정 7번을 1번으로 줄인 한 줄)에는 장면 표에 더해 규칙이 적혀 있다 — <b>폰트는 자막용 무료 한글 폰트 3개(A/B/C)를 같은 대사 샘플 이미지 3장으로</b>(프리텐다드·나눔·노토산스처럼 설치 가능한 것), <b>효과 = 전환·줌·효과음</b>, <b>얼굴은 가리지 마. 그래픽은 머리 위 빈 공간에</b>, <b>자막 크기·위치는 처음부터 끝까지 똑같이</b>, <b>배경은 바꾸지 마</b>, 진행은 "내가 고르기 전에는 영상을 만들지 마. 내가 '폰트 C, S1 모션 B, 효과 A'처럼 고르면 그때 원본 화질로 최종본을 뽑아줘."</p>
+    <p class="small">5편 본문 기준(2026-12-29 열람). 이 페이지에는 요약 프롬프트만 있고 위 규칙 문장은 없다.</p>
+  </div>
+
+  <h3>⚡ 세팅 끝난 다음부터는 이것 하나만</h3>
+  <p>1~3단계는 처음 한 번만 하면 된다. 그다음부터는 촬영본을 넣고 이 프롬프트 하나면 된다.</p>
+  <pre class="cmd"><code>'원본' 폴더의 [파일 이름.mp4]를 '스타일 가이드.md'대로 릴스(1080×1920)로 편집해줘.
+러프컷(말실수, 무음 정리)부터 보여주고, 내가 확인하면
+폰트, 효과, 모션 그래픽을 A/B/C로 고를 수 있는 스토리보드를 보여줘.
+내가 고르기 전에는 최종본을 만들지 마.</code></pre>
+
+  <h3>🎁 꿀팁 3개</h3>
+  <ol class="theses">
+    <li><b>수정은 한 번에 하나씩, 평소 말투로</b><p>"첫 3초 자막 더 크게", "6초 부분 효과음 빼줘"처럼 시간이랑 같이 말하면 정확히 고쳐요.</p></li>
+    <li><b>긴 영상은 앞 15초만 먼저 만들어 보기</b><p>해외 자료 중 가장 자세했던 가이드가 쓰는 방법이에요. 앞부분 느낌이 맞는지 먼저 보고, 괜찮으면 나머지를 만들게 하세요.</p></li>
+    <li><b>마음에 든 건 저장해 두기</b><p>"이 자막 스타일 앞으로 기본으로 써줘"라고 하면 스타일 가이드에 추가돼요. 영상이 쌓일수록 수정이 줄어요.</p></li>
+  </ol>
+
+  <h3>🔍 원문 토글 — "참고한 해외 자료 4개"</h3>
+  <ul class="dots">
+    <li><b>원조 영상(3분 토킹헤드)의 무료 키트</b> — 가장 자세함. 러프컷 → 방향 정하기 → 장면 계획 → 앞 10~15초 → 전체 순서. <b>맥 전용이고 설치 용량이 큼.</b></li>
+    <li><b>100만 넘은 영상의 스타터 킷</b> — 도구 5개 + 프롬프트 3개. <b>"베끼지 말고 영감만"</b> 문장이 여기서 나왔다.</li>
+    <li><b>100만 넘은 또 다른 영상의 4단계 가이드</b> — 도구 4개 + 스타일 시트 만들기. 렌더 전에 스토리보드 확인.</li>
+    <li><b>국내 영상의 한국어 가이드</b> — 위 스타터 킷과 거의 같은 내용을 한국어로 정리한 것.</li>
+  </ul>
+  <p>네 자료 모두 순서는 같았다 — <b>폴더 → 도구 설치 → 스타일 학습 → 편집</b>. 이 페이지는 거기에 5단계(스토리보드 A/B/C)를 더한 것이다. 원문은 네 자료의 영상 제목·링크를 밝히지 않는다.</p>
+
+  <div class="pull">
+    <p>"도구는 클로드가 깔고, 스타일은 레퍼런스가 정하고, 마지막 선택만 내가 해요. 영상 먼저 받고 고치지 말고, 고르고 나서 받으세요."</p>
+    <cite>원문 마무리 문장</cite>
+  </div>
+</section>
+
+<section id="funnel">
+  <div class="sec-head">
+    <span class="sec-num">08 — 비용·퍼널</span>
+    <h2>가이드는 무료 — 페이지 아래에 투피스 에듀 2기와 대행·진단 문의가 붙는다</h2>
+    <p class="sub">이 문서 자체에는 결제·회원가입 관문이 없다. 같은 페이지 하단에 유료 교육과 사업 문의 링크가 함께 놓여 있다.</p>
+  </div>
+
+  <p class="lead">"🎓 투피스 에듀 2기 신청 받고 있어요!"라는 안내가 본문 끝에 이어지고, 그 아래 "1기 수강생 수업 전 → 후 조회수" 표와 커리큘럼·가격이 붙는다. 신청은 <code>toopeace-edu.pages.dev/?src=dm</code>(제목 "투피스 에듀 | 교육 신청")로 연결되고, "2기 일정이 정해지면 신청하신 분께 먼저 알려드려요"라고 적혀 있다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>1기 수강생 사례 (원문 표기)</th><th class="num">수업 전</th><th class="num">수업 후</th></tr></thead>
+      <tbody>
+        <tr><td class="k">케이크 매장</td><td class="num">9,567</td><td class="num">392.6만</td></tr>
+        <tr><td class="k">휴대폰 매장</td><td class="num">1,108</td><td class="num">437.8만</td></tr>
+        <tr><td class="k">오뎅바 매장</td><td class="num">9,670</td><td class="num">224.7만</td></tr>
+        <tr><td class="k">연애 코칭</td><td class="num">3,372</td><td class="num">88.1만</td></tr>
+        <tr><td class="k">여행 정보</td><td class="num">304</td><td class="num">66.2만</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="col-card next">
+      <span class="tagl">투피스 에듀 2기 · 원문 표기</span>
+      <h3>무엇을 주나</h3>
+      <ul>
+        <li>매주 내 영상을 놓고 받는 1:1 피드백 (4주간 최소 4번)</li>
+        <li>편집 앱 없이 클로드로 릴스 만드는 AI 편집 루틴</li>
+        <li>조회수에서 끝나지 않게, 문의·예약으로 이어지는 구조까지</li>
+        <li>수료 후에도 2주에 한 번 피드백 라이브</li>
+      </ul>
+    </div>
+    <div class="col-card old">
+      <span class="tagl">형식 · 가격 · 링크</span>
+      <h3>얼마에 하나</h3>
+      <ul>
+        <li>매주 3시간 × 4주 · 반별 10명</li>
+        <li><b>오프라인 59만 원 · 온라인(줌) 49만 원 (VAT 포함)</b></li>
+        <li>2기 신청: toopeace-edu.pages.dev/?src=dm</li>
+        <li>콘텐츠 제작·대행 문의: 투피스 포트폴리오(toopeace-a.co.kr) · 1:1 줌 미팅 진단(smore.im/form/tjaM4diNYU)</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">2026-12-29 원문 하단 표기. 링크 3개 모두 HTTP 200 확인. "1기 수강생 조회수"는 작성자가 제공한 수치로 기간·계정·스크린샷은 페이지에 없다.</p>
+
+  <div class="callout teal">
+    <h3>이 가이드가 무료로 풀린 자리</h3>
+    <p>공개 노션 <b>「투피스 인스타 자료 정리」</b> 머리말은 "인스타 콘텐츠·마케팅, AI 활용 자료를 무료로 모아뒀어요. 필요한 주제만 골라서 보세요."다. 이 페이지는 '클로드로 릴스 편집하기' 시리즈 10편 중 하나로, 무료 가이드 → 같은 페이지 하단의 2기 신청(<code>?src=dm</code>)·포트폴리오·1:1 진단으로 이어지는 구조다.</p>
+  </div>
+</section>
+
+<hr class="hr-orn">・ ・ ・
+
+<footer class="foot" id="source">
+  <h4>출처와 확인 한계</h4>
+  <dl>
+    <dt>원문 — 공개 노션 페이지</dt>
+    <dd><a href="https://smart-jumper-b33.notion.site/5-58232bbce8f9455995fa2540a2e24a62">「클로드 영상 편집 5단계: 세팅부터 편집까지 프롬프트 전부」</a> (HTTP 200 · 2026-12-29 20:3x KST 비로그인 열람 · 공유 링크의 <code>fbclid</code> 제거. 토글 2개 "Remotion은 왜 뺐어요?"·"참고한 해외 자료 4개"도 펼쳐서 읽음)</dd>
+    <dt>같은 사이트 — 연결 페이지</dt>
+    <dd><a href="https://smart-jumper-b33.notion.site/bc5312cc7a5982b9867d81255bea03e8">🚀 투피스 인스타 자료 정리</a> (허브) · <a href="https://smart-jumper-b33.notion.site/55bb59653a2843bb822d9aadc4dc60ca">클로드로 릴스 편집하기 5편: 수정 7번을 1번으로 줄인 한 줄</a> · <a href="https://smart-jumper-b33.notion.site/dd0312cc7a5983829b3801d97bccda5f">💡 투피스 영상 기획안</a></dd>
+    <dt>퍼널 링크</dt>
+    <dd><a href="https://toopeace-edu.pages.dev/?src=dm">투피스 에듀 2기 신청</a> · <a href="https://www.toopeace-a.co.kr/">투피스 포트폴리오</a> · <a href="https://smore.im/form/tjaM4diNYU">1:1 진단 문의</a> (모두 HTTP 200, 2026-12-29)</dd>
+    <dt>도구 확인 (2026-12-29)</dt>
+    <dd>GitHub API — <a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a>(Apache-2.0 · 별 116,003) · <a href="https://github.com/openai/whisper">openai/whisper</a>(MIT · 별 116,770) · <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp/yt-dlp</a>(Unlicense · 별 219,273) · <a href="https://ffmpeg.org/download.html">ffmpeg.org</a> · <a href="https://www.remotion.dev/docs/license/pricing">Remotion License &amp; Pricing</a>(2026-12-29 갱신: 개인·3명 이하 회사 무료)</dd>
+  </dl>
+
+  <p class="fine"><b>확인 한계.</b> 이 리포트는 2026년 12월 29일 원문 공개 노션 페이지(로그인 없이 전 본문·토글 2개)와 연결된 페이지·GitHub·가격 페이지에서 읽은 내용만 정리했다. 가이드의 설치나 편집은 직접 실행하지 않았고, 결과물의 품질·설치 성공 여부는 확인하지 않았다.</p>
+  <p class="fine">① <b>게시·수정일 없음.</b> 페이지에 날짜 표기가 없다. HTTP 응답의 <code>Last-Modified</code>는 2026-12-24 23:34:11 GMT(= 2026-12-25 08:34 KST)지만, 이 사이트의 다른 노션 페이지(허브·5편·기획안)에도 똑같이 오기 때문에 페이지별 편집 시각으로 볼 수 없다. 그래서 "2026-12-29 확인"만 사실로 적었다.</p>
+  <p class="fine">② <b>작성자 자기 보고.</b> "해외 영상이 연달아 100만 조회수를 넘겼다", "댓글 세팅 자료 4개를 받아 비교했다", "수정 7번이 1번으로 줄었다", "스토리보드 고르는 데 10분"은 작성자의 서술이며, 원본 영상 4개의 제목·링크·실제 조회수는 페이지에 없다.</p>
+  <p class="fine">③ <b>미검증 수치.</b> '1기 수강생 수업 전 → 후 조회수' 5건(케이크 9,567→392.6만 등)은 페이지 표시값으로, 측정 기간·계정·스크린샷이 없다. 2기 가격(오프라인 59만·온라인 49만 원, VAT 포함)은 2026-12-29 원문 표기이고 신청 페이지에서 별도 재확인하지 않았다.</p>
+  <p class="fine">④ <b>요금·라이선스.</b> "클로드 Pro 이상 구독 필요·클로드 코드는 유료 구독에서만"은 페이지 서술이며 클로드 요금제·한도는 확인하지 않았다. HyperFrames(Apache-2.0)·Whisper(MIT)·yt-dlp(Unlicense)는 GitHub API로, Remotion의 "개인·3명 이하 무료 → 회사 라이선스"는 remotion.dev 가격 페이지로 같은 취지임을 확인했다. FFmpeg는 공식 페이지 200만 확인했다.</p>
+  <p class="fine">⑤ <b>자료의 형태.</b> 페이지 이미지는 단계 안내 화면 캡처 4장(폴더 만들기·이름 바꾸기·Code 탭/Local·폴더 선택)뿐이고, 완성 영상·데모·다운로드 파일은 없다. 5단계의 자세한 프롬프트(폰트 3개 샘플, 얼굴 가림 금지 등)는 이 페이지가 아니라 같은 사이트의 「클로드로 릴스 편집하기 5편」에 있다.</p>
+  <p class="fine">⑥ <b>기타.</b> 공유 링크의 <code>fbclid</code> 추적 파라미터는 기록하지 않았다. 원문은 모든 예시를 '릴스(1080×1920)' 기준으로 쓴다. '투피스 에이전시 이평화'는 페이지 첫 줄의 자기소개 표기이며, 별도 공개 신원 확인은 하지 않았다.</p>
+
+  <p class="fine" style="margin-top:22px;color:var(--muted-2);">콘텐츠 인사이트 아카이브 · 인사이트 · 리서치 · 생성일 2026-12-29 · 이 리포트는 공개된 노션 페이지와 공개 도구 문서를 정리한 것이며, 개인 정보를 담지 않는다.</p>
+</footer>
+
+</div>
+</body>
+</html>

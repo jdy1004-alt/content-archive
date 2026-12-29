@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>&ldquo;이력서 쪽은 대박 이득&rdquo; 구글이 0원으로 주는 Gemini 공식 인증서 — 18세 이상·유효 3년·한국어 응시, 원문 주장과 공식 안내 대조 (@carrot_th115)</title>
+<meta name="description" content="@carrot_th115가 2026-12-29에 올린 스레드 「구글 공식 Gemini AI 인증 0원 응시」 — Gemini Certified University Student의 무료 응시·3년 유효·객관식·이메일 수료증 주장을 Google for Education 공식 FAQ·인증 페이지·시험 가이드와 대조하고, 원문이 빠뜨린 2시간 제한·14일 기한·8일 재등록 대기와 댓글 4개를 정리한 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#C5DBD6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CBE0DC;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#1B2650;}
+  .metabar li.hot span{color:#6C7BA8;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  pre.prompt{
+    margin:0 0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 24px;font-family:var(--mono);
+    font-size:13.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    box-shadow:var(--shadow);
+  }
+  pre.prompt .pt{color:var(--accent);font-weight:700;}
+  .code-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    font-size:12.5px;color:var(--muted);margin:0 0 10px;
+  }
+  .code-head .badge{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .code-head .src{color:var(--muted-2);font-size:12px;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#1B2650;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#1B2650;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .step{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--line);}
+  .step:last-of-type{border-bottom:0;}
+  .step h3{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step h3 .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:0 0 auto;
+  }
+  .step .quote{
+    margin:0 0 12px;padding:14px 16px;background:#FBFAF6;border:1px solid var(--line);
+    border-radius:10px;font-size:14.6px;line-height:1.78;color:var(--ink);letter-spacing:-0.015em;
+  }
+  .step .quote span{display:block;}
+  .step .quote .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted-2);margin-bottom:6px;}
+  .step p{font-size:15.5px;line-height:1.75;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#1B2650;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #B7D3CE;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,pre.prompt{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,pre.prompt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@carrot_th115</b><span class="dot"></span>
+    <span>2026-12-29</span>
+  </div>
+  <h1>&ldquo;이력서 쪽은 대박 이득&rdquo; &mdash; 구글이 0원으로 주는 Gemini 공식 인증서
+    <span class="thin">18세 이상 무료 응시 &middot; 유효 3년 &middot; 온라인 객관식 &middot; 합격하면 이메일로 수료증+디지털 배지 &mdash; 원문 주장 9가지를 Google 공식 안내와 대조하고, 원문이 빠뜨린 응시 규칙을 붙였다</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@carrot_th115</strong>(표시 이름 태환 &middot; AI Threads 토픽 &middot; 팔로워 70명)가 2026-12-29 19:41:46 KST에 올린 <strong>텍스트 5문단</strong>입니다. 구글 for Education의 무료 Gemini 인증 <strong>&lsquo;Gemini Certified University Student&rsquo;</strong>를 소개하며 &ldquo;이력서에 &lsquo;AI 능숙하게 사용&rsquo; 한 줄 쓰는 것보다 구글 공식 인증서 한 장이 낫다&rdquo;고 말합니다. 첨부는 <strong>educertifications.google</strong> 링크 카드 1장뿐이고 이미지&middot;영상은 없습니다. 두 시간여 만에 조회 <strong>1만회</strong>&middot;좋아요 <strong>166</strong>&middot;리포스트 <strong>61</strong>&middot;공유 <strong>190</strong>이 붙었고, 댓글 4개에는 &ldquo;한국어 시험도 있나&rdquo;, &ldquo;AI로 봐도 되나&rdquo; 같은 질문과 공식 FAQ를 보탠 답이 달렸습니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 1만회</li>
+    <li><span>좋아요</span> 166</li>
+    <li><span>댓글</span> 4</li>
+    <li><span>리포스트</span> 61</li>
+    <li><span>공유</span> 190</li>
+    <li class="hot"><span>확인</span> 2026-12-29 22:10~22:26 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@carrot_th115/post/Dhh4xwTH8dZ" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#post"><b>02</b>원문 한 편</a>
+    <a href="#check"><b>03</b>주장 vs 공식 안내</a>
+    <a href="#exam"><b>04</b>시험 구조와 규칙</a>
+    <a href="#replies"><b>05</b>댓글 4개와 관련 글</a>
+    <a href="#author"><b>06</b>작성자와 지표</a>
+    <a href="#text"><b>07</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>&ldquo;구글 Gemini 공식 인증, 0원&rdquo; &mdash; 맞는 말과 빠진 말</h2>
+  <ol>
+    <li><b>무엇을 올렸나.</b> 태환(<strong>@carrot_th115</strong> &middot; AI Threads 토픽 &middot; 팔로워 70명)이 2026-12-29 <em>19:41:46 KST</em>에 올린 글 한 편(396자, 5문단). 이미지&middot;영상 없이 <em>educertifications.google</em> 링크 카드 하나만 붙었습니다. &ldquo;ㅋㅋ, 이력서 쪽은 대박 이득&rdquo;으로 시작해 &ldquo;일단 저장해 두고 나중에 못 찾게 하지 마&rdquo;로 끝납니다.</li>
+    <li><b>원문의 주장.</b> ① 구글이 공식 Gemini AI 인증을 <em>0원</em>에 응시하게 바꿨다 ② 유효기간 <em>3년</em> ③ 합격하면 전자 수료증과 공식 디지털 배지를 준다 ④ Gemini Pro 멤버십도, 온라인 강의도 필요 없다 ⑤ 만 18세 이상이면 온라인 객관식 ⑥ 합격하면 이메일로 보내준다 ⑦ <em>educertifications.google</em>에서 &lsquo;Gemini Certified University Student&rsquo;를 고른다.</li>
+    <li><b>공식 안내로 확인한 것.</b> 응시료 <em>무료</em>(&ldquo;free of charge&rdquo;) &middot; 유효기간 <em>3년</em> &middot; 객관식 &middot; <em>한국어 포함 13개 언어</em> &middot; 18세 이상(Google for Education 인증 페이지 &ldquo;For those 18+&rdquo;) &middot; 필수 선수강 없음(&ldquo;no formal prerequisites&rdquo;) &middot; 합격 시 등록 이메일로 수료증&middot;배지 링크 발송(Accredible). 모두 사실과 맞습니다. 다만 <em>&ldquo;0원으로 바꿨다&rdquo;</em>는 표현은 어긋납니다 &mdash; Gemini 인증 시험은 <em>2025-11-17 출시 발표 때부터 무료</em>였고, 최근 무료 전환 발표는 확인되지 않았습니다.</li>
+    <li><b>원문이 빠뜨린 것.</b> 시작을 누른 뒤 <em>2시간</em> 제한, 등록 후 <em>14일</em> 안에 시작&middot;완료하지 않으면 <em>8일</em> 기다렸다 다시 등록, 응시 전 Learning Center(<em>edu.exceedlms.com</em>) 계정 필요(등록 이메일과 로그인 이메일이 같아야 함). &lsquo;University Student&rsquo;라는 이름과 달리 <em>재학&middot;학생증 확인 절차는 공식 안내에 없습니다</em>(대상 설명이 &ldquo;대학생&rdquo;으로 적혀 있을 뿐).</li>
+    <li><b>반응.</b> 22:10 KST 좋아요 163&middot;공유 189 &rarr; 22:26 KST 좋아요 <em>166</em>&middot;공유 <em>190</em>(조회 1만회&middot;댓글 4&middot;리포스트 61 유지). 댓글 4개 전부 비로그인 화면에 노출되고 작성자 답글은 없습니다: &ldquo;한국어 시험도 있는거여?&rdquo;(taro.unni) &middot; &ldquo;ai로 시험봐도 되나요?&rdquo;(maengkyuyoung, 답 없음) &middot; FAQ를 보탠 ai.kkuk &middot; &ldquo;배지는 입구고 실제 사용 기록이 그 뒤를 받쳐야&rdquo;(bigggtech).</li>
+  </ol>
+</section>
+
+<section id="post">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 원문 한 편</span>
+    <h2>혜택 소개 네 문단, 마지막은 &lsquo;저장해 두라&rsquo; &mdash; 글의 다섯 덩어리</h2>
+    <p class="sub">원문은 5문단, 공백 포함 396자입니다. 후킹(&ldquo;대박 이득&rdquo;) &rarr; 혜택 나열 &rarr; 조건(멤버십&middot;강의&middot;나이&middot;형식) &rarr; 이력서 활용론 &rarr; 신청 주소 순입니다.</p>
+  </div>
+
+  <div class="pull">
+    <p>&ldquo;ㅋㅋ, 이력서 쪽은 대박 이득&rdquo;</p>
+    <cite>원문 첫 문장 &middot; @carrot_th115 &middot; 2026-12-29 19:41:46 KST</cite>
+  </div>
+
+  <ol class="theses">
+    <li><b>0원 &middot; 3년 &middot; 수료증 &middot; 배지</b>
+      <p>&ldquo;구글이 공식 Gemini AI 인증을 무려 0원으로 무료 응시할 수 있게 바꿨다. 유효기간은 무려 3년, 합격하면 바로 전자 수료증과 공식 디지털 배지를 준다 🤯&rdquo; &mdash; 비용&middot;기간&middot;보상 세 가지를 첫 문단에 몰아넣었습니다. 글의 유일한 근거 링크는 다음 문단 끝의 educertifications.google입니다.</p></li>
+    <li><b>멤버십&middot;강의&middot;나이&middot;형식 &mdash; 진입장벽 낮추기</b>
+      <p>&ldquo;Gemini Pro 멤버십을 살 필요도 없고, 온라인 강의도 필수가 아니다. 만 18세 이상이면 바로 온라인으로 객관식 문제를 풀고, 합격하면 이메일로 보내준다.&rdquo; 유료 구독이나 수강을 전제하지 않는다는 점을 먼저 지웁니다. 다만 시험 시간과 응시 기한은 여기 없습니다.</p></li>
+    <li><b>이력서 활용론 &mdash; 작성자의 견해</b>
+    <p>&ldquo;이력서에 &lsquo;AI 능숙하게 사용&rsquo;이라고 한 줄 쓰는 건 헛소리나 다름없는데, 구글 공식 인증서 한 장 던져 놓고 HR을 얼버무리는 게 훨씬 먹힌다.&rdquo; 채용 담당자가 읽는 것은 자기 서술이 아니라 검증 가능한 배지라는 주장입니다. 실제 채용 효과를 보여 주는 자료는 글에 없습니다(리포트 해석).</p></li>
+    <li><b>신청 경로 &mdash; 링크 하나와 시험 이름</b>
+      <p>&ldquo;신청 주소는 바로 여기: educertifications.google &lsquo;Gemini Certified University Student&rsquo;를 고르면 신청할 수 있다.&rdquo; 글에는 버튼 이름&middot;단계가 없습니다. 공식 FAQ에는 &lsquo;Google Certified Educator&rsquo; 영역의 &lsquo;Register for an Exam&rsquo;에서 시험을 골라 &lsquo;Register&rsquo;를 누르라고 적혀 있습니다.</p></li>
+    <li><b>CTA &mdash; &ldquo;저장해 두고 나중에 못 찾게 하지 마&rdquo;</b>
+      <p>&ldquo;일단 저장해 두고 나중에 못 찾게 하지 마&rdquo; &mdash; 링크를 저장하게 만드는 마무리입니다. 이 문장이 글을 저장&middot;공유용 &lsquo;꿀팁&rsquo; 형식으로 닫습니다(스레드 공유 190 &middot; 리포스트 61).</p></li>
+  </ol>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">1만회</span><span class="lab">조회 (2시간여)</span></div>
+    <div class="metric hl"><span class="num">166</span><span class="lab">좋아요 (22:10 163 &rarr;)</span></div>
+    <div class="metric"><span class="num">4</span><span class="lab">댓글 (전부 노출)</span></div>
+    <div class="metric"><span class="num">61</span><span class="lab">리포스트 &middot; 공유 190</span></div>
+    <div class="metric"><span class="num">396자</span><span class="lab">5문단 &middot; 링크 카드 1</span></div>
+  </div>
+
+  <div class="callout teal">
+    <h3>한 줄 정리</h3>
+    <p>글의 뼈대는 <strong>&ldquo;무료 + 3년 + 온라인 + 시험 한 번&rdquo;</strong>입니다. Google for Education 공식 문서가 같은 항목을 같은 값으로 확인해 줍니다. 이 글을 읽고 실제로 응시할 사람에게 필요한 나머지 절반 &mdash; <strong>2시간&middot;14일&middot;8일&middot;계정</strong> &mdash; 은 원문에 없어서 3&middot;4절에서 공식 FAQ로 채웠습니다.</p>
+    <p class="small">이 절의 소제목과 해설은 리포트의 정리이며, 원문 문장은 따옴표 안에 그대로 옮겼습니다.</p>
+  </div>
+</section>
+
+<section id="check">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 주장 vs 공식 안내</span>
+    <h2>원문 9가지 주장을 Google 공식 문서와 하나씩 맞춰 봤다</h2>
+    <p class="sub">대조에 쓴 공식 문서는 ① Gemini Certifications FAQs(support.google.com/googleforeducation/answer/16561655) ② Google for Education 인증 페이지(edu.google.com/learning-center/certifications) ③ Google 블로그 인증 발표(2025-11-17) ④ Gemini Certified University Student 시험 가이드 PDF ⑤ educertifications.google 첫 화면입니다(2026-12-29 KST 확인).</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>원문 주장</th><th>공식 문서가 말하는 것</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td class="k">&ldquo;0원으로 무료 응시할 수 있게 바꿨다&rdquo;</td><td>&ldquo;Registration for all Gemini certification exams is free of charge.&rdquo; <span class="note">다만 시험은 2025-11-17 발표 때부터 처음부터 무료였다. &lsquo;최근 무료로 바꿨다&rsquo;는 공식 발표는 확인되지 않음.</span></td><td>금액 사실 &middot; &lsquo;바꿨다&rsquo;는 부정확</td></tr>
+        <tr><td class="k">&ldquo;유효기간은 무려 3년&rdquo;</td><td>&ldquo;The validity period for Gemini certifications is 3 years.&rdquo; <span class="note">인증 페이지에도 &lsquo;Valid for 3 years | Free of charge&rsquo;.</span></td><td>사실</td></tr>
+        <tr><td class="k">&ldquo;합격하면 전자 수료증과 공식 디지털 배지&rdquo;</td><td>&ldquo;A link to your digital certificate and badge will be emailed to the address you used to register&rdquo; <span class="note">보낸 주소는 noreply@google.com, 제목 &lsquo;Your Google for Education Certification Results&rsquo;. 못 받으면 Accredible에 같은 정보로 로그인해 확인.</span></td><td>사실</td></tr>
+        <tr><td class="k">&ldquo;Gemini Pro 멤버십을 살 필요도 없고&rdquo;</td><td>&ldquo;The exam focuses on free features of Google&rsquo;s AI tool, Gemini, making it accessible to all students.&rdquo;</td><td>사실</td></tr>
+        <tr><td class="k">&ldquo;온라인 강의도 필수가 아니다&rdquo;</td><td>&ldquo;While there are no formal prerequisites&hellip;&rdquo; <span class="note">준비는 권장: grow.google/students 무료 영상, AI Essentials는 시험 가이드에 &lsquo;(Optional)&rsquo;. 단 K-12 학생용 인증은 기초 과정 이수 후 응시(별도 과정).</span></td><td>사실(대학생용)</td></tr>
+        <tr><td class="k">&ldquo;만 18세 이상이면&rdquo;</td><td>인증 페이지 대학생용: &ldquo;For those 18+, show recruiters you&rsquo;re ready for anything&rdquo; <span class="note">FAQ는 대상자를 &lsquo;college and university students&rsquo;로 설명. 재학 여부나 학생증 확인 절차는 공식 안내에 없음.</span></td><td>나이 사실 &middot; 재학 조건 미확인</td></tr>
+        <tr><td class="k">&ldquo;온라인으로 객관식 문제를 풀고&rdquo;</td><td>&ldquo;Each of the exams is a series of multiple choice questions.&rdquo; <span class="note">원문 누락: TAKE EXAM 클릭 후 2시간, 등록 후 14일 안에 시작&middot;완료.</span></td><td>사실 &middot; 시간&middot;기한 누락</td></tr>
+        <tr><td class="k">&ldquo;합격하면 이메일로 보내준다&rdquo;</td><td>등록에 쓴 이메일 주소로 수료증&middot;배지 링크 발송. 스팸함 확인 안내.</td><td>사실</td></tr>
+        <tr><td class="k">&ldquo;educertifications.google에서 &lsquo;Gemini Certified University Student&rsquo;를 고르면&rdquo;</td><td>&ldquo;In the Google Certified Educator section, click &lsquo;Register for an Exam&rsquo;&hellip; Find the exam you want to take and click &lsquo;Register&rsquo;.&rdquo; <span class="note">응시 전 Learning Center(edu.exceedlms.com) 계정을 만들거나 로그인해야 함. 확인 시점 educertifications.google 첫 화면은 &lsquo;Sign in with Google&rsquo; 로그인 벽이었음.</span></td><td>경로 사실 &middot; 내부 화면 미확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout amber">
+    <h3>리포트 보충 &mdash; 이름이 두 가지다: &lsquo;University Student&rsquo;와 &lsquo;Student&rsquo;</h3>
+    <p>Google 블로그(2025-11-17)와 Gemini Certifications FAQ는 대학생용 인증을 <strong>Gemini Certified University Student</strong>로 부릅니다. 반면 Google for Education 인증 페이지(edu.google.com)는 지금 학생용 두 종류를 모두 <strong>Gemini Certified Student</strong>로 표기합니다 &mdash; 하나는 &ldquo;for K-12 students &hellip; designed for those under 18(13세 이상)&rdquo;, 다른 하나는 &ldquo;For University Students &middot; For those 18+&rdquo;입니다. 원문이 쓴 이름은 FAQ&middot;블로그 기준과 일치합니다. 13~17세용은 응시 전 기초 과정 이수를 요구하지만, 18세 이상 대학생용은 선수강이 필수가 아닙니다.</p>
+    <p class="small">출처: blog.google &ldquo;We&rsquo;re announcing new Gemini certifications for education&rdquo;(2025-11-17) &middot; support.google.com/googleforeducation/answer/16561655 &middot; edu.google.com/intl/ALL_us/learning-center/certifications/ &middot; services.google.com/fh/files/misc/geminicertunistudent.pdf.</p>
+  </div>
+</section>
+
+<section id="exam">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 시험 구조와 규칙</span>
+    <h2>숫자 여섯 개로 읽는 Gemini Certified University Student</h2>
+    <p class="sub">원문에 없는 응시 규칙은 공식 FAQ와 시험 가이드에서 옮겼습니다. 응시를 결정하기 전에 확인해야 할 값들입니다.</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">0원</span><span class="lab">응시료 &middot; 레벨 없음</span></div>
+    <div class="metric hl"><span class="num">3년</span><span class="lab">인증 유효기간</span></div>
+    <div class="metric"><span class="num">2시간</span><span class="lab">시작 후 응시 제한</span></div>
+    <div class="metric"><span class="num">14일</span><span class="lab">등록 후 시작 기한</span></div>
+    <div class="metric"><span class="num">8일</span><span class="lab">미응시&middot;탈락 후 재등록 대기</span></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>공식 안내</th></tr></thead>
+      <tbody>
+        <tr><td class="k">응시료</td><td>모든 Gemini 인증 시험 등록 무료. Level 1&middot;2 같은 등급 구분 없음</td></tr>
+        <tr><td class="k">누가</td><td>대학생용: 만 18세 이상(&ldquo;For those 18+&rdquo;). FAQ 대상 설명은 &ldquo;college and university students&rdquo;</td></tr>
+        <tr><td class="k">형식</td><td>객관식 문항 연속. 온라인&middot;비대면 응시</td></tr>
+        <tr><td class="k">언어</td><td>아랍어&middot;네덜란드어&middot;영어(영국/미국)&middot;독일어&middot;힌디어&middot;인도네시아어&middot;이탈리아어&middot;일본어&middot;<strong>한국어</strong>&middot;포르투갈어(브라질)&middot;스페인어(라틴아메리카)&middot;스웨덴어 &mdash; 13개 언어</td></tr>
+        <tr><td class="k">일정</td><td>등록 후 14일 안에 Launchpad에서 TAKE EXAM을 눌러 시작&middot;완료. 넘기면 8일 기다렸다 다시 등록</td></tr>
+        <tr><td class="k">시간</td><td>TAKE EXAM 클릭 후 2시간. 시간 안에 끝내지 못하면 FAIL 처리, 8일 뒤 재응시 가능</td></tr>
+        <tr><td class="k">준비</td><td>필수 선수강 없음. 권장: 시험 가이드 검토, grow.google/students 학생 교육 영상, AI Essentials(시험 가이드에 Optional 표기)</td></tr>
+        <tr><td class="k">계정</td><td>등록 전 Learning Center(edu.exceedlms.com) 계정 생성&middot;로그인. 시험에 접근이 안 되면 등록 때 쓴 이메일과 같은 계정으로 로그인했는지 확인</td></tr>
+        <tr><td class="k">합격 후</td><td>등록 이메일로 수료증&middot;배지 링크 발송(noreply@google.com / &lsquo;Your Google for Education Certification Results&rsquo;). Accredible 계정으로도 조회</td></tr>
+        <tr><td class="k">시험 범위</td><td>① 생성형 AI와 Gemini의 기본 기능(LLM&middot;프롬프트, Gmail&middot;Slides 연동, Gemini 앱&middot;Gems&middot;NotebookLM&middot;Guided Learning) ② 학생으로 Gemini 쓰기(PARTS 프롬프트, 노트&middot;자료 업로드, Audio Overviews&middot;Mind Maps, Imagen 4 이미지, Gem 설계) ③ 책임 있는 AI 사용(편향&middot;투명성&middot;프라이버시, 환각&middot;표절 예방, 대학의 AI 정책)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout soft">
+    <h3>응시 전에 확인할 단서</h3>
+    <p><strong>① 재학 확인 절차는 공식 안내에 없습니다.</strong> 인증 페이지의 문구는 &ldquo;For those 18+&rdquo;이고 FAQ의 대상 설명은 &ldquo;college and university students&rdquo;입니다. 학생증&middot;학교 이메일 인증을 요구한다는 내용은 공식 FAQ&middot;인증 페이지&middot;시험 가이드 어디에도 없었습니다. 다만 &lsquo;재학생만&rsquo;이라는 조건이 없다고 단정할 근거도 없어, 등록 화면에서 확인해야 합니다.</p>
+    <p><strong>② 로그인 벽.</strong> 2026-12-29 22:15 KST 비로그인 상태로 educertifications.google에 들어가면 &ldquo;Your Google for Education Launchpad&rdquo; 첫 화면과 &ldquo;Sign in with Google&rdquo; 버튼만 보입니다. 등록 버튼&middot;시험 목록&middot;한국어 선택 화면은 로그인하지 않고서는 확인하지 못했습니다.</p>
+    <p><strong>③ &lsquo;AI로 시험 봐도 되나&rsquo;는 공식 답이 없습니다.</strong> 댓글 maengkyuyoung의 질문에 답이 달리지 않았고, FAQ에도 부정행위&middot;감독&middot;AI 사용 규정은 찾지 못했습니다(확인 범위: 위 5개 공식 문서).</p>
+    <p class="small">위 내용 중 공식 문서에 있는 것은 인용으로, 없는 것은 &lsquo;확인하지 못함&rsquo;으로 적었습니다. 응시 화면&middot;문제 수&middot;합격 점수는 공식 문서에 공개되어 있지 않습니다.</p>
+  </div>
+</section>
+
+<section id="replies">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 댓글 4개와 관련 글</span>
+    <h2>질문 둘, FAQ 보탬 하나, 냉정한 한 줄 하나</h2>
+    <p class="sub">표시된 댓글 수 4개가 모두 비로그인 화면에 노출됐습니다(2026-12-29 22:26 KST). 작성자(carrot_th115)의 답글은 없습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; taro.unni &middot; 2026-12-29 20:22:33 KST</span>
+    <p>한국어 시험도 있는거여?</p>
+  </blockquote>
+  <blockquote>
+    <span class="tag">댓글 &middot; maengkyuyoung &middot; 2026-12-29 20:42:11 KST</span>
+    <p>ai로 시험봐도 되나요?</p>
+  </blockquote>
+  <blockquote class="answer">
+    <span class="tag">댓글 &middot; ai.kkuk &middot; 2026-12-29 21:41:23 KST &middot; 좋아요 1</span>
+    <p>보태면, 공식 FAQ 기준으로 시험은 한국어로도 볼 수 있고 등록 후 14일 안에 시작&middot;완료해야 해요. 14일을 넘기면 8일 기다렸다 다시 등록해야 합니다. 공식 안내: <a href="https://support.google.com/googleforeducation/answer/16561655" target="_blank" rel="noopener" style="color:#0E645B">support.google.com/googleforeducation/answer/16561655</a></p>
+  </blockquote>
+  <blockquote>
+    <span class="tag">댓글 &middot; bigggtech &middot; 2026-12-29 22:03:36 KST</span>
+    <p>0원&middot;유효기간 3년이면 응시 비용은 사실상 없는 셈이네요. 다만 도구 화면은 3년 안에 몇 번은 바뀌니, 배지는 입구고 실제 사용 기록이 그 뒤를 받쳐야 오래 갑니다.</p>
+  </blockquote>
+
+  <p style="margin-top:16px;">ai.kkuk의 답은 FAQ 문구와 맞습니다 &mdash; 시험 언어 13개에 한국어가 있고, 14일&middot;8일 규칙도 FAQ 그대로입니다. 다만 &ldquo;등록 후 14일 안에 <em>시작</em>&rdquo;이 정확하고 <em>완료</em>는 시작 뒤 2시간 안에 해야 한다는 점에서, 두 기한을 합쳐 쓴 표현입니다. maengkyuyoung의 &ldquo;AI로 시험 봐도 되나요?&rdquo;에는 작성자도 다른 댓글러도 답하지 않았습니다.</p>
+
+  <div class="callout soft">
+    <h3>같은 페이지의 &lsquo;관련 스레드&rsquo; &mdash; Threads가 함께 노출한 다른 글 3개</h3>
+    <p>이 스레드의 댓글이 아니라 Threads가 같은 페이지 아래에 함께 보여 준 다른 작성자의 글입니다. 셋 다 Gemini&middot;학생 혜택을 다룹니다.</p>
+    <p><strong>doyun_dev_kor</strong>(2026-11-30 &middot; 좋아요 5 &middot; 댓글 1 &middot; 공유 1) &mdash; &ldquo;구글 무료 수료증 강의로 Gemini Pro 석 달치 받는 길이 있대 / Jeph가 학생증 없이 되는 방법을 풀어놨음&hellip; 1. 구글이 만든 온라인 강의 묶음에 가입하고 첫 강의만 열면 석 달짜리 Gemini Pro 이용 권한이 들어 있음 2. 학생 신분 확인 필요 없고&hellip; 3. 석 달 끝나기 전에 해지해야 돈 안 나감&rdquo; + #Gemini</p>
+    <p><strong>heotaeho22</strong>(5일 전 &middot; &lsquo;제미나이&rsquo; 토픽) &mdash; &ldquo;🔥 대학생이면 12월 31일까지만 신청 가능 / Google AI Plus 1년 무료 / Pro는 월 7,300원 (정가 29,000원) / 국내 대학&middot;대학원생 인증하면 됨 마감 지나면 이 가격 없음&rdquo; + gemini.google.com 카드</p>
+    <p><strong>gwakgm01</strong>(2026-12-09) &mdash; &ldquo;대학생이라면 제미나이 유료 기능을 무료로 이용할 수 있을까요? 구글은 학생을 대상으로 AI 구독 혜택을 제공해 왔습니다&hellip;&rdquo; + 네이버 블로그 &lsquo;제미나이(Gemini) 대학생 1년 무료 신청 방법&rsquo; 카드</p>
+    <p class="small">관련 스레드의 좋아요&middot;댓글 수는 2026-12-29 22:10~22:26 KST 비로그인 화면에 표시된 값이며, 표시가 없는 글은 수치를 적지 않았습니다. 이 글들의 내용은 이 리포트에서 따로 검증하지 않았습니다.</p>
+  </div>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 작성자와 지표</span>
+    <h2>&ldquo;AI 혜택&rdquo;을 연달아 올리는 AI Threads 계정, 태환 @carrot_th115</h2>
+    <p class="sub">프로필에는 표시 이름 &lsquo;태환&rsquo;, 핸들 &lsquo;carrot_th115&rsquo;, 팔로워 70명, 관심 토픽 AI Threads, Instagram 링크 아이콘이 보이고 소개 글&middot;인증 표시는 없습니다(2026-12-29 22:12 KST 비로그인 확인).</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>확인 항목 (2026-12-29 22:10~22:26 KST)</th><th>값</th></tr></thead>
+      <tbody>
+        <tr><td class="k">계정</td><td>태환 &middot; @carrot_th115 &middot; 팔로워 70명 &middot; 소개 글 없음 &middot; 인증 표시 없음 &middot; 토픽 AI Threads</td></tr>
+        <tr><td class="k">이 글 게시</td><td>2026-12-29 19:41:46 KST (페이지에 &lsquo;2시간&rsquo; 표시) &middot; 토픽 태그 AI Threads &middot; 수정됨&middot;AI 콘텐츠 라벨 없음</td></tr>
+        <tr><td class="k">이 글 형식</td><td>텍스트 5문단(396자) + 링크 카드 1장(educertifications.google &middot; &lsquo;Google Edu Certification&rsquo;) &middot; 이미지&middot;영상 없음</td></tr>
+        <tr><td class="k">이 글 지표</td><td>조회 1만회 &middot; 좋아요 163 &rarr; 166 &middot; 댓글 4 &middot; 리포스트 61 &middot; 공유 189 &rarr; 190</td></tr>
+        <tr><td class="k">2시간 전 다른 글</td><td>&ldquo;5090이 없는 분들은 구글이 무료로 제공하는 128G AI 연산 자원 혜택&hellip; Kaggle TPU v5e-8&rdquo; 3편 연작 &mdash; 본글 좋아요 34 &middot; 댓글 3 &middot; 리포스트 11 &middot; 공유 38, 후속 2편은 각각 댓글 1&middot;공유 1</td></tr>
+        <tr><td class="k">1일 전 다른 글</td><td>&ldquo;구글이 무려 웹앱 10개까지 호스팅 비용 0원에 운영할 수 있도록 풀어버렸습니다&hellip; Google Antigravity Apps&rdquo; 4편 연작 &mdash; 본글 좋아요 389 &middot; 댓글 20 &middot; 리포스트 138 &middot; 공유 639, 후속 3편은 좋아요 6/1/1 &middot; 댓글 1/1/1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:16px;">계정은 이틀 사이에 &lsquo;구글 무료 혜택&rsquo;을 연달아 올렸습니다. 1일 전 Google Antigravity Apps 글(좋아요 389)이 가장 크게 반응을 얻었고, 이 Gemini 인증 글은 그 흐름 위에서 두 시간 만에 조회 1만&middot;좋아요 166을 기록했습니다. 글의 형식도 같습니다 &mdash; 숫자&middot;이모지로 혜택을 나열하고, 공식 링크를 카드로 붙이고, &lsquo;저장해 두라&rsquo;로 닫는 꿀팁 글입니다. 이 계정이 직접 이 시험에 응시해 수료증을 받았는지, 등록 화면을 열어 봤는지는 글&middot;프로필에서 확인되지 않습니다.</p>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 원문 전문</span>
+    <h2>본문 5문단과 댓글 4개 &mdash; 표기를 그대로 옮겼다</h2>
+    <p class="sub">원문의 줄바꿈을 그대로 두었습니다. 댓글은 시각순이며 좋아요 수는 2026-12-29 22:26 KST 비로그인 값입니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">원문 &middot; @carrot_th115 &middot; 2026-12-29 19:41:46 KST &middot; 조회 1만회 &middot; 좋아요 166 &middot; 댓글 4 &middot; 리포스트 61 &middot; 공유 190</span>
+    <p>ㅋㅋ, 이력서 쪽은 대박 이득<br><br>
+    구글이 공식 Gemini AI 인증을 무려 0원으로 무료 응시할 수 있게 바꿨다. 유효기간은 무려 3년, 합격하면 바로 전자 수료증과 공식 디지털 배지를 준다 🤯<br><br>
+    Gemini Pro 멤버십을 살 필요도 없고, 온라인 강의도 필수가 아니다. 만 18세 이상이면 바로 온라인으로 객관식 문제를 풀고, 합격하면 이메일로 보내준다.<br><br>
+    이력서에 &ldquo;AI 능숙하게 사용&rdquo;이라고 한 줄 쓰는 건 헛소리나 다름없는데, 구글 공식 인증서 한 장 던져 놓고 HR을 얼버무리는 게 훨씬 먹힌다.<br><br>
+    신청 주소는 바로 여기: <a href="https://educertifications.google/" target="_blank" rel="noopener" style="color:#1E5F5B">educertifications.google</a> &ldquo;Gemini Certified University Student&rdquo;를 고르면 신청할 수 있다. 일단 저장해 두고 나중에 못 찾게 하지 마</p>
+    <footer>@carrot_th115 &middot; <a href="https://www.threads.com/@carrot_th115/post/Dhh4xwTH8dZ" target="_blank" rel="noopener" style="color:#1E5F5B">원문 스레드</a> &middot; 링크 카드: educertifications.google &middot; Google Edu Certification</footer>
+  </blockquote>
+
+  <h3>댓글 4개 (시각순 &middot; 전부 노출)</h3>
+
+  <blockquote>
+    <span class="tag">댓글 &middot; taro.unni &middot; 2026-12-29 20:22:33 KST</span>
+    <p>한국어 시험도 있는거여?</p>
+  </blockquote>
+  <blockquote>
+    <span class="tag">댓글 &middot; maengkyuyoung &middot; 2026-12-29 20:42:11 KST</span>
+    <p>ai로 시험봐도 되나요?</p>
+  </blockquote>
+  <blockquote>
+    <span class="tag">댓글 &middot; ai.kkuk &middot; 2026-12-29 21:41:23 KST &middot; 좋아요 1</span>
+    <p>보태면, 공식 FAQ 기준으로 시험은 한국어로도 볼 수 있고 등록 후 14일 안에 시작&middot;완료해야 해요. 14일을 넘기면 8일 기다렸다 다시 등록해야 합니다. 공식 안내: <a href="https://support.google.com/googleforeducation/answer/16561655" target="_blank" rel="noopener" style="color:#0E645B">support.google.com/googleforeducation/answer/16561655</a></p>
+    <footer>링크 카드: Gemini Certifications FAQs - Google for Education Help</footer>
+  </blockquote>
+  <blockquote>
+    <span class="tag">댓글 &middot; bigggtech &middot; 2026-12-29 22:03:36 KST</span>
+    <p>0원&middot;유효기간 3년이면 응시 비용은 사실상 없는 셈이네요. 다만 도구 화면은 3년 안에 몇 번은 바뀌니, 배지는 입구고 실제 사용 기록이 그 뒤를 받쳐야 오래 갑니다.</p>
+  </blockquote>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@carrot_th115/post/Dhh4xwTH8dZ" target="_blank" rel="noopener">threads.com/@carrot_th115/post/Dhh4xwTH8dZ</a> &mdash; 공유 링크 threads.com/share/JZZRgUgQV에서 리디렉션 (2026-12-29 22:08 KST 확인). 이미지&middot;영상 없이 텍스트 5문단 + educertifications.google 링크 카드</dd>
+    <dt>작성자</dt>
+    <dd>태환 &middot; @carrot_th115 &middot; 토픽 AI Threads &middot; 팔로워 70명 &middot; 소개 글&middot;인증 표시 없음</dd>
+    <dt>게시 시각</dt>
+    <dd>2026-12-29 19:41:46 KST (페이지 &lt;time&gt; 값 2026-12-29T10:41:46Z를 KST로 환산) &middot; 확인 시 페이지에 &lsquo;2시간&rsquo; 전 표시</dd>
+    <dt>지표</dt>
+    <dd>조회 1만회 &middot; 좋아요 166 &middot; 댓글 4 &middot; 리포스트 61 &middot; 공유 190 (2026-12-29 22:10 163&middot;4&middot;61&middot;189 &rarr; 22:26 166&middot;4&middot;61&middot;190, 비로그인 확인값이며 이후 변동 가능)</dd>
+    <dt>댓글 확인 범위</dt>
+    <dd>표시된 댓글 4개가 모두 비로그인 화면에 노출되어 4개 전부를 옮겼습니다. 작성자 답글 없음. 좋아요 수는 화면에 표시된 값만 적었고(ai.kkuk 1), 표시가 없는 댓글은 적지 않았습니다.</dd>
+    <dt>리포트 보충(공식 문서)</dt>
+    <dd>Google for Education Help &ldquo;Gemini Certifications FAQs&rdquo;(support.google.com/googleforeducation/answer/16561655) &middot; Google for Education &ldquo;Explore Certifications&rdquo;(edu.google.com/intl/ALL_us/learning-center/certifications/) &middot; Google 블로그 &ldquo;We&rsquo;re announcing new Gemini certifications for education&rdquo;(2025-11-17) &middot; &ldquo;Gemini Certified University Student exam guide&rdquo;(services.google.com/fh/files/misc/geminicertunistudent.pdf) &middot; educertifications.google 첫 화면(2026-12-29 22:15 KST, 비로그인) &middot; grow.google/students. &lsquo;관련 스레드&rsquo; 절의 글은 Threads가 같은 페이지에 노출한 다른 작성자 글이며 이 스레드의 댓글이 아닙니다.</dd>
+    <dt>정리</dt>
+    <dd>2026-12-29 &middot; 콘텐츠 인사이트 아카이브 &middot; 인사이트 (#AI 활용, #커리어&middot;조직)</dd>
+  </dl>
+  <p class="fine">원문 본문과 댓글은 표기를 그대로 옮겼습니다(맞춤법&middot;띄어쓰기&middot;이모지 포함). 2절의 해설, 3절의 대조&middot;판정과 공식 문서 보충, 4절의 규칙 표, 5절의 분류와 &lsquo;관련 스레드&rsquo; 소개, 6절의 프로필&middot;다른 글 정리는 리포트의 2차 정리이며 원문 주장이 아닙니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 2026-12-29 22:08~22:26 KST 로그아웃 상태에서 확인했으며 지표는 그 시점 값입니다. ② educertifications.google은 비로그인 상태에서 &lsquo;Sign in with Google&rsquo; 첫 화면만 보여, 등록 화면&middot;시험 목록&middot;한국어 선택 UI는 확인하지 못했습니다. ③ 실제 응시&middot;합격 후기나 수료증 수령 사례는 확인하지 않았습니다 &mdash; 원문 작성자가 응시했는지도 알 수 없습니다. ④ &lsquo;대학생&rsquo; 자격 확인(재학&middot;학생증) 절차는 공식 문서에 없어 미확인입니다. ⑤ 시험 문항 수&middot;합격 점수&middot;부정행위&middot;AI 사용 규정은 확인한 공식 문서에 없습니다. ⑥ 응시료 무료 외에 준비 과정(AI Essentials 등)의 비용은 이 리포트에서 확인하지 않았습니다. ⑦ &lsquo;이력서에서 공식 인증서가 낫다&rsquo;는 원문의 주장은 작성자 견해이며 검증하지 않았습니다.</p>
+  <p class="fine">정리 &middot; 콘텐츠 인사이트 아카이브 &middot; 2026-12-29</p>
+</footer>
+
+</div>
+</body>
+</html>

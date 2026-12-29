@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>쇼츠 조회수 1천 회에 멈추는 이유 — 질문 대신 결론을 3초 안에 꽂아라, 요리·역사·다이어트 3초 훅 3쌍 (@marketer.log)</title>
+<meta name="description" content="2026-12-07 07:26 KST 스레드 — @marketer.log(마케터의 이상한 실험실, 팔로워 3,024명)가 2달간 쇼츠 100개를 찍으며 찾은 1천 회 벽의 원인과 해법. 채널 90%는 질문만 던지고 답·결론을 뒤로 미루거나 배경 설명으로 길게 끈다 — 제목·썸네일이 던진 질문의 답을 3초 안에 먼저 꽂고 이유는 뒤에서 풀어야 한다. 요리·역사·다이어트 3개 분야의 멈추는 예시 vs 터지는 3초 훅, 댓글 717개 중 비로그인 화면에서 읽은 52개 항목과 작성자 Q&A. 조회 31만·좋아요 1.2천·댓글 717·리포스트 623·공유 2.1천.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#B3402A;
+    --accent-soft:#FBEAE5;
+    --accent-line:#F0D2C9;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#F7D5CB;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#7A2A1B;}
+  .metabar li.hot span{color:#B77B6E;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} .metrics.three{grid-template-columns:repeat(3,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.follow{border-left-color:var(--teal);background:#F7FBF9;border-color:#D6E7E3;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.follow .tag{color:#0B4A43;background:var(--teal-soft);}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#7A2A1B;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .two{display:grid;grid-template-columns:1fr;gap:14px;margin:20px 0 8px;}
+  @media(min-width:640px){ .two{grid-template-columns:1fr 1fr;} }
+  .two .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 8px;box-shadow:var(--shadow);}
+  .two .box.keep{background:#F7FBF9;border-color:#D6E7E3;}
+  .two .box.gone{background:#FDF8F5;border-color:#EEDCD5;}
+  .two .box h3{margin:0 0 8px;font-size:15.5px;}
+  .two .box ul{margin:0 0 10px;padding:0 0 0 18px;}
+  .two .box li{font-size:14.6px;line-height:1.68;margin-bottom:10px;}
+  .two .box li b{color:var(--ink);}
+  .two .box li .q{display:block;font-size:13px;color:var(--muted);margin-top:2px;}
+
+  .cmts{margin:18px 0 0;padding:0;list-style:none;}
+  .cmt{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 16px 12px;margin:0 0 10px;}
+  .cmt .who{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:baseline;font-size:12.5px;color:var(--muted-2);margin-bottom:5px;}
+  .cmt .who b{color:var(--ink);font-size:14px;font-weight:700;}
+  .cmt .who .au{font-size:11px;font-weight:700;color:#7A2A1B;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:1px 8px;}
+  .cmt .who .pin{font-size:11px;font-weight:700;color:#0B4A43;background:var(--teal-soft);border:1px solid #CFE3DE;border-radius:999px;padding:1px 8px;}
+  .cmt p{margin:0;font-size:15px;line-height:1.68;color:var(--ink-2);white-space:pre-line;}
+  .cmt .stat{font-size:12px;color:var(--muted-2);margin-top:7px;font-variant-numeric:tabular-nums;}
+  .cmt.reply{margin-left:26px;background:#FBF7F5;border-left:3px solid var(--accent);}
+  @media(max-width:520px){ .cmt.reply{margin-left:12px;} }
+  .cmts-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:26px 0 4px;}
+  .cmts-head h3{margin:0;}
+  .cmts-head span{font-size:12.5px;color:var(--muted-2);}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #EBC6BC;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,.cmt,.two .box{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,.cmt{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@marketer.log</b><span class="dot"></span>
+    <span>2026-12-07</span>
+  </div>
+  <h1>쇼츠 조회수 1천 회에 멈추는 이유
+    <span class="thin">&lsquo;질문&rsquo;으로 시작하면 멈추고 &lsquo;결론&rsquo;을 3초 안에 꽂으면 터진다 &mdash; 2달간 쇼츠 100개, 조회 31만&middot;좋아요 1.2천&middot;댓글 717</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@marketer.log</strong>(마케터의 이상한 실험실 &middot; 팔로워 3,024명)가 2026-12-07 07:26 KST에 올린 스레드. &ldquo;2달간 쇼츠 100개 찍으면서 알아낸 방법&rdquo;으로 시작해, 이어진 답글 5편에서 <strong>채널 90%가 하는 실수 2가지</strong>와 <strong>요리&middot;역사&middot;다이어트 3개 분야의 &lsquo;멈추는 예시 vs 터지는 3초 훅&rsquo;</strong>을 나란히 놓습니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 31만</li>
+    <li><span>좋아요</span> 1.2천</li>
+    <li><span>댓글</span> 717</li>
+    <li><span>리포스트</span> 623</li>
+    <li><span>공유</span> 2.1천</li>
+    <li><span>팔로워</span> 3,024</li>
+    <li class="hot"><span>확인</span> 2026-12-29 17:30~17:40 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@marketer.log/post/Dgn7MOUk-eb" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#overview"><b>02</b>스레드 한눈에</a>
+    <a href="#structure"><b>03</b>스레드의 구조</a>
+    <a href="#hooks"><b>04</b>3초 훅 3쌍</a>
+    <a href="#reaction"><b>05</b>댓글과 Q&amp;A</a>
+    <a href="#author"><b>06</b>작성자와 계정</a>
+    <a href="#metrics"><b>07</b>지표</a>
+    <a href="#text"><b>08</b>원문과 댓글</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>쇼츠 100개 끝에 남은 한 줄 &mdash; &ldquo;질문&rdquo;으로 시작하면 멈추고, &ldquo;결론&rdquo;을 3초 안에 꽂으면 터진다</h2>
+  <ol>
+    <li><b>무슨 글.</b> @marketer.log(마케터의 이상한 실험실 &middot; 팔로워 3,024명 &middot; 소개 &ldquo;유튜브 알고리즘 &middot; 데이터 분석 &middot; 콘텐츠 기획 직접 해보고, 발견하고, 실험한 것들을 이야기합니다&rdquo;)가 2026-12-07 07:26:54 KST에 올린 텍스트 6줄&middot;111자(공백 포함). &ldquo;나만 몰랐던 조회수 1천 회에 멈추는 이유 / 2달간 쇼츠 100개 찍으면서 알아낸 방법임 / 나 역시도 저 벽에 갇혀 있었고 / 1가지를 바꿨더니 / 조회수가 몇 배씩 차이났음 / 지금 당장 탈출하고 싶다면 써먹어봐&rdquo;. 이미지&middot;영상&middot;외부 링크&middot;해시태그 없음. 같은 시각 이어진 답글 5편, 6분 뒤 답글 1편까지 <b>한 타래 7편</b>입니다.</li>
+    <li><b>지표.</b> 게시 22일 뒤(2026-12-29 17:30~17:40 KST, 비로그인) <em>조회 31만회 &middot; 좋아요 1.2천 &middot; 댓글 717 &middot; 리포스트 623 &middot; 공유 2.1천</em>. 팔로워 3,024명. 이 글은 프로필 맨 위에 <b>고정</b>되어 있습니다. 토픽 태그는 Shorts.</li>
+    <li><b>실수와 처방.</b> &ldquo;채널 90%가 하고 있는 실수&rdquo;는 ① 질문만 던지고 답&middot;결론을 뒤로 미룸 ② 배경 설명이나 내 얘기로 길게 끄는 경우. 해법은 &ldquo;제목과 썸네일에서 던진 질문에 대한 답을 <b>3초 안에 먼저</b> 꽂는 것&rdquo;, &ldquo;조회수가 멈추는 영상은 &lsquo;질문&rsquo;으로 시작하고, 터지는 영상은 &lsquo;결론&rsquo;으로 꽂는다&rdquo;입니다.</li>
+    <li><b>분야별 3쌍.</b> [요리] 계란말이 &rarr; &ldquo;수분과 불조절&rdquo; &middot; [역사&middot;미스터리] 피라미드 &rarr; &ldquo;젖은 모래&rdquo; &middot; [다이어트] 야식 &rarr; &ldquo;하루 총칼로리&rdquo;. 각 쌍에서 &lsquo;질문형 1천 정체&rsquo;를 &lsquo;명사구 결론 + 결과 약속&rsquo;으로 바꿔 놓고, 왜 그런지와 디테일은 뒤에서 풀라고 합니다.</li>
+    <li><b>댓글.</b> 717개 중 두 번의 비로그인 화면 로드에 걸쳐 노출된 <b>52개 항목(다른 사용자 29개 &middot; 작성자 답글 23개)</b>. 최다 좋아요는 indie_game_whale(16)의 요약 &ldquo;쇼츠는 골라서 보는 게 아니라 넘기다가 만나는 영상 &hellip; 답으로 먼저 붙잡고 이유는 뒤에서 푼다&rdquo; + &ldquo;유튜브 쇼츠 조회수는 2025년 3월 말부터 재생이 시작되면 올라간다&rdquo;. 작성자는 리빙&middot;브이로그&middot;뷰티&middot;쇼핑&middot;캐릭터&middot;여행&middot;운동복 협찬 등 자기 주제를 가져온 댓글에 구체적인 제목 예시로 답했습니다.</li>
+  </ol>
+</section>
+
+<section id="overview">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 스레드 한눈에</span>
+    <h2>본문 6줄&middot;111자 + 답글 6편 &mdash; 사진도 영상도 링크도 없는 텍스트 타래 한 편</h2>
+    <p class="sub">공유 링크 <code>threads.com/share/IGlw2ODNI</code>는 <code>threads.com/@marketer.log/post/Dgn7MOUk-eb</code>로 연결됩니다. 본문 아래로 작성자 답글 5편과 &lsquo;작성자&rsquo; 표시가 붙은 댓글 20여 개, 그리고 다른 사용자 댓글 20여 개가 이어집니다.</p>
+  </div>
+
+  <p class="lead">공유 링크로 들어와 확인한 화면(2026-12-29 17:30~17:40 KST)의 상단에는 &ldquo;조회 31만회&rdquo;, 작성자 @marketer.log, &ldquo;2026-12-07&rdquo; 표시가 있고, 본문 아래 버튼은 좋아요 1.2천&middot;댓글 717&middot;리포스트 623&middot;공유 2.1천입니다. 페이지 &lt;time&gt; 값은 2026-12-06T22:26:54Z &mdash; KST로는 <b>2026-12-07 07:26:54</b>입니다. 프로필에서는 날짜가 2026-12-06으로 표시됩니다(작성자 기준 시간대).</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>구성</th><th>값</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">본문<span class="note">Dgn7MOUk-eb</span></td><td>2026-12-07 07:26:54 KST</td><td>텍스트 6줄&middot;111자(공백 포함, 줄바꿈 제외 106자) &middot; &ldquo;조회수 1천 회에 멈추는 이유&rdquo; + &ldquo;1가지를 바꿨더니&rdquo;</td></tr>
+        <tr><td class="k">이어진 답글</td><td>6편</td><td>같은 시각(07:26:54~55) 5편 + 07:33:06 1편 &mdash; 한 타래 총 7편</td></tr>
+        <tr><td class="k">이미지&middot;영상</td><td>없음</td><td>본문&middot;답글 모두 텍스트만 (첨부 0)</td></tr>
+        <tr><td class="k">외부 링크&middot;해시태그</td><td>없음</td><td>본문&middot;답글에 링크&middot;해시태그 없음 &middot; 토픽 태그만 &ldquo;Shorts&rdquo;</td></tr>
+        <tr><td class="k">댓글</td><td class="num">717</td><td>비로그인 화면 두 번의 로드에서 읽은 52개 항목(다른 사용자 29개 &middot; 작성자 답글 23개). 나머지는 &ldquo;로그인하여 더 많은 답글을 확인해보세요&rdquo;로 막힘</td></tr>
+        <tr><td class="k">고정 댓글</td><td>1</td><td>작성자 &middot; 2026-12-28 15:33:10 KST &mdash; &ldquo;잠시 파업 선언합니다… 주인장이 댓글 달다가 쓰러지기 직전임 😭&rdquo;(좋아요 5)</td></tr>
+        <tr><td class="k">작성자</td><td>마케터의 이상한 실험실 (@marketer.log)</td><td>팔로워 3,024명 &middot; 주제 태그 Shorts&middot;YouTube&middot;YouTube Creators&middot;유튜브 &middot; 소개에 별도 계정 @marketer.log2(마케터의 이상한 실험일지 &middot; 팔로워 33명) 링크</td></tr>
+        <tr><td class="k">관련 스레드</td><td>5개 카드</td><td>marketer.log(2026-12-11) &middot; yutipman(2026-12-10) &middot; shorts__doctor(2026-12-06) &middot; marketer.log(2026-11-27&middot;11-20 두 편) &middot; iguana.67084979(2026-12-11) &mdash; 모두 &lsquo;쇼츠&middot;릴스 1천 벽&rsquo; 관련 글</td></tr>
+        <tr><td class="k">연결</td><td>threads.com/share/IGlw2ODNI</td><td>&rarr; threads.com/@marketer.log/post/Dgn7MOUk-eb (2026-12-29 17:30 KST 확인)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">게시 시각은 페이지 &lt;time&gt; 값(2026-12-06T22:26:54Z)을 KST로 옮긴 것입니다. 페이지에는 날짜 &ldquo;2026-12-07&rdquo;로 표시됩니다. 프로필 상단 고정 글과 같은 글입니다.</p>
+
+  <div class="pull">
+    <p>&ldquo;조회수가 멈추는 영상은 &lsquo;질문&rsquo;으로 시작하고, 터지는 영상은 &lsquo;결론&rsquo;으로 꽂는다.&rdquo;</p>
+    <cite>타래 답글 5편(핵심 정리) &middot; @marketer.log, 2026-12-07 07:26:54 KST</cite>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">31만</span><span class="lab">조회 (게시 22일 뒤)</span></div>
+    <div class="metric"><span class="num">1.2천</span><span class="lab">좋아요</span></div>
+    <div class="metric"><span class="num">717</span><span class="lab">댓글 (노출 52항목)</span></div>
+    <div class="metric"><span class="num">623</span><span class="lab">리포스트</span></div>
+    <div class="metric"><span class="num">2.1천</span><span class="lab">공유</span></div>
+  </div>
+
+  <p>지표는 2026-12-29 17:30~17:40 KST, 비로그인 화면에서 확인한 값입니다. 댓글 717개 중 화면에 노출된 것은 두 번의 로드에서 합쳐 52개 항목(다른 사용자 댓글 29개 &middot; 작성자 답글 23개)이었고, 로드마다 노출되는 댓글 묶음이 조금씩 달랐습니다(5절&middot;8절 참고). 작성자 팔로워는 프로필 화면의 표시값(3,024명)입니다.</p>
+</section>
+
+<section id="structure">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 스레드의 구조</span>
+    <h2>본문은 결과 약속, 답글은 &lsquo;실수 2가지 &rarr; 예시 3쌍 &rarr; 원칙 한 줄&rsquo; 순서</h2>
+    <p class="sub">짧은 본문 하나와 답글 5편이 각각 다른 일을 합니다. 본문이 <b>후킹</b>, 1편이 <b>문제 정의</b>, 2~4편이 <b>증거</b>, 5편이 <b>원칙</b>, 6편이 <b>참여 요청</b>입니다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>본문(6줄) &mdash; 결과를 먼저, 숫자로 근거를, 반전으로 기대를</b>
+      <p>&ldquo;나만 몰랐던 조회수 1천 회에 멈추는 이유&rdquo;로 결과를 먼저 못 박고, &ldquo;2달간 쇼츠 100개&rdquo;라는 숫자로 근거의 크기를 보여줍니다. &ldquo;나 역시도 저 벽에 갇혀 있었고&rdquo;로 독자(창작자)의 상황과 겹쳐 두고, &ldquo;1가지를 바꿨더니 / 조회수가 몇 배씩 차이났음&rdquo;으로 반전을 걸고, &ldquo;지금 당장 탈출하고 싶다면 써먹어봐&rdquo;로 적용을 부릅니다. 이 스레드 자신이 답글 5편에서 말하는 &lsquo;질문이 아니라 결론으로 시작한다&rsquo;는 구조를 그대로 따릅니다.</p></li>
+    <li><b>답글 1 &mdash; &ldquo;채널 90%가 하고 있는 실수&rdquo; 두 가지</b>
+      <p>&ldquo;1. 질문만 던지고 답&middot;결론을 뒤로 미룸 2. 배경 설명이나 내 얘기로 길게 끄는 경우&rdquo;. 앞은 &lsquo;왜 찢어질까?&rsquo;처럼 질문으로 시작해 답을 미루는 유형, 뒤는 자기 이야기&middot;배경 설명으로 앞 3초를 쓰는 유형입니다. 마지막 줄 &ldquo;분야별로 멈추는 예시와 개선했을 때 조회수 터뜨리는 3초 훅 비교해 봄 👇&rdquo;으로 아래 예시로 시선을 넘깁니다.</p></li>
+    <li><b>답글 2~4 &mdash; 분야별 &lsquo;1천 정체 vs 개선&rsquo; 3쌍</b>
+      <p>[요리], [역사&middot;미스터리], [다이어트] 세 분야에서 &ldquo;❌ 1천 정체&rdquo;가 될 문장과 &ldquo;✅ 개선&rdquo; 문장을 나란히 두고, 각각 한 줄 해설(&ldquo;원인은 3초 안에 꽂아주고, 디테일은 뒤에서 풀어야&rdquo;)을 붙입니다. 4절에서 표로 정리합니다.</p></li>
+    <li><b>답글 5 &mdash; 원칙 한 줄과 행동 한 줄</b>
+      <p>&ldquo;핵심은 제목과 썸네일에서 던진 질문에 대한 답을 3초 안에 먼저 꽂는 것. 그다음 왜 그런지 이유를 뒷부분에 풀어줘야 시청자가 이탈을 안 하고 끝까지 볼 이유가 생김&rdquo; &mdash; 그리고 &ldquo;저장해두고, 오늘 올릴 영상 앞 3초부터 바꿔보자&rdquo;. 이 편이 좋아요 87&middot;리포스트 10&middot;공유 22로 답글 중 반응이 가장 큽니다.</p></li>
+    <li><b>답글 6(07:33)과 고정 댓글(12-28) &mdash; 참여 요청</b>
+      <p>&ldquo;예시 외에 본인 채널 주제로 바꾸는 게 막막하다면 편하게 댓글 남겨줘! 같이 잡아보자👀&rdquo;. 3주 뒤인 2026-12-28 15:33 KST에는 &ldquo;잠시 파업 선언합니다… 주인장이 댓글 달다가 쓰러지기 직전임 😭 &hellip; 확인 후 순차적으로 답변드릴게요!&rdquo;라는 답글을 고정해 두었습니다. 실제로 댓글 717개 중 많은 수가 자기 채널 진단 요청이고, 작성자가 개별 답글로 응답했습니다(5절).</p></li>
+  </ol>
+
+  <div class="callout soft">
+    <h3>이 스레드 자신이 &lsquo;결론 먼저&rsquo;의 샘플이다</h3>
+    <p>본문 첫 줄은 &ldquo;나만 몰랐던 조회수 1천 회에 멈추는 이유&rdquo; &mdash; 질문이 아니라 결론이고, 둘째 줄에 &ldquo;쇼츠 100개&rdquo;, 넷째 줄에 &ldquo;1가지를 바꿨더니&rdquo;로 반전을 놓습니다. 답글 5편의 &ldquo;답을 3초 안에 먼저 꽂는다&rdquo;는 규칙을 자기 글에 그대로 적용한 모양입니다. 3번째 답글([역사&middot;미스터리])은 &ldquo;젖은 모래&rdquo;라는 정답 단어를 개선 문장 앞머리에 두고, 원리(&ldquo;마찰력이 줄어드는&rdquo;)는 뒤로 밀었습니다.</p>
+  </div>
+</section>
+
+<section id="hooks">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 3초 훅 3쌍</span>
+    <h2>질문(&ldquo;왜 ~까요?&rdquo;)을 명사구 결론(&ldquo;수분과 불조절&rdquo;)으로 바꾸면 3초 안에 답이 꽂힌다</h2>
+    <p class="sub">세 쌍 모두 같은 문법입니다. ❌는 질문&middot;배경 설명으로 시작하고, ✅는 <b>원인&middot;기준&middot;단서를 앞머리에 놓고 &ldquo;이렇게만 말면&rdquo; / &ldquo;이거 하나만 지키면&rdquo;처럼 결과를 약속</b>합니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>분야</th><th>❌ 1천 정체 (질문&middot;배경부터)</th><th>✅ 개선 3초 훅 (결론 먼저)</th><th>작성자 해설</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">요리</td><td>&ldquo;계란말이는 왜 찢어질까? 해결 방법에 대해서 알려드릴게요&rdquo;</td><td>&ldquo;계란말이가 찢어지는 이유는 수분과 불조절 때문입니다. 이렇게만 말면 절대 안 찢어집니다.&rdquo;</td><td>찢어지는 원인(수분&middot;불조절)은 3초 안에 명확히 꽂아주고, 구체적인 순서나 디테일은 뒤에서 풀어야 이탈을 줄일 수 있음</td></tr>
+        <tr><td class="k">역사&middot;미스터리</td><td>&ldquo;이집트 피라미드는 어떻게 지었을까요? 고대 이집트 문명은 나일강 주변에서..&rdquo;</td><td>&ldquo;20톤짜리 피라미드 돌을 옮긴 진짜 단서는 &lsquo;젖은 모래&rsquo;입니다. 여기서 우리가 모르는 숨겨진 비밀이 있습니다.&rdquo;</td><td>정답(젖은 모래)이라는 핵심 단서는 먼저 꽂아주고, 마찰력이 줄어드는 원리와 뒷이야기는 뒤에서 풀어야 끝까지 봄</td></tr>
+        <tr><td class="k">다이어트</td><td>&ldquo;왜 야식을 먹으면 살이 찌는 걸까요?&rdquo;</td><td>&ldquo;야식 먹어도 살 안 찌는 기준은 &lsquo;하루 총칼로리&rsquo;입니다. 이거 하나만 지키면 유지할 수 있습니다.&rdquo;</td><td>핵심 기준(하루 총칼로리)을 3초 안에 명확히 짚어주고, 먹어도 되는 메뉴&middot;시간대 풀이는 뒤에서 줘야 함</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">원문 답글 2~4편 표기 그대로. &lsquo;1천 정체&rsquo;는 작성자가 쓴 표현입니다.</p>
+
+  <div class="two">
+    <div class="box gone">
+      <h3>❌ 1천 정체 &mdash; 질문&middot;배경으로 시작</h3>
+      <ul>
+        <li><b>질문형 제목</b> &mdash; &ldquo;계란말이는 왜 찢어질까?&rdquo;, &ldquo;이집트 피라미드는 어떻게 지었을까요?&rdquo;, &ldquo;왜 야식을 먹으면 살이 찌는 걸까요?&rdquo;</li>
+        <li><b>방법 예고</b> &mdash; &ldquo;해결 방법에 대해서 알려드릴게요&rdquo;</li>
+        <li><b>배경부터</b> &mdash; &ldquo;고대 이집트 문명은 나일강 주변에서..&rdquo;</li>
+        <li><b>결과를 뒤로</b> &mdash; 답&middot;결론이 끝부분에 나오면 &ldquo;기다리지 않고 넘긴다&rdquo;(indie_game_whale의 요약을 작성자가 &ldquo;정확하게 짚어주셨어요!&rdquo;라고 받음)</li>
+      </ul>
+    </div>
+    <div class="box keep">
+      <h3>✅ 개선 3초 훅 &mdash; 결론&middot;기준&middot;단서로 시작</h3>
+      <ul>
+        <li><b>명사구 결론</b> &mdash; &ldquo;수분과 불조절&rdquo;, &ldquo;젖은 모래&rdquo;, &ldquo;하루 총칼로리&rdquo;</li>
+        <li><b>결과 약속</b> &mdash; &ldquo;이렇게만 말면 절대 안 찢어집니다&rdquo;, &ldquo;이거 하나만 지키면 유지할 수 있습니다&rdquo;</li>
+        <li><b>궁금증 한 스푼</b> &mdash; &ldquo;여기서 우리가 모르는 숨겨진 비밀이 있습니다&rdquo;</li>
+        <li><b>이유는 뒤에서</b> &mdash; &ldquo;그다음 왜 그런지 이유를 뒷부분에 풀어줘야 시청자가 이탈을 안 하고 끝까지 볼 이유가 생김&rdquo;</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout amber">
+    <h3>세 쌍을 하나의 공식으로 정리하면</h3>
+    <p>&ldquo;제목&middot;썸네일이 던진 질문&rdquo;은 그대로 두되, 첫 3초에서 그 질문의 <b>답을 먼저 말한다</b>. 답은 &lsquo;원인&rsquo;(&ldquo;수분과 불조절&rdquo;), &lsquo;기준&rsquo;(&ldquo;하루 총칼로리&rdquo;), &lsquo;단서&rsquo;(&ldquo;젖은 모래&rdquo;)처럼 짧은 명사구로 던지고, 그다음에 &ldquo;이렇게만 하면&rdquo; 식의 결과 약속을 붙인다. 배경&middot;원리&middot;순서&middot;디테일은 뒤로 보낸다 &mdash; 작성자의 설명을 한 줄로 줄이면 이 순서입니다(리포트 정리).</p>
+  </div>
+</section>
+
+<section id="reaction">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 댓글과 Q&amp;A</span>
+    <h2>최다 좋아요는 &ldquo;골라서 보는 게 아니라 넘기다가 만나는 영상&rdquo; &mdash; 절반은 자기 채널 진단 요청</h2>
+    <p class="sub">댓글 717개 중 비로그인 화면에서 읽은 것은 두 번의 로드에 걸쳐 52개 항목. 다른 사용자 댓글은 크게 ① 요약&middot;보충 ② 자기 채널 진단 요청 ③ 감사&middot;의심 세 갈래였습니다.</p>
+  </div>
+
+  <div class="pull">
+    <p>&ldquo;즉, 쇼츠는 결론을 먼저 말해야 한다. 쇼츠는 골라서 보는 게 아니라 넘기다가 만나는 영상이다. 궁금해서 온 사람이 아니니, 질문만 던지고 답을 미루면 기다리지 않고 넘긴다. 그래서 답으로 먼저 붙잡고, 이유는 뒤에서 푼다. 라는거죠?&rdquo;</p>
+    <cite>@indie_game_whale &middot; 좋아요 16 &middot; 답글 1 &middot; 리포스트 3 &middot; 공유 1 (비로그인 화면 최다 좋아요 댓글)</cite>
+  </div>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 590" role="img" aria-label="좋아요 상위 댓글 10개 가로 막대: indie_game_whale 16, mina.plate 10, me_nyc_0 9, minimei_jju 4, yoonsuh_yang629 4, beeee0920 3, gntune.kr 3, minjjuunymm 2, pongtteokine 2, c.h.a.e.soo 2">
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+    <text x="20" y="26" font-size="13" font-weight="700" fill="#5F6B78">좋아요 상위 댓글 10개 (단위: 좋아요, 2026-12-29 17:30~17:40 KST 비로그인 화면)</text>
+
+    <text x="20" y="58" font-size="12.5" font-weight="700" fill="#111820">indie_game_whale</text>
+    <text x="20" y="74" font-size="11" fill="#8A939C">“쇼츠는 골라서 보는 게 아니라 넘기다가 만나는 영상”</text>
+    <rect x="250" y="48" width="420" height="28" rx="5" fill="#B3402A"/>
+    <text x="660" y="67" font-size="13" font-weight="700" fill="#7A2A1B" text-anchor="end">16</text>
+
+    <text x="20" y="106" font-size="12.5" font-weight="700" fill="#111820">mina.plate</text>
+    <text x="20" y="122" font-size="11" fill="#8A939C">“이게 가능해? 잔잔한 브이로그는 힘들 것 같아”</text>
+    <rect x="250" y="96" width="262.5" height="28" rx="5" fill="#D98A76"/>
+    <text x="528" y="115" font-size="13" font-weight="700" fill="#28323D">10</text>
+
+    <text x="20" y="154" font-size="12.5" font-weight="700" fill="#111820">me_nyc_0</text>
+    <text x="20" y="170" font-size="11" fill="#8A939C">“크리스마스에 호캉스 갔다면 스친이라면 어떻게 풀어나갔을까?”</text>
+    <rect x="250" y="144" width="236.3" height="28" rx="5" fill="#D98A76"/>
+    <text x="501" y="163" font-size="13" font-weight="700" fill="#28323D">9</text>
+
+    <text x="20" y="202" font-size="12.5" font-weight="700" fill="#111820">minimei_jju</text>
+    <text x="20" y="218" font-size="11" fill="#8A939C">“패션은? 너무 어려워”</text>
+    <rect x="250" y="192" width="105" height="28" rx="5" fill="#E2A696"/>
+    <text x="370" y="211" font-size="13" font-weight="700" fill="#28323D">4</text>
+
+    <text x="20" y="250" font-size="12.5" font-weight="700" fill="#111820">yoonsuh_yang629</text>
+    <text x="20" y="266" font-size="11" fill="#8A939C">“유투브 쇼츠 하는데 제목 어떻게 수정하면 좋을 지 피드백해줄수 있어?”</text>
+    <rect x="250" y="240" width="105" height="28" rx="5" fill="#E2A696"/>
+    <text x="370" y="259" font-size="13" font-weight="700" fill="#28323D">4</text>
+
+    <text x="20" y="298" font-size="12.5" font-weight="700" fill="#111820">beeee0920</text>
+    <text x="20" y="314" font-size="11" fill="#8A939C">“1천대에 갇힌거 그거 나야 ㅠ 난 릴스인데 올리는 족족 1천에서 끝나”</text>
+    <rect x="250" y="288" width="78.8" height="28" rx="5" fill="#EDC0B4"/>
+    <text x="344" y="307" font-size="13" font-weight="700" fill="#28323D">3</text>
+
+    <text x="20" y="346" font-size="12.5" font-weight="700" fill="#111820">gntune.kr</text>
+    <text x="20" y="362" font-size="11" fill="#8A939C">“전부 ai 답글인데 ㅋㅋ 특히 ai가 자기 ai 아니라고 하는거 웃기네”</text>
+    <rect x="250" y="336" width="78.8" height="28" rx="5" fill="#EDC0B4"/>
+    <text x="344" y="355" font-size="13" font-weight="700" fill="#28323D">3</text>
+
+    <text x="20" y="394" font-size="12.5" font-weight="700" fill="#111820">minjjuunymm</text>
+    <text x="20" y="410" font-size="11" fill="#8A939C">“난 뷰티나 쇼핑 올리는데 천은 커녕 몇백대 ㅜㅜ”</text>
+    <rect x="250" y="384" width="52.5" height="28" rx="5" fill="#EDC0B4"/>
+    <text x="318" y="403" font-size="13" font-weight="700" fill="#28323D">2</text>
+
+    <text x="20" y="442" font-size="12.5" font-weight="700" fill="#111820">pongtteokine</text>
+    <text x="20" y="458" font-size="11" fill="#8A939C">“나 요새 올리는거 족족 다 천을 못넘어ㅠ”</text>
+    <rect x="250" y="432" width="52.5" height="28" rx="5" fill="#EDC0B4"/>
+    <text x="318" y="451" font-size="13" font-weight="700" fill="#28323D">2</text>
+
+    <text x="20" y="490" font-size="12.5" font-weight="700" fill="#111820">c.h.a.e.soo</text>
+    <text x="20" y="506" font-size="11" fill="#8A939C">“나는 chaechaehouse_ 라는 리빙 크리에이터로 활동중인데”</text>
+    <rect x="250" y="480" width="52.5" height="28" rx="5" fill="#EDC0B4"/>
+    <text x="318" y="499" font-size="13" font-weight="700" fill="#28323D">2</text>
+
+    <text x="20" y="548" font-size="11.5" fill="#8A939C">작성자(마케터의 로그) 답글 23개는 좋아요 1~7. 작성자 답글 최다 좋아요는 me_nyc_0 답글(7)과 minjjuunymm 답글(5).</text>
+  </g>
+</svg>
+    <figcaption><b>그림 1.</b> 좋아요 상위 댓글 10개(11위 이하: 좋아요 1인 댓글 다수 &mdash; hhxxbin&middot;soo_ya_22&middot;hypeduck_&middot;thejuristlee&middot;ilovemom_2026&middot;whanlim&middot;jjeony119&middot;b2b.ec&middot;hae0niya&middot;hypeflow.kr&middot;yijjung_unni 등). 1위(16)부터 3위(9)까지가 &lsquo;요약&middot;공감&rsquo; 댓글이고, 4위 이하는 자기 채널&middot;주제를 들고 온 질문입니다. 2026-12-29 17:30~17:40 KST 비로그인 화면 값.</figcaption>
+  </figure>
+
+  <ol class="theses">
+    <li><b>1위 16 &mdash; &ldquo;골라서 보는 게 아니라 넘기다가 만나는 영상&rdquo; (indie_game_whale)</b>
+      <p>본문의 논리를 한 문단으로 되짚은 뒤, &ldquo;추가적으로, 제가 알기론 유튜브 쇼츠 조회수는 2025년 3월 말부터 재생이 시작되면 올라가는걸로 알고 있어요. 다만, 바로 넘기는 사람이 많으면 추천이 덜 될 수 있답니다. (이건 제 인사이트!)&rdquo;라고 보충합니다. 작성자는 &ldquo;정확하게 짚어주셨어요! &lsquo;골라서 보는 게 아니라 넘기다가 만나는 영상&rsquo; 이라는 표현이 진짜 핵심이네요 &hellip; 말씀하신 것처럼 바로 넘기는 이탈률이 높으면 추천도 확 꺾이니까요&rdquo;라고 답했습니다(좋아요 3).</p></li>
+    <li><b>2위 10 &mdash; &ldquo;잔잔한 브이로그는 힘들 것 같아&rdquo; (mina.plate)</b>
+      <p>작성자가 단 예시(&ldquo;퇴근하고 집에 오자마자 경악한 이유&rdquo; 등)를 들며 반문합니다. 작성자는 &ldquo;그 문구는 &lsquo;이런 식으로 감정&middot;상황을 당겨 쓴다&rsquo;는 참고 사례일 뿐&rdquo;이라며, 잔잔한 결을 지키는 대안(&ldquo;나른한 오후 이거 하나만 바꿨더니 달라진 기적의 루틴&rdquo;, &ldquo;조용히 혼자 쉬는 날, 제일 먼저 하는 루틴 3가지&rdquo;)을 제시했습니다.</p></li>
+    <li><b>3위 9 &mdash; &ldquo;크리스마스 호캉스&rdquo; (me_nyc_0)</b>
+      <p>자기 계정의 터진 썸네일(&lsquo;6억&middot;8억&rsquo; + &lsquo;백수&rsquo;)을 언급하며 호캉스 소재의 훅을 물었고, 작성자는 &ldquo;숫자(비용) + 캐릭터(백수/현실)&rdquo;를 첫 문장에 꽂으라고 답했습니다(&ldquo;6억 쓰고 백수 된 사람의 크리스마스 호캉스 비용 공개&rdquo; 등 예시 3개).</p></li>
+    <li><b>4~10위 &mdash; 자기 채널&middot;주제 진단 요청</b>
+      <p>minimei_jju(&ldquo;패션은? 너무 어려워&rdquo;, 4), yoonsuh_yang629(&ldquo;유투브 쇼츠 하는데 제목 어떻게 수정하면 좋을 지 피드백해줄수 있어??&rdquo;, 4), beeee0920(&ldquo;1천대에 갇힌거 그거 나야 ㅠ 난 릴스인데&rdquo;, 3), gntune.kr(&ldquo;전부 ai 답글인데&rdquo;, 3), minjjuunymm(&ldquo;뷰티나 쇼핑 올리는데 천은 커녕 몇백대&rdquo;, 2), pongtteokine(&ldquo;족족 다 천을 못넘어&rdquo;, 2), c.h.a.e.soo(리빙 크리에이터, 2).</p></li>
+  </ol>
+
+  <h3>작성자가 댓글로 답한 것 &mdash; 주제별 적용 예시</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>댓글 작성자</th><th>물어본 것</th><th>작성자 답의 핵심</th></tr></thead>
+      <tbody>
+        <tr><td class="k">mina.plate</td><td>잔잔한 브이로그에 이런 훅을 써도 되나</td><td>감정&middot;상황을 당겨 쓰는 참고 사례이니 톤을 지키고 싶으면 억지로 쓰지 말 것 &mdash; &ldquo;나른한 오후 이거 하나만 바꿨더니 달라진 기적의 루틴&rdquo;처럼 0초에 시선만 멈추게</td></tr>
+        <tr><td class="k">c.h.a.e.soo</td><td>리빙 크리에이터, 터지는 공식은 아는데 활용을 못함</td><td>터진 영상(3만~10만회: 고터 조화시장&middot;당근 거래 등)과 멈춘 영상(1천~3천: 소품&middot;트리&middot;무드 기록)의 차이. 감성 영상(팬층 유지)&middot;정보/썰 영상(유입)을 <b>7:3~6:4</b> 비율로</td></tr>
+        <tr><td class="k">jjeony119</td><td>수술실 간호사 + 연년생 육아 계정, AI 릴스 가능할까</td><td>AI는 보조 컷만 &middot; &lsquo;규정 밖 디테일&rsquo; 대신 &ldquo;체력&middot;시간 충돌&rdquo; &middot; &ldquo;출근 전 40분 전쟁&rdquo; &middot; &ldquo;연년생 재우고 남는 15분&rdquo; 같은 극단적 시간 제약 훅 &middot; 1편만 먼저 테스트</td></tr>
+        <tr><td class="k">whanlim</td><td>여자가 나오면 잘 터진다</td><td>시선 끄는 건 썸네일&middot;첫 컷에 맡기고, 알맹이(공감&middot;결론)로 붙잡아야 조회수와 팔로우를 같이 챙김</td></tr>
+        <tr><td class="k">beeee0920</td><td>릴스도 1천에서 끝남</td><td>&ldquo;릴스도 쇼츠랑 3초 훅 공식은 똑같아&rdquo; &mdash; 3초 안에 못 잡으면 넘어가니 앞부분에 결론 먼저</td></tr>
+        <tr><td class="k">b2b.ec</td><td>30대 후반 자격증 도전 브이로그</td><td>&ldquo;30대 후반에 퇴근 후 이 루틴으로 돌렸더니 모의고사 점수가 뒤집힘&rdquo;, &ldquo;시험 코앞인데 멘탈 터져서 포기할 뻔했던 날&rdquo;</td></tr>
+        <tr><td class="k">soo_ya_22</td><td>막 시작하는 캐릭터 채널</td><td>세계관 설명 대신 0초에 &lsquo;저장&middot;공유하고 싶어지는 한 줄 대사(밈)&rsquo; &mdash; &ldquo;월요일 아침 출근길에 10명 중 9명이 속으로 똑같이 하는 생각&rdquo;</td></tr>
+        <tr><td class="k">hypeduck_</td><td>쇼핑쇼츠 첫 컷에 비포&middot;애프터</td><td>비포&middot;애프터가 극명하게 갈리는 소스 + 빌드업&middot;장면 배치. 본인도 초반 이탈률이 <b>30% 넘게</b> 차이 난 적이 있다고</td></tr>
+        <tr><td class="k">minjjuunymm</td><td>뷰티&middot;쇼핑이 몇백대</td><td>&ldquo;모공 부각 심해서 5통째 버리다가 드디어 정착한 쿠션&rdquo;, &ldquo;3만 원짜리 샀다가 10만 원짜리 옷장 구석에 박아둔 이유&rdquo;</td></tr>
+        <tr><td class="k">me_nyc_0</td><td>크리스마스 호캉스 소재</td><td>캐릭터(6억&middot;8억 백수)를 유지하고 비용 숫자를 앞에 &mdash; &ldquo;크리스마스 1박에 OOO만 원? 솔직히 돈값 하는지 따져봄&rdquo;</td></tr>
+        <tr><td class="k">yijjung_unni</td><td>운동복 협찬 훅</td><td>&lsquo;협찬&middot;신상&middot;예쁘다&rsquo;는 광고로 인식돼 스와이프됨 &mdash; 핏 보정&middot;불편함으로 0초를 열고(&ldquo;하체 부각 심해서 레깅스 못 입던 사람 이건 라인이 아예 다름&rdquo;), 협찬 표기는 하단&middot;해시태그로</td></tr>
+        <tr><td class="k">hae0niya</td><td>예전엔 잘 나왔는데 요즘 조회수가 처참</td><td>고정 3개 릴스가 대박이었던 계정. 최근 릴스&middot;쇼츠 환경이 흔들려 &ldquo;잘 나오던 계정도 2~3천 대 찍는 혼란스러운 구간&rdquo; &mdash; 갈아엎기보다 지금 결 유지하며 버티기</td></tr>
+        <tr><td class="k">memento_mori8385</td><td>아이와 해외여행, 조회수 100~150</td><td>&ldquo;18년차 군인 엄마&rdquo; 반전 한 줄을 첫 문장으로 &mdash; &ldquo;18년차 군인 엄마도 혀 꼬이는 피클 전화영어&rdquo;처럼 비틀어 보기</td></tr>
+        <tr><td class="k">ilovemom_2026</td><td>에이전트.md는 어떻게 설정하나</td><td>&ldquo;그런 거 없고 그냥 10년 차 마케터 뇌랑 손가락으로 직접 쓰는 중이야 ㅋㅋ&rdquo;</td></tr>
+        <tr><td class="k">gntune.kr</td><td>&ldquo;전부 ai 답글인데&rdquo;</td><td>AI가 계정에 들어와 댓글을 쓰진 않음 &mdash; 제미나이&middot;GPT로 초안&middot;정리 도움을 받아도 계정마다 ❌/⭕ 기준과 예시를 직접 고쳐 답한다고</td></tr>
+        <tr><td class="k">thejuristlee</td><td>&ldquo;두괄식이구만요&rdquo;</td><td>&ldquo;맞습니다! 첫 3초에 핵심 키워드나 결론을 줘서 시청자를 붙잡는 거죠!&rdquo;</td></tr>
+        <tr><td class="k">hypeflow.kr</td><td>매거진 계정, 조회수 100명대</td><td>플랫폼(쇼츠/릴스)과 앞 3초 구조&middot;계정을 보여달라고 요청 &rarr; 인스타그램 @hypeflow.kr</td></tr>
+        <tr><td class="k">hhxxbin</td><td>메시지로 받아봐도 될까</td><td>&ldquo;어떤 거 원해? 메세지 먼저 보내주면 확인할게!&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">표는 비로그인 화면에서 읽은 댓글을 요약한 것입니다(리포트 정리). 원문 전체는 8절에 있습니다.</p>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 작성자와 계정</span>
+    <h2>마케터의 이상한 실험실(@marketer.log) &mdash; 팔로워 3,024명, 고정 글은 이 글</h2>
+    <p class="sub">프로필 소개는 &ldquo;유튜브 알고리즘 &middot; 데이터 분석 &middot; 콘텐츠 기획&rdquo; 실험 기록. 별도 스레드 계정 @marketer.log2(마케터의 이상한 실험일지 &middot; 팔로워 33명)와 함께 쇼츠&middot;릴스 주제를 다룹니다. <b>연결된 유튜브 채널 링크는 이 글&middot;프로필 어디에도 없습니다.</b></p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th>확인 내용 (2026-12-29 17:30~17:40 KST, 비로그인)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">표시 이름</td><td>마케터의 이상한 실험실</td></tr>
+        <tr><td class="k">핸들</td><td>@marketer.log</td></tr>
+        <tr><td class="k">소개</td><td>&ldquo;사람은 환영하지만, 목적 없는 친목은 사양합니다. 😂 유튜브 알고리즘 &middot; 데이터 분석 &middot; 콘텐츠 기획 직접 해보고, 발견하고, 실험한 것들을 이야기합니다. 정답 찾으려다 삽질 기록부터 쌓는 중 👉 @marketer.log2&rdquo;</td></tr>
+        <tr><td class="k">주제 태그</td><td>Shorts &middot; YouTube &middot; YouTube Creators &middot; 유튜브 (각각 Threads 토픽 검색 링크)</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">3,024명</td></tr>
+        <tr><td class="k">별도 계정</td><td>@marketer.log2 &mdash; &ldquo;마케터의 이상한 실험일지&rdquo; &middot; 팔로워 33명 &middot; &ldquo;알고리즘 데이터 분석 &middot; 콘텐츠 기획 실험하다 멘탈 나간 과정까지 그대로 쌓는 공간&rdquo;</td></tr>
+        <tr><td class="k">프로필 고정 글</td><td>이 글 (2026-12-06 표시 &middot; &ldquo;나만 몰랐던 조회수 1천 회에 멈추는 이유&rdquo;) &mdash; 조회 31만&middot;좋아요 1.2천&middot;댓글 717&middot;리포스트 623&middot;공유 2.1천</td></tr>
+        <tr><td class="k">프로필 글 목록</td><td>고정 1 + 이 타래 4편 + 2026-12-21 글 6편 + &lsquo;5일&rsquo; 표시 글 4편(2탄&middot;영상 만들기 전 2가지&middot;&lt;반려동물&gt;&middot;&lt;패션&gt;) 뒤 &ldquo;로그인하여 marketer.log님의 소식을 더 확인해보세요&rdquo; 안내로 막힘</td></tr>
+        <tr><td class="k">연결된 유튜브 링크</td><td>없음 &mdash; 본문&middot;답글&middot;프로필 어디에도 youtube.com&middot;youtu.be 링크 없음. 소개의 @marketer.log2는 YouTube가 아닌 Threads 계정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>같은 계정의 최근 글 반응 (프로필 노출분, 2026-12-29 17:35 KST)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>글 (게시 표시)</th><th class="num">좋아요</th><th class="num">댓글</th><th class="num">리포스트</th><th class="num">공유</th></tr></thead>
+      <tbody>
+        <tr><td class="k">이 글 &mdash; &ldquo;나만 몰랐던 조회수 1천 회에 멈추는 이유&rdquo; (고정 &middot; 2026-12-06 표시)</td><td class="num">1.2천</td><td class="num">717</td><td class="num">623</td><td class="num">2.1천</td></tr>
+        <tr><td class="k">&ldquo;숏폼 올릴 때마다 조회수 1천에서 멈추는 진짜 이유 (2탄)&rdquo; (5일 전)</td><td class="num">152</td><td class="num">61</td><td class="num">84</td><td class="num">303</td></tr>
+        <tr><td class="k">&ldquo;숏폼 올릴 때마다 조회수 1천에서 멈추는 진짜 이유 중 하나는 &lsquo;주제&rsquo;임&rdquo; (2026-12-21)</td><td class="num">205</td><td class="num">98</td><td class="num">122</td><td class="num">293</td></tr>
+        <tr><td class="k">&ldquo;영상 만들기 전에 놓치기 쉬운 2가지&rdquo; (5일 전)</td><td class="num">22</td><td class="num">2</td><td class="num">4</td><td class="num">10</td></tr>
+        <tr><td class="k">&ldquo;터진 제목들의 소름 돋는 공통점 2가지&rdquo; (2026-12-21)</td><td class="num">19</td><td class="num">1</td><td class="num">4</td><td class="num">15</td></tr>
+        <tr><td class="k">&lt;리빙&gt; &middot; &lt;요리&gt; &middot; &lt;반려동물&gt; &middot; &lt;패션&gt; 분야별 제목 공식 글 4편 (12-21&middot;5일 전)</td><td class="num">7~12</td><td class="num">1~2</td><td class="num">1~3</td><td class="num">3~7</td></tr>
+        <tr><td class="k">&ldquo;요즘 쇼츠 올리면 조회수 0회 뜨거나 갑자기 떡락한 사람 있어?&rdquo; (2026-12-21)</td><td class="num">11</td><td class="num">19</td><td class="num">1</td><td class="num">3</td></tr>
+        <tr><td class="k">&ldquo;조회수 안 나온다고 절대 영상 지우고 다시 올리지 마&rdquo; (2026-12-21)</td><td class="num">5</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">프로필 화면에 노출된 값입니다. &lsquo;5일&rsquo;은 2026-12-29 화면 표시 기준. 이 글은 고정 글이면서 최근 노출 글 중 반응이 가장 큽니다.</p>
+
+  <h3>관련 스레드 &mdash; Threads가 함께 노출한 &lsquo;쇼츠&middot;릴스 1천 벽&rsquo; 글</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>작성자</th><th>날짜</th><th>글 &middot; 반응</th></tr></thead>
+      <tbody>
+        <tr><td class="k">marketer.log</td><td>2026-12-11</td><td>&ldquo;조회수 1천 회에서 멈췄을 때 오늘 당장 해야 할 3가지 행동&rdquo; &mdash; 좋아요 14&middot;댓글 10&middot;리포스트 3&middot;공유 5</td></tr>
+        <tr><td class="k">yutipman</td><td>2026-12-10</td><td>&ldquo;릴스에서 &lsquo;조회수 50만 넘긴 사람들&rsquo; 관찰했더니 공통적으로 &lsquo;안 하는 것&rsquo;이 있었음&rdquo; &mdash; 좋아요 30&middot;댓글 7&middot;리포스트 12&middot;공유 24</td></tr>
+        <tr><td class="k">shorts__doctor</td><td>2026-12-06</td><td>&ldquo;유튜브 쇼츠 올리는법만 찾아보다가 몇 달 그냥 보내는 사람들&rdquo; &mdash; 좋아요 3&middot;댓글 3</td></tr>
+        <tr><td class="k">marketer.log</td><td>2026-11-27 &middot; 11-20</td><td>두 편이 한 카드로 &mdash; &ldquo;조회수 1천에서 멈춘다면 딱 이것만 바꿔 (10가지 법칙)&rdquo; &middot; &ldquo;쇼츠 올릴 때마다 조회수 1천에서 멈추는 진짜 이유&rdquo; (좋아요 376&middot;80 등)</td></tr>
+        <tr><td class="k">iguana.67084979</td><td>2026-12-11</td><td>&ldquo;쇼츠 조회수가 조금씩 나오기 시작했을 때 제가 놓쳤던 게 있어요&rdquo; &mdash; 좋아요 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout teal">
+    <h3>이 아카이브에 먼저 정리된 같은 계정 글 2건</h3>
+    <p>같은 @marketer.log의 다른 스레드가 이미 아카이브에 있습니다. 이번 글(2026-12-07 &middot; Dgn7MOUk-eb)과는 별개의 글입니다. &mdash; <a href="th-marketer-hook.html" style="color:#0B4A43">쇼츠 100개 경험 기반 앞 3초 후킹 &amp; 지시어 활용 요령</a>(2026-12-16), <a href="th-marketerlog-shorts-reels.html" style="color:#0B4A43">쇼츠는 터지고 릴스는 멈춘 이유: 초반 3초 구조 차이</a>(2026-12-17).</p>
+  </div>
+</section>
+
+<section id="metrics">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 지표</span>
+    <h2>게시 22일 뒤 조회 31만 &middot; 좋아요 1.2천 &middot; 댓글 717 &middot; 리포스트 623 &middot; 공유 2.1천</h2>
+    <p class="sub">2026-12-29 17:30~17:40 KST, 비로그인 화면에서 확인한 값입니다. 댓글 717개 중 화면에서 읽은 것은 52개 항목입니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>항목</th><th class="num">값</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">조회</td><td class="num">31만</td><td>본문 상단 표시(&ldquo;조회 31만회&rdquo;)</td></tr>
+        <tr><td class="k">좋아요</td><td class="num">1.2천</td><td>본문 기준</td></tr>
+        <tr><td class="k">댓글</td><td class="num">717</td><td>화면 노출 52개 항목(다른 사용자 29 &middot; 작성자 답글 23)</td></tr>
+        <tr><td class="k">리포스트</td><td class="num">623</td><td>본문 기준</td></tr>
+        <tr><td class="k">공유</td><td class="num">2.1천</td><td>본문 기준</td></tr>
+        <tr><td class="k">팔로워</td><td class="num">3,024</td><td>프로필 표시</td></tr>
+        <tr><td class="k">본문 길이</td><td class="num">111자</td><td>6줄, 공백 포함 (줄바꿈 제외 106자, 공백&middot;줄바꿈 제외 82자)</td></tr>
+        <tr><td class="k">게시 시각</td><td class="num">07:26:54</td><td>2026-12-07 KST (&lt;time&gt; 2026-12-06T22:26:54Z)</td></tr>
+        <tr><td class="k">타래 답글</td><td class="num">6편</td><td>같은 시각 5편 + 07:33:06 1편 &middot; 전체 7편</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>이 타래 7편의 반응 (좋아요 &middot; 댓글 &middot; 리포스트 &middot; 공유)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>편 (게시 시각 KST)</th><th class="num">좋아요</th><th class="num">댓글</th><th class="num">리포스트</th><th class="num">공유</th></tr></thead>
+      <tbody>
+        <tr><td class="k">본문 &mdash; 나만 몰랐던 조회수 1천 회에 멈추는 이유 (07:26:54)</td><td class="num">1.2천</td><td class="num">717</td><td class="num">623</td><td class="num">2.1천</td></tr>
+        <tr><td class="k">답글 1 &mdash; 채널 90%가 하고 있는 실수 (07:26:54)</td><td class="num">73</td><td class="num">2</td><td class="num">3</td><td class="num">34</td></tr>
+        <tr><td class="k">답글 2 &mdash; [요리] (07:26:54)</td><td class="num">98</td><td class="num">2</td><td class="num">6</td><td class="num">22</td></tr>
+        <tr><td class="k">답글 3 &mdash; [역사&middot;미스터리] (07:26:55)</td><td class="num">52</td><td class="num">1</td><td class="num">0</td><td class="num">12</td></tr>
+        <tr><td class="k">답글 4 &mdash; [다이어트] (07:26:54)</td><td class="num">39</td><td class="num">2</td><td class="num">2</td><td class="num">6</td></tr>
+        <tr><td class="k">답글 5 &mdash; 핵심 정리 (07:26:54)</td><td class="num">87</td><td class="num">3</td><td class="num">10</td><td class="num">22</td></tr>
+        <tr><td class="k">답글 6 &mdash; &ldquo;본인 채널 주제로 바꾸는 게 막막하다면&rdquo; (07:33:06)</td><td class="num">4</td><td class="num">2</td><td class="num">0</td><td class="num">1</td></tr>
+        <tr><td class="k">고정 댓글 &mdash; &ldquo;잠시 파업 선언합니다…&rdquo; (2026-12-28 15:33:10)</td><td class="num">5</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">본문 좋아요&middot;댓글&middot;리포스트&middot;공유는 화면 표시값(1.2천&middot;717&middot;623&middot;2.1천)입니다. 답글이 노출 카드에 표시한 좋아요&middot;댓글&middot;리포스트&middot;공유 값 중 숫자가 안 보이는 항목은 0으로 두었습니다.</p>
+
+  <figure class="art">
+    <svg viewBox="0 0 720 420" role="img" aria-label="이 타래 7편의 좋아요 가로 막대: 본문 1,200, 답글1 73, 답글2 98, 답글3 52, 답글4 39, 답글5 87, 답글6 4">
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+    <text x="20" y="26" font-size="13" font-weight="700" fill="#5F6B78">이 타래 7편의 좋아요 (2026-12-29 17:30~17:40 KST 비로그인 화면)</text>
+
+    <text x="20" y="60" font-size="12.5" font-weight="700" fill="#111820">본문 (07:26)</text>
+    <rect x="250" y="46" width="420" height="28" rx="5" fill="#B3402A"/>
+    <text x="660" y="65" font-size="13" font-weight="700" fill="#7A2A1B" text-anchor="end">1.2천</text>
+
+    <text x="20" y="102" font-size="12.5" font-weight="700" fill="#111820">답글 1 &mdash; 채널 90%가 하는 실수</text>
+    <rect x="250" y="88" width="25.6" height="28" rx="5" fill="#E2A696"/>
+    <text x="286" y="107" font-size="13" font-weight="700" fill="#28323D">73</text>
+
+    <text x="20" y="144" font-size="12.5" font-weight="700" fill="#111820">답글 2 &mdash; [요리]</text>
+    <rect x="250" y="130" width="34.3" height="28" rx="5" fill="#E2A696"/>
+    <text x="295" y="149" font-size="13" font-weight="700" fill="#28323D">98</text>
+
+    <text x="20" y="186" font-size="12.5" font-weight="700" fill="#111820">답글 3 &mdash; [역사&middot;미스터리]</text>
+    <rect x="250" y="172" width="18.2" height="28" rx="5" fill="#EDC0B4"/>
+    <text x="278" y="191" font-size="13" font-weight="700" fill="#28323D">52</text>
+
+    <text x="20" y="228" font-size="12.5" font-weight="700" fill="#111820">답글 4 &mdash; [다이어트]</text>
+    <rect x="250" y="214" width="13.7" height="28" rx="5" fill="#EDC0B4"/>
+    <text x="274" y="233" font-size="13" font-weight="700" fill="#28323D">39</text>
+
+    <text x="20" y="270" font-size="12.5" font-weight="700" fill="#111820">답글 5 &mdash; 핵심 정리</text>
+    <rect x="250" y="256" width="30.5" height="28" rx="5" fill="#E2A696"/>
+    <text x="291" y="275" font-size="13" font-weight="700" fill="#28323D">87</text>
+
+    <text x="20" y="312" font-size="12.5" font-weight="700" fill="#111820">답글 6 &mdash; 참여 요청 (07:33)</text>
+    <rect x="250" y="298" width="2.8" height="28" rx="2" fill="#EDC0B4"/>
+    <text x="263" y="317" font-size="13" font-weight="700" fill="#28323D">4</text>
+
+    <text x="20" y="366" font-size="11.5" fill="#8A939C">본문(1.2천)이 답글(4~98)을 압도합니다. 답글 중에는 핵심 정리(87)와 [요리](98)가 가장 높고,</text>
+    <text x="20" y="384" font-size="11.5" fill="#8A939C">같은 시각 올린 5편보다 6분 뒤 참여 요청(4)이 낮습니다.</text>
+  </g>
+</svg>
+    <figcaption><b>그림 2.</b> 본문 좋아요 1.2천은 카드에 &lsquo;1.2천&rsquo;으로 반올림 표시된 값이고, 답글은 실제 숫자로 표시된 값입니다. 막대는 좋아요 기준이며 댓글&middot;리포스트&middot;공유는 위 표에 따로 정리했습니다.</figcaption>
+  </figure>
+
+  <div class="callout amber">
+    <h3>숫자로 다시 보는 이 스레드</h3>
+    <p>댓글 717은 좋아요 1.2천의 60% 수준으로, 리포스트 623&middot;공유 2.1천과 함께 <b>댓글에서 시작된 질문이 답글&middot;리포스트로 퍼지는</b> 형태입니다. 좋아요 1.2천 대비 공유 2.1천은 공유가 좋아요보다 많게 표시되는 Threads 특유의 표기(팔로우 없는 사람까지 카운트)일 수 있어 단순 비교는 어렵습니다(리포트 정리).</p>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 원문과 댓글</span>
+    <h2>본문 6줄, 작성자 답글 6편, 비로그인 화면에서 읽은 댓글 52개 항목 &mdash; 표기와 줄바꿈 그대로</h2>
+    <p class="sub">맞춤법&middot;띄어쓰기&middot;오타&middot;이모지를 포함해 적힌 그대로 옮겼습니다. &lsquo;N일&rsquo; 표시는 2026-12-29 17:30~17:40 KST 화면 기준입니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; @marketer.log &middot; 2026-12-07 07:26:54 KST &middot; 조회 31만회 &middot; 좋아요 1.2천 &middot; 댓글 717 &middot; 리포스트 623 &middot; 공유 2.1천</span>
+    <p>나만 몰랐던 조회수 1천 회에 멈추는 이유<br>2달간 쇼츠 100개 찍으면서 알아낸 방법임<br>나 역시도 저 벽에 갇혀 있었고<br>1가지를 바꿨더니<br>조회수가 몇 배씩 차이났음<br>지금 당장 탈출하고 싶다면 써먹어봐</p>
+    <footer>@marketer.log &middot; <a href="https://www.threads.com/@marketer.log/post/Dgn7MOUk-eb" target="_blank" rel="noopener" style="color:#7A2A1B">원문 스레드</a> &middot; 텍스트만(이미지&middot;영상 없음) &middot; 토픽 Shorts</footer>
+  </blockquote>
+
+  <div class="cmts-head">
+    <h3>작성자 답글 6편 (타래)</h3>
+    <span>모두 같은 날 &middot; 07:26:54~55에 5편, 07:33:06에 1편</span>
+  </div>
+
+  <ul class="cmts">
+    <li class="cmt">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-07 07:26:54 KST</span></div>
+      <p>채널 90%가 하고 있는 실수
+1. 질문만 던지고 답·결론을 뒤로 미룸
+2. 배경 설명이나 내 얘기로 길게 끄는 경우
+분야별로 멈추는 예시와 개선했을 때
+조회수 터뜨리는 3초 훅 비교해 봄 👇</p>
+      <div class="stat">좋아요 73 &middot; 댓글 2 &middot; 리포스트 3 &middot; 공유 34</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-07 07:26:54 KST</span></div>
+      <p>[요리]
+❌ 1천 정체: "계란말이는 왜 찢어질까? 해결 방법에 대해서 알려드릴게요"
+✅ 개선: "계란말이가 찢어지는 이유는 수분과 불조절 때문입니다. 이렇게만 말면 절대 안 찢어집니다."
+찢어지는 원인(수분·불조절)은 3초 안에 명확히 꽂아주고, 구체적인 순서나 디테일은 뒤에서 풀어야 이탈을 줄일 수 있음</p>
+      <div class="stat">좋아요 98 &middot; 댓글 2 &middot; 리포스트 6 &middot; 공유 22</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-07 07:26:55 KST</span></div>
+      <p>[역사·미스터리]
+❌ 1천 정체: "이집트 피라미드는 어떻게 지었을까요? 고대 이집트 문명은 나일강 주변에서.."
+✅ 개선: "20톤짜리 피라미드 돌을 옮긴 진짜 단서는 ‘젖은 모래’입니다. 여기서 우리가 모르는 숨겨진 비밀이 있습니다."
+정답(젖은 모래)이라는 핵심 단서는 먼저 꽂아주고, 마찰력이 줄어드는 원리와 뒷이야기는 뒤에서 풀어야 끝까지 봄</p>
+      <div class="stat">좋아요 52 &middot; 댓글 1 &middot; 리포스트 0 &middot; 공유 12</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-07 07:26:54 KST</span></div>
+      <p>[다이어트]
+❌ 1천 정체: "왜 야식을 먹으면 살이 찌는 걸까요?"
+✅ 개선: "야식 먹어도 살 안 찌는 기준은 ‘하루 총칼로리’입니다. 이거 하나만 지키면 유지할 수 있습니다."
+핵심 기준(하루 총칼로리)을 3초 안에 명확히 짚어주고, 먹어도 되는 메뉴·시간대 풀이는 뒤에서 줘야 함</p>
+      <div class="stat">좋아요 39 &middot; 댓글 2 &middot; 리포스트 2 &middot; 공유 6</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-07 07:26:54 KST</span></div>
+      <p>핵심은 제목과 썸네일에서 던진 질문에 대한 답을 3초 안에 먼저 꽂는 것.
+그다음 왜 그런지 이유를 뒷부분에 풀어줘야 시청자가 이탈을 안 하고 끝까지 볼 이유가 생김
+조회수가 멈추는 영상은 ‘질문’으로 시작하고, 터지는 영상은 ‘결론’으로 꽂는다.
+기존에 하던 형태 그대로 하면 조회수는 멈춰있을 거임
+저장해두고, 오늘 올릴 영상 앞 3초부터 바꿔보자.</p>
+      <div class="stat">좋아요 87 &middot; 댓글 3 &middot; 리포스트 10 &middot; 공유 22</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-07 07:33:06 KST</span></div>
+      <p>예시 외에 본인 채널 주제로 바꾸는 게 막막하다면 편하게 댓글 남겨줘! 같이 잡아보자👀</p>
+      <div class="stat">좋아요 4 &middot; 댓글 2 &middot; 리포스트 0 &middot; 공유 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span class="pin">고정</span><span>2026-12-28 15:33:10 KST</span></div>
+      <p>잠시 파업 선언합니다… 주인장이 댓글 달다가 쓰러지기 직전임 😭
+조금 늦더라도 양해 부탁드려요 🙏 확인 후 순차적으로 답변드릴게요!
+혹시라도 답변을 못 받은 분들은 다시 남겨주세요 안 보여서 놓치는 게 많습니다 😅</p>
+      <div class="stat">좋아요 5</div>
+    </li>
+  </ul>
+
+  <div class="cmts-head">
+    <h3>댓글 52개 항목 (표시 순서)</h3>
+    <span>다른 사용자 댓글 29개 &middot; 작성자 답글 23개 &middot; 좋아요 숫자가 안 보이는 항목은 0으로 표기 &middot; <b>답글(ㄴ)은 화살표로 묶었습니다</b></span>
+  </div>
+
+  <ul class="cmts">
+    <li class="cmt">
+      <div class="who"><b>mina.plate</b><span>2026-12-09 01:58 KST</span></div>
+      <p>❌ 기존: "평범한 하루 일상 브이로그" ✅ 개선: "퇴근하고 집에 오자마자 경악한 이유"
+❌ 기존: "주말 기록 브이로그" ✅ 개선: "이거 하려고 나갔다가 소름끼치는 일 생김"
+이게 가능해? 잔잔한 브이로그는 힘들 것 같아</p>
+      <div class="stat">좋아요 10 &middot; 댓글 1 &middot; 공유 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-09 02:05 KST</span></div>
+      <p>저 문구는 "이런 식으로 감정·상황을 당겨 쓴다"는 참고 사례일 뿐이고, 실제로 그런 상황이 없거나 잔잔한 톤을 지키고 싶으면 억지로 쓰면 안 맞아!
+잔잔한 결을 유지하면서도 0초에 시선만 살짝 멈추게 하려면:
+✅ "나른한 오후 이거 하나만 바꿨더니 달라진 기적의 루틴"
+✅ "조용히 혼자 쉬는 날, 제일 먼저 하는 루틴 3가지"
+평소 올리는 브이로그가 집순이/루틴/감성 기록 중에 어디랑 제일 가까워?</p>
+      <div class="stat">좋아요 2 &middot; 댓글 1 &middot; 공유 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>mina.plate</b><span>2026-12-09 02:08 KST</span></div>
+      <p>난 민화, 도예, 독서기록, 영어공부하는 아기엄마야
+취미생활 넣는 일상인데 영상 소스는 풀인데 텔링이 어렵다..</p>
+      <div class="stat">좋아요 0 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-09 02:28 KST</span></div>
+      <p>보물창고 같은 소스 풀을 갖고 있는데!
+아기 보면서 민화·도예·독서·영어까지 하는 자체가
+이미 텔링 포인트가 충분함 🙌
+소스는 많은데 텔링이 어렵다면,
+모든 걸 다 엮으려 하기보다
+"어떤 틈새 시간·모드로 넘어가는지"
+한 줄 흐름만 잡아주면 훨씬 쉬워짐!
+✅ "아기 낮잠 타임 40분,
+오늘 꺼낸 건 도예 대신 민화 물감"
+✅ "육아 끝나고 나만의 시간,
+영어 10장 읽고 책 한 페이지 기록"
+요즘 쌓여 있는 소스 중에 민화·도예·독서·영어 중
+아껴둔 영상 같은 거 있어?
+그걸로 후킹 한 줄 같이 짜보자!</p>
+      <div class="stat">좋아요 2 &middot; 댓글 2</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>pongtteokine</b><span>4일 &middot; 2026-12-25 13:53 KST</span></div>
+      <p>내꺼두 봐주라... 나 요새 올리는거 족족 다 천을 못넘어ㅠ 그냥 딸깍 애기 귀여워서 올리는게 오히려 더 조회수가 높아서 더 허망해ㅠ 도와주랑</p>
+      <div class="stat">좋아요 2 &middot; 댓글 2</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>c.h.a.e.soo</b><span>2일 &middot; 2026-12-26 18:12 KST</span></div>
+      <p>댓글 다 읽어봤는데 분석을 진짜 잘해주는거같아 하나하나 다 끄덕이며 읽었어
+나는 chaechaehouse_ 라는 리빙 크리에이터로 활동중인데, 어떤걸 개선하면 좋을지 한번 봐줄수있을까?
+터지는 공식은 아는데.. 활용을 못하는거같기도 하고 .. 내 계정 정체성도 지켜야하는데.. 어떻게 이끌어나가야할지 너무 어려워</p>
+      <div class="stat">좋아요 2 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2일 &middot; 2026-12-27 16:21 KST</span></div>
+      <p>피드 보니까 톤앤매너랑 감성이 미쳤네..
+기본기는 이미 완벽한데...?
+보고 놀랬음.. 진짜 느낌이 좋아 ㄷㄷ
+내 스타일임 ㅎㅎ… 🤣
+근데 조회수 데이터만 뜯어보면 보이긴 해
+터진 영상 vs 멈춘 영상의 차이
+- 1천~3천: 예쁜 소품, 트리, 무드 위주의 취향 기록
+- 3만~10만회: 고터 조화시장, 당근 거래 등
+이미 터지는 공식(정보, 시의성, 실패/반전 썰)을
+알고 있는데 이게 '예쁜 리빙 감성'이랑
+안 어울릴까 봐 고민이 많은 거 같아
+영상 톤앤매너는 지금처럼 차분하고 예쁘게
+유지하면서 앞 3초 텍스트(훅)랑 주제만
+현실 공감/정보성으로 섞어보면 어때?
+(기존) 예쁜 공간/소품 무드
+→ (변경) "예쁜 공간 만들려다 실패한 썰",
+"작은 집에서 이거 하나 바꿨더니 생긴 일"
+감성 영상(팬층 유지용)과 정보/썰 영상(유입용)을
+7:3이나 6:4 비율로만 가져가도 정체성 안 흔들리면서 팔로워가 빨리 붙을 거 같아!
+이대로 킵고잉 해보자 🩷</p>
+      <div class="stat">좋아요 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>whanlim</b><span>5일 &middot; 2026-12-24 16:06 KST</span></div>
+      <p>엄청 사람의 마음을 읽는 스토리여야 하더라.
+그럼에도 불구하고....
+내가 알아낸건..
+여자가 나오면 잘터진다는 사실..</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>5일 &middot; 2026-12-24 16:47 KST</span></div>
+      <p>ㅋㅋㅋㅋ 부정할 수가 없네요… 0.5초 만에
+손가락 멈추게 하는 건 시각적 후킹이
+제일 세긴 하죠 😂
+다만 그렇게 들어온 사람들은 스토리나
+정보가 없으면 거기서 끝나고 나가니까
+시선 끄는 건 썸네일/첫 컷에 맡기고
+알맹이(공감·결론)로 붙잡아 두면 조회수랑 팔로우
+둘 다 챙길 수 있을 듯요!</p>
+      <div class="stat">좋아요 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>jjeony119</b><span>2일 &middot; 2026-12-27 08:13 KST</span></div>
+      <p>댓글들보다가 진짜 대단하다고 느낌ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ
+혹시 수술실 간호사 +연년생 자매 워킹맘 주제로 계정만들어서 ai로 릴스올려보고싶은데 추천해줄 수 있어?
+수술실 간호사 공감
+연년생 자매 육아 공감
+막연하게 생각만하고 있거든…?ㅋㅋㅋㅋㅋ</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>1일 &middot; 2026-12-27 18:30 KST</span></div>
+      <p>댓글 달다가.. 체력이 방전임.. 😂
+소재는 진짜 좋다!
+수술실 워킹맘 + 연년생 육아로 AI 릴스로
+시작하는 건 살짝 비추..! 이긴 한데
+고민만 하기보단 우선 1개 올려보는 걸 추천해 ㅋㅋ
+AI에 대한 거부감을 좀 줄이고자
+디테일만 조금 잡아본다면:
+- AI는 보조 컷만: 처음부터 AI 영상으로 밀기보다
+텍스트·화면 구성·짧은 컷 편집 정도로만 쓰고
+톤은 현실 느낌 주기
+- 수술실은 '규정 밖 디테일' 말고
+1. 체력·시간 충돌
+2. 출근 전 40분 전쟁
+3. 연년생 재우고 남는 15분
+처럼 극단적인 시간 제약 훅이 제일 강해
+- 1개만 먼저 테스트: 수술실 공감 vs 연년생
+육아 팁을 한 번에 섞지 말고
+출퇴근 루틴 1편으로 반응부터 보면 좋을 듯 🙂</p>
+      <div class="stat">좋아요 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>beeee0920</b><span>2026-12-07 10:05 KST</span></div>
+      <p>진짜 편하게 댓글 써도돼?
+1천대에 갇힌거 그거 나야 ㅠ
+난 릴스인데 올리는 족족 1천에서 끝나 ..</p>
+      <div class="stat">좋아요 3 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-07 11:26 KST</span></div>
+      <p>완전 편하게 댓글 달아도 돼!
+릴스도 쇼츠랑 3초 훅 공식은 똑같아
+결국 3초 안에 시선 못 잡으면 바로 넘어가서
+앞부분에 결론 먼저 꽂는 게 핵심이거든!
+지금 올리는 릴스 첫 3초 어떻게 시작해?</p>
+      <div class="stat">좋아요 2 &middot; 댓글 2</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>indie_game_whale</b><span>5일 &middot; 2026-12-24 11:32 KST</span></div>
+      <p>즉, 쇼츠는 결론을 먼저 말해야 한다.
+쇼츠는 골라서 보는 게 아니라 넘기다가 만나는 영상이다. 궁금해서 온 사람이 아니니, 질문만 던지고 답을 미루면 기다리지 않고 넘긴다.
+그래서 답으로 먼저 붙잡고, 이유는 뒤에서 푼다. 라는거죠?
+좋은 글입니다. ㅎㅎㅎ 잘 배웠습니다.
+추가적으로, 제가 알기론 유튜브 쇼츠 조회수는 2025년 3월 말부터 재생이 시작되면 올라가는걸로 알고 있어요.
+다만, 바로 넘기는 사람이 많으면 추천이 덜 될 수 있답니다. (이건 제 인사이트!)</p>
+      <div class="stat">좋아요 16 &middot; 댓글 1 &middot; 리포스트 3 &middot; 공유 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>5일 &middot; 2026-12-24 14:28 KST</span></div>
+      <p>정확하게 짚어주셨어요!
+‘골라서 보는 게 아니라 넘기다가 만나는 영상’
+이라는 표현이 진짜 핵심이네요
+궁금해서 클릭한 게 아니니까 결론(답)으로
+먼저 발목을 잡고 이유는 뒤에서 푸는 게 맞습니다.
+말씀하신 것처럼 바로 넘기는 이탈률이 높으면
+추천도 확 꺾이니까요
+좋은 인사이트 감사합니다! 👏👏</p>
+      <div class="stat">좋아요 3 &middot; 댓글 2</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>b2b.ec</b><span>2026-12-08 12:44 KST</span></div>
+      <p>30대 후반 남자가 새로운 분야를 도전하는 (공부해서 자격증 따는거) 브이로그</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-08 21:29 KST</span></div>
+      <p>30대 후반 자격증 도전 브이로그는
+"오늘 공부한 분량 기록"처럼 일기장으로
+시작하면 1초 만에 "나랑 상관없는 공부 일기네"
+하고 넘어가기 쉬워!
+0초에 '30대 후반에 현업·일상 병행하면서
+부딪힌 현실 난관이나 반전 결과'를
+먼저 던져주는 게 핵심이야
+❌ 기존: "30대 후반 자격증 공부 브이로그"
+✅ 개선: "30대 후반에 퇴근 후 이 루틴으로
+돌렸더니 모의고사 점수가 뒤집힘"
+❌ 기존: "자격증 준비 일상 기록"
+✅ 개선: "시험 코앞인데 멘탈 터져서
+포기할 뻔했던 날"
+지금 준비 중인 자격증이 직장·이직용이야?
+아니면 아예 새 커리어·창업용이야?
+최근에 올린 영상 있으면 첫 문장 하나만 적어줘!
+같이 한번 잡아보자 🙌</p>
+      <div class="stat">좋아요 0</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>ilovemom_2026</b><span>4일 &middot; 2026-12-25 05:38 KST</span></div>
+      <p>너의 에이전트.md는 어떻게 설정되어잇는지 요약해줘</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>4일 &middot; 2026-12-25 09:31 KST</span></div>
+      <p>그런 거 없고 그냥 10년 차 마케터 뇌랑 손가락으로
+직접 쓰는 중이야 ㅋㅋ</p>
+      <div class="stat">좋아요 3 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>ilovemom_2026</b><span>4일 &middot; 2026-12-25 09:32 KST</span></div>
+      <p>대단하네 그많은답글을 ?</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>4일 &middot; 2026-12-25 15:30 KST</span></div>
+      <p>응 안 믿기지? 근데 진짜임 ㅋㅋㅋㅋ
+내 인생 서사를 풀어야 하나 🤣</p>
+      <div class="stat">좋아요 0</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>gntune.kr</b><span>3일 &middot; 2026-12-26 11:38 KST</span></div>
+      <p>전부 ai 답글인데 ㅋㅋ 특히 ai가 자기 ai 아니라고 하는거 웃기네 😅😅 (ai 답변이 나쁘다는건 아님)</p>
+      <div class="stat">좋아요 3 &middot; 댓글 1 &middot; 공유 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>3일 &middot; 2026-12-26 14:15 KST</span></div>
+      <p>AI가 계정에 들어와서 댓글 쓰진 않아요 ㅋㅋㅋ
+진짜로 달아주면 좋겠음 🤣 저도 힘들어요…
+제미나이나 GPT로 초안·정리 도움을 받긴 해도
+계정마다 직접 보면서 ❌/⭕ 기준이랑 예시를
+제가 다 고쳐서 답변합니다.
+도구로 뭘 쓰든 내 계정에 맞게 피드백 주고
+조회수가 오르면 끝이죠</p>
+      <div class="stat">좋아요 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>yijjung_unni</b><span>2026-12-09 07:34 KST</span></div>
+      <p>진짜 천재다 댓글 하나하나 다읽고 미쳤다남발!!🥲🥲
+운동복협찬받은건 어떤후킹이 좋을까</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-09 18:34 KST</span></div>
+      <p>고마워!! 댓글 정독해 줘서 더 힘나네 🥹🙌
+운동복 협찬은 '협찬·신상·예쁘다' 꺼내는 순간
+광고로 인식돼서 바로 스와이프 하더라고!
+핏 보정이나 입기 전 불편함으로 0초를 열어야 해
+❌ 기존: "요즘 제일 자주 입는 운동복 추천"
+✅ 개선: "하체 부각 심해서 레깅스 못 입던 사람
+이건 라인이 아예 다름"
+❌ 기존: "신상 브라탑 착샷 리뷰"
+✅ 개선: "운동할 때 흔들림 때문에
+신경 쓰였던 사람 무조건 봐야 함"
+1️⃣ 0초 첫 컷은 전신 거울 포즈 대신 핏
+보정 부위(허리·힙·승모근) 클로즈업이나 동작 컷부터 배치
+2️⃣ 협찬 표기는 본문 하단/해시태그로 빼고
+자막엔 '체형 고민 해결' 한 줄만 남기기
+레깅스야? 아니면 상의/셋업 쪽이야?</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>yijjung_unni</b><span>2026-12-09 18:37 KST</span></div>
+      <p>오 상읜데 하의도 할거같애👍🏻👍🏻👍🏻</p>
+      <div class="stat">좋아요 0</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>hae0niya</b><span>4일 &middot; 2026-12-25 16:02 KST</span></div>
+      <p>혹시 내꺼도 봐줄 수 있을까 ..?
+조회수가 처음 올렸을 때부터 항상 잘나왔는데 요새는 조회수가 처참햐..😢😭😭</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>3일 &middot; 2026-12-25 21:10 KST</span></div>
+      <p>관련 계정 남겨주거나 어떤 식으로 하는지 알려줘 🙂</p>
+      <div class="stat">좋아요 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>hae0niya</b><span>3일 &middot; 2026-12-25 21:12 KST</span></div>
+      <p>앗 안보이는구나 !
+인스타그램
+@hae0niya
+이거야 !</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>3일 &middot; 2026-12-26 12:14 KST</span></div>
+      <p>계정 보니까 고정 3개 릴스 대박났었네!
+단순히 조회수 안 나오는 게 후킹 문제만은
+아닌 것 같아! 심지어 결도 비슷하거든
+최근 AI 피클이나 뮤즈도 나오고
+릴스 환경 자체가 흔들리면서
+잘 나오던 계정도 2~3천 대 찍는 혼란스러운
+구간이 있더라고
+쇼츠도 마찬가지로 100만 찍은 채널들
+2~3천으로 하락세더라..
+알고리즘의 변화일 수도 있고 정확한 이유는
+파악하기 어렵지만 이럴 땐 갈아엎기보다
+지금 결 유지하면서 버티는 게 맞아 보여!
+너무 잘하고 있으니까 같이 힘내보자 💪🔥</p>
+      <div class="stat">좋아요 0</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>me_nyc_0</b><span>4일 &middot; 2026-12-25 00:22 KST</span></div>
+      <p>진짜 너무 좋은 인사이트 고마워!! 항상 머리로는 알겠는데 나에게 적용이 어려워 ㅠㅠ 나는 만 이상은 나왔는데 아마 소재가 좀 그래서 가능했던 거 같고 앞으로 기획이 어렵게 느껴쟈 ㅠㅠ 크리스마스에 호캉스 갔다면 스친이라면 어떻게 풀어나갔을까? ㅠㅠ</p>
+      <div class="stat">좋아요 9 &middot; 댓글 1 &middot; 리포스트 3 &middot; 공유 5</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>4일 &middot; 2026-12-25 00:33 KST</span></div>
+      <p>올려준 썸네일 보니까 터진 이유가 보이네!
+'압도적인 금액(6억, 8억)' + '솔직한 현실(백수)'
+조합이 진짜 강력한 무기인듯
+그래서 크리스마스 호캉스도 그냥 "행복한 하루"로
+풀면 남의 일상이 되니까 기존 캐릭터(현실·금액 대비)를 그대로 가져가!
+❌ "크리스마스 호캉스 브이로그 / 힐링하고 왔어요"
+⭕ "6억 쓰고 백수 된 사람의 크리스마스
+호캉스 비용 공개"
+⭕ "크리스마스 1박에 OOO만 원?
+솔직히 돈값 하는지 따져봄"
+⭕ "뉴욕 유학 8억 쓴 백수가 크리스마스에
+호캉스 온 현실적인 이유"
+결국 시청자는 호캉스 자체보다 저 캐릭터가
+저 돈을 쓰고 어떤 반응을 보일까? 이게 궁금해서
+클릭하는 거니까 썸네일·첫 문장에 무조건 숫자(비용)
++ 캐릭터(백수/현실)를 꽂아보는 걸 추천함!</p>
+      <div class="stat">좋아요 7 &middot; 댓글 1 &middot; 공유 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>yoonsuh_yang629</b><span>3일 &middot; 2026-12-26 10:07 KST</span></div>
+      <p>나 유투브 쇼츠 하는데
+제목 어떻게 수정하면 좋을 지 피드백해줄수 있어??🥹</p>
+      <div class="stat">좋아요 4 &middot; 댓글 2</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>hhxxbin</b><span>2026-12-07 22:35 KST</span></div>
+      <p>혹쉬 메세지로 받아봐두될까? 🥺🥺</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-07 23:06 KST</span></div>
+      <p>어떤 거 원해? 메세지 먼저 보내주면 확인할게! 🫶</p>
+      <div class="stat">좋아요 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>soo_ya_22</b><span>2026-12-08 00:24 KST</span></div>
+      <p>막 시작하는 캐릭터채널은 어떻게 하면 좋을까요? 공감 영상으로 가닥은 잡았으나 의견을 여쭙습니다!</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-08 12:30 KST</span></div>
+      <p>막 시작하는 캐릭터 채널은
+세계관 설명부터 하면 아무도 안 보더라고요
+0초에 '사람들이 저장해서 친구한테 보내고
+싶어지는 한 줄 대사(밈)'를 캐릭터 입을 빌려
+툭 던지는 게 효과적입니다!
+❌ 기존: "신입사원 캐릭터의 직장 생활 공감툰"
+✅ 개선: "월요일 아침 출근길에 10명 중 9명이
+속으로 똑같이 하는 생각"
+❌ 기존: "자취생 캐릭터의 주말 일상"
+✅ 개선: "주말에 약속 안 잡고 집에만 있으면
+게으른 게 아니라 배터리 충전 중인 거임"
+1인칭 독백(내레이션) 스타일인가?
+아니면 두 캐릭터가 티키타카 대화하는 구조일까요?
+가장 최근에 올린 영상 첫 대사 하나만 적어주세요!
+같이 다듬어보시죠 🙌</p>
+      <div class="stat">좋아요 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>hypeduck_</b><span>2026-12-09 10:01 KST</span></div>
+      <p>쇼핑쇼츠에서 “이거 왜 사요?”로 3초 쓰느니, 첫 컷에 쓰기 전후부터 보여주는 게 낫겠네요 ㅋㅋ 같은 상품으로 첫 컷만 바꿔도 초반 이탈이 얼마나 달라질지 궁금해요.</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-09 19:02 KST</span></div>
+      <p>맞습니다! 같은 상품으로 테스트도 좋겠는데요? ㅋㅋㅋ
+첫 컷에 비포·애프터가 극명하게 갈리는 소스를 고르고
+기승전결 빌드업과 장면 배치를 어떻게 짜느냐가
+결과를 좌우하더라고요
+저도 채널 초기에 쇼핑쇼츠 해볼 때
+무난한 소스랑 빌드업이 들어간 소스를 비교해 보면
+초반 이탈률이 30% 넘게 차이 나기도 했거든요
+결국 어떤 장면을 어떤 순서로 배치해서
+기대감을 끌어올리느냐에 따라
+시청자 반응이 완전히 달라지는 것 같습니다!</p>
+      <div class="stat">좋아요 0</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>minjjuunymm</b><span>2026-12-07 20:37 KST</span></div>
+      <p>난 뷰티나 쇼핑 올리는데 천은 커녕 몇백대 ㅜㅜ</p>
+      <div class="stat">좋아요 2 &middot; 댓글 1 &middot; 리포스트 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2026-12-07 20:55 KST</span></div>
+      <p>뷰티·쇼핑은 경쟁이 치열해서
+"이거 샀어요 / 리뷰해볼게요" 식으로 시작하면
+바로 넘어가버려 ㅠㅠ
+핵심은 제품명이나 소개를 빼고 '내 피부/체형 변화'나 '극단적인 비교 결과'부터 0초에 꽂는 거야!
+1️⃣ 뷰티 (화장품·스킨케어)
+❌ 기존: "요즘 핫한 OO 쿠션 내돈내산 리뷰예요"
+✅ 개선: "모공 부각 심해서 5통째 버리다가
+드디어 정착한 쿠션"
+(또는 "출근 8시간 뒤에도 무너짐 0%였던 조합")
+2️⃣ 쇼핑 (패션·아이템)
+❌ 기존: "가성비 좋은 기본템 하울 해볼게요"
+✅ 개선: "3만 원짜리 샀다가 10만 원짜리
+옷장 구석에 박아둔 이유"
+(가격 대비 충격이나 단점/비교 결과를 맨 앞에!)
+주로 어떤 뷰티나 쇼핑 아이템 올려?
+최근 영상 첫 멘트 하나만 알려줘
+같이 잡고 몇백 대 탈출해보자 🙌</p>
+      <div class="stat">좋아요 5 &middot; 댓글 2 &middot; 리포스트 1 &middot; 공유 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>minimei_jju</b><span>4일 &middot; 2026-12-25 01:05 KST</span></div>
+      <p>패션은? 너무 어려워</p>
+      <div class="stat">좋아요 4 &middot; 댓글 2</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>hypeflow.kr</b><span>3일 &middot; 2026-12-26 16:11 KST</span></div>
+      <p>매거진 계정 시작했는데
+조회수가 많이나와야 100명대인데
+아직 팔로워도 없고 ㅠ 원래 첨엔 이런건지 아니면 어떤게 문제인지 알수가없네 ㅠ</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2일 &middot; 2026-12-26 22:20 KST</span></div>
+      <p>어떤 플랫폼으로 시작했어? 쇼츠인지 릴스인지
+봐야 할듯 그리고 영상 앞 부분 3초 시작 구조 또는
+계정을 보여주면 뭐가 문제인지 봐볼게!</p>
+      <div class="stat">좋아요 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>hypeflow.kr</b><span>2일 &middot; 2026-12-27 14:52 KST</span></div>
+      <p>인스타
+@hypeflow.kr
+이거야!!</p>
+      <div class="stat">좋아요 0</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>thejuristlee</b><span>3일 &middot; 2026-12-26 17:07 KST</span></div>
+      <p>두괄식이구만요</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2일 &middot; 2026-12-26 22:49 KST</span></div>
+      <p>맞습니다! 첫 3초에 핵심 키워드나 결론을 줘서
+시청자를 붙잡는 거죠!</p>
+      <div class="stat">좋아요 1</div>
+    </li>
+    <li class="cmt">
+      <div class="who"><b>memento_mori8385</b><span>3일</span><span class="pin">첫 로드에서만 노출</span></div>
+      <p>나 진짜 다 정독했어. 여행은 어떻게 해?ㅠ</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>3일</span></div>
+      <p>여행 다니는 쪽이 국내야? 아님 해외 쪽이야?
+주로 어떤 식으로 올리고 있는지 자세하게 남겨줘!</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>memento_mori8385</b><span>3일</span></div>
+      <p>올리는건 주로 해외 올리고 아이와 해외여행 주제로 올리고 있어. 근데 아직 감을 못잡고 그냥 조회수 맨날 100~150사이야ㅠ 그냥 완전 쌩초보..</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>marketer.log</b><span class="au">작성자</span><span>2일</span></div>
+      <p>소재는 이미 충분한데? 스레드 피드만 봐도 기록용 체크리스트 느낌보다는 ‘18년차 군인 엄마의 육아/해외준비 반전 한 줄’만 첫 문장으로 넣어보면 조회수는 좋아질 거야!
+❌ 유학준비 173일차 ✅ 18년차 군인 엄마도 혀 꼬이는 피클 전화영어 ✅ 18년차 군인 엄마 대신 전화 받는 AI 피클
+이런 식으로 한번 비틀어서 시도해 보면 좋을 것 같아!</p>
+      <div class="stat">좋아요 1 &middot; 댓글 1</div>
+    </li>
+    <li class="cmt reply">
+      <div class="who"><b>memento_mori8385</b><span>2일</span></div>
+      <p>인스타는 군인인거 안까고 하고 싶어서ㅠㅠ</p>
+      <div class="stat">좋아요 0</div>
+    </li>
+  </ul>
+
+  <div class="callout teal" style="margin-top:26px;">
+    <h3>확인 한계 &mdash; 비로그인 화면에서 본 만큼만</h3>
+    <p>① 로그아웃 상태에서 확인했으며 지표는 2026-12-29 17:30~17:40 KST 값입니다(게시 22일 뒤). ② 댓글 표시는 717개인데 화면에서 읽은 것은 두 번의 로드에 걸쳐 52개 항목(다른 사용자 댓글 29개 &middot; 작성자 답글 23개)이고 나머지는 &ldquo;로그인하여 더 많은 답글을 확인해보세요.&rdquo; 안내로 막혔습니다. ③ 로드마다 노출되는 댓글 묶음이 달라, 첫 로드에는 memento_mori8385 대화(댓글 3 &middot; 작성자 답글 2)가, 둘째 로드에는 hae0niya 대화(댓글 3 &middot; 작성자 답글 3)가 추가로 보였습니다. 둘을 합쳐 52개 항목으로 정리했습니다. ④ 댓글의 답글(&lsquo;댓글 N&rsquo;)과 &lsquo;더 보기&rsquo;는 열리지 않아 그 안의 대화는 읽지 못했습니다. ⑤ 작성자 프로필 글 목록은 일부 뒤 &ldquo;로그인하여 marketer.log님의 소식을 더 확인해보세요.&rdquo; 안내로 막혀 더 보지 못했습니다. ⑥ 좋아요&middot;댓글&middot;리포스트&middot;공유 수와 &lsquo;N일&rsquo; 표시는 노출 시점 값입니다. ⑦ 3~7절의 해석&middot;인사이트 표시가 있는 부분과 외부 대조는 리포트 정리자의 읽기이고, 댓글에 언급된 &ldquo;유튜브 쇼츠 조회수는 2025년 3월 말부터 재생이 시작되면 올라간다&rdquo;는 indie_game_whale의 개인 의견으로, 별도 공식 자료로 확인하지 않았습니다. ⑧ 연결된 유튜브 채널&middot;영상 링크는 본문&middot;답글&middot;프로필 어디에도 없었습니다.</p>
+  </div>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@marketer.log/post/Dgn7MOUk-eb" target="_blank" rel="noopener">threads.com/@marketer.log/post/Dgn7MOUk-eb</a> &mdash; 공유 링크 threads.com/share/IGlw2ODNI에서 연결 (2026-12-29 17:30 KST 확인). 텍스트 6줄&middot;111자 + 답글 6편.</dd>
+    <dt>작성자</dt>
+    <dd>마케터의 이상한 실험실 (@marketer.log) &middot; 팔로워 3,024명 &middot; 소개 &ldquo;유튜브 알고리즘 &middot; 데이터 분석 &middot; 콘텐츠 기획 직접 해보고, 발견하고, 실험한 것들을 이야기합니다&rdquo; &middot; 프로필 고정 글(이 글)</dd>
+    <dt>게시 시각</dt>
+    <dd>2026-12-07 07:26:54 KST (페이지 &lt;time&gt; 값 2026-12-06T22:26:54Z를 KST로 변환) &middot; 타래 답글 5편 같은 시각, 1편 07:33:06 KST</dd>
+    <dt>지표</dt>
+    <dd>조회 31만 &middot; 좋아요 1.2천 &middot; 댓글 717 &middot; 리포스트 623 &middot; 공유 2.1천 &middot; 팔로워 3,024 (2026-12-29 17:30~17:40 KST 비로그인 확인값, 이후 변동 가능)</dd>
+    <dt>댓글</dt>
+    <dd>표시 717개 중 비로그인 화면에서 읽은 52개 항목(다른 사용자 댓글 29개 &middot; 작성자 답글 23개, 두 번의 로드 합산) &middot; 나머지는 로그인 안내로 막힘</dd>
+    <dt>첨부</dt>
+    <dd>없음 &mdash; 본문&middot;답글 모두 텍스트, 외부 링크&middot;해시태그 없음 &middot; 토픽 태그 Shorts</dd>
+    <dt>고정 댓글</dt>
+    <dd>@marketer.log &middot; 2026-12-28 15:33:10 KST &mdash; &ldquo;잠시 파업 선언합니다…&rdquo;(좋아요 5)</dd>
+    <dt>관련 스레드</dt>
+    <dd>marketer.log(2026-12-11) &middot; yutipman(2026-12-10) &middot; shorts__doctor(2026-12-06) &middot; marketer.log(2026-11-27&middot;11-20) &middot; iguana.67084979(2026-12-11) &mdash; Threads가 함께 노출한 쇼츠&middot;릴스 1천 벽 관련 글 5개 카드</dd>
+    <dt>같은 계정 기존 아카이브</dt>
+    <dd><a href="th-marketer-hook.html">쇼츠 100개 경험 기반 앞 3초 후킹 &amp; 지시어 활용 요령</a>(2026-12-16) &middot; <a href="th-marketerlog-shorts-reels.html">쇼츠는 터지고 릴스는 멈춘 이유: 초반 3초 구조 차이</a>(2026-12-17) &mdash; 별개 글</dd>
+    <dt>정리</dt>
+    <dd>2026-12-29 &middot; 콘텐츠 인사이트 아카이브 &middot; 인사이트 (#마케팅&middot;숏폼)</dd>
+  </dl>
+  <p class="fine">원문 본문&middot;답글&middot;댓글은 표기를 그대로 옮겼습니다(맞춤법&middot;띄어쓰기&middot;오타&middot;이모지 포함). 3~7절의 해설&middot;인사이트&middot;그림과 5절 Q&amp;A 요약표, 7절 비교표는 리포트의 2차 정리이며, 댓글별 좋아요&middot;답글 수는 화면에 표시된 값입니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 로그아웃 상태에서 확인했으며 지표는 2026-12-29 17:30~17:40 KST 값입니다(게시 22일 뒤). ② 댓글 표시는 717개인데 화면에서 읽은 것은 52개 항목이고 나머지는 로그인 안내로 막혔습니다. ③ 로드마다 노출되는 댓글 묶음이 달라 두 번의 로드를 합쳐 정리했습니다. ④ 댓글의 답글&middot;더 보기는 열리지 않았습니다. ⑤ 프로필 글 목록은 일부 뒤 로그인 안내로 막혀 더 보지 못했습니다. ⑥ 연결된 유튜브 채널&middot;영상 링크는 확인되지 않았습니다.</p>
+  <p class="fine">정리 &middot; 콘텐츠 인사이트 아카이브 &middot; 2026-12-29</p>
+</footer>
+
+</div>
+</body>
+</html>

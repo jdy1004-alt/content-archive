@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>오키노시마엔 일반인이 못 들어간다 — 일본이 지킨 '신의 섬' 沖ノ島, 2018년 상륙 중단 이후와 대신 보는 네 가지</title>
+<meta name="description" content="후쿠오카현 무나카타시 앞바다의 세계유산 오키노시마(沖ノ島). 2026년 현재 일반인 상륙 가능 여부, 2018년 상륙 중단의 배경과 재개 여부, 女人禁制·不言様·一木一草一石·禊 금기, 약 8만 점 국보, 大島 沖津宮遙拝所·神宝館·海の道むなかた館·洋上参拝 투어, 그리고 고치·시마네·지바의 동명 지명까지 宗像大社·세계유산 공식 자료로 정리한 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --line:#E4DFD4;
+    --line-strong:#D6CEBD;
+    --accent:#3E4C7C;
+    --accent-soft:#E7E9F2;
+    --accent-line:#D1D6E6;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#D1D6E6;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  h1,h1 .thin,h2,h3,p,li,figcaption,blockquote p,dt,dd{word-break:keep-all;overflow-wrap:anywhere;}
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#27325A;}
+  .metabar li.hot span{color:#7783AC;}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(247,245,240,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+  .metric.up .num{color:var(--teal);}
+
+  figure.art{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);background:#FBFAF6;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td.k{font-weight:660;color:var(--ink);white-space:nowrap;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  td .note{display:block;font-size:12px;color:var(--muted-2);line-height:1.55;margin-top:3px;font-weight:400;white-space:normal;}
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote .line{display:block;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout.blue{background:#F7F8FC;border-color:#D6DAEA;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#0B4A43;}
+  .callout.soft h3{color:#8A2C1C;}
+  .callout.amber h3{color:#6E470D;}
+  .callout.blue h3{color:#27325A;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--accent);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0;}
+
+  ul.dots{margin:0 0 18px;padding-left:20px;font-size:15.4px;line-height:1.76;}
+  ul.dots li{margin-bottom:9px;}
+  ul.dots li b{color:var(--ink);font-weight:680;}
+
+  .terms{display:grid;gap:10px;margin:18px 0 6px;}
+  @media(min-width:640px){ .terms{grid-template-columns:1fr 1fr;} }
+  .term{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 17px 12px;box-shadow:var(--shadow);}
+  .term .jp{font-size:17px;font-weight:750;color:var(--ink);letter-spacing:-0.01em;line-height:1.45;}
+  .term .rd{font-family:var(--mono);font-size:10.8px;letter-spacing:.06em;color:var(--accent);margin:2px 0 7px;}
+  .term p{font-size:14px;line-height:1.7;margin:0;color:var(--ink-2);}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#27325A;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #C6CCE1;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,.tbl-wrap,blockquote,.callout,figure.art,.metric,.term{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.tbl-wrap,.term{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+  <div class="kicker">
+    <b>일본 글감</b><span class="dot"></span>
+    <span>리서치</span><span class="dot"></span>
+    <span>세계유산 공식 자료</span><span class="dot"></span>
+    <span>2026-12-29 확인</span>
+  </div>
+  <h1>오키노시마엔 일반인이 못 들어간다
+    <span class="thin">후쿠오카현 무나카타시 앞바다, 세계유산 '신이 깃드는 섬' 沖ノ島 — 2018년 상륙 중단 이후, 그 섬을 '보는' 네 가지 방법</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck">큐슈 본토에서 북서로 약 60km, 玄界灘 한가운데에 둘레 약 4km의 작은 섬이 있다. <strong>오키노시마(沖ノ島)</strong>는 섬 전체가 宗像大社 沖津宮의 신체(御神体)로, 지금은 신직조차 禊를 하고 들어가는 곳이다. 2017년 세계유산 등재 전까지는 매년 5월 27일 단 하루, 추첨으로 뽑힌 남성 약 200명만 상륙할 수 있었다. 2018년부터 그 문은 닫혔다. 宗像大社·세계유산 협의회·宗像市 공식 자료를 2026년 12월 29일 기준으로 대조해, 지금 무엇이 가능하고 무엇이 불가능한지 정리했다.</p>
+  <ul class="metabar">
+    <li><span>작성자</span> 「神宿る島」宗像・沖ノ島と関連遺産群 保存活用協議会 · 宗像大社 공식 자료</li>
+    <li><span>원문</span> okinoshima-heritage.jp</li>
+    <li><span>기준</span> 2026-12-29</li>
+    <li class="hot"><span>현재</span> 일반인 상륙 불가</li>
+  </ul>
+  <a class="cta" href="https://www.okinoshima-heritage.jp/know/okitsumiya.html" target="_blank" rel="noopener">세계유산 공식 「沖ノ島(宗像大社沖津宮)」 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#now"><b>02</b>결론: 지금 들어갈 수 있나</a>
+    <a href="#why"><b>03</b>왜 못 들어가나</a>
+    <a href="#taboo"><b>04</b>네 가지 금기</a>
+    <a href="#timeline"><b>05</b>연표 1905→2026</a>
+    <a href="#suspend"><b>06</b>2018년 중단과 재개 여부</a>
+    <a href="#treasure"><b>07</b>국보 8만 점</a>
+    <a href="#instead"><b>08</b>대신 보는 네 가지</a>
+    <a href="#names"><b>09</b>헷갈리는 오키노시마</a>
+    <a href="#source"><b>10</b>출처와 한계</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>섬 전체가 신의 몸이다 — 2026년에도 일반인은 못 들어가고, 대신 '보는 곳'이 늘었다</h2>
+  <ol>
+    <li><b>결론.</b> 2026년 12월 29일 현재 일반인은 沖ノ島에 상륙할 수 없다. 宗像大社 공식 안내는 <em>"신직 이외의 입도 금지"</em>, 세계유산 공식 안내는 <em>"원칙적으로 상륙할 수 없다"</em>고 적는다. 일반 공모·재개 발표는 공식 사이트에서 확인되지 않는다.</li>
+    <li><b>왜.</b> 섬 전체가 宗像大社 소유이자 沖津宮(祭神 田心姫神)의 신체. 주민은 없고 宗像大社 신직 1명이 약 10일 교대로 상주한다. 무단 입도는 법령으로 처벌될 수 있고, 섬 안에는 감시카메라가 있다.</li>
+    <li><b>언제 닫혔나.</b> 2017년 7월 9일 유네스코 세계문화유산 등재(일본 21번째). 같은 달 15일 宗像大社가 <em>2018년부터 매년 5월 27일 '현지 대제(現地大祭)'의 일반 참가 공모를 하지 않기로</em> 결정했다. 1958~2017년에는 추첨으로 뽑힌 남성 약 200명이 연 1회 상륙했다(여성은 금지).</li>
+    <li><b>대신 보는 네 가지.</b> ① 대도(大島)의 <em>沖津宮遙拝所</em> — 섬에서 직선 약 48~49km, 맑은 날 육안 조망 ② 辺津宮 <em>神宝館</em> — 약 8만 점 국보 ③ <em>海の道むなかた館</em> — 3D·VR 영상 ④ 2024년 시작된 <em>洋上参拝 투어</em>(상륙 없음, 2026년 6~11월 19,500엔·1일 12명, 2027년 2~6월 일정 모집).</li>
+    <li><b>이름 주의.</b> '오키노시마'는 발음만 같은 다른 곳이 여럿이다. 고치현 스쿠모시 沖の島(사람이 사는 섬), 시마네현 隠岐の島町(隠岐諸島 최대 섬), 지바현 다테야마시 沖ノ島(걸어서 갈 수 있는 무인도)은 모두 다른 곳이다.</li>
+  </ol>
+</section>
+
+<section id="now">
+  <div class="sec-head">
+    <span class="sec-num">02 — 결론</span>
+    <h2>2026년, 답은 '못 들어간다' — 바뀐 것은 '어떻게 볼 수 있는가' 쪽이다</h2>
+    <p class="sub">宗像大社, 세계유산 협의회, 宗像市. 공식 페이지 세 곳을 대조해도 결론은 같다. 상륙은 닫혀 있고, 대신 볼 수 있는 방법만 늘었다.</p>
+  </div>
+
+  <p class="lead">질문은 늘 같다. "오키노시마, 일반인은 못 들어가?" 답은 <strong>못 들어간다</strong>이다. 정확히는, 신직·연구자·보도 취재 등 宗像大社의 특별 허가를 받은 사람이 아니라면 상륙할 방법이 없다. 세계유산 등재 뒤인 2018년부터 계속 그렇고, 2026년 12월 29일 지금도 그렇다.</p>
+
+  <ul class="dots">
+    <li><b>宗像大社 공식 「沖津宮」.</b> "사람은 살지 않고, <em>신직 이외의 입도 금지</em>, 상륙 시에는 바다에서의 禊, 한 잎 한 풀 돌 하나도 반출할 수 없는 규율이 지금도 엄중히 지켜지는 신성한 섬"이라고 적는다. 이어서 "沖ノ島는 일반의 출입이 금지되어 있어, 신직 이외는 도서에 건너다닐 수 없게 되어 있습니다."</li>
+    <li><b>세계유산 공식 「沖ノ島(宗像大社沖津宮)」.</b> "沖ノ島는 원칙적으로 상륙할 수 없습니다." 宗像大社 사유지이므로 무단으로 들어가면 법령에 따라 처벌될 수 있고, 어선 이외의 배는 긴급 피난 때를 빼고 「沖の島漁港」에 입항·정박하지 말라고 안내한다. 섬 안에는 신직이 상주하며 감시카메라를 설치했다고도 밝힌다.</li>
+    <li><b>宗像市 관광 가이드 「世界遺産」.</b> "세계유산 등재 후에는 일반인의 출입이 전면 금지되고 있다." 神職이 10일 교대, 단 한 명으로 봉사한다고 적는다.</li>
+    <li><b>예외는 계속된다 — 다만 '일반'은 아니다.</b> 2018년 10월 沖津宮 社殿 수리 완료 때 씨족·총대 약 60명이 상륙했고, 2026년 2월 24일 방송된 TV 아사히 「화요일의 良純孝太郎」 촬영진(石原良純·浮所飛貴)도 宗像大社의 특별한 배려로 전원 禊를 거쳐 상륙했다. 특별 허가라는 예외는 남아 있지만, 누구나 신청할 수 있는 문은 없다.</li>
+    <li><b>재개 소식 없음.</b> 2026년 12월 20일 세계유산 협의회 공지는 "세계유산 등록 10주년 기념 로고마크 공개 및 운용 시작"(10주년은 2027년), 12월 1일 공지는 주변 지역의 이차교통 정비 지원 보조금. 12월 24일 갱신된 宗像市 페이지는 大島의 수요응답버스 「のるーと」 안내다. 어느 것도 상륙 재개와는 관계없다.</li>
+  </ul>
+
+  <div class="callout blue">
+    <h3>세 줄 요약</h3>
+    <p><b>①</b> 상륙 가능성 — <em>0</em>. 일반 공모 없음.<br>
+    <b>②</b> 섬을 보는 것 — <em>가능</em>. 大島 沖津宮遙拝所에서 육안, 神宝館에서 국보, 海の道むなかた館에서 영상, 洋上参拝 투어에서 배 위.<br>
+    <b>③</b> 주의 — '오키노시마'라는 이름의 다른 섬·지명과 섞지 말 것. 이 리포트는 후쿠오카현 宗像市의 沖ノ島만 다룬다.</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="sec-head">
+    <span class="sec-num">03 — 왜 못 들어가나</span>
+    <h2>섬 전체가 신의 몸(御神体) — 종교 시설이자 사유지, 천연기념물</h2>
+    <p class="sub">출입 제한은 관광 규제가 아니다. 신앙의 대상 그 자체라서 열지 않는다. 이 섬이 '열리지 않은 채로' 세계유산이 된 이유다.</p>
+  </div>
+
+  <p class="lead">오키노시마는 宗像大社의 세 궁(沖津宮·中津宮·辺津宮) 가운데 바다 쪽 끝이다. 宗像大社는 아마테라스의 세 딸인 宗像三女神을 모시는 신사로, 田心姫神을 沖ノ島의 沖津宮에, 湍津姫神을 大島의 中津宮에, 市杵島姫神을 본토 宗像市田島의 辺津宮에 모신다. 沖ノ島는 그 가운데에서도 사람이 살지 않고, 섬을 통째로 신체로 여기는 가장 먼 곳이다.</p>
+
+  <p>4세기 후반부터 9세기까지 약 500년에 걸쳐 이 섬에서 국가적 제사가 열렸다. 동아시아 해상 교류가 활발했던 시기, 바다를 건너는 사람들이 항해 안전을 빌며 중국·한반도·페르시아에서 건너온 물건을 바쳤다. 17세기 중엽까지 제사터였던 거암들 사이에 沖津宮 社殿이 세워졌고, 그 뒤로 섬 전체가 신앙의 공간으로 격리됐다. 지금의 本殿·拝殿은 1932년(昭和7년) 건물이다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="k">위치</td><td>후쿠오카현 무나카타시(宗像市) 앞바다 玄界灘. 큐슈 본토에서 북서로 약 60km</td></tr>
+        <tr><td class="k">크기</td><td>둘레 약 4km, 높이 약 243m</td></tr>
+        <tr><td class="k">소유·보호</td><td>섬 전체가 宗像大社 소유(사유지). 국가 천연기념물 「沖ノ島原始林」, 국가 사적</td></tr>
+        <tr><td class="k">사는 사람</td><td>주민 없음. 宗像大社 신직 1명이 약 10일 교대로 상주, 매일 아침 社殿에서 신사</td></tr>
+        <tr><td class="k">부속 암초</td><td>小屋島·御門柱·天狗岩 — 섬 남동 약 1km, 沖津宮 경내의 일부이자 '바다의 도리이'</td></tr>
+        <tr><td class="k">세계유산</td><td>2017년 7월 9일 「신이 깃드는 섬」宗像・沖ノ島과 관련 유산군으로 등재. 일본 21번째 세계문화유산, 구성자산 8건</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">宗像大社 「沖津宮」, 세계유산 공식 「沖ノ島(宗像大社沖津宮)」, 세계유산 키즈 페이지 「沖ノ島ってどんなところ？」, 文化庁 文化遺産オンライン, 外務省 2017-07-09 보도 기준.</p>
+
+  <div class="cols">
+    <div class="col-card old">
+      <span class="tagl">등재 전 · ~2017</span>
+      <h3>닫혀 있던 방식</h3>
+      <ul>
+        <li>여성은 입도 금지 (女人禁制)</li>
+        <li>남성도 연 1회, 추첨 약 200명만</li>
+        <li>대제 날 5월 27일 단 하루</li>
+        <li>상륙 전 전원 탈의 禊</li>
+        <li>체류 약 2시간, 섬 안의 것 반출 금지</li>
+      </ul>
+    </div>
+    <div class="col-card next">
+      <span class="tagl">등재 후 · 2018~</span>
+      <h3>지금의 방식</h3>
+      <ul>
+        <li>일반 상륙 공모 자체가 없음</li>
+        <li>신직·연구자·취재 등 특별 허가만</li>
+        <li>대신 大島 沖津宮遙拝所에서 遥拝</li>
+        <li>배 위에서 섬 근처(약 2km)까지 洋上参拝</li>
+        <li>국보·영상은 본토와 大島에서</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">'등재 전'의 조건은 2017년까지의 공식·보도 기록(추첨 정원 약 200명, 여성 금지, 禊, 2시간 체류)을 정리한 것. '등재 후'는 현재 공식 안내 기준.</p>
+</section>
+
+<section id="taboo">
+  <div class="sec-head">
+    <span class="sec-num">04 — 네 가지 금기</span>
+    <h2>말하지 말 것, 가져오지 말 것, 씻고 들어갈 것 — 신직에게도 적용되는 규칙</h2>
+    <p class="sub">세계유산 공식 안내와 宗像大社 키즈 페이지가 지금도 현재형으로 적는 금기들. 격리가 오히려 유적과 숲을 지켜 왔다.</p>
+  </div>
+
+  <div class="terms">
+    <div class="term"><div class="jp">不言様</div><div class="rd">おいわずさま</div><p>섬에서 보고 들은 것은 일체 입 밖에 내지 말 것. 사람들은 섬 자체를 '不言様'이라 부르며 두려움과 경외를 담아 불러 왔다.</p></div>
+    <div class="term"><div class="jp">一木一草一石</div><div class="rd">いちぼくいっそういっせき</div><p>섬에서 나온 것은 어떤 것이든 들고 나오지 말 것. 예외는 섬에서 솟는 샘물 '御神水'뿐. 어기면 타락이 있다는 전승이 에도시대 문헌에 남아 있다.</p></div>
+    <div class="term"><div class="jp">上陸前の禊</div><div class="rd">じょうりくまえのみそぎ</div><p>상륙을 허락받은 사람은 반드시 먼저 옷을 모두 벗고 바다에 몸을 담가 몸과 마음을 씻어야 한다. 매일 제사를 올리는 신직도 예외가 아니다.</p></div>
+    <div class="term"><div class="jp">女人禁制</div><div class="rd">にょにんきんせい</div><p>여성은 일체 입도 금지. 2016년 세계유산 추천서에 금기로 적혀 있고 17세기 이후 문헌에 기록이 있다. 이유는 공식 자료에 설명돼 있지 않다.</p></div>
+    <div class="term"><div class="jp">四つ足の動物</div><div class="rd">よつあしのどうぶつ</div><p>섬 안에서는 소·돼지 등 네 발 달린 동물의 고기를 먹지 않는다. 宗像大社 키즈 페이지가 금기로 소개한다.</p></div>
+    <div class="term"><div class="jp">忌み言葉</div><div class="rd">いみことば</div><p>에도시대에는 불길한 말을 다른 말로 바꿔 부르는 금기어도 사람들 사이에 자리 잡고 있었다(세계유산 공식 가이드북).</p></div>
+  </div>
+
+  <div class="pull">
+    <p>「沖ノ島는 일반의 출입이 금지되어 있어, 신직 이외는 도서에 건너다닐 수 없게 되어 있습니다.」</p>
+    <cite>宗像大社 공식 「沖津宮」 — 상륙 전 바다에서의 禊, 一木一草一石 반출 금지도 같은 문단에 적혀 있다.</cite>
+  </div>
+
+  <ul class="dots">
+    <li><b>금기가 남긴 것.</b> 세계유산 공식 안내는 "一木一草一石도 들고 나오지 말라는 규율 덕분에 섬의 고대 제사 유적이 거의 손대지 않은 상태로 남았다"고 설명한다. 발굴은 1954~1971년 3차례 이뤄졌지만, 조사된 것은 제사 유적 전체의 3할가량. 나머지는 지금도 땅 속에 있다.</li>
+    <li><b>어민들도 같은 규율을 지킨다.</b> 섬 주변에서 조업하는 大島의 어부들 '沖ノ島仲間'은 그날 가장 큰 물고기를 궁에 바치고, 바다에 떠 있는 나뭇가지조차 건지기를 망설였다고 한다. 세계유산 공식 안내가 어민의 말을 그대로 싣는다 — "한 잎 한 풀 돌 하나라도 가져가면 안 된다고, 不言様의 타락이니 벌이 떨어진다고 어릴 때부터 듣고 자랐습니다."</li>
+    <li><b>'이유'를 지어내지 말 것.</b> 女人禁制의 이유에 대해 '여신이 질투하기 때문''피가 부정하기 때문''항해가 위험해 자손을 지키려고' 같은 설명이 돌아다니지만, 공식 자료(추천서 포함)에는 금기 사실만 있고 이유는 적혀 있지 않다. 지역 미디어도 "공식 설명은 없다"고 확인했다.</li>
+  </ul>
+</section>
+
+<section id="timeline">
+  <div class="sec-head">
+    <span class="sec-num">05 — 연표 1905→2026</span>
+    <h2>바다의 전투 → 추첨 상륙 → 세계유산 → 일반 상륙 중단</h2>
+    <p class="sub">일반인에게 문이 열려 있던 기간은 1958~2017년, 연 1회·남성 약 200명이었다. 그 앞뒤를 공식 연혁과 보도로 잇는다.</p>
+  </div>
+
+  <figure class="art" style="margin-bottom:22px">
+    <svg viewBox="0 0 360 200" role="img" aria-label="위치 개념도. 큐슈 본토 쪽 宗像市田島에 辺津宮과 神宝館, 약 11km 떨어진 大島에 中津宮과 沖津宮遙拝所, 그 너머 玄界灘에 沖ノ島(沖津宮, 일반 상륙 불가)가 있다. 본토에서 沖ノ島까지 약 60km, 大島 遙拝所에서 沖ノ島까지 직선 약 48~49km.">
+      <text x="14" y="18" font-size="12.5" font-weight="800" fill="#111820">위치 개념도 — 큐슈 본토 · 大島 · 沖ノ島</text>
+      <text x="14" y="34" font-size="10.5" fill="#5F6B78">거리·방향은 개략. 실제 섬은 본토 북서쪽 玄界灘 한가운데</text>
+
+      <rect x="14" y="46" width="332" height="104" rx="12" fill="#EEF2F8" stroke="#D1D6E6"/>
+      <text x="24" y="61" font-size="9.5" font-weight="700" fill="#55618F">玄界灘</text>
+
+      <rect x="22" y="70" width="88" height="62" rx="9" fill="#FFFFFF" stroke="#D6CEBD"/>
+      <text x="66" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="#111820">본토 · 宗像市田島</text>
+      <text x="66" y="100" text-anchor="middle" font-size="9.5" fill="#28323D">辺津宮 · 高宮祭場</text>
+      <text x="66" y="113" text-anchor="middle" font-size="9.5" fill="#28323D">神宝館(국보 8만 점)</text>
+      <text x="66" y="126" text-anchor="middle" font-size="9" fill="#5F6B78">神湊港 → 大島港</text>
+
+      <rect x="136" y="66" width="96" height="66" rx="9" fill="#FFFFFF" stroke="#D6CEBD"/>
+      <text x="184" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="#111820">大島</text>
+      <text x="184" y="96" text-anchor="middle" font-size="9.5" fill="#28323D">中津宮 · 大島交流館</text>
+      <text x="184" y="109" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3E4C7C">沖津宮遙拝所</text>
+      <text x="184" y="122" text-anchor="middle" font-size="9" fill="#5F6B78">섬에서 약 48~49km</text>
+
+      <rect x="268" y="66" width="70" height="66" rx="9" fill="#3E4C7C"/>
+      <text x="303" y="83" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">沖ノ島</text>
+      <text x="303" y="97" text-anchor="middle" font-size="9.5" fill="#E7E9F2">沖津宮</text>
+      <text x="303" y="110" text-anchor="middle" font-size="9" fill="#C9D0E6">주민 없음</text>
+      <text x="303" y="123" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">일반 상륙 불가</text>
+
+      <line x1="110" y1="101" x2="130" y2="101" stroke="#3E4C7C" stroke-width="1.6"/>
+      <polygon points="129,97 136,101 129,105" fill="#3E4C7C"/>
+      <text x="120" y="94" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3E4C7C">약 11km</text>
+
+      <line x1="232" y1="101" x2="262" y2="101" stroke="#3E4C7C" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <polygon points="261,97 268,101 261,105" fill="#3E4C7C"/>
+      <text x="250" y="94" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3E4C7C">약 48~49km</text>
+
+      <text x="14" y="168" font-size="10.5" fill="#28323D">본토에서 沖ノ島까지 약 60km · 둘레 약 4km · 신직 1명이 약 10일 교대 상주</text>
+      <text x="14" y="186" font-size="10.5" fill="#3E4C7C">洋上参拝 투어는 배에서 섬 약 2km 앞까지 접근 — 상륙은 없다</text>
+    </svg>
+    <figcaption><b>그림 1.</b> 宗像大社 三宮과 大島 沖津宮遙拝所의 위치 관계를 리포트가 개념도로 재구성했다. 거리는 세계유산 공식 안내·보도에 적힌 값(본토~대도 약 11km, 본토~沖ノ島 약 60km, 遙拝所~沖ノ島 직선 약 48~49km)을 따랐고, 도식의 거리·방향은 비례 축이 아니다.</figcaption>
+  </figure>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>시기</th><th>무슨 일</th></tr></thead>
+      <tbody>
+        <tr><td class="k">4세기 후반~9세기</td><td>沖ノ島에서 약 500년간 국가적 제사. 중국·한반도·페르시아산 보물이 거의 손대지 않은 채 묻힘</td></tr>
+        <tr><td class="k">17세기 중엽</td><td>거암들 사이에 沖津宮 社殿이 세워짐 (현 本殿·拝殿은 1932년)</td></tr>
+        <tr><td class="k">1905.5.27</td><td>일본해 해전. 이 전투의 위령과 기념이 뒤의 '현지 대제'로 이어짐 (毎日新聞 — 전전에는 본토 辺津宮에서 열림)</td></tr>
+        <tr><td class="k">1926</td><td>섬 전체가 「沖ノ島原始林」으로 국가 천연기념물 지정 (大正15년)</td></tr>
+        <tr><td class="k">1933</td><td>大島 沖津宮遙拝所 현 사전 건립 (昭和8년). 비석은 18세기 중엽 것</td></tr>
+        <tr><td class="k">1954~1971</td><td>3차례 발굴조사(昭和29~46년) → 제사 유적 23곳, 유물 약 8만 점 출토</td></tr>
+        <tr><td class="k">1958</td><td>이 해부터 沖ノ島 沖津宮에서 매년 5월 27일 現地大祭. 추첨으로 뽑힌 남성 약 200명이 상륙 (毎日新聞·위키백과)</td></tr>
+        <tr><td class="k">1980</td><td>宗像大社 神宝館 개관(昭和55년)</td></tr>
+        <tr><td class="k">2017.7.9</td><td>제41차 유네스코 세계유산위원회(폴란드 크라쿠프), 일본 21번째 세계문화유산으로 등재</td></tr>
+        <tr><td class="k">2017.7.15</td><td>宗像大社, 2018년부터 現地大祭의 일반 참가 공모를 하지 않기로 결정 — 일반인 상륙 전면 금지 (日本経済新聞·毎日新聞 등)</td></tr>
+        <tr><td class="k">2018.2~10</td><td>沖津宮 社殿 대수리(平成ノ大造営의 일부). 10월 13일 遷座祭·奉幣祭, 씨족·관계자 약 60명이 禊 후 상륙</td></tr>
+        <tr><td class="k">2024.6</td><td>상륙 없는 洋上参拝 '遠望' 투어 첫 실시(西鉄旅行·宗像観光協会, 1박 2일·58,800엔·20명·2회)</td></tr>
+        <tr><td class="k">2025.10.1</td><td>大島의 관광버스를 대신해 AI 수요응답버스 「のるーと」 운행 시작 (성인 300엔)</td></tr>
+        <tr><td class="k">2026.2.24</td><td>TV 아사히 「화요일의 良純孝太郎」 촬영진, 宗像大社 특별 허가로 상륙(전원 禊) — 예외 사례</td></tr>
+        <tr><td class="k">2026.6.28~11.21</td><td>洋上参拝 투어 2026 시즌 운영 (1인 19,500엔·1일 12명·13세 미만 및 75세 이상 불가)</td></tr>
+        <tr><td class="k">2026.12.20</td><td>세계유산 협의회, 등록 10주년 기념 로고마크 공개·운용 시작 (10주년은 2027년)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">공식 연혁(세계유산 협의회·宗像大社·宗像市·文化庁·外務省)과 보도(日経·毎日·産経·朝日), 운영사 안내를 종합. 1905년·1958년 유래와 2018년 社殿 수리 인원은 보도·위키백과 기준.</p>
+</section>
+
+<section id="suspend">
+  <div class="sec-head">
+    <span class="sec-num">06 — 2018년 중단과 재개 여부</span>
+    <h2>2017년 7월 15일의 결정 — "자산 보호"와 社殿 수리, 그리고 9년째 열리지 않은 문</h2>
+    <p class="sub">등재 직후 나온 중단은 일시 휴지가 아니라 방침이었다. 2026년 12월까지 재개 발표는 확인되지 않는다.</p>
+  </div>
+
+  <p class="lead">2017년 7월 9일 등재가 결정되자, 유네스코 세계유산위원회는 섬에 대한 불법 상륙·접근 대책을 세우라고 권고했다. 엿새 뒤인 <strong>7월 15일</strong>, 宗像大社는 회의를 열고 그해 이후 現地大祭에서 일반 참가자의 상륙을 인정하지 않기로 결정했다. 이유로 보도된 것은 ① 등재에 따른 자산 보호의 강화, ② 沖津宮 社殿의 개수 공사다. 대신 辺津宮 등 본토에서 일반 참배가 가능한 신사를 열어 위령을 잇는 방안을 검토한다고 밝혔다.</p>
+
+  <ol class="theses">
+    <li><b>2017년까지의 문 — '약 200명'의 실제</b>
+      <p>매년 5월 27일 現地大祭에 사전 응모한 사람 중 추첨으로 뽑힌 <em>남성 약 200명</em>이 상륙할 수 있었다. 전날 大島 中津宮에 참배하고 沖津宮奉賛会費(사실상 배삯) 2만 엔을 낸 뒤 大島에 나눠 묵고, 당일 이른 아침 어선에 나눠 타고 약 2시간을 달려 섬에 닿았다. 도착하면 御前浜에서 옷을 모두 벗고 바다에 들어가 禊를 하고, 체류 시간은 약 2시간. 섬 안의 식물·바위는 국가 천연기념물이라 채집이 금지됐다. 위키백과 주석은 배 정원의 절반 이상이 지역 씨족 우선이고 大島의 숙박 여력 탓에 일반 참가자는 실질적으로 100명을 밑돌았다고 적는다(1차 자료 미확인).</p></li>
+    <li><b>중단 뒤 — 예외는 '특별 허가'로만</b>
+      <p>2018년 2월부터 沖津宮 社殿의 대수리가 시작돼 같은 해 10월 13일 遷座祭·奉幣祭가 열렸다. 이날 씨족·총대 약 60명이 禊 후 상륙했다. 2018년 2월 17일 심포지엄에서 葦津敬之 宮司는 "사람이 들어오지 않게 된 환경을 몇 년에 한 번 언론 관계자에게 상륙해 널리 전해 달라고 할 생각"이라는 방침을 밝혔다(위키백과). 2026년 2월 TV 프로그램의 특별 상륙은 그 방침의 연장선으로 볼 수 있다. 연구·보수·취재 목적의 예외 상륙은 지금도 이뤄지지만, 일반 공모는 없다.</p></li>
+    <li><b>닫힌 문 너머를 '보게' 만든 사업 — 洋上参拝</b>
+      <p>2021년 宗像市의 「세계유산·宗像海人族 유어선 활용에 의한 沖ノ島 遠望 및 체험 프로그램 조성 사업」이 관광庁 실증사업에 선정되면서, 大島의 어선을 활용한 배 위 참배 계획이 시작됐다. 설비·운항 기준 정비로 시간이 걸렸지만 2024년 6월 첫 상륙 없는 '遠望' 투어가 열렸고(西鉄旅行·宗像観光協会, 1박 2일 58,800엔·20명·2회), 2025년에는 宗像観光協会가 당일치기 洋上参拝 투어(15,500엔)를 여러 차례 운영해 회차마다 정원이 찼다. 2026년에는 観光創造DMOむなかた가 6월 28일~11월 21일 1인 19,500엔·1일 12명으로 운영했고, 2027년 2~6월 일정을 모집하고 있다.</p></li>
+    <li><b>2026년 12월 29일 현재 — 재개 발표 없음</b>
+      <p>宗像大社 「沖津宮」, 세계유산 협의회 「沖ノ島(宗像大社沖津宮)」·「訪れる」, 宗像市 관광 가이드 「世界遺産」은 모두 일반 상륙 불가를 현재형으로 안내한다. 2018년부터 2026년 12월까지 일반 공모 재개·현지 대제 부활을 알리는 공식 발표나 보도는 확인되지 않았다. 2026년 12월의 공식 갱신은 10주년 로고(12월 20일)와 大島 교통(12월 24일)뿐이다.</p></li>
+  </ol>
+
+  <div class="callout amber">
+    <h3>자주 나오는 오해 세 가지</h3>
+    <p><b>① "세계유산이니 언젠가 다시 열겠지."</b> 2018년 社殿 수리는 그해 10월에 끝났지만, 일반 상륙 재개를 검토한다는 공식 발표는 없다. 수리 종료가 개방 조건이었다는 근거도 없다.<br>
+    <b>② "남자면 갈 수 있다."</b> 2017년까지의 이야기다. 지금은 남녀 모두 일반 상륙이 불가능하다.<br>
+    <b>③ "예능·유튜버는 특별 허가로 들어가니 나도 신청할 수 있다."</b> 특별 허가는 宗像大社가 취재·연구·보수를 위해 내주는 것이고 신청 창구가 아니다. 섬에 무단으로 접근하면 사유지 침입과 천연기념물 관련 법령 문제가 된다.</p>
+  </div>
+</section>
+
+<section id="treasure">
+  <div class="sec-head">
+    <span class="sec-num">07 — 국보 8만 점</span>
+    <h2>'바다의 정창원' — 500년 제사가 남긴 약 8만 점, 모두 국보</h2>
+    <p class="sub">섬에 들어가지 못해도 이 보물들은 볼 수 있다. 辺津宮 경내 神宝館이 상설 전시한다.</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">약 8만 점</span><span class="lab">출토품 국보</span></div>
+    <div class="metric"><span class="num">약 500년</span><span class="lab">4세기 후반~9세기 제사</span></div>
+    <div class="metric"><span class="num">3차</span><span class="lab">발굴조사 1954~1971</span></div>
+    <div class="metric"><span class="num">23곳</span><span class="lab">제사 유적</span></div>
+    <div class="metric"><span class="num">1980</span><span class="lab">神宝館 개관</span></div>
+  </div>
+
+  <p class="lead">섬은 닫혀 있지만, 섬에서 나온 보물은 본토에 있다. 宗像大社 神宝館은 "沖ノ島 신보(8만 점의 국보)를 중심으로, 宗像大社에 전승되어 온 중요문화재 등이 소장·전시"되는 박물관이다. 1954~1971년 세 차례 발굴조사와 그 밖에 불시에 발견돼 돌아온 유물까지 약 8만 점. 크기와 질, 규모 면에서 <strong>'바다의 정창원(海の正倉院)'</strong>이라 불린다.</p>
+
+  <ul class="dots">
+    <li><b>무엇이 나왔나.</b> 중국 위나라의 한식 거울 「三角縁神獣鏡」을 비롯한 다수의 거울, 의식용 깃발을 매다는 金銅製龍頭, 唐三彩長頸瓶, 東魏시대 金銅製龍頭, 신라제 金製指輪, 사산조 페르시아의 컷글라스 조각, 金銅製雛形五弦琴·유리 구슬·구슬류. 4~5세기는 거울·무기·장신구, 6세기는 유리잔·마구·금제 반지, 7세기는 도기·금동 모형, 8세기 이후는 도기·활석 제형(形代)으로 내용이 바뀐다.</li>
+    <li><b>왜 이렇게 남았나.</b> "한 잎 한 풀 돌 하나도 반출 금지"라는 금기가 1000년 넘게 지켜졌기 때문이다. 세계유산 공식 안내는 "그 덕분에 沖ノ島의 고대 제사 유적이 거의 손대지 않은 상태로 보존돼 왔다"고 적는다. 어민들이 바다에 뜬 나뭇가지조차 건지기를 망설였다는 이야기도 같은 맥락이다.</li>
+    <li><b>국보 지정.</b> 1962년(昭和37년) 제1·2차 조사 출토품이 국보로 지정됐고, 1978년 제3차 조사 출토품은 중요문화재가 됐다. 2003·2006·2008년 통합·추가 지정을 거쳐 관련 유물 전체가 국보가 됐다(위키백과·福岡県文化財データベース).</li>
+    <li><b>유출품과 반납품.</b> 宗像大社는 금기를 어기고 섬 밖으로 나온 유물을 '유출품', 돌려받은 유물을 '반납품'으로 구분해 관리한다. 2024년 3월 국보 보존활용계획을 펴고 같은 해 10월 文化庁 인정을 받았는데, 이는 국보 고고 분야 첫 사례다(沖ノ島研究 제12호, 2026년 7월).</li>
+    <li><b>관람 안내.</b> 神宝館 — 宗像市田島2331(辺津宮 경내), 9:00~16:30(최종 입관 16:00), 연중무휴. 일반 800엔·고교/대학생 500엔·초중학생 400엔. 20명 이상 단체와 65세 이상은 200엔 할인. 장애인 수첩 등 제시자는 무료.</li>
+  </ul>
+</section>
+
+<section id="instead">
+  <div class="sec-head">
+    <span class="sec-num">08 — 대신 보는 네 가지</span>
+    <h2>遙拝所 → 神宝館 → 海の道むなかた館 → 洋上参拝 — 섬이 닫혀 있어도 '보는 법'은 있다</h2>
+    <p class="sub">다섯 번째로 大島 中津宮·大島交流館이 있다. '들어갈 수 있는 곳'과 '볼 수 있는 곳'을 나눠 정리했다.</p>
+  </div>
+
+  <ol class="theses">
+    <li><b>大島 沖津宮遙拝所 — 바다 건너로 섬을 바라보는 사당</b>
+      <p>大島 북쪽 해변에 선 沖津宮遙拝所는 沖ノ島를 '먼 곳에서부터 절하는(遥拝)' 자리다. 사전은 沖ノ島를 신체로 모시는 배전 역할을 한다. 계단 앞 「寛延弐年」(1749년) 비석으로 보아 적어도 18세기 중엽에는 있었고(宗像市 안내는 寛延三年=1750년으로 적는다), 현 사전은 1933년 건물. 沖ノ島까지 직선 약 48~49km로, 육지에서 섬에 가장 가까이 다가갈 수 있는 곳이다. 공기가 맑은 날에는 수평선 위로 섬 그림자가 보이지만, 맑아도 해무·구름에 가려 안 보일 때가 있다. 사전 문은 춘·추 大祭 등 연 수회 열린다. 神湊港에서 市営渡船으로 大島港까지 1일 7왕복(페리 약 25분·여객선 약 15분, 편도 570엔), 大島港에서 도보 약 30분·버스 약 10분. 2025년 10월부터 관광버스가 AI 수요응답버스 「のるーと」로 바뀌어 성인 300엔·1일권 1,000엔, 앱·전화 예약제로 운행한다.</p></li>
+    <li><b>宗像大社 辺津宮 · 高宮祭場 · 神宝館 — 본토의 총사</b>
+      <p>三女神 가운데 市杵島姫神을 모시는 辺津宮으로, 三宮의 총사다. 본전·배전은 국가 중요문화재(1578·1590년 건물). 경내에는 三女神 강림의 땅으로 전해지는 사전 없는 제장 「高宮祭場」이 있고, 第二宮에 田心姫神, 第三宮에 湍津姫神을 모신다. 沖ノ島로 갈 수 없는 사람이 세 신을 모두 향해 절할 수 있는 구조다. 神宝館도 이 경내에 있다.</p></li>
+    <li><b>海の道むなかた館 — 3D·VR로 '상륙'하는 세계유산 가이던스 시설</b>
+      <p>宗像市深田588. 세계유산 「神宿る島」宗像·沖ノ島과 관련 유산군의 정보 발신 시설로, 3D 시어터와 VR로 상륙할 수 없는 沖ノ島 내부를 영상으로 체험한다. 3D 영상 「沖ノ島の自然 — 태고의 모습을 그대로」는 섬이 천연기념물이자 야생 조류의 번식지라는 점을 소개한다. 무료, 9:00~18:00, 월요일 휴관(월요일이 공휴일이면 다음 평일), 12월 29일~1월 3일 휴관. 宗像大社 제1주차장 맞은편.</p></li>
+    <li><b>洋上参拝 투어 — 배 위에서 섬 약 2km 앞까지</b>
+      <p>상륙하지 않고 배를 타고 沖ノ島 근처(약 2km)까지 가서 선상에서 참배하는 투어. 해상 택시로 神湊港을 9시에 출발해 10시 45분경 沖ノ島 앞에 도착, 약 30분간 섬을 돌며 참배하고 귀항한다. 2026년 시즌은 6월 28일~11월 21일, 1인 19,500엔(승선료·식사·가이드·보험 포함), 1일 최대 12명, 최소 10명. 안전상 13세 미만·75세 이상과 지팡이·휠체어·부축이 필요한 사람은 참가할 수 없다. 악천후로 취소되면 전액 환불. 2027년(令和9년) 일정은 2월 28일·3월 20일·4월 25일·5월 22일·6월 13일로 모집 중이다(변동 가능). 주최는 (一社)観光創造DMOむなかた.</p></li>
+  </ol>
+
+  <div class="tbl-wrap" style="margin-top:20px">
+    <table>
+      <thead><tr><th>장소</th><th>무엇을 하나</th><th class="num">비용</th><th>시간·메모</th></tr></thead>
+      <tbody>
+        <tr><td class="k">沖津宮遙拝所<br><span class="note">大島</span></td><td>육안으로 沖ノ島 조망·참배</td><td class="num">무료</td><td>상시 참배 가능(사전 개문은 연 수회)</td></tr>
+        <tr><td class="k">宗像大社 神宝館<br><span class="note">辺津宮 경내</span></td><td>국보 약 8만 점 상설 전시</td><td class="num">800엔</td><td>9:00~16:30(입관 16:00), 연중무휴</td></tr>
+        <tr><td class="k">海の道むなかた館</td><td>3D·VR 영상, 세계유산 가이던스</td><td class="num">무료</td><td>9:00~18:00, 월 휴(12/29~1/3 휴)</td></tr>
+        <tr><td class="k">大島交流館<br><span class="note">大島</span></td><td>中津宮·遙拝所·沖ノ島 관련 전시</td><td class="num">무료</td><td>10:00~16:00, 월 휴</td></tr>
+        <tr><td class="k">洋上参拝 투어<br><span class="note">神湊港 출발</span></td><td>배에서 섬 약 2km 앞 선상 참배</td><td class="num">19,500엔</td><td>1일 12명·예약제, 2027년 2~6월 일정</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">宗像大社 「神宝館」, 宗像市 「海の道むなかた館」·「宗像大社神宝館」, 세계유산 공식 「沖ノ宮遙拝所」, 宗像市 「大島でオンデマンドバス『のるーと』運行開始」, むなたびラボ 「洋上参拝と宗像の神域体験ツアー」 기준. 요금·일정은 바뀔 수 있다.</p>
+
+  <div class="callout teal">
+    <h3>'대신 보는' 것에는 전통이 있다</h3>
+    <p>遥拝은 관광 대체물이 아니다. 세계유산 공식 안내에 따르면 에도시대에는 본토의 江口浜에도 沖津宮·中津宮의 遥拝所가 있어 후쿠오카 번주가 辺津宮을 참배한 뒤 이곳에서 두 궁을 遥拝했고, 후쿠오카 성하의 荒津山(현재 니시코엔)과 魚町에도 沖津宮 遥拝所가 있었다는 기록이 남아 있다. 여름철에는 논에 모내기를 마친 뒤 섬이 보이는 해변·언덕에 들어가 神酒·赤飯을 올리는 「沖ノ島籠り」도 있었다. 沖ノ島는 애초에 '가까이 가서 보는 섬'이 아니었다.</p>
+  </div>
+</section>
+
+<section id="names">
+  <div class="sec-head">
+    <span class="sec-num">09 — 헷갈리는 오키노시마</span>
+    <h2>발음이 같은 다른 '오키노시마' — 고치·시마네·지바의 섬은 다른 곳이다</h2>
+    <p class="sub">검색에서 섞이기 쉽다. 표기·소속·출입 조건이 모두 다르다. 한국어로 '오키노시마'라 읽히는 지명이 하나가 아니다.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>구분</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="k">福岡県 宗像市 沖ノ島<br><span class="note">おきのしま · 이 리포트</span></td><td>玄界灘, 본토에서 약 60km. 宗像大社 沖津宮(田心姫神). <b>일반인 상륙 불가</b>. 2017년 세계문화유산 등재. 주민 없음, 신직 1명 상주</td></tr>
+        <tr><td class="k">高知県 宿毛市 沖の島<br><span class="note">おきのしま · 沖の島町</span></td><td>스쿠모시 앞바다. <b>사람이 사는 섬</b>(母島·弘瀬 등). 宿毛市営定期船 「おきのしま」가 片島港에서 50분~1시간 5분(편도 1,350엔). 낚시·다이빙·캠핑·해수욕 명소. 1659년 幕府 재정으로 토사·이요 국경이 확정된 옛 국경 마을</td></tr>
+        <tr><td class="k">島根県 隠岐郡 隠岐の島町<br><span class="note">おきのしまちょう</span></td><td>隠岐諸島 최대 섬 '島後'. 면적 242.82㎢, 인구 12,491명(2026년 11월 말). 유네스코 세계 지오파크. <b>町名이 '오키노시마초'</b>라 발음이 같지만 沖ノ島와는 전혀 다른 지역</td></tr>
+        <tr><td class="k">千葉県 館山市 沖ノ島<br><span class="note">おきのしま · 南房総国定公園</span></td><td>館山湾 남단의 무인도. 둘레 약 1km. 모래톱으로 육지와 이어져 <b>걸어서 갈 수 있다</b>. 다이빙·스노클링·해수욕지. 沖ノ島海水浴場·沖ノ島公園</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">宿毛市 「沖の島・鵜来島」·「宿毛市営定期船航路-沖の島航路-」, 隠岐の島町 「島の概要」, 島根県 「隠岐島の概要」, 千葉県 館山 沖ノ島 안내(마리노스노) 기준. 日本 각지에 '沖(の)島'라는 이름의 섬·지명이 여럿 더 있으므로, 지도에서 지자체 이름을 함께 확인하는 편이 안전하다.</p>
+
+  <div class="callout blue">
+    <h3>검색할 때 붙이면 좋은 말</h3>
+    <p><b>「宗像 沖ノ島」</b>(무나카타 오키노시마), <b>「宗像大社 沖津宮」</b>, <b>「沖ノ島 女人禁制」</b>, <b>「沖津宮遥拝所」</b>. 반대로 「沖の島 ダイビング」은 고치현 스쿠모시, 「沖ノ島 海水浴」은 지바현 다테야마시, 「隠岐の島」는 시마네현이 먼저 나온다.</p>
+  </div>
+</section>
+
+<hr class="hr-orn">・ ・ ・
+
+<footer class="foot" id="source">
+  <h4>출처와 확인 한계</h4>
+  <dl>
+    <dt>공식 — 宗像大社</dt>
+    <dd><a href="https://munakata-taisha.or.jp/about_okitsu.html">「沖津宮」</a> · <a href="https://munakata-taisha.or.jp/shinpoukan.html">「神宝館」</a></dd>
+    <dt>공식 — 세계유산 「신이 깃드는 섬」宗像・沖ノ島과 관련 유산군 보존활용협의회</dt>
+    <dd><a href="https://www.okinoshima-heritage.jp/know/okitsumiya.html">「沖ノ島(宗像大社沖津宮)」</a> · <a href="https://www.okinoshima-heritage.jp/know/yohaisho.html">「沖ノ島(宗像大社沖津宮遙拝所)」</a> · <a href="https://www.okinoshima-heritage.jp/visit/">「訪れる」</a> · <a href="https://www.okinoshima-heritage.jp/faq/">「よくある質問」</a> · <a href="https://www.okinoshima-heritage.jp/kids/place.html">키즈 「沖ノ島ってどんなところ？」</a> · <a href="https://www.okinoshima-heritage.jp/">공지(2026-12-20 10주년 로고, 2026-12-01 이차교통)</a></dd>
+    <dt>공식 — 宗像市</dt>
+    <dd><a href="https://www.city.munakata.lg.jp/kanko/kiji0032614/">「世界遺産」</a> · <a href="https://www.city.munakata.lg.jp/kanko/kiji0032577/index.html">「沖津宮遙拝所」</a> · <a href="https://www.city.munakata.lg.jp/kanko/kiji0032490/index.html">「宗像大社神宝館」</a> · <a href="https://www.city.munakata.lg.jp/kanko/kiji0032415/index.html">「海の道むなかた館」</a> · <a href="https://www.city.munakata.lg.jp/kiji0038782/index.html">「大島でオンデマンドバス『のるーと』運行開始」</a> · <a href="https://www.city.munakata.lg.jp/kiji0038909/3_8909_7085_up_od7ex4sy.pdf">2025-08-22 보도자료(洋上参拝 투어, PDF)</a></dd>
+    <dt>공식 — 文化庁·外務省</dt>
+    <dd><a href="https://online.bunka.go.jp/special_content/hlinkH">文化遺産オンライン 「神宿る島 宗像・沖ノ島と関連遺産群」</a> · <a href="https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/">文化庁 「日本の世界遺産一覧」</a> · <a href="https://www.mofa.go.jp/mofaj/press/release/press1_000157.html">外務省 2017-07-09 보도</a> · <a href="https://www.fukuoka-bunkazai.jp/frmDetail.aspx?db=1&id=44">福岡県文化財データベース 国宝指定 정보</a></dd>
+    <dt>보도 — 상륙 중단·社殿 수리</dt>
+    <dd><a href="https://www.nikkei.com/article/DGXLASDG15H4R_V10C17A7CC1000/">日本経済新聞 2017-07-15 「沖ノ島、一般人の上陸全面禁止へ」</a> · <a href="https://mainichi.jp/articles/20170715/k00/00e/040/266000c">毎日新聞 2017-07-15 「宗像大社：沖ノ島を保護 現地大祭を中止へ」</a> · <a href="https://www.huffingtonpost.jp/2017/07/15/okinoshima_n_17494816.html">ハフポスト 2017-07-15</a> · <a href="https://www.sankei.com/article/20181014-WOWEIPEIKZLPDDEZEYESWRVBYY/">産経新聞 2018-10-14 「沖津宮社殿修復が完了」</a> · <a href="https://www.asahi.com/articles/ASLB944ZBLB9TIPE01F.html">朝日新聞 2018-10-13 「遷座祭」</a> · <a href="https://www.oricon.co.jp/news/2437649/full/">ORICON 2026-02-23 TV 특별 상륙</a></dd>
+    <dt>운영 — 洋上参拝·현지 안내</dt>
+    <dd><a href="https://genkai.com/munatabilab/sacred-island-tour/">むなたびラボ 「洋上参拝と宗像の神域体験ツアー」</a> · <a href="https://www.japan47go.travel/ja/detail/120aa993-21eb-46c5-9ca1-9756729c2546">JAPAN 47 GO 「洋上参拝ツアー」</a> · <a href="https://prtimes.com/main/html/rd/p/000000596.000017692.html">西鉄旅行 2024-04-26 보도자료</a> · <a href="https://comunion.jp/local/articles/article-03/">Comunion 「沖ノ島とは？上陸禁止・女人禁制の現在」 2026-12-20 갱신</a></dd>
+    <dt>동명 지명</dt>
+    <dd><a href="https://www.city.sukumo.kochi.jp/docs-18/p0337.html">宿毛市 「沖の島・鵜来島」</a> · <a href="https://www.city.sukumo.kochi.jp/docs-05/p0325.html">宿毛市営定期船 沖の島航路</a> · <a href="https://www.town.okinoshima.shimane.jp/soshiki/somu/gyomu/5/1/322.html">隠岐の島町 「島の概要」</a> · <a href="https://www.pref.shimane.lg.jp/tourism/tourist/kankou/oki_shoukai/syoukai.html">島根県 「隠岐島の概要」</a> · <a href="https://www.marine-snow.jp/entry.php?eid=319195">館山 沖ノ島 안내</a></dd>
+    <dt>참고 — 2차 자료</dt>
+    <dd><a href="https://ja.wikipedia.org/wiki/%E6%B2%96%E3%83%8E%E5%B3%B6">일본어 위키백과 「沖ノ島」</a>(2026-12-13 판) · <a href="https://munakata-archives.asia/Dat/bunken/0000000158_01.pdf">沖ノ島研究 제12호</a>(2026-07, 宗像大社文化局) · <a href="https://munakata-archives.asia/frmSearchSpotDetail.aspx?id=1&langid=">세계유산 디지털 아카이브 沖津宮遙拝所</a></dd>
+  </dl>
+
+  <p class="fine"><b>확인 한계.</b> 이 리포트는 2026년 12월 29일 공식 사이트에서 열람한 내용과 같은 날짜까지의 보도를 기준으로 한다.</p>
+  <p class="fine">① 2017년 7월 15일 宗像大社의 일반 참가 공모 중단 결정은 해당 날짜 언론 보도(日経·毎日·ハフポスト·沖縄タイムス)로 확인했고, 宗像大社 자체의 보도자료 페이지는 확인되지 않았다. 이후의 '일반 상륙 불가'는 宗像大社·세계유산·宗像市 공식 안내로 현재형 확인된다.</p>
+  <p class="fine">② 2018년부터 2026년 12월까지 일반 공모·현지 대제 재개를 알리는 공식 발표나 보도는 확인되지 않았다. '재개는 없다'는 것은 공식 사이트에 재개 안내가 없다는 뜻이며, 앞으로의 방침을 예측한 것이 아니다.</p>
+  <p class="fine">③ 女人禁制의 이유는 세계유산 추천서(2016)에 금기 사실만 적혀 있고 이유 설명은 없다. 女性 금지·2시간 체류·과거 상륙 절차 등 2017년까지의 운영 세부는 위키백과와 보도 기준이며, '약 200명'은 공칭 정원이다. 실제 일반 참가자가 100명 미만이었다는 서술은 위키백과 주석으로 1차 자료 미확인.</p>
+  <p class="fine">④ 1905년 유래·1958년 시작·1926년 천연기념물 지정·1962년 국보 지정 등은 보도·백과·福岡県文化財 데이터베이스 기준. 沖ノ島 표고 약 243m는 세계유산 키즈 페이지 기준. 大島 遙拝所 거리는 공식 아카이브 '약 48km', 보도·관광 자료 '약 49km'를 함께 적었다.</p>
+  <p class="fine">⑤ 洋上参拝 투어 요금·일정·참가 조건은 운영사(観光創造DMOむなかた·宗像観光協会) 안내 기준으로 바뀔 수 있다. 2027년 일정은 2026년 12월 29일 시점 모집 안내다. 시설 휴관·개관 시간은 각 공식 페이지 기준.</p>
+
+  <p class="fine" style="margin-top:22px;color:var(--muted-2);">콘텐츠 인사이트 아카이브 · 일본 글감 · 리서치 · 생성일 2026-12-29 · 이 리포트는 공개된 공식 자료를 정리한 것이며, 개인 정보를 담지 않는다.</p>
+</footer>
+
+</div>
+</body>
+</html>

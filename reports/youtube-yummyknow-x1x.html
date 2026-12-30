@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>‘영업기밀·해킹·실시간 난리’ 한 단어로 84편 1.31억 뷰 — 숏튜버가 공개한 2027 쇼츠 수익 top3와 실제 채널 ‘맛있는 친구들’ 해부 | 학습·서재 매거진</title>
+<meta name="description" content="쇼핑쇼츠 채널 ‘맛있는 친구들’(@yummyknow-x1x · 구독자 4.18만 · 쇼츠 84편 · 총 조회 1억 3,127만)와 운영자 스레드 @short_tuber가 공개한 인기 쇼츠 글감 3종(코스트코·딸기 개발자·치즈스틱)을 함께 분석한 채널 벤치마킹 리포트.">
+<meta name="theme-color" content="#F7F5F0">
+<style>
+  :root{
+    --ink:#0E1720;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A929B;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#6B5220;
+    --accent-soft:#F1EADB;
+    --teal:#0F6B62;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --serif:"Hahmlet","Noto Serif KR","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --shadow:0 1px 2px rgba(14,23,32,.04),0 10px 26px -14px rgba(14,23,32,.16);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;
+    overflow-wrap:break-word;
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.8;
+    letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  ::selection{background:#EBD8CE;}
+
+  .page{max-width:820px;margin:0 auto;padding:0 24px 88px;}
+  @media(max-width:560px){ .page{padding:0 18px calc(64px + env(safe-area-inset-bottom));} }
+
+  .masthead{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;
+    padding:22px 0 12px;border-bottom:2px solid var(--ink);
+    font-size:11.5px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
+  }
+  .masthead .issue{color:var(--accent);letter-spacing:.07em;}
+
+  .hero{padding:32px 0 28px;border-bottom:1px solid var(--line);}
+  .kicker{
+    display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;
+    letter-spacing:.09em;color:var(--accent);background:var(--accent-soft);
+    padding:5px 10px;border-radius:5px;margin-bottom:16px;
+  }
+  h1{
+    font-family:var(--serif);font-size:clamp(26px,5.2vw,41px);line-height:1.26;
+    letter-spacing:-0.035em;font-weight:800;color:var(--ink);margin:0 0 12px;
+    text-wrap:balance;
+  }
+  .subhead{
+    font-size:clamp(14.5px,3.2vw,16.5px);color:var(--muted);margin:0 0 20px;
+    line-height:1.62;letter-spacing:-0.005em;
+  }
+  .lead{
+    font-size:clamp(16px,3.6vw,18px);color:var(--ink-2);line-height:1.75;
+    margin:0 0 22px;max-width:68ch;
+  }
+  .lead strong{font-weight:700;color:var(--ink);}
+  .meta-row{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;padding:0;list-style:none;}
+  .meta-row li{
+    font-size:12.5px;color:var(--muted);background:var(--card);
+    border:1px solid var(--line);padding:4px 11px;border-radius:999px;
+  }
+  .meta-row li b{color:var(--ink);font-weight:700;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    font-size:13.5px;font-weight:700;padding:10px 17px;border-radius:999px;
+  }
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{opacity:.9;}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line-strong);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  .toc{
+    position:sticky;top:0;z-index:30;
+    background:rgba(247,245,240,.95);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    margin:0 -24px 34px;padding:9px 24px;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  }
+  .toc::-webkit-scrollbar{display:none;}
+  @media(max-width:560px){ .toc{margin:0 -18px 26px;padding:9px 18px;} }
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:650;
+    color:var(--muted);padding:5px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .toc a:hover{color:var(--ink);background:var(--card);box-shadow:0 0 0 1px var(--line);}
+
+  section{margin:0 0 52px;scroll-margin-top:58px;}
+  .sec-label{
+    display:block;font-family:var(--mono);font-size:11.5px;font-weight:700;
+    letter-spacing:.1em;color:var(--accent);margin-bottom:7px;
+  }
+  h2{
+    font-family:var(--serif);font-size:clamp(21px,4.3vw,28px);line-height:1.34;
+    letter-spacing:-0.03em;color:var(--ink);margin:0 0 18px;font-weight:800;
+    text-wrap:balance;
+  }
+  h3{
+    font-size:17px;color:var(--ink);margin:28px 0 10px;font-weight:750;
+    letter-spacing:-0.018em;
+  }
+  p{margin:0 0 15px;}
+  strong{color:var(--ink);}
+
+  .pullquote{
+    margin:24px 0;padding:20px 24px;background:var(--card);
+    border-left:4px solid var(--accent);border-radius:0 14px 14px 0;
+    box-shadow:var(--shadow);
+    font-family:var(--serif);font-size:clamp(16.5px,3.5vw,19px);
+    line-height:1.68;color:var(--ink);letter-spacing:-0.02em;
+  }
+  .pullquote .orig{
+    display:block;margin-top:10px;font-family:var(--sans);font-size:13px;
+    font-style:italic;color:var(--muted);line-height:1.6;
+  }
+  .pullquote footer{
+    display:block;margin-top:10px;font-family:var(--sans);font-size:12.5px;
+    color:var(--muted-2);letter-spacing:0;
+  }
+
+  .callout{
+    background:var(--teal-soft);border-left:4px solid var(--teal);
+    border-radius:0 14px 14px 0;padding:17px 20px;margin:20px 0;
+    font-size:15.5px;
+  }
+  .callout.warn{background:var(--accent-soft);border-left-color:var(--accent);}
+  .callout.amber{background:var(--amber-soft);border-left-color:var(--amber);}
+  .callout p:last-child{margin-bottom:0;}
+  .callout .ct{display:block;font-size:14px;font-weight:750;color:var(--ink);margin-bottom:4px;}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0;}
+  @media(max-width:660px){ .grid-3{grid-template-columns:1fr;} }
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:18px 0;}
+  @media(max-width:660px){ .grid-2{grid-template-columns:1fr;} }
+  .icard{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:17px;box-shadow:var(--shadow);font-size:14.5px;line-height:1.66;
+  }
+  .icard .n{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--teal);letter-spacing:.06em;}
+  .icard h4{margin:6px 0 7px;font-size:15.5px;color:var(--ink);font-weight:750;line-height:1.4;}
+  .icard p{margin:0;color:var(--muted);font-size:14px;}
+
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;}
+  @media(max-width:620px){ .stat-strip{grid-template-columns:repeat(2,1fr);} }
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;}
+  .stat .v{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--ink);line-height:1.2;letter-spacing:-0.03em;}
+  .stat .v.a{color:var(--accent);}
+  .stat .v.t{color:var(--teal);}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;}
+
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0;}
+  @media(max-width:600px){ .vs{grid-template-columns:1fr;} }
+  .vs-box{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:17px 18px;box-shadow:var(--shadow);
+  }
+  .vs-box.bad{border-top:3px solid var(--accent);}
+  .vs-box.good{border-top:3px solid var(--teal);}
+  .vs-box h4{margin:0 0 9px;font-size:15px;color:var(--ink);}
+  .vs-box ul{margin:0;padding-left:17px;font-size:14.5px;line-height:1.7;}
+  .vs-box li{margin-bottom:6px;}
+
+  .tbl-wrap{
+    overflow-x:auto;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;margin:18px 0;box-shadow:var(--shadow);
+    -webkit-overflow-scrolling:touch;
+  }
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:540px;}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#F1EDE5;color:var(--ink);font-weight:750;font-size:12.5px;letter-spacing:0;}
+  tr:last-child td{border-bottom:none;}
+  td.tight{width:1%;white-space:nowrap;}
+  td.num{font-family:var(--mono);font-size:13px;white-space:nowrap;}
+  code{font-family:var(--mono);font-size:.86em;background:#F1EDE5;padding:1px 5px;border-radius:4px;color:#3A2E27;}
+  .appendix table{font-size:13px;min-width:0;}
+  .appendix th,.appendix td{padding:8px 11px;}
+
+  blockquote.q{
+    margin:14px 0;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;
+    font-family:var(--serif);font-size:16.5px;line-height:1.62;color:var(--ink);letter-spacing:-0.02em;
+  }
+  blockquote.q footer{font-family:var(--sans);font-size:12.5px;color:var(--muted-2);margin-top:8px;letter-spacing:0;}
+
+  .foot{
+    margin-top:56px;padding-top:24px;border-top:2px solid var(--ink);
+    font-size:13px;color:var(--muted);line-height:1.75;
+  }
+  .foot h3{font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;}
+  .foot p{margin:0 0 11px;}
+  .foot .back{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 0;}
+
+  @media print{
+    body{background:#fff;font-size:11pt;color:#000;}
+    .toc,.btn-row,.btn{display:none !important;}
+    .page{max-width:none;padding:0;}
+    section{break-inside:auto;margin-bottom:26px;}
+    .callout,.pullquote,.icard,.vs-box,.tbl-wrap,.stat,blockquote.q{box-shadow:none;break-inside:avoid;}
+    h1,h2,h3{break-after:avoid;}
+    a{color:#000;text-decoration:none;}
+  }
+</style>
+</head>
+
+<body id="top">
+<div class="page">
+
+  <div class="masthead">
+    <span>Insight Magazine · Channel File</span>
+    <span class="issue">숏튜버 @short_tuber × 맛있는 친구들 @yummyknow-x1x</span>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">SHORTS × SHOPPING × BENCHMARK</span>
+    <h1>‘영업기밀·해킹·실시간 난리’ 한 단어로<br>84편 1.31억 뷰 — 숏튜버가 공개한<br>2027 쇼츠 수익 top3와 실제 채널</h1>
+    <p class="subhead">
+      스레드 <b>숏튜버(@short_tuber · 팔로워 1.1만명)</b>가 2026년 12월 31일 이른 아침 올린
+      <b>「2027년 내 채널 쇼츠 수익 top3」</b> 3편짜리 글 — ‘코스트코 당황 썰쇼핑’, ‘한국의 딸기개발자 1300만원’,
+      ‘영업기밀털린 치즈스틱’. 세 편 모두 그가 운영하는 유튜브 <b>맛있는 친구들(@yummyknow-x1x · 구독자 4.18만명)</b>의
+      실제 쇼츠로 확인된다. 채널에는 쇼츠가 하나도 빠짐없이 <b>84편</b>, 총 <b>1억 3,127만 회</b>가 쌓여 있다.
+    </p>
+    <p class="lead">
+      채널의 제목은 놀랄 만큼 단순하다. <strong>영업기밀·해킹·실시간 난리·억울·당황</strong> 같은 충격 단어 하나에
+      모두가 아는 <strong>식품 브랜드 이름</strong>을 붙인다. 84편 중 41편이 조회 100만 회를 넘고,
+      상위 10편이 전체 조회의 <strong>45.4%</strong>를 가져간다. 이 리포트는 스레드에서 운영자가 직접 밝힌 ‘인기 쇼츠 글감’과
+      수익화 구조, 그리고 그 글이 가리킨 실제 채널의 제목·포맷·쇼핑 링크·AI 생성 라벨을 나란히 놓고 벤치마킹할 지점을 정리한다.
+    </p>
+    <ul class="meta-row">
+      <li>유튜브 <b>맛있는 친구들 @yummyknow-x1x</b> · 구독 4.18만</li>
+      <li>쇼츠 <b>84편</b> · 총 조회 <b>1억 3,127만</b> · 최고 <b>1,049만</b></li>
+      <li>스레드 <b>@short_tuber</b> · 팔로워 1.1만</li>
+      <li>구분 <b>학습·서재</b> · #마케팅·숏폼 #숏폼·수익화 #실전사례 #AI·콘텐츠</li>
+      <li>기준일 <b>2026. 12. 31.</b> (비로그인 열람)</li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://youtube.com/@yummyknow-x1x" target="_blank" rel="noopener">▶ 유튜브 채널 보기</a>
+      <a class="btn btn-ghost" href="https://www.threads.com/@short_tuber" target="_blank" rel="noopener">스레드 @short_tuber</a>
+      <a class="btn btn-ghost" href="#brief">30초 핵심 요약</a>
+      <a class="btn btn-ghost" href="#benchmark">벤치마킹 포인트</a>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="기사 목차">
+    <a href="#brief">30초 핵심 요약</a>
+    <a href="#threads">스레드 인기 쇼츠 글감</a>
+    <a href="#channel">실제 채널 84편 해부</a>
+    <a href="#format">포맷·훅·수익화 구조</a>
+    <a href="#benchmark">벤치마킹 적용 포인트</a>
+    <a href="#limits">확인 한계</a>
+  </nav>
+
+  <!-- ───────────── 1. 30초 요약 ───────────── -->
+  <section id="brief">
+    <span class="sec-label">01 · 30-SECOND BRIEF</span>
+    <h2>30초 핵심 요약</h2>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="v a">1,049만</div><div class="k">최고 조회 쇼츠 ‘한국 코스트코가 억울했던 이유’ (2025.11.20)</div></div>
+      <div class="stat"><div class="v">84편</div><div class="k">쇼츠 전편 수 · 총 조회 1억 3,127만 회</div></div>
+      <div class="stat"><div class="v t">45.4%</div><div class="k">상위 10편이 차지하는 조회 비중</div></div>
+      <div class="stat"><div class="v">4.18만</div><div class="k">구독자 · 가입 2025.5.24 · 좋아요 최고 9.5만</div></div>
+    </div>
+
+    <p>
+      <strong>① 스레드가 공개한 ‘인기 쇼츠 글감’은 3종이다.</strong> 숏튜버(@short_tuber · 팔로워 1.1만명)가 2026-12-31 06:30 KST 무렵
+      올린 「2027년 내 채널 쇼츠 수익 top3」는 ⑴ <strong>코스트코 당황 썰쇼핑</strong>(소구점+다양한 활용도에 대본 전략을 접목),
+      ⑵ <strong>한국의 딸기개발자 1300만원</strong>(AI 이미지 생성기 제작, 제품 소구점을 공감할 내용으로 대본 기획),
+      ⑶ <strong>영업기밀털린 치즈스틱</strong>(롯데리아 치즈스틱을 싸게 먹는 꿀팁으로 판매 유도, 이후 사장님 광고 2건)이다.
+    </p>
+    <p>
+      <strong>② 셋 다 실제 채널에서 그대로 찾을 수 있다.</strong> ‘한국 코스트코가 억울했던 이유’(1,049만)·‘한국 코스트코가 당황했던 이유?’(781만),
+      ‘40년전 빠꾸없던 한국의 딸기 개발자’(495만 · AI 생성 라벨), ‘영업기밀 유출된 치즈스틱’(518만)이 각각 대응한다.
+    </p>
+    <p>
+      <strong>③ 채널의 문법은 ‘충격 단어 + 친숙한 브랜드’다.</strong> 제목에 영업기밀 8편, 해킹 8편, 실시간 6편, 두쫀쿠 6편, 코스트코 6편, 한국인 7편이 반복된다.
+      영상은 고정 채널 배너와 ‘味 미식’ 태그, 굵은 헤드라인, 번인 자막, 쿠팡 쇼핑 카드로 짜여 있다.
+    </p>
+    <p>
+      <strong>④ 수익은 ‘조회’보다 ‘판매’에 걸려 있다.</strong> 운영자는 쇼핑쇼츠를 “쇼츠인데 제품 소개해서 매출 수수료 받는 쇼츠”라고 정의했다.
+      영상마다 통일된 문법의 상품 카드(쿠팡 링크)가 붙고, 일부 영상에는 ‘유료 프로모션 포함’ 표시가 있다.
+    </p>
+    <p>
+      <strong>⑤ 접근 범위를 밝힌다.</strong> 스레드는 비로그인 상태에서 최근 8편과 공개 답글만 노출돼(“로그인하여… 더 확인해보세요”) 과거 글은 검색 색인으로만 보강했다.
+      유튜브 채널은 쇼츠 84편 목록 전체와 대표 영상 8편의 상세 정보를 직접 열어 확인했다.
+    </p>
+  </section>
+
+  <!-- ───────────── 2. 스레드 글감 ───────────── -->
+  <section id="threads">
+    <span class="sec-label">02 · THREADS</span>
+    <h2>스레드 @short_tuber가 공개한 ‘인기 쇼츠 글감’ 3종</h2>
+
+    <h3>계정 프로필 — “반년 누적수익 2억원 / 월 최대 6500”</h3>
+    <p>
+      프로필 이름은 <strong>숏튜버</strong>, 핸들은 <strong>@short_tuber</strong>. 소개글은
+      “• 반년 누적수익 2억원/월 최대6500 • 트레져헌터 소속 유튜버 • 유튜브QnA/무료전자책/무료강의 ⬇️”이고,
+      링크는 <code>link.inpock.co.kr/shortuber</code>(인포크링크), 팔로워 <strong>1.1만명</strong>(11.4K), 인스타그램 연결, 프로필에 ‘AI Threads’ 라벨이 붙어 있다.
+      수익 숫자는 운영자의 자기 보고이며 제3자 검증 자료는 글에 없다.
+    </p>
+    <p>
+      고정 글(2026-09-29)은 “스레드 최초로 수익인증합니다. 현재 맛있는친구들 보따리상점 고양이상점 + 총 8개 채널 운영중이고 9월까지 월2000~6500만원 수익 유지중입니다.
+      지금 스레드 어중이떠중이들이 쇼핑 자동화툴 팔아대는거보고 글썼습니다 제가 직접 만든 자동화툴 체험권 드릴테니 제대로 된거 써보시고 속지좀 마세요. 질문도 받습니다 댓글 ㄱㄱ”이며,
+      좋아요 407 · 댓글 260 · 리포스트 102 · 공유 257을 받았다.
+    </p>
+
+    <h3>2026-12-31 06:30 KST 무렵, 「2027년 내 채널 쇼츠 수익 top3」</h3>
+    <p>
+      이 글이 이번 아카이브의 출발점이다. 본문 1편을 올린 뒤 같은 시각 ‘작성자’ 표시로 두 편을 이어 붙인 3편짜리 연작이며,
+      각 편이 쇼츠 하나의 <strong>글감 + 대본 전략 + 수익</strong>을 요약한다. 첫 편은 비로그인에서도 조회 <strong>284회</strong> · 좋아요 2 · 댓글 2 · 공유 3이 보였다
+      (댓글 2개는 로그인 장벽에 가려 내용을 읽지 못했다).
+    </p>
+
+    <blockquote class="q">
+      “2027년 내 채널 쇼츠 수익top3<br>
+      1. 코스트코 당황 썰쇼핑<br>
+      대본 전략을 소구점+다양한활용도에 접목해서 만들었음 당연히 조회수부터 판매까지 잘됨”
+      <footer>@short_tuber · 2026-12-31 · 조회 284 · 좋아요 2 · 댓글 2 · 공유 3</footer>
+    </blockquote>
+
+    <blockquote class="q">
+      “2. 한국의 딸기개발자 1300만원<br>
+      AI이미지 생성기로 만듬 대본기획은 제품의 소구점을 공감할수있는 내용들로 채웠음”
+      <footer>@short_tuber · 2026-12-31 · 작성자 이어쓰기 · 댓글 1</footer>
+    </blockquote>
+
+    <blockquote class="q">
+      “3. 영업기밀털린 치즈스틱<br>
+      소재가 사기였음. 롯데리아 치즈스틱을 싸게먹는다는 꿀팁을 풀면서 제품판매를 유도했던전략.<br>
+      이후 이거 파는 사장님한테 광고 2건받아서 총 수익이 2000가까이될듯”
+      <footer>@short_tuber · 2026-12-31 · 작성자 이어쓰기</footer>
+    </blockquote>
+
+    <div class="callout amber">
+      <span class="ct">원문 그대로 읽을 때의 주의점</span>
+      <p>
+        ‘한국의 딸기개발자 1300만원’, ‘총 수익이 2000가까이’는 조회가 아니라 <strong>수익(만원)</strong>으로 읽히지만
+        산정 근거(광고 수익·제휴 수수료·스폰서십 구분)는 게시물에 없다. ‘영업기밀털린 치즈스틱’은 실제 영상 제목이
+        <strong>‘영업기밀 유출된 치즈스틱’</strong>이고, ‘코스트코 당황’은 ‘한국 코스트코가 당황했던 이유?’(781만)와
+        ‘한국 코스트코가 억울했던 이유’(1,049만) 두 편으로 이어진다.
+      </p>
+    </div>
+
+    <h3>글감 → 실제 쇼츠 대응표</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>스레드 글감 (2026-12-31)</th><th>채널의 실제 쇼츠</th><th>조회</th><th>확인된 특징</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>1. 코스트코 당황 썰쇼핑</b><br><span style="color:var(--muted)">“대본 전략을 소구점+다양한활용도에 접목”</span></td>
+            <td>한국 코스트코가 당황했던 이유? / 한국 코스트코가 억울했던 이유</td>
+            <td class="num">781만<br>1,049만</td>
+            <td>35초·34초. 두바이 스프레드(두바이잼) 등 ‘코스트코에서 산 물건’의 여러 용도를 소구점으로. 이 채널의 최고 조회 1·2위</td>
+          </tr>
+          <tr>
+            <td><b>2. 한국의 딸기개발자 1300만원</b><br><span style="color:var(--muted)">“AI이미지 생성기로 만듬 … 제품의 소구점을 공감할수있는 내용들로”</span></td>
+            <td>40년전 빠꾸없던 한국의 딸기 개발자</td>
+            <td class="num">495만</td>
+            <td>41초. 화면에 ‘AI: AI로 생성된 콘텐츠’ 라벨. 상품 카드 ‘초록원 딸기잼 1kg 2개 ₩12,500 · 쿠팡’. 음원 ‘Retro · Wayne Jones’</td>
+          </tr>
+          <tr>
+            <td><b>3. 영업기밀털린 치즈스틱</b><br><span style="color:var(--muted)">“롯데리아 치즈스틱을 싸게먹는다는 꿀팁 … 판매 유도 … 광고 2건”</span></td>
+            <td>영업기밀 유출된 치즈스틱</td>
+            <td class="num">518만</td>
+            <td>33초. 좋아요 9.5만(채널 최다)·댓글 558. 상품 카드형 쇼핑 링크가 붙는 포맷. 2025-12-13 공개</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>운영자가 다른 글에서 밝힌 ‘쇼핑쇼츠’ 정의와 공정</h3>
+    <p>
+      스레드 ‘답글’ 탭(비로그인 공개분)에서 그는 팔로워 질문에 짧게 답한다. “쇼핑쇼츠가모에용?”에는
+      <strong>“쇼츠인데 제품소개해서 매출 수수료 받는쇼츠입니다”</strong>, “쇼핑쇼츠만들어서 어디배포함?”에는
+      <strong>“유튜브 인스타 틱톡 전부!”</strong>라고 답했다(2026-12-20). 최근 글 「2027년엔 유튜브 이렇게해라」(2026-12-22 ·
+      좋아요 12 · 댓글 2 · 리포스트 2 · 공유 12)는 제작 순서를 4줄로 요약한다.
+    </p>
+    <blockquote class="q">
+      “1. 주제 자동 리서치 2. 대본 생성 3. 대본에 맞는 영상자료 리서치 이후 다운로드 4. 자동 컷편집 = 20만 조회수로 수익창출 6일컷 / 질문도 받음 ㄱㄱ”
+      <footer>@short_tuber · 2026-12-22 · 좋아요 12 · 댓글 2 · 리포스트 2 · 공유 12</footer>
+    </blockquote>
+    <p>
+      또한 같은 날 “2억 벌었다는 ‘이삭 이순채’ 진짜일까?”(좋아요 3)에서 “총 조회수 4000만·15분 영상은 조회수 1당 1.5원에서 2원·유튜브는 영상 3개부터 수익창출을 허가·이순채 계정엔 이제야 영상 3개 = 정말정말 많이잡아도 500만원정도 예상함”이라며
+      “내 채널수익도 50분의 1수준으로 적어놓더라ㅋㅋ”라고 썼다. 12-21 인기 글(다른 계정, 좋아요 1.7천)에 단 답글 “유튜브는 영상3개부터 수익창출 신청 할수있어서 0원일 가능성이 높고, 저런사이트는 대부분 믿을게 못됨”은 좋아요 32를 받았다.
+    </p>
+    <p>
+      검색 색인으로 확인한 더 이전 글에는 공정이 더 구체적으로 적혀 있다. 2026-09-30 「월 1700찍은 보따리상점 자동화 과정」은
+      “1. 대본은 Claude로 생성 2. 쿠팡에서 소재 이미지 캡쳐해서 넣기 3. 무음제거된 목소리 자동생성 4. 자막 자동 편집
+      5. 이미지 선택은 jev+gemini 6. 효과음 자동으로 넣어서 캡컷 업로드 7. 이후 검수 20분”이라 적었고,
+      2026-09-28 「월 2천찍은 고양이상점 자동화 과정」은 “1. 대본은 claude 2. API로 목소리 생성 3. 자막, 인트로 작업 4. 자동으로 틱톡 연결후 소재 연결 5. 캡컷업로드 이후 검수과정”이라고 썼다.
+      2026-08-03 「쇼핑쇼츠, 이번 주 루틴 이 4개면 됩니다」는 월~화 ‘터진 영상 수집 → 첫 3초 받아 적기’, 수~목 ‘대본 몰아 쓰기(상품만 바꿔 서너 개)’, 금 ‘6만원 툴로 조립’, 주말 ‘시청 지속률 점검’으로
+      주간 루틴을 나눈다. 2026-06-24 글은 떡상 영상 4공식으로 <strong>후킹(첫 3초 결론)·몰입(한 문장씩 짧게)·반전(예상 깨는 한 방)·여운(마지막 한 줄)</strong>을 꼽았다.
+      이들 과거 글은 프로필 화면이 아닌 웹 검색 색인 발췌로만 확인한 내용이다.
+    </p>
+  </section>
+
+  <!-- ───────────── 3. 실제 채널 ───────────── -->
+  <section id="channel">
+    <span class="sec-label">03 · THE CHANNEL</span>
+    <h2>실제 채널 ‘맛있는 친구들’ 84편 해부</h2>
+
+    <h3>채널 기본 정보 (2026-12-31 비로그인 기준)</h3>
+    <ul class="meta-row">
+      <li>이름 <b>맛있는 친구들</b> · 핸들 <b>@yummyknow-x1x</b></li>
+      <li>구독자 <b>4.18만명</b> · 동영상 <b>84개</b> (전부 Shorts 탭)</li>
+      <li>총 조회수 <b>131,273,052</b></li>
+      <li>가입 <b>2025. 5. 24.</b> · 국가 대한민국</li>
+      <li>외부 링크 <b>link.inpock.co.kr/honmono</b> (‘영상속 상품 구매’)</li>
+    </ul>
+    <p>
+      채널 소개글은 광고·개인 문의용 이메일 두 개와 함께 “맛좀아는놈임니다 무료,유료 강의자료에 제 채널과 영상이 나오는건 금지합니다.(숏튜버 제외) 혹시 나온다면 제보 부탁드립니다. 감사합니다 :) DOYOURMUSIC”으로 끝난다.
+      스레드 프로필의 ‘숏튜버’와 채널 소개글의 ‘숏튜버’, 맛있는 친구들을 운영 채널로 적은 스레드 고정 글이 서로를 가리킨다.
+    </p>
+
+    <h3>숫자로 본 84편</h3>
+    <div class="stat-strip">
+      <div class="stat"><div class="v a">1,049만</div><div class="k">1위 · 한국 코스트코가 억울했던 이유</div></div>
+      <div class="stat"><div class="v">88.5만</div><div class="k">조회수 중앙값 (84편, 표기값 기준)</div></div>
+      <div class="stat"><div class="v t">41편</div><div class="k">조회 100만 회 이상</div></div>
+      <div class="stat"><div class="v">6편</div><div class="k">조회 500만 회 이상</div></div>
+    </div>
+    <p>
+      인기순 목록 84편의 표기 조회수를 합산하면 약 <strong>1억 3,090만</strong>(반올림 표기 오차 포함)으로 채널 총 조회수 1억 3,127만과 거의 맞는다.
+      분포는 쏠려 있다. <strong>상위 10편이 45.4%, 상위 20편이 65.5%</strong>를 가져가고, 41편이 100만 회를 넘었지만
+      최하위권(대기업들이 포기한 과자 5.2만, 뻘짓해버렸다는 한국 프렌차이즈들? 4.7만, 영업기밀 유출된 도미노피자 4.4만, 이삭토스트 3.8만, 롯데 3.5만, 치즈업체 2.3만, 동원참치 8.8천)은 10만 회를 밑돈다.
+    </p>
+
+    <h3>인기 상위 20편 (인기순, 2026-12-31 조회수 표기)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>순위</th><th>제목</th><th>조회</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>한국 코스트코가 억울했던 이유</td><td class="num">1,049만</td></tr>
+          <tr><td class="num">2</td><td>한국 코스트코가 당황했던 이유?</td><td class="num">781만</td></tr>
+          <tr><td class="num">3</td><td>승제쌤 때문에 업종 바뀐회사</td><td class="num">757만</td></tr>
+          <tr><td class="num">4</td><td>영업기밀 털린 맘스터치</td><td class="num">546만</td></tr>
+          <tr><td class="num">5</td><td>결국 팀킬해버린 명랑핫도그🌭</td><td class="num">530만</td></tr>
+          <tr><td class="num">6</td><td>영업기밀 유출된 치즈스틱</td><td class="num">518만</td></tr>
+          <tr><td class="num">7</td><td>40년전 빠꾸없던 한국의 딸기 개발자</td><td class="num">495만</td></tr>
+          <tr><td class="num">8</td><td>비요뜨를 제쳐버린 다이소</td><td class="num">487만</td></tr>
+          <tr><td class="num">9</td><td>노브랜드가 억울했던 이유</td><td class="num">436만</td></tr>
+          <tr><td class="num">10</td><td>해킹당해버린 롯데리아 신메뉴</td><td class="num">349만</td></tr>
+          <tr><td class="num">11</td><td>실시간 난리났다는 최강록 제품</td><td class="num">340만</td></tr>
+          <tr><td class="num">12</td><td>왠지 맛있던 케이크의 진실</td><td class="num">309만</td></tr>
+          <tr><td class="num">13</td><td>영업기밀 털린 싸이버거</td><td class="num">287만</td></tr>
+          <tr><td class="num">14</td><td>두쫀쿠까지 해킹한 코스트코</td><td class="num">261만</td></tr>
+          <tr><td class="num">15</td><td>유행끝으로 망해버린 두쫀쿠 업체들</td><td class="num">254만</td></tr>
+          <tr><td class="num">16</td><td>뭔가 심상치않다는 임성근 제품🍴</td><td class="num">253만</td></tr>
+          <tr><td class="num">17</td><td>결국 터져버린 원조 두쫀쿠 논란</td><td class="num">251만</td></tr>
+          <tr><td class="num">18</td><td>오리온 직원들을 울게만든 과자🍫</td><td class="num">230만</td></tr>
+          <tr><td class="num">19</td><td>멕시카나를 해킹해버린 연예인</td><td class="num">224만</td></tr>
+          <tr><td class="num">20</td><td>코스트코의 실수</td><td class="num">215만</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>제목에 반복되는 단어 (84편 제목 기준)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>키워드</th><th>편수</th><th>예</th></tr></thead>
+        <tbody>
+          <tr><td>영업기밀</td><td class="num">8</td><td>영업기밀 털린 맘스터치 · 영업기밀 유출된 치즈스틱 · 영업기밀 털려버린 뿌링클 · 대놓고 털려버린 교촌 치킨</td></tr>
+          <tr><td>해킹</td><td class="num">8</td><td>해킹당해버린 롯데리아 신메뉴 · 두쫀쿠까지 해킹한 코스트코 · 해킹 성공한 근본 감자튀김</td></tr>
+          <tr><td>한국인</td><td class="num">7</td><td>한국인들이 기강 잡아버린 치즈 · 한국인들만 내다버린 최고급 식품 · 한국인들 때문에 억울했던 롯데</td></tr>
+          <tr><td>실시간</td><td class="num">6</td><td>실시간 난리났다는 최강록 제품 · 실시간 비상이라는 냉면 업체들 · 실시간 까발려진 횟집들의 비밀</td></tr>
+          <tr><td>두쫀쿠</td><td class="num">6</td><td>유행끝으로 망해버린 두쫀쿠 업체들 · 결국 터져버린 원조 두쫀쿠 논란 · 한국인들이 겪는 두쫀쿠 후유증</td></tr>
+          <tr><td>코스트코</td><td class="num">6</td><td>한국 코스트코가 억울했던 이유 · 코스트코의 실수 · 엉뚱한데서 떡상한 코스트코 과자?</td></tr>
+          <tr><td>억울 / 당황</td><td class="num">4 / 1</td><td>노브랜드가 억울했던 이유 · 코스트코 머핀이 억울했던 이유 · 한국 코스트코가 당황했던 이유?</td></tr>
+          <tr><td>결국</td><td class="num">5</td><td>결국 팀킬해버린 명랑핫도그 · 결국 해킹당한 파파존스? · 결국 해킹당한 맘스터치</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      소재는 거의 전부 <strong>대중이 아는 먹거리 브랜드와 유행어</strong>다. 코스트코·노브랜드·다이소 같은 유통, 롯데리아·맘스터치·버거킹·KFC·맥도날드·파파존스·도미노피자·BBQ·교촌·굽네·명랑핫도그·이삭토스트 같은 외식 프랜차이즈,
+      오리온·농심·오뚜기·풀무원·비비고·동원참치·청정원 같은 식품 기업, 그리고 두쫀쿠(두바이 쫀득 쿠키)·승제쌤·기안84·카리나·차은우·임성근·최강록 같은 인물·트렌드가
+      ‘영업기밀·해킹·실시간 난리’ 서사로 포장된다. ‘왠지 맛있던 케이크의 진실’, ‘왠지 맛있던 볶음밥의 정체’처럼 ‘왠지’ 시리즈도 따로 있다.
+    </p>
+  </section>
+
+  <!-- ───────────── 4. 포맷 해부 ───────────── -->
+  <section id="format">
+    <span class="sec-label">04 · FORMAT &amp; HOOK</span>
+    <h2>포맷·훅·수익화 구조 — 화면을 직접 열어 확인한 8편</h2>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>제목</th><th>조회</th><th>좋아요</th><th>길이</th><th>공개 (KST)</th><th>화면·링크 특징</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>한국 코스트코가 억울했던 이유</b></td><td class="num">10,497,851</td><td class="num">85,504</td><td class="num">34초</td><td class="num">2025-11-20 18:30</td>
+            <td>댓글 734. 설명란 ‘코스트코 두바이 스프레드 / 두바이잼’. 상품 카드 ‘피스티 피스타치오 크림’. 음원 ‘Silent Dream · IVCI’</td>
+          </tr>
+          <tr>
+            <td><b>한국 코스트코가 당황했던 이유?</b></td><td class="num">7,813,591</td><td class="num">70,640</td><td class="num">35초</td><td class="num">2026-04-25 18:11</td>
+            <td>댓글 1,483(채널 최다). 설명란 없음. 음원 ‘Silent Dream · IVCI’</td>
+          </tr>
+          <tr>
+            <td><b>승제쌤 때문에 업종 바뀐회사</b></td><td class="num">757만</td><td class="num">73,983</td><td class="num">36초</td><td class="num">2025-11-24 12:01</td>
+            <td>댓글 1,016. 설명란 ‘신선설농탕 왕만두’. 상품 카드 ‘신선설농탕 신선왕만두 490g ₩5,970 · 쿠팡’</td>
+          </tr>
+          <tr>
+            <td><b>영업기밀 유출된 치즈스틱</b></td><td class="num">518만</td><td class="num">95,339</td><td class="num">33초</td><td class="num">2025-12-13 12:00</td>
+            <td>댓글 558. 좋아요 채널 최다. 상품 카드형 쇼핑 링크</td>
+          </tr>
+          <tr>
+            <td><b>40년전 빠꾸없던 한국의 딸기 개발자</b></td><td class="num">495만</td><td class="num">52,665</td><td class="num">41초</td><td class="num">2026-05-31 18:20</td>
+            <td>댓글 678. ‘AI: AI로 생성된 콘텐츠’ 라벨. 상품 카드 ‘초록원 딸기잼 1kg 2개 ₩12,500 · 쿠팡’. 음원 ‘Retro · Wayne Jones’</td>
+          </tr>
+          <tr>
+            <td><b>혼나는 중이라는 이삭토스트</b></td><td class="num">3.8만</td><td class="num">404</td><td class="num">40초</td><td class="num">2026-12-12 18:00</td>
+            <td>댓글 24. ‘유료 프로모션 포함’ 표시. 상품 카드 ‘이삭토스트 키위잼 220g ₩9,310 · 쿠팡’</td>
+          </tr>
+          <tr>
+            <td><b>한국인들 때문에 억울했던 롯데</b></td><td class="num">3.5만</td><td class="num">352</td><td class="num">38초</td><td class="num">2026-10-16 18:00</td>
+            <td>댓글 9. 음원 ‘coconut · eins’</td>
+          </tr>
+          <tr>
+            <td><b>제발 먹지말라는 동원참치?</b></td><td class="num">8.8천</td><td class="num">55</td><td class="num">38초</td><td class="num">2026-09-21 18:09</td>
+            <td>댓글 3. ‘AI: AI로 생성된 콘텐츠’ 라벨. ‘유료 프로모션 포함’. 음원 ‘coconut · eins’</td>
+          </tr>
+          <tr>
+            <td><b>참교육당했다는 치즈업체 근황</b></td><td class="num">2.3만</td><td class="num">369</td><td class="num">40초</td><td class="num">2026-09-10 12:00</td>
+            <td>댓글 3. 상품 카드형 쇼핑 링크. 음원 ‘coconut · eins’</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">조회수는 목록의 반올림 표기(만·천)와 영상 페이지 값(정확한 자릿수)을 섞어 적었다. 공개 시각은 페이지의 게시일(미국 서부 시간)을 KST로 환산했다.</p>
+
+    <h3>화면 구성 — 한 프레임에 다 들어 있는 5층 구조</h3>
+    <div class="grid-3">
+      <div class="icard">
+        <div class="n">LAYER 1</div>
+        <h4>고정 채널 배너</h4>
+        <p>영상 맨 위에 ‘≫ 맛있는 친구들 🍴’가 항상 떠 있다. 편마다 바탕색이 달라진다(민트·옐로 등).</p>
+      </div>
+      <div class="icard">
+        <div class="n">LAYER 2</div>
+        <h4>‘味 미식’ 태그 블록</h4>
+        <p>한자 ‘味’ 네모와 ‘미식’, 그 옆에 작은 회색 문구(“??? 1등 댓글 9999”). 댓글·추천처럼 보이는 장식으로 시선을 끈다.</p>
+      </div>
+      <div class="icard">
+        <div class="n">LAYER 3</div>
+        <h4>굵은 헤드라인 + 번인 자막</h4>
+        <p>제목과 똑같은 헤드라인을 한 번 더 크게 얹고, 그 아래 이야기 한 줄을 고딕체 자막으로 계속 끌고 간다.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="icard">
+        <div class="n">LAYER 4</div>
+        <h4>영상 소스 — 방송 클립 + AI 이미지</h4>
+        <p>‘한국 코스트코가 억울했던 이유’는 예능·다큐 클립(한복 입은 인물에 ‘바밤바바람’ 밈 자막), ‘딸기 개발자’는 노년 남성이 딸기잼을 들고 우는 AI 생성 이미지, ‘이삭토스트’는 TV 인터뷰 클립에 ‘이삭 CEO님’ 자막을 얹었다. AI 이미지 편에는 ‘AI로 생성된 콘텐츠’ 라벨이 붙는다.</p>
+      </div>
+      <div class="icard">
+        <div class="n">LAYER 5</div>
+        <h4>쇼핑 카드 + 음원 + 유료 표시</h4>
+        <p>왼쪽 아래에 상품 이미지와 ‘🛒 쇼핑하기’ 카드(쿠팡). 영상과 직접 연결된 상품을 붙인다 — 딸기잼, 왕만두, 피스타치오 크림, 이삭 키위잼. 일부는 ‘유료 프로모션 포함’. 반복 음원은 ‘Retro · Wayne Jones’, ‘Silent Dream · IVCI’, ‘coconut · eins’.</p>
+      </div>
+    </div>
+
+    <h3>훅의 문법 — ‘충격 단어 + 브랜드 + 한 줄 반전’</h3>
+    <p>
+      「한국 코스트코가 억울했던 이유」의 첫 화면은 헤드라인 바로 아래에
+      <strong>“비빔밥의 나라 한국인들은”</strong>(자막)을 띄우고, 바로 ‘한복 입은 인물’ 밈 컷을 붙인다. 「40년전 빠꾸없던 한국의 딸기 개발자」는
+      “시판 딸기잼을 먹고 개빡쳐버리는데”로 시작해 ‘40년 전 개발자가 만든 딸기잼’ 서사로 넘어가고, 「혼나는 중이라는 이삭토스트」는
+      “이삭토스트는 특이하게”로 시작한다. 제목에서 이미 결론을 던지고(‘억울했던 이유’, ‘영업기밀 유출된’, ‘해킹당해버린’), 본문 자막이 그 이유를 30~40초 안에 압축한다.
+      글자 수는 30~40초 분량을 따라갈 정도로 많고, 컷은 2~4초 간격으로 빠르게 바뀐다.
+    </p>
+    <div class="callout">
+      <span class="ct">제목 공식 — 그대로 복제 가능한 6가지 틀</span>
+      <p>
+        ① [브랜드]가 억울했던 이유 / 당황했던 이유? · ② 영업기밀 (털린·유출된·털려버린) [브랜드] · ③ 해킹(당한·당해버린·성공한) [제품] ·
+        ④ 실시간 (난리났다는·비상이라는·까발려진) [업체/제품] · ⑤ 결국 (팀킬해버린·터져버린·해킹당한) [브랜드] · ⑥ [브랜드]를 제쳐버린 / 털어버린 [브랜드].
+        여기에 ‘한국인들이 / 한국인들 때문에 / 한국에서’ 같은 국가 비교 프레임을 끼워 넣는다.
+      </p>
+    </div>
+
+    <h3>수익화 — 조회가 아니라 ‘상품 카드’에 걸린 구조</h3>
+    <p>
+      영상 페이지에서 확인되는 상품은 모두 쿠팡 판매처로 표시된다(‘판매처: 쿠팡!’). 스레드에서 운영자가 말한
+      “제품 소개해서 매출 수수료 받는 쇼츠”와 같은 구조다. 3번 글감 ‘영업기밀 유출된 치즈스틱’은 “롯데리아 치즈스틱을 싸게 먹는다는 꿀팁을 풀면서
+      제품 판매를 유도”한 뒤 “이거 파는 사장님한테 광고 2건”을 받았다고 하며, 이 영상은 좋아요 9.5만으로 채널에서 가장 많은 좋아요를 받았다.
+      ‘이삭토스트’·‘동원참치’ 영상에는 ‘유료 프로모션 포함’ 표시가 붙어 유료 광고 집행도 확인된다.
+    </p>
+    <p>
+      공개된 자동화 공정(2026-09~10 검색 색인 글)은 <strong>Claude로 대본 → 쿠팡 소재 이미지 캡처 → AI 목소리 → 자동 자막 → CapCut 업로드 → 20분 검수</strong>로 요약된다.
+      운영자는 “맛있는친구들 쇼핑쇼츠 + Claude 조합” 덕에 “기존 6시간 작업을 1시간 내외로 끝낸다”(2026-10-02)고 썼다.
+      다만 이 자동화 툴(‘숏컷’)은 본인도 운영하며 체험권을 프로필 인포크링크로 안내하고 있어, 스레드 글 자체가 <strong>툴 홍보·유입 퍼널</strong> 역할도 겸한다.
+    </p>
+  </section>
+
+  <!-- ───────────── 5. 벤치마킹 ───────────── -->
+  <section id="benchmark">
+    <span class="sec-label">05 · BENCHMARK</span>
+    <h2>벤치마킹 적용 포인트</h2>
+
+    <div class="grid-2">
+      <div class="vs-box good">
+        <h4>바로 가져올 것</h4>
+        <ul>
+          <li><b>소재는 ‘모두가 아는 먹거리 브랜드’.</b> 낯선 전문 지식 대신 코스트코·롯데리아·맘스터치·두쫀쿠처럼 이미 검색되는 이름을 쓴다.</li>
+          <li><b>제목은 충격 단어 1개 + 브랜드 1개 + 물음표/이유.</b> 6가지 제목 틀 중 골라 쓰면 기획 비용이 거의 사라진다.</li>
+          <li><b>영상과 상품을 같은 것으로 묶는다.</b> 딸기 개발자 → 딸기잼, 승제쌤 → 왕만두, 코스트코 → 피스타치오 크림. 소구점이 곧 상품 카드다.</li>
+          <li><b>30~40초, 2~4초 컷, 번인 자막.</b> 무음 시청에서도 이야기가 100% 읽힌다.</li>
+          <li><b>시리즈 문법을 고정.</b> 상단 배너·태그 블록·헤드라인·자막·상품 카드의 5층 레이아웃을 템플릿으로 두고 색·소재만 바꾼다.</li>
+        </ul>
+      </div>
+      <div class="vs-box bad">
+        <h4>주의해서 볼 것</h4>
+        <ul>
+          <li><b>수익·조회 인증은 자기 보고.</b> “반년 2억”, “딸기개발자 1300만원”, “총 2000가까이”는 산정 근거가 없다.</li>
+          <li><b>쇠퇴 곡선이 뚜렷하다.</b> 최근 확인된 업로드(2026-09~12)는 2~4만 회대에 머물고, 500만 회 이상은 2025-11~2026-05 사이에 몰려 있다.</li>
+          <li><b>AI 라벨·유료 프로모션 표시.</b> AI 이미지·합성 음성·유료 광고는 플랫폼 표시가 필요하고, ‘사기였음’처럼 표현이 센 제목은 광고·수익 정책 리스크가 있다.</li>
+          <li><b>타인 브랜드·인물 이름 사용.</b> ‘영업기밀·해킹’ 프레임은 사실이 아닐 수 있어 명예·상표 리스크 검토가 필요하다.</li>
+          <li><b>툴 홍보와 실제 사례의 경계.</b> 스레드 상당수 글이 자동화 툴 체험권·강의 링크로 이어진다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>같은 리소스로 바로 해볼 3가지</h3>
+    <div class="grid-3">
+      <div class="icard">
+        <div class="n">PLAY 01</div>
+        <h4>‘내 분야의 억울한 X’ 시리즈</h4>
+        <p>브랜드는 그대로 두고 내 카테고리(예: 일·돈·건강·여행)의 친숙한 대상으로 제목 틀만 치환. 제목 10개를 먼저 뽑고 그중 3개만 만든다.</p>
+      </div>
+      <div class="icard">
+        <div class="n">PLAY 02</div>
+        <h4>글감 1개 → 상품 카드 1개</h4>
+        <p>대본을 쓰기 전에 연결할 상품·제휴 링크를 먼저 정한다. 상품 소구점에서 거꾸로 이야기(공감 → 꿀팁 → 판매 유도)를 만든다.</p>
+      </div>
+      <div class="icard">
+        <div class="n">PLAY 03</div>
+        <h4>첫 3초 문장을 받아 적기</h4>
+        <p>주간 루틴대로 조회가 터진 영상의 첫 3초 문장을 모아 두고, 구조만 바꿔 상품을 끼워 넣는다. 지속률을 보고 다음 주에 하나만 고친다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 6. 확인 한계 ───────────── -->
+  <section id="limits">
+    <span class="sec-label">06 · LIMITS</span>
+    <h2>확인 한계 — 비로그인으로 본 범위</h2>
+    <ul style="font-size:15.5px;line-height:1.8;padding-left:20px;">
+      <li><b>스레드 @short_tuber:</b> 비로그인 프로필에서 고정 글 1편 + 최근 글 7편(2026-12-16~12-31)만 노출됐고, 스크롤해도 “로그인하여 short_tuber님의 소식을 더 확인해보세요” 벽에 막혔다. 2026-12-31 3편째 글의 댓글 2개, 2편째 댓글 1개는 열람 불가. ‘답글’ 탭에서 공개된 답글 몇 개만 확인했다.
+      <li><b>과거 스레드 글:</b> 2026-04~10 사이 글(자동화 공정·주간 루틴·떡상 4공식)은 웹 검색 색인 발췌로 보강했다. 본문 전체·반응 수치는 확인하지 못했다.
+      <li><b>유튜브:</b> 쇼츠 탭 84편 제목·조회수는 전부 확인했으나, 84편 각각의 공개일·길이·좋아요·상품 카드는 대표 9편만 직접 열어 확인했다. 자동 생성 자막(한국어)은 비로그인 요청에 빈 응답이 와 전문 스크립트를 얻지 못했고, 훅 문장은 화면 스크린샷과 번인 자막에서 읽었다.
+      <li><b>채널의 다른 탭:</b> ‘커뮤니티’ 탭과 재생목록은 채널에 노출되지 않거나 확인하지 않았다. 총 조회수 131,273,052는 채널 ‘정보’ 표시값이다.
+      <li><b>수익 수치:</b> 스레드에 적힌 2억·6500만·1300만원·2000만원은 운영자 자기 보고로, 검증되지 않았다.
+    </ul>
+  </section>
+
+  <div class="foot">
+    <h3>Sources &amp; Links</h3>
+    <p>유튜브 채널 ‘맛있는 친구들’ — <a href="https://youtube.com/@yummyknow-x1x" target="_blank" rel="noopener">https://youtube.com/@yummyknow-x1x</a></p>
+    <p>스레드 ‘숏튜버’ — <a href="https://www.threads.com/@short_tuber" target="_blank" rel="noopener">https://www.threads.com/@short_tuber</a></p>
+    <p>2026-12-31 글 「2027년 내 채널 쇼츠 수익top3」 — <a href="https://www.threads.com/@short_tuber/post/DhlnwFXAVJH" target="_blank" rel="noopener">threads.com/@short_tuber/post/DhlnwFXAVJH</a></p>
+    <p>대표 쇼츠 — <a href="https://www.youtube.com/shorts/rGFXQlS9Cp4" target="_blank" rel="noopener">한국 코스트코가 억울했던 이유</a> · <a href="https://www.youtube.com/shorts/PFvCfu1ECK4" target="_blank" rel="noopener">한국 코스트코가 당황했던 이유?</a> · <a href="https://www.youtube.com/shorts/g7cxCPWMI5M" target="_blank" rel="noopener">영업기밀 유출된 치즈스틱</a> · <a href="https://www.youtube.com/shorts/onjVWrO2_5E" target="_blank" rel="noopener">40년전 빠꾸없던 한국의 딸기 개발자</a></p>
+    <p>기준일 2026-12-31 · 비로그인 브라우저 열람 · 구분 학습·서재.</p>
+    <div class="back">
+      <a class="btn btn-ghost" href="#top">↑ 맨 위로</a>
+      <a class="btn btn-ghost" href="../index.html">아카이브 목록</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

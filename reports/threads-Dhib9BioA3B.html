@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>학원 수강료 15만 원 → 25만 원, 10만 원 차이를 설명하게 만드는 법 — 광고비 0원으로 신규 고객 30명 모집하기 일곱 번째 이야기 (@9jodaejang)</title>
+<meta name="description" content="@9jodaejang가 2026-12-30에 올린 9편 스레드 — &lsquo;옆 학원은 15만 원, 우리 학원은 25만 원&rsquo;이라는 질문에서 25만 원 수업 설계 5가지, 블로그 글 4편, 가격 인상의 본질과 숙제 3가지를 정리한 매거진 리포트.">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#111820;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A939C;
+    --paper:#F9F7F2;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#1E5F5B;
+    --accent-soft:#E3EFEC;
+    --accent-line:#C5DBD6;
+    --blue:#3556C9;
+    --blue-soft:#E8ECFA;
+    --teal:#0E645B;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --rose:#8A2C1C;
+    --rose-soft:#FBF0EC;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,23,32,.04), 0 8px 24px -12px rgba(16,23,32,.14);
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;color-scheme:light;}
+  body{
+    margin:0;overflow-wrap:break-word;word-break:keep-all;
+    background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:16.5px;line-height:1.78;letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CBE0DC;}
+  .shell{max-width:812px;margin:0 auto;padding:0 22px 96px;}
+  @media(max-width:520px){ .shell{padding:0 18px 72px;} }
+
+  .hero{padding:52px 0 0;}
+  .kicker{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 20px;
+  }
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
+  .kicker b{color:var(--accent);font-weight:700;}
+  h1{
+    font-size:clamp(27px,6.4vw,43px);line-height:1.24;letter-spacing:-0.036em;
+    font-weight:800;color:var(--ink);margin:0 0 6px;text-wrap:balance;
+  }
+  h1 .thin{
+    display:block;font-weight:650;font-size:clamp(17px,4vw,23px);
+    line-height:1.48;letter-spacing:-0.028em;color:var(--ink-2);margin-top:12px;
+  }
+  .rule{height:1px;background:var(--line);margin:24px 0 20px;}
+  .deck{font-size:clamp(16px,3.7vw,18px);color:var(--muted);margin:0 0 24px;max-width:64ch;}
+  .deck strong{color:var(--ink-2);font-weight:650;}
+  .metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;}
+  .metabar li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .metabar li span{color:var(--muted-2);font-size:11.5px;letter-spacing:.03em;}
+  .metabar li.hot{background:var(--accent-soft);border-color:var(--accent-line);color:#143F3C;}
+  .metabar li.hot span{color:var(--accent);}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.01em;padding:12px 20px;border-radius:11px;
+  }
+  .cta .arw{font-size:15px;opacity:.75;}
+
+  .toc-wrap{
+    position:sticky;top:0;z-index:20;background:rgba(249,247,242,.96);
+    backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);margin:32px -22px 0;padding:0 22px;
+  }
+  @media(max-width:520px){ .toc-wrap{margin:28px -18px 0;padding:0 18px;} }
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none;-ms-overflow-style:none;}
+  .toc::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:550;color:var(--muted);
+    padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .toc a:hover{background:#fff;color:var(--ink);border-color:var(--line);}
+  .toc a b{font-variant-numeric:tabular-nums;color:var(--muted-2);font-weight:600;margin-right:5px;font-size:11.5px;}
+
+  section{margin:62px 0 0;scroll-margin-top:74px;}
+  .sec-head{margin:0 0 20px;}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(21px,4.8vw,27px);line-height:1.34;letter-spacing:-0.032em;font-weight:750;color:var(--ink);margin:0;text-wrap:balance;}
+  h2 + .sub{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:62ch;}
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:30px 0 10px;}
+  p{margin:0 0 16px;}
+  p.lead{font-size:17px;}
+
+  .tldr{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 26px 12px;margin-top:42px;position:relative;overflow:hidden;
+  }
+  .tldr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  @media(max-width:520px){ .tldr{padding:24px 20px 8px;} }
+  .tldr h2{font-size:clamp(19px,4.4vw,23px);}
+  .tldr .timepk{
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--accent);text-transform:uppercase;display:block;margin-bottom:7px;
+  }
+  .tldr ol{list-style:none;counter-reset:t;margin:18px 0 0;padding:0;}
+  .tldr li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;
+    border-bottom:1px dashed var(--line);margin-bottom:18px;
+  }
+  .tldr li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:14px;}
+  .tldr li::before{
+    content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;
+  }
+  .tldr li b{color:var(--ink);font-weight:700;}
+  .tldr li em{font-style:normal;color:var(--accent);font-weight:700;}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;}
+  @media(min-width:620px){ .metrics{grid-template-columns:repeat(5,1fr);} }
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    box-shadow:var(--shadow);
+  }
+  .metric .num{
+    font-family:var(--mono);font-size:clamp(19px,4.8vw,24px);font-weight:700;color:var(--ink);
+    letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;
+  }
+  .metric .lab{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;display:block;}
+  .metric.hl .num{color:var(--accent);}
+
+  figure.art{margin:0 0 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow);}
+  figure.art svg{display:block;width:100%;height:auto;}
+  figure.art figcaption{font-size:12.5px;color:var(--muted-2);line-height:1.62;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  figure.art figcaption b{color:var(--muted);font-weight:600;}
+
+  code{font-family:var(--mono);font-size:.88em;background:#F1EEE7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3B3026;}
+
+  blockquote{margin:0 0 18px;padding:20px 22px;background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:0 13px 13px 0;}
+  blockquote p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);letter-spacing:-0.02em;}
+  blockquote p:last-of-type{margin-bottom:0;}
+  blockquote footer{font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;margin-top:10px;}
+  blockquote.answer{border-left-color:var(--accent);}
+  blockquote.slide{border-left-color:var(--blue);background:#F8F9FE;border-color:#DCE1F4;}
+  blockquote .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-bottom:10px;}
+  blockquote.slide .tag{color:#233E9C;background:var(--blue-soft);}
+  blockquote .line{display:block;}
+  blockquote .fine{font-size:13px;color:var(--muted);line-height:1.7;}
+
+  .pull{margin:26px 0;padding:22px 24px;background:var(--ink);border-radius:14px;color:#F3EFE7;}
+  .pull p{margin:0;font-size:clamp(18px,4.2vw,21px);line-height:1.55;font-weight:650;letter-spacing:-0.03em;}
+  .pull cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:#B9B2A5;letter-spacing:0;}
+
+  .callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px 6px;box-shadow:var(--shadow);margin:22px 0 6px;}
+  .callout.teal{background:#F7FBF9;border-color:#D6E7E3;}
+  .callout.soft{background:#FDF8F5;border-color:#EEDCD5;}
+  .callout.amber{background:#FDF9F1;border-color:#EEDFC4;}
+  .callout.blue{background:#F8F9FE;border-color:#DCE1F4;}
+  .callout h3{margin:0 0 10px;font-size:15.5px;}
+  .callout.teal h3{color:#143F3C;}
+  .callout.soft h3{color:var(--rose);}
+  .callout.amber h3{color:#6E470D;}
+  .callout.blue h3{color:#233E9C;}
+  .callout p{font-size:15px;line-height:1.72;}
+  .callout p:last-child{margin-bottom:14px;}
+  .callout .small{font-size:13px;color:var(--muted);}
+
+  .cols{display:grid;gap:12px;margin:22px 0 6px;}
+  @media(min-width:640px){ .cols{grid-template-columns:1fr 1fr;} }
+  .col-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;box-shadow:var(--shadow);}
+  .col-card.old{border-top:3px solid var(--muted-2);}
+  .col-card.next{border-top:3px solid var(--blue);}
+  .col-card h3{margin:0 0 4px;font-size:16px;}
+  .col-card .tagl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:6px;}
+  .col-card ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;line-height:1.72;}
+  .col-card li{margin-bottom:6px;}
+
+  ol.theses{list-style:none;counter-reset:th;margin:22px 0 0;padding:0;}
+  ol.theses li{counter-increment:th;position:relative;padding:0 0 20px 46px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  ol.theses li:last-child{border-bottom:0;margin-bottom:0;}
+  ol.theses li::before{
+    content:counter(th,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;
+  }
+  ol.theses li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:-0.02em;margin-bottom:5px;}
+  ol.theses li p{font-size:15.3px;line-height:1.74;margin:0 0 8px;}
+  ol.theses li p:last-child{margin-bottom:0;}
+  ol.theses li .q{font-size:14.6px;color:var(--ink);background:#FBFAF6;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0 0;line-height:1.72;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;padding:0;list-style:none;}
+  .chips li{font-size:12.5px;font-weight:600;color:#143F3C;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 11px;}
+  .chips.blue li{color:#233E9C;background:var(--blue-soft);border-color:#DCE1F4;}
+  .chips.plain li{color:var(--muted);background:#fff;border-color:var(--line);}
+
+  /* ── type specimen ── */
+  .specimen{
+    --base:40px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px 18px;box-shadow:var(--shadow);margin:16px 0 22px;
+  }
+  @media(max-width:480px){ .specimen{--base:28px;padding:16px 16px 14px;} }
+  .specimen .sp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted-2);text-transform:uppercase;margin-bottom:14px;}
+  .specimen .sp-head b{color:var(--blue);font-weight:700;}
+  .specimen .sp-rule{height:1px;background:var(--line);margin:0 0 14px;}
+  .specimen .t1,.specimen .t2,.specimen .t3{margin:0;letter-spacing:-0.02em;line-height:1.5;}
+  .specimen .t1{font-size:var(--base);font-weight:800;color:#111820;}
+  .specimen .t2{font-size:calc(var(--base) * .6);font-weight:600;color:var(--blue);}
+  .specimen .t3{font-size:calc(var(--base) * .35);color:var(--ink-2);}
+  .specimen .sp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+  .specimen .sp-foot b{font-weight:650;color:var(--ink-2);}
+  .specimen.after .t3{line-height:1.5;}
+  .specimen.before .t3{line-height:1.1;letter-spacing:0;}
+
+  /* ── bars ── */
+  .bars{margin:18px 0 20px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);}
+  .bar{display:grid;grid-template-columns:minmax(96px,128px) 1fr;align-items:center;gap:12px;margin-bottom:10px;}
+  .bar:last-child{margin-bottom:0;}
+  .bar .bl{font-size:13.5px;color:var(--ink-2);font-weight:600;letter-spacing:-0.01em;}
+  .bar .bl span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted-2);font-weight:500;text-transform:uppercase;}
+  .bar .track{background:#EDF0F8;border-radius:7px;height:28px;overflow:hidden;}
+  .bar .fill{display:flex;align-items:center;justify-content:flex-end;height:100%;background:var(--blue);border-radius:7px;color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:700;padding-right:9px;min-width:38px;}
+
+  /* ── before/after text compare ── */
+  .compare{display:grid;gap:12px;margin:18px 0 20px;}
+  @media(min-width:640px){ .compare{grid-template-columns:1fr 1fr;} }
+  .cmp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow);}
+  .cmp .ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted-2);margin-bottom:12px;}
+  .cmp .badge{font-weight:700;font-size:11px;letter-spacing:.08em;border-radius:999px;padding:2px 10px;}
+  .cmp.before{border-top:3px solid #C9B9B2;background:#FDFBFA;}
+  .cmp.before .badge{background:var(--rose-soft);color:var(--rose);}
+  .cmp.after{border-top:3px solid var(--blue);background:#F8F9FE;}
+  .cmp.after .badge{background:var(--blue-soft);color:#233E9C;}
+  .cmp .txt{font-size:15px;color:var(--ink);}
+  .cmp.before .txt{line-height:1.1;letter-spacing:0;}
+  .cmp.after .txt{line-height:1.5;letter-spacing:-0.02em;}
+
+  /* ── gauges ── */
+  .gauges{display:grid;gap:12px;margin:18px 0 22px;}
+  @media(min-width:640px){ .gauges{grid-template-columns:1fr 1fr;} }
+  .gauge{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;box-shadow:var(--shadow);}
+  .gauge .gtop{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;color:var(--ink);}
+  .gauge .gtop span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted-2);font-weight:500;text-transform:uppercase;}
+  .gauge .gnum{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px;}
+  .gauge .gnum b{font-family:var(--mono);font-size:34px;line-height:1;letter-spacing:-0.04em;color:var(--blue);font-weight:700;}
+  .gauge .gnum span{font-size:12.5px;color:var(--muted);}
+  .gauge .gscale{position:relative;height:6px;background:#E9EDF8;border-radius:3px;margin:0 0 8px;}
+  .gauge .gscale i{position:absolute;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 1px 4px rgba(16,23,32,.25);transform:translateX(-50%);}
+  .gauge .glab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted-2);}
+
+  /* ── font pair cards ── */
+  .pairs{display:grid;gap:12px;margin:18px 0 20px;}
+  .pair{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;box-shadow:var(--shadow);position:relative;}
+  .pair .pno{position:absolute;right:18px;top:18px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--blue);background:var(--blue-soft);border-radius:7px;padding:2px 8px;}
+  .pair h3{margin:0 0 2px;font-size:19px;letter-spacing:-0.03em;}
+  .pair h3 .plus{color:var(--blue);font-weight:600;padding:0 2px;}
+  .pair .prole{font-size:13px;color:var(--blue);font-weight:650;margin:0 0 8px;letter-spacing:-0.01em;}
+  .pair p{font-size:14.6px;line-height:1.7;margin:0 0 8px;color:var(--ink-2);}
+  .pair .sample{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px;}
+  .pair .sample span{border:1px solid var(--line);background:#FBFAF6;border-radius:8px;padding:4px 10px;font-size:12.5px;color:var(--muted);}
+  .pair .sample b{font-weight:600;color:var(--ink);}
+
+  /* ── license list ── */
+  .lic{margin:0 0 16px;padding:0;list-style:none;}
+  .lic li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:8px;font-size:14.3px;line-height:1.68;}
+  .lic li b{color:var(--ink);font-weight:700;}
+  .lic li .ok{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#14532D;background:#E7F4EA;border:1px solid #CBE5D2;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap;}
+
+  .hr-orn{text-align:center;margin:56px 0 40px;color:var(--line-strong);font-size:12px;letter-spacing:.5em;}
+  .foot{border-top:1px solid var(--line);padding-top:26px;}
+  .foot h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:0 0 14px;}
+  .foot dl{margin:0 0 18px;font-size:14px;line-height:1.7;}
+  .foot dt{font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.02em;margin-top:12px;}
+  .foot dd{margin:3px 0 0;color:var(--muted);}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid #B7D3CE;}
+  .foot .fine{font-size:12.5px;color:var(--muted-2);line-height:1.68;margin:0 0 9px;}
+
+  @media(min-width:700px){ .toc{flex-wrap:wrap;row-gap:2px;} section{scroll-margin-top:112px;} }
+
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.6;}
+    .toc-wrap,.cta{display:none !important;}
+    .shell{max-width:none;padding:0;}
+    .tldr,blockquote,.callout,figure.art,.metric,.specimen,.bars,.cmp,.gauge,.pair,.lic li{box-shadow:none;}
+    section{margin-top:28pt;scroll-margin-top:0;}
+    h2{break-after:avoid;}
+    blockquote,.callout,figure.art,.specimen,.bars,.cmp,.gauge,.pair,.lic li{break-inside:avoid;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="kicker">
+    <span>스레드 리포트</span><span class="dot"></span>
+    <b>@9jodaejang</b><span class="dot"></span>
+    <span>2026-12-30</span>
+  </div>
+  <h1>학원 수강료 15만 원 → 25만 원, 10만 원 차이를 설명하게 만드는 법
+    <span class="thin">&ldquo;옆 학원은 15만 원이라며?&rdquo;에서 출발한 25만 원짜리 수업 설계 &middot; 블로그 글 4편 &middot; 숙제 3가지 &mdash; 광고비 0원으로 신규 고객 30명 모집하기 일곱 번째 이야기, 작성자 답글 8편을 포함한 9편 전문</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="deck"><strong>@9jodaejang</strong>(표시 이름 구조대장 | 고객을 모으는 글쓰기 &middot; 팔로워 4,569명 &middot; 토픽 AI&middot;마케팅인사이트)가 2026-12-30 00:49:08 KST에 올린 <strong>9편짜리 텍스트 스레드</strong>입니다. &ldquo;옆 학원은 월 15만 원을 받는데 우리 학원은 월 25만 원을 받고 싶으시다고요?&rdquo;라는 질문 하나에서 출발해, 그 10만 원의 차이를 고객이 스스로 설명하게 만드는 수업 설계와 블로그 글 4편, 오늘 적어볼 숙제 3가지까지를 39초 사이에 이어 올렸습니다. 이미지&middot;영상&middot;해시태그&middot;외부 링크 없이 글만으로 이어집니다.</p>
+  <ul class="metabar">
+    <li><span>조회</span> 1.6천회</li>
+    <li><span>좋아요</span> 2</li>
+    <li><span>댓글</span> 8</li>
+    <li><span>리포스트</span> 3</li>
+    <li><span>공유</span> 3</li>
+    <li class="hot"><span>확인</span> 2026-12-30 16:51~16:53 KST</li>
+  </ul>
+  <a class="cta" href="https://www.threads.com/@9jodaejang/post/Dhib9BioA3B" target="_blank" rel="noopener">원문 스레드 열기 <span class="arw">↗</span></a>
+</header>
+
+<div class="toc-wrap">
+  <nav class="toc" aria-label="목차">
+    <a href="#tldr"><b>01</b>30초 요약</a>
+    <a href="#map"><b>02</b>스레드 9편</a>
+    <a href="#question"><b>03</b>질문 하나</a>
+    <a href="#design"><b>04</b>25만 원 수업</a>
+    <a href="#content"><b>05</b>블로그 4편</a>
+    <a href="#price"><b>06</b>본질과 가격</a>
+    <a href="#author"><b>07</b>숙제&middot;작성자</a>
+    <a href="#text"><b>08</b>원문 전문</a>
+  </nav>
+</div>
+
+<section id="tldr" class="tldr">
+  <span class="timepk">30초 핵심 요약</span>
+  <h2>&ldquo;10만 원 차이를 고객이 설명하게 하라&rdquo; &mdash; 가격 인상을 상품&middot;콘텐츠로 푸는 7번째 편</h2>
+  <ol>
+    <li><b>무엇을 올렸나.</b> 구조대장 | 고객을 모으는 글쓰기(<strong>@9jodaejang</strong> &middot; 팔로워 4,569명 &middot; 토픽 AI&middot;마케팅인사이트)가 2026-12-30 <em>00:49:08 KST</em>에 올린 &lsquo;광고비 0원으로 신규 고객 30명 모집하기 <em>일곱 번째 이야기</em>&rsquo;입니다. 본문 1편 + 작성자 답글 8편 = <em>9편</em>을 00:49:08~00:49:47 KST, 39초 사이에 이어 올렸습니다. 2026-12-30 16:51 KST 비로그인 <em>조회 1.6천회 &middot; 좋아요 2 &middot; 댓글 8 &middot; 리포스트 3 &middot; 공유 3</em>. 댓글 8은 모두 작성자 본인 답글입니다.</li>
+    <li><b>질문 하나 &mdash; 10만 원의 차이.</b> &ldquo;학원에 상담을 받으러 온 어머님께서 집에 돌아가 남편에게 &lsquo;옆 학원은 15만 원이라며? 근데 여기는 왜 25만 원이나 해?&rsquo;라는 질문을 받았을 때, 그 10만 원의 차이를 설명할 수 있을까?&rdquo; 이 질문이 스레드 전체의 기준점입니다.</li>
+    <li><b>25만 원짜리 수업 설계.</b> 주 3회 15만 원인 피아노 학원을 예로, 학부모의 공통 고민(&ldquo;집에서는 피아노 앞에 앉히는 것부터 전쟁이에요&rdquo;)에서 출발해 25만 원 수업에 녹여 볼 다섯 가지를 듭니다 &mdash; ① 아이가 좋아하는 곡 기반 <em>개인별 연습 계획</em> ② 집에서 혼자 연습하도록 만든 <em>짧은 시범 영상</em> ③ <em>주 1회 가정 연습 영상 피드백</em> ④ 매월 <em>연주 변화 비교 영상</em> ⑤ <em>월별 성장 보고서</em>. &ldquo;제공할 수 있는 범위와 수익성까지 계산한 뒤, 여기서부터가 진짜 마케팅&rdquo;이라고 말합니다.</li>
+    <li><b>콘텐츠는 블로그 글 4편으로.</b> 대부분은 &ldquo;체계적인 커리큘럼과 차별화된 관리 시스템&rdquo;이라고 홍보하지만, 작성자라면 ① 연습 때문에 매일 싸우는 부모님께 ② 수업이 끝난 뒤에도 연습 영상을 일일이 확인하는 이유 ③ 스스로 연습하기까지의 3개월 ④ 월 성장 보고서 공개 &mdash; 네 편을 발행하겠다고 합니다. 목표는 고객 입에서 &ldquo;여기는 집에서 연습하는 것까지 선생님이 직접 봐주신대 &hellip; 그거 하나만 해결돼도 10만 원 더 낼 만하다&rdquo;는 말이 나오게 만드는 것입니다.</li>
+    <li><b>본질과 숙제 3가지.</b> &ldquo;마케팅을 아무리 잘해도 결국 본질이 받쳐주지 않으면 오래 못 갑니다&rdquo; &mdash; 경쟁 업체보다 수강료를 30% 더 받는다고 가정하고 ① 고객이 그 돈을 더 내고도 해결하고 싶은 문제 ② 내가 추가로 제공할 서비스 ③ 그걸 납득시킬 콘텐츠를 오늘 적어 보라고 합니다. 다음 8편은 &ldquo;가격이 얼마예요?&rdquo; 문의만 오고 등록으로 이어지지 않을 때의 대응법 예고입니다.</li>
+  </ol>
+</section>
+
+<section id="map">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; 스레드 한눈에</span>
+    <h2>00:49:08부터 00:49:47까지, 39초에 이어 올린 9편 &mdash; 본문 1편 + 작성자 답글 8편</h2>
+    <p class="sub">공유 링크 threads.com/share/G-bq63kAo는 본문 Dhib9BioA3B로 연결됩니다. 답글 8편은 모두 같은 작성자가 이어 단 것이고, 마지막 답글은 &lsquo;다음 8편&rsquo;을 예고하며 끝납니다. 아래 시각은 게시물의 &lt;time&gt; 값을 KST로 환산한 것입니다.</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric hl"><span class="num">9편</span><span class="lab">본문 1 + 작성자 답글 8</span></div>
+    <div class="metric hl"><span class="num">39초</span><span class="lab">9편을 이어 올린 시간</span></div>
+    <div class="metric"><span class="num">15→25만</span><span class="lab">질문에 등장한 월 수강료</span></div>
+    <div class="metric"><span class="num">5가지</span><span class="lab">25만 원 수업에 더할 서비스</span></div>
+    <div class="metric"><span class="num">4편</span><span class="lab">블로그에 발행할 글 제목</span></div>
+  </div>
+
+  <ol class="theses">
+    <li><b>01 &middot; 본문 &middot; 00:49:08 KST &middot; Dhib9BioA3B &mdash; 질문 던지기</b>
+      <p>&ldquo;학원 원장님들, 센터 대표님들.&rdquo;로 시작해 15만 원과 25만 원의 차이를 어떻게 접근했는지 알려드리겠다고 엽니다. 일대일 수업료를 50만 원&rarr;80만 원&rarr;150만 원까지 인상하면서도 모집을 조기 마감했다고 말합니다. 조회 1.6천회 &middot; 좋아요 2 &middot; 댓글 8 &middot; 리포스트 3 &middot; 공유 3.</p></li>
+    <li><b>02 &middot; 답글 &middot; 00:49:11 &middot; Dhib9YVoFEH &mdash; 질문 하나</b>
+      <p>상담 온 어머님께서 남편에게 &ldquo;옆 학원은 15만 원이라며? 근데 여기는 왜 25만 원이나 해?&rdquo;라는 질문을 받는 장면을 띄웁니다. &ldquo;그 10만 원의 차이를 설명할 수 있을까요? 저는 이게 정말 중요하다고 생각합니다.&rdquo; 좋아요 1 &middot; 댓글 1.</p></li>
+    <li><b>03 &middot; 답글 &middot; 00:49:14 &middot; Dhib9v1oCXh &mdash; &lsquo;다른 곳에서는 이렇게까지&rsquo;</b>
+      <p>교육사업을 처음 시작할 때 &ldquo;내 수업을 듣기 위해 돈을 지불한 사람들이 &lsquo;다른 곳에서는 이렇게까지 안 해주던데?&rsquo;라는 생각을 하게 만들려면?&rdquo;을 고민했다며, 수업 내용부터 사후 관리&middot;오프라인 모임 장소&middot;대접 방식까지 신경 쓰고 그 과정을 콘텐츠로 쌓았다고 합니다. 댓글 1.</p></li>
+    <li><b>04 &middot; 답글 &middot; 00:49:17 &middot; Dhib-EbIAWw &mdash; 피아노 학원으로 가정</b>
+      <p>주변 학원이 주 3회 15만 원을 받는 시장에서 학부모들의 공통 고민(&ldquo;집에서는 피아노 앞에 앉히는 것부터 전쟁이에요&rdquo;)을 찾아, &ldquo;저라면 여기서부터 25만 원짜리 수업을 기획하겠습니다.&rdquo; 댓글 1.</p></li>
+    <li><b>05 &middot; 답글 &middot; 00:49:20 &middot; Dhib-YQIJUW &mdash; 수업에 녹일 5가지</b>
+      <p>개인별 연습 계획 &middot; 짧은 시범 영상 &middot; 주 1회 가정 연습 영상 피드백 &middot; 매월 비교 영상 &middot; 월별 성장 보고서를 예로 듭니다. &ldquo;제공할 수 있는 범위와 수익성까지 계산해서요. 그리고 여기서부터가 진짜 마케팅입니다.&rdquo; 댓글 1.</p></li>
+    <li><b>06 &middot; 답글 &middot; 00:49:28 &middot; Dhib_ahoLY8 &mdash; 블로그 글 4편</b>
+      <p>&ldquo;체계적인 커리큘럼과 차별화된 관리 시스템&rdquo; 같은 홍보 문구를 꼬집고, 대신 블로그에 발행할 글 네 편의 제목을 제시합니다. 댓글 1.</p></li>
+    <li><b>07 &middot; 답글 &middot; 00:49:36 &middot; DhicAaLILXP &mdash; 고객의 입에서 나와야 할 말</b>
+      <p>처음 질문으로 돌아가 고객이 &ldquo;여기는 집에서 연습하는 것까지 선생님이 직접 봐주신대 &hellip; 나는 그거 하나만 해결돼도 10만 원 더 낼 만하다고 생각해&rdquo;라고 말하게 만드는 것이 목표라고 정리합니다. 댓글 1.</p></li>
+    <li><b>08 &middot; 답글 &middot; 00:49:41 &middot; DhicBDMoGxw &mdash; 본질과 가격</b>
+      <p>수강료를 인상할 때마다 &lsquo;주고도 싸게 배웠다는 생각이 들게&rsquo; 하려 했다며, 그 결과물을 결제 전부터 볼 수 있도록 온라인에 쌓아 뒀다고 합니다. 좋아요 1 &middot; 댓글 1.</p></li>
+    <li><b>09 &middot; 답글 &middot; 00:49:47 &middot; DhicBxJoOog &mdash; 숙제 3가지와 다음 8편</b>
+      <p>&ldquo;경쟁 업체보다 수강료를 30% 더 받는다&rdquo;고 가정한 세 가지 질문을 오늘 적어 보라 하고, 다음 8편에서 &ldquo;가격이 얼마예요?&rdquo; 문의만 오는 상황의 대응법을 다루겠다고 예고합니다.</p></li>
+  </ol>
+</section>
+
+<section id="question">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; 출발점</span>
+    <h2>&ldquo;옆 학원은 15만 원이라며? 근데 여기는 왜 25만 원이나 해?&rdquo; &mdash; 10만 원의 차이를 고객이 설명할 수 있는가</h2>
+    <p class="sub">답글 01(00:49:11)은 질문 하나만 던집니다. 학원에 상담을 받으러 온 어머님께서 집에 돌아가 남편에게 받게 될 질문을 상정하고, 그 10만 원의 차이를 설명할 수 있을지 묻습니다.</p>
+  </div>
+
+  <blockquote class="answer">
+    <span class="tag">답글 01 &middot; 2026-12-30 00:49:11 KST</span>
+    <p>우선 질문 하나 드리겠습니다.<br>
+    학원에 상담을 받으러 온 어머님께서<br>
+    집에 돌아가 남편에게 이런 질문을 받습니다.<br>
+    &ldquo;옆 학원은 15만 원이라며?<br>
+    근데 여기는 왜 25만 원이나 해?&rdquo;<br>
+    이때 어머님께서 남편에게<br>
+    그 10만 원의 차이를 설명할 수 있을까요?<br>
+    저는 이게 정말 중요하다고 생각합니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib9YVoFEH" target="_blank" rel="noopener" style="color:#1E5F5B">답글 스레드</a> &middot; 좋아요 1 &middot; 댓글 1</footer>
+  </blockquote>
+
+  <p><strong>리포트 정리.</strong> 이 질문은 스레드 전체의 기준점입니다. 원문은 가격이 높다는 불만을 &lsquo;설득이 부족하다&rsquo;는 문제로 바꾸지 않고, <em>왜 이 수업이 25만 원인지 고객이 남편에게 설명할 수 있게 만들었는가</em>를 먼저 묻습니다. 뒤에 나오는 다섯 가지 서비스와 블로그 글 네 편은 모두 &ldquo;그 10만 원의 차이&rdquo;를 고객의 입으로 말하게 하려는 장치로 이어집니다. 이 장면의 상담 어머님&middot;남편&middot;학원은 원문이 든 가정입니다.</p>
+</section>
+
+<section id="design">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; 상품 설계</span>
+    <h2>&ldquo;다른 곳에서는 이렇게까지 안 해주던데&rdquo; &mdash; 15만 원 시장에서 25만 원 수업을 기획하는 다섯 가지</h2>
+    <p class="sub">답글 02(00:49:14)는 작성자가 교육사업을 시작할 때 고민했던 기준을, 답글 03&middot;04(00:49:17&middot;00:49:20)는 피아노 학원을 예로 든 설계를 풉니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">답글 02 &middot; 2026-12-30 00:49:14 KST</span>
+    <p>제가 처음 교육사업을 시작했을 때<br>
+    굉장히 집요하게 고민했던 게 있습니다.<br>
+    내 수업을 듣기 위해 돈을 지불한 사람들이<br>
+    &lsquo;다른 곳에서는 이렇게까지 안 해주던데?&rsquo;<br>
+    라는 생각을 하게 만들려면<br>
+    어떻게 해야 할까?<br>
+    수업 내용부터 사후 관리,<br>
+    오프라인 모임 장소와 그분들을 대접하는<br>
+    방식까지 하나하나 신경 썼습니다.<br>
+    그리고 실제로 수강생들이 성과를 내기 시작하자<br>
+    그 과정들을 하나씩 콘텐츠로 쌓아갔습니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib9v1oCXh" target="_blank" rel="noopener" style="color:#1E5F5B">답글 스레드</a> &middot; 댓글 1</footer>
+  </blockquote>
+
+  <h3>피아노 학원 시나리오 &mdash; 주 3회 15만 원 옆에서 25만 원을 받으려면</h3>
+  <blockquote>
+    <span class="tag">답글 03 &middot; 2026-12-30 00:49:17 KST</span>
+    <p>제가 피아노 학원을 운영한다고 가정해 볼게요.<br>
+    주변 학원들이 대부분<br>
+    주 3회 수업에 15만 원을 받고 있습니다.<br>
+    그런데 제가 학부모님들과 이야기를 나눠보니<br>
+    공통적으로 이런 고민을 하고 계십니다.<br>
+    &ldquo;학원에서는 연습을 잘한다는데<br>
+    집에서는 피아노 앞에 앉히는 것부터 전쟁이에요.&rdquo;<br>
+    저라면 여기서부터<br>
+    25만 원짜리 수업을 기획하겠습니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib-EbIAWw" target="_blank" rel="noopener" style="color:#1E5F5B">답글 스레드</a> &middot; 댓글 1</footer>
+  </blockquote>
+
+  <p><strong>원문이 든 다섯 가지.</strong> 오르지 않는 쪽이 아니라, 학부모가 이미 겪고 있는 불편(&lsquo;집에서 연습시키기&rsquo;)을 수업 안으로 가져옵니다. 아래 다섯 줄은 답글 04(&lsquo;예를 들어&rsquo;)에 적힌 문장을 그대로 옮긴 것입니다.</p>
+
+  <ul class="lic">
+    <li>&middot; 아이가 좋아하는 곡을 활용한 <b>개인별 연습 계획</b></li>
+    <li>&middot; 집에서 혼자 연습할 수 있도록 만든 <b>짧은 시범 영상</b></li>
+    <li>&middot; <b>주 1회 가정 연습 영상 피드백</b></li>
+    <li>&middot; 매월 아이의 연주 변화가 담긴 <b>비교 영상</b></li>
+    <li>&middot; 학부모님께 전달하는 <b>월별 성장 보고서</b></li>
+  </ul>
+
+  <div class="callout amber">
+    <h3>리포트 해석 &mdash; 서비스 다섯 가지 다음에 &lsquo;수익성 계산&rsquo;이 붙는다</h3>
+    <p>원문은 다섯 가지를 나열한 직후 &ldquo;물론 실제로 제공할 수 있는 범위와 수익성까지 계산해서요. 그리고 여기서부터가 진짜 마케팅입니다&rdquo;라고 잘라 말합니다. 추가 서비스를 마구 얹는 것이 아니라 <strong>감당할 수 있는 범위 안에서 설계한 뒤</strong> 그 내용을 알리는 단계가 뒤따라야 한다는 순서입니다. 이 문장은 원문의 해설이 아니라 리포트가 읽은 구조이며, 어떤 서비스가 실제로 수익이 나는지에 대한 계산이나 사례는 원문에 없습니다.</p>
+  </div>
+</section>
+
+<section id="content">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; 콘텐츠</span>
+    <h2>&ldquo;체계적인 커리큘럼과 차별화된 관리 시스템&rdquo; 대신 &mdash; 블로그에 발행할 글 4편</h2>
+    <p class="sub">답글 05(00:49:28)는 학원들이 흔히 쓰는 홍보 문구를 짚고, 대신 블로그에 쓸 네 편의 글 제목을 제시합니다. 답글 06(00:49:36)은 그 결과를 고객의 입에서 나와야 할 말로 확인합니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">답글 05 &middot; 2026-12-30 00:49:28 KST</span>
+    <p>대부분은 여기까지 기획해 놓고<br>
+    이렇게 홍보합니다.<br>
+    &ldquo;체계적인 커리큘럼과 차별화된 관리 시스템&rdquo;<br>
+    아니, 그렇게 고생해서 만들어놓고<br>
+    왜 이렇게밖에 표현을 못 하십니까. ㅋㅋ<br>
+    저라면 블로그에 이런 글들을 발행하겠습니다.<br>
+    1. 피아노 연습 때문에 매일 아이와 싸우는 부모님들께 드리고 싶은 말씀<br>
+    2. 제가 수업이 끝난 뒤에도 아이들 연습 영상을 일일이 확인하는 이유<br>
+    3. 피아노 앞에 앉기 싫어하던 아이가 스스로 연습하기까지의 3개월<br>
+    4. 매월 학부모님께 보내드리는 피아노 성장 보고서를 공개합니다.<br>
+    실제 수업 장면과 변화 과정까지 함께요.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib_ahoLY8" target="_blank" rel="noopener" style="color:#1E5F5B">답글 스레드</a> &middot; 댓글 1</footer>
+  </blockquote>
+
+  <div class="cols">
+    <div class="col-card old">
+      <span class="tagl">흔한 홍보 &middot; X</span>
+      <h3>&ldquo;체계적인 커리큘럼과 차별화된 관리 시스템&rdquo;</h3>
+      <ul>
+        <li>어느 학원에나 붙일 수 있는 추상적인 표현 (리포트 정리)</li>
+        <li>학부모가 겪는 구체적인 문제는 보이지 않습니다 (리포트 정리).</li>
+        <li>&ldquo;그렇게 고생해서 만들어놓고 왜 이렇게밖에 표현을 못 하십니까. ㅋㅋ&rdquo;</li>
+      </ul>
+    </div>
+    <div class="col-card next">
+      <span class="tagl">원문이 권한 것 &middot; ✓</span>
+      <h3>학부모의 고민을 제목으로 만든 블로그 글 4편</h3>
+      <ul>
+        <li>① 매일 연습으로 싸우는 부모님께 드리는 말씀</li>
+        <li>② 수업이 끝난 뒤에도 연습 영상을 확인하는 이유</li>
+        <li>③ 스스로 연습하기까지의 3개월</li>
+        <li>④ 월 성장 보고서 공개 &mdash; 실제 수업 장면&middot;변화 과정과 함께</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>목표는 고객의 입에서 나오는 한 문장</h3>
+  <blockquote>
+    <span class="tag">답글 06 &middot; 2026-12-30 00:49:36 KST</span>
+    <p>자, 다시 처음으로 돌아가 보겠습니다.<br>
+    &ldquo;옆 학원은 15만 원이라며?<br>
+    근데 여기는 왜 25만 원이나 해?&rdquo;<br>
+    &ldquo;여기는 집에서 연습하는 것까지<br>
+    선생님이 직접 봐주신대.<br>
+    나처럼 애랑 매일 싸우던 엄마가 있었는데<br>
+    지금은 애가 알아서 피아노를 친다더라고.<br>
+    나는 그거 하나만 해결돼도<br>
+    10만 원 더 낼 만하다고 생각해.&rdquo;<br>
+    고객의 입에서 이런 말이 나올 수 있도록<br>
+    상품을 기획하고 콘텐츠를 만드는 겁니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/DhicAaLILXP" target="_blank" rel="noopener" style="color:#1E5F5B">답글 스레드</a> &middot; 댓글 1</footer>
+  </blockquote>
+
+  <div class="callout teal">
+    <h3>리포트 해석 &mdash; 블로그 글 네 편이 다섯 가지 서비스와 짝을 이룬다</h3>
+    <p>제목 1은 &lsquo;집에서 피아노 앞에 앉히는 것부터 전쟁&rsquo;이라는 학부모의 고민을 정면으로 다루고, 제목 2와 4는 &lsquo;주 1회 연습 영상 피드백&middot;월별 성장 보고서&rsquo;라는 서비스의 이유를 설명하며, 제목 3은 3개월 변화라는 사례로 결과를 보여 주는 위치입니다. 상품 설명서가 아니라 <strong>학부모가 검색하고 읽을 만한 질문의 형태</strong>로 다시 쓴 셈입니다(리포트 정리).</p>
+  </div>
+</section>
+
+<section id="price">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; 본질과 가격</span>
+    <h2>&ldquo;이 가격을 주고도 싸게 배웠다는 생각이 들게&rdquo; &mdash; 가격 경쟁보다 먼저 챙긴 것</h2>
+    <p class="sub">답글 07(00:49:41)은 수강료 인상을 앞두고 작성자가 스스로에게 물었던 질문과, 마케팅과 본질의 순서를 정리합니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">답글 07 &middot; 2026-12-30 00:49:41 KST</span>
+    <p>제가 수강료를 인상할 때마다<br>
+    항상 했던 고민도 마찬가지였습니다.<br>
+    &lsquo;어떻게 하면 이 가격을 주고도<br>
+    오히려 싸게 배웠다는 생각이 들게 만들 수 있을까?&rsquo;<br>
+    그리고 그 고민의 결과물들을<br>
+    고객이 결제하기 전부터 충분히 볼 수 있도록<br>
+    온라인에 하나씩 쌓아뒀습니다.<br>
+    마케팅을 아무리 잘해도<br>
+    결국 본질이 받쳐주지 않으면 오래 못 갑니다.<br>
+    반대로 본질이 압도적인데<br>
+    그걸 고객에게 제대로 알리는 능력까지 갖췄다면<br>
+    굳이 가격 경쟁을 할 이유가 있을까요?</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/DhicBDMoGxw" target="_blank" rel="noopener" style="color:#1E5F5B">답글 스레드</a> &middot; 좋아요 1 &middot; 댓글 1</footer>
+  </blockquote>
+
+  <div class="pull">
+    <p>&ldquo;마케팅을 아무리 잘해도 결국 본질이 받쳐주지 않으면 오래 못 갑니다.&rdquo;</p>
+    <cite>@9jodaejang &middot; 답글 07 &middot; 2026-12-30 00:49:41 KST</cite>
+  </div>
+
+  <p><strong>리포트 정리.</strong> 앞 절의 콘텐츠 네 편은 &lsquo;황금알&rsquo;이 아니라, 작성자가 &ldquo;고객이 결제하기 전부터 충분히 볼 수 있도록 온라인에 하나씩 쌓아둔&rdquo; 것들의 일부입니다. 이 스레드는 &lsquo;홍보를 잘하는 법&rsquo;이 아니라 &lsquo;가격을 올려도 납득되는 이유를 먼저 만들고, 그것을 보이게 남기는 일&rsquo;을 순서대로 풉니다. 작성자가 말한 수강료 인상 폭(&lsquo;50만 원&rarr;80만 원, 이후 150만 원&rsquo;)은 본문에 적힌 작성자 본인의 서술이며, 이 리포트가 따로 확인한 수치가 아닙니다.</p>
+</section>
+
+<section id="author">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; 숙제&middot;작성자&middot;시리즈</span>
+    <h2>오늘 적어볼 세 가지 질문 &mdash; 그리고 &lsquo;다음 8편&rsquo; 예고</h2>
+    <p class="sub">마지막 편은 경쟁 업체보다 수강료를 30% 더 받는다고 가정하고, 오늘 바로 써 볼 세 가지 질문을 남깁니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">답글 08 &middot; 2026-12-30 00:49:47 KST</span>
+    <p>오늘도 숙제 하나 드리겠습니다.<br>
+    경쟁 업체보다 수강료를 30% 더 받는다고<br>
+    가정해 보세요.<br>
+    1. 고객이 그 돈을 더 내고도 해결하고 싶은<br>
+    문제는 무엇인가?<br>
+    2. 나는 그 문제를 해결하기 위해<br>
+    어떤 서비스를 추가로 제공할 수 있는가?<br>
+    3. 그걸 처음 보는 고객도 납득할 수 있도록<br>
+    어떤 콘텐츠를 만들어야 하는가?<br>
+    이 세 가지를 오늘 꼭 적어보세요.<br>
+    그리고 다음 8편에서는<br>
+    이렇게 열심히 콘텐츠를 만들어놨는데도<br>
+    &ldquo;가격이 얼마예요?&rdquo;<br>
+    라는 문의만 들어오고 등록으로 이어지지 않을 때<br>
+    제가 어떻게 대응하는지 알려드리겠습니다.<br>
+    팔로우하고 기다려주세요.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/DhicBxJoOog" target="_blank" rel="noopener" style="color:#1E5F5B">답글 스레드</a> &middot; 좋아요&middot;댓글 표시 없음</footer>
+  </blockquote>
+
+  <div class="cols">
+    <div class="col-card next">
+      <span class="tagl">숙제 1</span>
+      <h3>고객이 그 돈을 더 내고도 해결하고 싶은 문제는 무엇인가?</h3>
+      <p style="font-size:14.5px;line-height:1.72;">이 스레드의 피아노 학원 예시로 말하면 &lsquo;집에서 아이가 스스로 연습하게 만드는 것&rsquo;입니다.</p>
+    </div>
+    <div class="col-card next">
+      <span class="tagl">숙제 2</span>
+      <h3>나는 그 문제를 해결하기 위해 어떤 서비스를 추가로 제공할 수 있는가?</h3>
+      <p style="font-size:14.5px;line-height:1.72;">다섯 가지 추가 서비스가 이 질문에 대한 작성자의 답입니다.</p>
+    </div>
+    <div class="col-card next">
+      <span class="tagl">숙제 3</span>
+      <h3>그걸 처음 보는 고객도 납득할 수 있도록 어떤 콘텐츠를 만들어야 하는가?</h3>
+      <p style="font-size:14.5px;line-height:1.72;">블로그 글 네 편의 제목이 그 답의 예시입니다.</p>
+    </div>
+  </div>
+
+  <h3>작성자와 계정</h3>
+  <ul class="chips">
+    <li>@9jodaejang</li><li>구조대장 | 고객을 모으는 글쓰기</li><li>팔로워 4,569명</li><li>토픽 AI &middot; 마케팅인사이트</li><li>프로필 링크 litt.ly/9jodaejang</li><li>팔로워 수치: 2026-12-30 16:53 KST</li>
+  </ul>
+  <p>소개 글은 &ldquo;잘 가르치는 능력과 고객을 모으는 능력은 별개입니다. 마케팅 대행사 없이 글쓰기로 연매출 2.9억 실력 있는 선생님들이 제값 받고 오래 가르칠 수 있도록 자기 이름으로 수강생을 모으는 방법을 알려드립니다.&rdquo;입니다. 작성자는 5일 전 글에서 &ldquo;저는 이커머스 관련 교육사업을 운영하고 있습니다. 글쓰기 기반의 마케팅으로 수업료 매출만 월평균 2~3천만 원, 이번 달에는 약 7천만 원을 기록했습니다. 수강생 모집은 매번 조기 마감합니다&rdquo;라고도 썼습니다(좋아요 10 &middot; 공유 4, 2026-12-30 16:53 KST 표시값). 계정 소개와 수치&middot;매출은 모두 작성자가 공개한 자기 서술이며, 이 리포트가 검증한 것이 아닙니다.</p>
+
+  <h3>같은 날 3분 먼저 올린 짝 스레드 &mdash; &lsquo;이미 돈을 지불한 수강생분들&rsquo;</h3>
+  <p>이 스레드와 별개로, 같은 날 2026-12-30 00:45:57 KST에 작성자가 5편짜리 스레드(<a href="https://www.threads.com/@9jodaejang/post/DhiblpNIHrZ" target="_blank" rel="noopener" style="color:#1E5F5B">DhiblpNIHrZ</a>)를 먼저 올렸습니다. &ldquo;학원 원장님들, 센터 대표님들. 제가 마케팅을 그렇게 강조하면서도 정작 제 사업에서 가장 많은 시간을 어디에 쓰고 있는지 아세요? 이미 저한테 돈을 지불한 수강생분들입니다.&rdquo;로 시작해, 사후 관리에 쓰는 시간이 아깝지 않았던 이유와 &ldquo;수강생 한 분 한 분의 성과를 제 사업의 성과라고 생각했다&rdquo;는 이야기로 이어집니다. 마지막 편은 &ldquo;마케팅을 잘할수록 내 상품과 서비스의 민낯도 더 많은 사람에게 드러납니다. 그러니 신규 고객 한 명을 데려오는 일에 진심이신 만큼, 이미 나를 믿고 돈을 지불한 한 사람의 인생에 어떤 변화를 만들어줄 수 있을지에도 진심이셨으면 좋겠습니다&rdquo;로 닫습니다. 2026-12-30 16:52 KST 비로그인 표시값은 조회 <strong>414회</strong> &middot; 좋아요 <strong>3</strong> &middot; 댓글 <strong>4</strong>(작성자 답글 4편)입니다.</p>
+
+  <h3>시리즈 지도 &mdash; 같은 계정의 앞선 글들</h3>
+  <p>&lsquo;광고비 0원으로 신규 고객 30명 모집하기&rsquo; 시리즈는 12월 25일&middot;26일에 시작해 이 글까지 이어졌습니다. 아래 시각&middot;반응 수치는 각 글 페이지와 프로필에서 2026-12-30 16:52~16:54 KST에 본 표시값입니다.</p>
+  <ul class="lic">
+    <li><b>2026-12-25 15:35 KST</b> (5일 전 &middot; 프로필 고정) &mdash; &ldquo;학원 원장님들, 센터 대표님들. 2027년에도 신규 고객 모집 때문에 스트레스받고 싶지 않으시다면 이 글은 꼭 저장해 두세요.&rdquo; 좋아요 48 &middot; 댓글 19 &middot; 리포스트 13 &middot; 공유 42.</li>
+    <li><b>2026-12-26 23:39 KST</b> (DhalmOyIDag, 시리즈의 출발점) &mdash; &ldquo;제가 만약 2027년 1월에 아무런 인지도도 없고 기존 고객도 없는 상태로 학원이나 센터를 개업한다면 첫 고객 30명을 모집하기 위해 어떤 순서로 마케팅을 진행할지 말씀드리겠습니다. 초기 광고비는 0원으로 잡겠습니다.&rdquo; 조회 1만회 &middot; 좋아요 46 &middot; 댓글 13 &middot; 리포스트 7 &middot; 공유 35.</li>
+    <li><b>2026-12-26 23:55 KST</b> (DhaneskIJfC) &mdash; 두 번째 이야기. &ldquo;개업한 지 얼마 되지 않아 고객도 없고 후기도 하나 없는 상황이라면 어떻게 첫 고객을 확보해야 할까요?&rdquo; 좋아요 7 &middot; 댓글 7 &middot; 공유 3.</li>
+    <li><b>2026-12-27 21:52 KST</b> (Dhc-GzgIEaQ) &mdash; 세 번째 이야기. &ldquo;첫 고객을 확보하셨다면 제발 첫 수업부터 기록해 두세요.&rdquo; 좋아요 11 &middot; 댓글 8 &middot; 리포스트 2 &middot; 공유 3.</li>
+    <li><b>2026-12-28 22:50 KST</b> (DhfpmkwiJ_O) &mdash; 다섯 번째 이야기. &ldquo;대표님, 요즘은 상담하러 오신 분들이 그냥 결제부터 하자고 하세요. 정말 신기해요.&rdquo; 좋아요 13 &middot; 댓글 4 &middot; 공유 3.</li>
+    <li><b>2026-12-29 22:58 KST</b> (DhiPRikjtA7) &mdash; 여섯 번째 이야기. &ldquo;오늘은 네이버 지도에 들어가셔서 경쟁 업체에 달린 리뷰를 싹 읽어보세요.&rdquo; 좋아요 5 &middot; 댓글 7 &middot; 공유 3.</li>
+    <li><b>2026-12-30 00:45 KST</b> (DhiblpNIHrZ) &mdash; 번호 없는 짝 스레드 5편(위 절). 조회 414회 &middot; 좋아요 3 &middot; 댓글 4.</li>
+    <li><b>2026-12-30 00:49 KST</b> (Dhib9BioA3B) &mdash; <b>일곱 번째 이야기(이 글)</b>. 조회 1.6천회 &middot; 좋아요 2 &middot; 댓글 8 &middot; 리포스트 3 &middot; 공유 3.</li>
+  </ul>
+  <p class="small" style="font-size:13px;color:var(--muted);">작성자는 1일 전 글에서 &ldquo;이 계정 팔로워 5,000명 될 때까지 업계에서 돈 받고 판매하는 마케팅 노하우들 그냥 무료로 다 풀어보겠습니다&rdquo;라고 썼습니다(좋아요 26 &middot; 댓글 13 &middot; 공유 2, 2026-12-30 16:53 KST 표시값). 이 시리즈가 무료로 풀리는 글인 이유를 설명하는 대목입니다. 네 번째 이야기로 번호가 붙은 글은 이번에 확인한 페이지들에서 찾지 못했습니다.</p>
+
+  <div class="callout">
+    <h3>지표 읽기 &mdash; 올린 지 16시간, 조회 1.6천회 &mdash; 반응은 댓글 8 전부 작성자 답글</h3>
+    <p>이 스레드는 2026-12-30 00:49 KST에 올라와 확인 시점(16:51 KST)에 &lsquo;16시간 전&rsquo;으로 표시됐습니다. 조회 1.6천회에 비해 좋아요 2 &middot; 리포스트 3 &middot; 공유 3으로 낮은 편이고, 댓글 8은 아래에 노출된 작성자 답글 8편과 수가 같습니다. 시리즈 앞선 글들이 좋아요 46(개업 편)&middot;48(고정 글)까지 받은 것과 비교하면 이번 편은 아직 반응이 크지 않습니다. 다만 확인한 시점이 올라온 지 16시간 뒤이고, 비로그인 화면에서는 다른 이용자의 댓글이 따로 보이지 않아 로그인 후의 댓글&middot;반응은 확인하지 못했습니다(리포트 정리).</p>
+  </div>
+</section>
+
+<section id="text">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; 원문 전문</span>
+    <h2>본문 한 편과 작성자 답글 8편 &mdash; 표기를 그대로 옮겼다</h2>
+    <p class="sub">줄바꿈&middot;맞춤법&middot;따옴표&middot;이모지까지 화면 표기를 그대로 옮겼습니다. 각 편의 머리글에는 게시 시각(2026-12-30 KST)과 확인 시점의 반응 표시값을 적었습니다.</p>
+  </div>
+
+  <blockquote>
+    <span class="tag">본문 &middot; @9jodaejang &middot; 2026-12-30 00:49:08 KST &middot; 조회 1.6천회 &middot; 좋아요 2 &middot; 댓글 8 &middot; 리포스트 3 &middot; 공유 3</span>
+    <p>학원 원장님들, 센터 대표님들.<br>
+    옆 학원은 월 15만 원을 받는데<br>
+    우리 학원은 월 25만 원을 받고 싶으시다고요?<br>
+    저는 일대일 수업료를<br>
+    50만 원에서 80만 원, 이후 150만 원까지<br>
+    인상하면서도 모집을 조기 마감했습니다.<br>
+    제가 어떤 식으로 접근했는지 알려드리겠습니다.<br>
+    광고비 0원으로 신규 고객 30명 모집하기<br>
+    일곱 번째 이야기입니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib9BioA3B" target="_blank" rel="noopener" style="color:#1E5F5B">원문 스레드</a> &middot; 텍스트만(이미지&middot;영상 없음)</footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">답글 01 &middot; @9jodaejang &middot; 2026-12-30 00:49:11 KST &middot; 좋아요 1 &middot; 댓글 1</span>
+    <p>우선 질문 하나 드리겠습니다.<br>
+    학원에 상담을 받으러 온 어머님께서<br>
+    집에 돌아가 남편에게 이런 질문을 받습니다.<br>
+    &ldquo;옆 학원은 15만 원이라며?<br>
+    근데 여기는 왜 25만 원이나 해?&rdquo;<br>
+    이때 어머님께서 남편에게<br>
+    그 10만 원의 차이를 설명할 수 있을까요?<br>
+    저는 이게 정말 중요하다고 생각합니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib9YVoFEH" target="_blank" rel="noopener" style="color:#0E645B">답글 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">답글 02 &middot; @9jodaejang &middot; 2026-12-30 00:49:14 KST &middot; 댓글 1</span>
+    <p>제가 처음 교육사업을 시작했을 때<br>
+    굉장히 집요하게 고민했던 게 있습니다.<br>
+    내 수업을 듣기 위해 돈을 지불한 사람들이<br>
+    &lsquo;다른 곳에서는 이렇게까지 안 해주던데?&rsquo;<br>
+    라는 생각을 하게 만들려면<br>
+    어떻게 해야 할까?<br>
+    수업 내용부터 사후 관리,<br>
+    오프라인 모임 장소와 그분들을 대접하는<br>
+    방식까지 하나하나 신경 썼습니다.<br>
+    그리고 실제로 수강생들이 성과를 내기 시작하자<br>
+    그 과정들을 하나씩 콘텐츠로 쌓아갔습니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib9v1oCXh" target="_blank" rel="noopener" style="color:#0E645B">답글 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">답글 03 &middot; @9jodaejang &middot; 2026-12-30 00:49:17 KST &middot; 댓글 1</span>
+    <p>제가 피아노 학원을 운영한다고 가정해 볼게요.<br>
+    주변 학원들이 대부분<br>
+    주 3회 수업에 15만 원을 받고 있습니다.<br>
+    그런데 제가 학부모님들과 이야기를 나눠보니<br>
+    공통적으로 이런 고민을 하고 계십니다.<br>
+    &ldquo;학원에서는 연습을 잘한다는데<br>
+    집에서는 피아노 앞에 앉히는 것부터 전쟁이에요.&rdquo;<br>
+    저라면 여기서부터<br>
+    25만 원짜리 수업을 기획하겠습니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib-EbIAWw" target="_blank" rel="noopener" style="color:#0E645B">답글 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">답글 04 &middot; @9jodaejang &middot; 2026-12-30 00:49:20 KST &middot; 댓글 1</span>
+    <p>예를 들어<br>
+    &middot; 아이가 좋아하는 곡을 활용한 개인별 연습 계획<br>
+    &middot; 집에서 혼자 연습할 수 있도록 만든 짧은 시범 영상<br>
+    &middot; 주 1회 가정 연습 영상 피드백<br>
+    &middot; 매월 아이의 연주 변화가 담긴 비교 영상<br>
+    &middot; 학부모님께 전달하는 월별 성장 보고서<br>
+    이런 것들을 수업에 녹여보는 겁니다.<br>
+    물론 실제로 제공할 수 있는 범위와<br>
+    수익성까지 계산해서요.<br>
+    그리고 여기서부터가 진짜 마케팅입니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib-YQIJUW" target="_blank" rel="noopener" style="color:#0E645B">답글 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">답글 05 &middot; @9jodaejang &middot; 2026-12-30 00:49:28 KST &middot; 댓글 1</span>
+    <p>대부분은 여기까지 기획해 놓고<br>
+    이렇게 홍보합니다.<br>
+    &ldquo;체계적인 커리큘럼과 차별화된 관리 시스템&rdquo;<br>
+    아니, 그렇게 고생해서 만들어놓고<br>
+    왜 이렇게밖에 표현을 못 하십니까. ㅋㅋ<br>
+    저라면 블로그에 이런 글들을 발행하겠습니다.<br>
+    1. 피아노 연습 때문에 매일 아이와 싸우는 부모님들께 드리고 싶은 말씀<br>
+    2. 제가 수업이 끝난 뒤에도 아이들 연습 영상을 일일이 확인하는 이유<br>
+    3. 피아노 앞에 앉기 싫어하던 아이가 스스로 연습하기까지의 3개월<br>
+    4. 매월 학부모님께 보내드리는 피아노 성장 보고서를 공개합니다.<br>
+    실제 수업 장면과 변화 과정까지 함께요.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/Dhib_ahoLY8" target="_blank" rel="noopener" style="color:#0E645B">답글 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">답글 06 &middot; @9jodaejang &middot; 2026-12-30 00:49:36 KST &middot; 댓글 1</span>
+    <p>자, 다시 처음으로 돌아가 보겠습니다.<br>
+    &ldquo;옆 학원은 15만 원이라며?<br>
+    근데 여기는 왜 25만 원이나 해?&rdquo;<br>
+    &ldquo;여기는 집에서 연습하는 것까지<br>
+    선생님이 직접 봐주신대.<br>
+    나처럼 애랑 매일 싸우던 엄마가 있었는데<br>
+    지금은 애가 알아서 피아노를 친다더라고.<br>
+    나는 그거 하나만 해결돼도<br>
+    10만 원 더 낼 만하다고 생각해.&rdquo;<br>
+    고객의 입에서 이런 말이 나올 수 있도록<br>
+    상품을 기획하고 콘텐츠를 만드는 겁니다.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/DhicAaLILXP" target="_blank" rel="noopener" style="color:#0E645B">답글 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">답글 07 &middot; @9jodaejang &middot; 2026-12-30 00:49:41 KST &middot; 좋아요 1 &middot; 댓글 1</span>
+    <p>제가 수강료를 인상할 때마다<br>
+    항상 했던 고민도 마찬가지였습니다.<br>
+    &lsquo;어떻게 하면 이 가격을 주고도<br>
+    오히려 싸게 배웠다는 생각이 들게 만들 수 있을까?&rsquo;<br>
+    그리고 그 고민의 결과물들을<br>
+    고객이 결제하기 전부터 충분히 볼 수 있도록<br>
+    온라인에 하나씩 쌓아뒀습니다.<br>
+    마케팅을 아무리 잘해도<br>
+    결국 본질이 받쳐주지 않으면 오래 못 갑니다.<br>
+    반대로 본질이 압도적인데<br>
+    그걸 고객에게 제대로 알리는 능력까지 갖췄다면<br>
+    굳이 가격 경쟁을 할 이유가 있을까요?</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/DhicBDMoGxw" target="_blank" rel="noopener" style="color:#0E645B">답글 스레드</a></footer>
+  </blockquote>
+
+  <blockquote class="answer">
+    <span class="tag">답글 08 &middot; @9jodaejang &middot; 2026-12-30 00:49:47 KST &middot; 표시값 없음</span>
+    <p>오늘도 숙제 하나 드리겠습니다.<br>
+    경쟁 업체보다 수강료를 30% 더 받는다고<br>
+    가정해 보세요.<br>
+    1. 고객이 그 돈을 더 내고도 해결하고 싶은<br>
+    문제는 무엇인가?<br>
+    2. 나는 그 문제를 해결하기 위해<br>
+    어떤 서비스를 추가로 제공할 수 있는가?<br>
+    3. 그걸 처음 보는 고객도 납득할 수 있도록<br>
+    어떤 콘텐츠를 만들어야 하는가?<br>
+    이 세 가지를 오늘 꼭 적어보세요.<br>
+    그리고 다음 8편에서는<br>
+    이렇게 열심히 콘텐츠를 만들어놨는데도<br>
+    &ldquo;가격이 얼마예요?&rdquo;<br>
+    라는 문의만 들어오고 등록으로 이어지지 않을 때<br>
+    제가 어떻게 대응하는지 알려드리겠습니다.<br>
+    팔로우하고 기다려주세요.</p>
+    <footer>@9jodaejang &middot; <a href="https://www.threads.com/@9jodaejang/post/DhicBxJoOog" target="_blank" rel="noopener" style="color:#0E645B">답글 스레드</a></footer>
+  </blockquote>
+
+  <div class="callout">
+    <h3>댓글 8에 대하여</h3>
+    <p>본문에 표시된 &lsquo;댓글 8&rsquo;은 바로 아래에 노출된 작성자 답글 8편과 수가 같습니다. 비로그인 화면에서는 다른 이용자의 댓글이 따로 보이지 않았고, 로그인해야 볼 수 있는 댓글이 더 있는지는 확인하지 못했습니다. 각 답글에 붙은 &lsquo;댓글 1&rsquo; 표시는 마지막 답글을 뺀 7편에 모두 붙어 있습니다.</p>
+  </div>
+</section>
+
+<div class="hr-orn"><span>◆ ◆ ◆</span></div>
+
+<footer class="foot">
+  <h4>출처와 범위</h4>
+  <dl>
+    <dt>원문</dt>
+    <dd><a href="https://www.threads.com/@9jodaejang/post/Dhib9BioA3B" target="_blank" rel="noopener">threads.com/@9jodaejang/post/Dhib9BioA3B</a> &mdash; 공유 링크 threads.com/share/G-bq63kAo에서 리디렉션(2026-12-30 16:51 KST 확인). 텍스트 9편(본문 1 + 작성자 답글 8). 이미지&middot;영상&middot;해시태그&middot;외부 링크 없음. 답글 ID는 Dhib9YVoFEH &middot; Dhib9v1oCXh &middot; Dhib-EbIAWw &middot; Dhib-YQIJUW &middot; Dhib_ahoLY8 &middot; DhicAaLILXP &middot; DhicBDMoGxw &middot; DhicBxJoOog.</dd>
+    <dt>작성자</dt>
+    <dd>표시 이름 구조대장 | 고객을 모으는 글쓰기 &middot; @9jodaejang &middot; 팔로워 4,569명 &middot; 토픽 AI&middot;마케팅인사이트 &middot; 프로필 링크 litt.ly/9jodaejang &middot; 소개 &ldquo;잘 가르치는 능력과 고객을 모으는 능력은 별개입니다. 마케팅 대행사 없이 글쓰기로 연매출 2.9억 &hellip;&rdquo;</dd>
+    <dt>게시 시각</dt>
+    <dd>본문 2026-12-30 00:49:08 KST(2026-12-29T15:49:08Z) &middot; 답글 8편 00:49:11~00:49:47 KST. 확인 시 페이지에는 본문이 &lsquo;16시간&rsquo; 전으로 표시. 짝 스레드 DhiblpNIHrZ 00:45:57~00:46:15 KST.</dd>
+    <dt>지표</dt>
+    <dd>본문 조회 1.6천회 &middot; 좋아요 2 &middot; 댓글 8 &middot; 리포스트 3 &middot; 공유 3. 답글 좋아요: 01·07 각 1, 나머지 표시 없음. 짝 스레드 조회 414회 &middot; 좋아요 3 &middot; 댓글 4. (2026-12-30 16:51~16:54 KST 비로그인 확인값, 이후 변동 가능)</dd>
+    <dt>연결 링크</dt>
+    <dd>본문&middot;답글에 외부 링크&middot;해시태그&middot;첨부 미디어 없음. 작성자 프로필 링크 litt.ly/9jodaejang은 클릭해 확인하지 않음. 관련 스레드&middot;프로필에 노출된 다른 글은 제목&middot;표시값만 확인.</dd>
+    <dt>정리</dt>
+    <dd>2026-12-30 &middot; 콘텐츠 인사이트 아카이브 &middot; 인사이트 (#마케팅&middot;SNS, #실전사례, #수익화&middot;N잡, #글쓰기&middot;작문)</dd>
+  </dl>
+  <p class="fine">원문 본문&middot;답글&middot;짝 스레드 문구는 표기를 그대로 옮겼습니다(맞춤법&middot;띄어쓰기&middot;특수문자 포함). 3~7절의 해설, &lsquo;리포트 해석&rsquo;&middot;&lsquo;리포트 정리&rsquo; 표시가 붙은 문단, 시리즈 지도는 리포트의 2차 정리이며 원문 주장이 아닙니다.</p>
+  <p class="fine">확인 한계 &mdash; ① 2026-12-30 16:51~16:54 KST 로그아웃 상태에서 확인했으며 지표&middot;표시는 그 시점 값입니다. ② 비로그인 화면에서 다른 이용자의 댓글&middot;로그인 후 반응은 확인하지 못했습니다. ③ 작성자의 팔로워 수&middot;매출&middot;수강료 인상 이력은 프로필과 작성자 글에 적힌 자기 서술이며 이 리포트가 검증하지 않았습니다. ④ 시리즈 앞선 글들의 반응 수치는 각 글 페이지&middot;프로필에 표시된 값만 옮겼고, 모든 답글을 열어 읽지는 않았습니다. ⑤ &lsquo;10만 원 차이를 고객이 설명하게 하라&rsquo;는 접근이 실제 등록&middot;매출로 이어졌는지에 대한 데이터는 원문에 없으며, 이 리포트도 확인하지 않았습니다.</p>
+  <p class="fine">정리 &middot; 콘텐츠 인사이트 아카이브 &middot; 2026-12-30</p>
+</footer>
+
+</div>
+</body>
+</html>

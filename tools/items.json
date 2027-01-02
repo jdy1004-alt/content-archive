@@ -4054,5 +4054,30 @@
   ],
   "url": "https://www.youtube.com/watch?v=1nz2zRNDby8",
   "metrics": "구독자 10.4만 · 139명 착석 · 24시간 라이브"
+ },
+ {
+  "slug": "threads-DhnAHysD42U",
+  "source": "archive/threads-DhnAHysD42U",
+  "kind": "인사이트",
+  "platform": "스레드",
+  "tags": [
+   "AI 활용",
+   "실전사례",
+   "일하는 방식"
+  ],
+  "date": "2027-01-02",
+  "author": "바이브잇지 (@vibe.itji · 팔로워 7,517명)",
+  "title": "‘AI 에이전트 20가지 개념’ — 루프·도구 호출부터 MCP·하네스·프롬프트 인젝션·평가까지, 카드 20장에 도식·코드·표·연습문제",
+  "summary": "바이브잇지(@vibe.itji · 팔로워 7,517명)가 2026-12-31 19:22:07 KST에 올린 캐러셀. 본문은 「2027년 배워야 할 에이전트 개념 20개.」 한 줄이고, 내용은 864×1152 카드 20장에 담겼다(표지에 Aparna Soneja, ‘복사해서 쓰는 코드와 프롬프트, 2027년판’). 카드마다 개념 정의·흐름 도식(그림 N.1)·파이썬 코드·여백 메모·비교표(표 N.1)·연습문제가 같은 틀로 붙는다 — ① 에이전트 루프(max_turns 상한) ② 도구 호출(설명에 언제 쓰는지, 도움 되는 오류) ③ 구조화된 출력(Pydantic 스키마·Literal·None) ④ 컨텍스트 엔지니어링(목표·참고·건드리지 말 것·규칙·완료 조건) ⑤ 컴팩션(오래된 도구 결과 삭제 keep=3→요약→새 컨텍스트) ⑥ 메모리(MEMORY.md) ⑦ RAG(검색 후 파일 이름 대기) ⑧ MCP(stdio 서버·claude mcp add) ⑨ 스킬(SKILL.md name·description) ⑩ 플래닝(PLAN.md→검토→한 단계씩) ⑪ 라우팅(분류 후 안전 경로 human) ⑫ 서브 에이전트(깨끗한 컨텍스트·토큰 약 4배/15배) ⑬ 확인과 재시도(evaluator-optimizer·tries=3) ⑭ 하네스(AGENTS.md) ⑮ 사람 승인(결제·삭제·전송 앞 코드로 확인) ⑯ 프롬프트 인젝션(치명적 삼중주) ⑰ 권한(allow·ask·deny) ⑱ 안전한 재시도(멱등 키·2**n 백오프) ⑲ 프롬프트 캐싱(저장 1.25배·읽기 0.05배, 예시 89% 절감) ⑳ 평가(5회 반복·실패에서 뽑은 20~50개 과제). 공유 링크 threads.com/share/Kidf-c685는 5번째 이미지 단품(Dhm_ouBPb7b)으로 열리고, 전체 글은 @vibe.itji/post/DhnAHysD42U. 2027-01-02 14:52 KST 비로그인 기준 조회 7.6천회·좋아요 196·댓글 6·리포스트 81·공유 130.",
+  "points": [
+   "무엇을 올렸나 — 바이브잇지(@vibe.itji · 팔로워 7,517명 · 바이오 「AI를 쉽게, 내 일에 바로 쓰게 매일 AI 소식과 활용법을 정리합니다 무료 AI 안내서 14종」 · 주제 태그 AI Threads)가 2026-12-31 19:22:07 KST에 올린 이미지 20장 캐러셀. 본문 「2027년 배워야 할 에이전트 개념 20개.」 한 줄, 카드 20장(864×1152 WebP), 표지에 ‘AI 에이전트 20가지 개념’·Aparna Soneja·‘복사해서 쓰는 코드와 프롬프트, 2027년판’. 공유 링크 threads.com/share/Kidf-c685 → @vibe.itji/post/Dhm_ouBPb7b(5번째 이미지 단품, /media), 전체 글 @vibe.itji/post/DhnAHysD42U. 2027-01-02 14:52~14:57 KST 비로그인 조회 7.6천회·좋아요 196·댓글 6(노출 3)·리포스트 81·공유 130.",
+   "1~5장 기본기 — ① 에이전트 루프: 과제→모델→도구→결과→다시 모델, 실행은 코드가 하고 max_turns=8 상한, 표 1.1 ‘단계가 항상 같다=일반 스크립트 / 매번 달라진다=에이전트 루프’ ② 도구 호출: 모델은 이름·입력만 보내고 실행은 코드, description에 ‘언제 쓰는지’까지, 도움 되는 오류(“IDs look like A1”) ③ 구조화된 출력: Pydantic Ticket(order_id·kind Literal·urgent)과 client.messages.parse, stop_reason 확인 ④ 컨텍스트 엔지니어링: 규칙+도구+파일+기록이 한정된 공간을 나눠 씀(컨텍스트 부패), 목표·참고·건드리지 말 것·규칙·완료 조건 프롬프트, 파일은 경로만 ⑤ 컴팩션: clear_old_results(keep=3)로 오래된 tool_result를 “[cleared, call again]”로, 남길 것/버릴 것 요약 프롬프트.",
+   "6~10장 기억과 연결 — ⑥ 메모리: MEMORY.md에 날짜와 사실을 저장(remember/recall), 비밀번호·키·카드 번호·추측은 저장 금지 ⑦ RAG: 단어 겹침 검색으로 DOCS에서 k=2 찾아 프롬프트에 넣고 “Use only the docs above. Name the file. If it is not there, say so.” ⑧ MCP: MCPServer(\"shop\") @mcp.tool() order_status, stdio, pip install mcp·claude mcp add shop -- python server.py, print() 대신 logging ⑨ 스킬: .claude/skills/weekly-report/SKILL.md의 name·description으로 필요할 때만 열림, 500줄 미만·소문자/숫자/하이픈 ⑩ 플래닝: 탐색(읽기만)→PLAN.md(바꿀 것·바꾸지 않을 것·테스트·확신 없는 부분)→내 검토→한 단계씩 구현, 표 10.1 ‘데이터·결제·로그인은 모든 줄 읽기’.",
+   "11~15장 나누기와 통제 — ⑪ 라우팅: read_email로 분류해 handlers[kind]로, urgent·미분류는 human(t) ⑫ 서브 에이전트: .claude/agents/bug-finder.md(Read·Grep·Glob, 읽기 전용), 표 12.1 Anthropic 수치 ‘하나 약 4배·여럿 약 15배 토큰’, 분리된 일에 맞고 의존 단계엔 안 맞음 ⑬ 확인과 재시도: improve(task, write, check, tries=3), check는 평범한 코드(200자·http 링크), 다 실패하면 “Ask a person:” ⑭ 하네스: AGENTS.md에 Commands·Rules·Things that went wrong before, v2.1.277 이상 Claude Code도 읽음 ⑮ 사람 승인: RISKY(cancel_order·send_email·pay)는 gate.py가 input()으로 확인, ‘프롬프트가 아니라 코드에서’.",
+   "16~20장 안전·비용·평가 — ⑯ 프롬프트 인젝션: 비공개 데이터+신뢰할 수 없는 텍스트+빠져나갈 길=치명적 삼중주(Simon Willison), trifecta.py check()가 DANGER/ok ⑰ 권한: .claude/settings.json allow·ask·deny, 거부→질문→허용 순서, Bash 규칙은 문자열 매칭이라 완벽한 벽 아님 ⑱ 안전한 재시도: pay_once(key) 멱등 키 order-A1, retry(tries=4)·sleep(2**n), 결제사도 키 확인 ⑲ 프롬프트 캐싱: cache_control ephemeral, Opus 5.6 가격 저장(5분)1.25배·(1시간)2배·읽기0.05배, 20턴 예시 89% 절감, 512토큰 최소 ⑳ 평가: CASES 3개 각 trials=5 반복 점수, 실패에서 뽑은 과제 20~50개, 표 20.1 4주 계획(1~3→4~10→11~14→15~19쪽). 확인 한계: 비로그인 조회라 댓글 6개 중 3개만 확인, 카드 20장은 컨테이너 글과 제3자 Threads 뷰어의 원본 이미지 주소로 내려받아 직접 읽음, 표지의 Aparna Soneja는 X 원문 이미지와 대조하지 않음."
+  ],
+  "url": "https://www.threads.com/@vibe.itji/post/DhnAHysD42U",
+  "drive": "",
+  "metrics": "조회 7.6천 · 좋아요 196 · 카드 20장"
  }
 ]

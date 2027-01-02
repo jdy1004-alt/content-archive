@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>채팅에 「!in」 한 줄이면 화면 속 자리에 앉는다 — 일본 10.4만 구독자 24시간 '온라인 자습실'의 구조 | 일본 글감 매거진</title>
+<meta name="description" content="일본 유튜브 채널 オンライン作業部屋(구독자 10.4만)이 2026년 9월 5일부터 이어 온 24시간 라이브 자습실. 라이브 채팅에 !in을 치면 화면 속 책상에 이름과 작업명이 붙는다. 2027-01-02 12:48 KST 139명 착석·시청 82명·좋아요 1,974. 명령어, 좌석·포모도로·가상 메뉴, 멤버 전용석, Go 봇+Next.js+Firestore 구조와 개인 개발자 이야기.">
+<meta name="theme-color" content="#F7F5F0">
+<style>
+  :root{
+    --ink:#0E1720;
+    --ink-2:#28323D;
+    --muted:#5F6B78;
+    --muted-2:#8A929B;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --line:#E6E0D4;
+    --line-strong:#D9D1C0;
+    --accent:#3E4C7C;
+    --accent-soft:#E8EAF2;
+    --teal:#0F6B62;
+    --teal-soft:#E3F0EE;
+    --amber:#8A5A12;
+    --amber-soft:#F8EEDF;
+    --serif:"Hahmlet","Noto Serif KR","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --shadow:0 1px 2px rgba(14,23,32,.04),0 10px 26px -14px rgba(14,23,32,.16);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;
+    overflow-wrap:break-word;
+    background:var(--paper);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.8;
+    letter-spacing:-0.011em;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  ::selection{background:#DDE1F0;}
+
+  .page{max-width:820px;margin:0 auto;padding:0 24px 88px;}
+  @media(max-width:560px){ .page{padding:0 18px calc(64px + env(safe-area-inset-bottom));} }
+
+  .masthead{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;
+    padding:22px 0 12px;border-bottom:2px solid var(--ink);
+    font-size:11.5px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
+  }
+  .masthead .issue{color:var(--accent);letter-spacing:.07em;}
+
+  .hero{padding:32px 0 28px;border-bottom:1px solid var(--line);}
+  .kicker{
+    display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;
+    letter-spacing:.09em;color:var(--accent);background:var(--accent-soft);
+    padding:5px 10px;border-radius:5px;margin-bottom:16px;
+  }
+  h1{
+    font-family:var(--serif);font-size:clamp(26px,5.2vw,41px);line-height:1.26;
+    letter-spacing:-0.035em;font-weight:800;color:var(--ink);margin:0 0 12px;
+    text-wrap:balance;
+  }
+  .subhead{
+    font-size:clamp(14.5px,3.2vw,16.5px);color:var(--muted);margin:0 0 20px;
+    line-height:1.62;letter-spacing:-0.005em;
+  }
+  .lead{
+    font-size:clamp(16px,3.6vw,18px);color:var(--ink-2);line-height:1.75;
+    margin:0 0 22px;max-width:68ch;
+  }
+  .lead strong{font-weight:700;color:var(--ink);}
+  .meta-row{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;padding:0;list-style:none;}
+  .meta-row li{
+    font-size:12.5px;color:var(--muted);background:var(--card);
+    border:1px solid var(--line);padding:4px 11px;border-radius:999px;
+  }
+  .meta-row li b{color:var(--ink);font-weight:700;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    font-size:13.5px;font-weight:700;padding:10px 17px;border-radius:999px;
+  }
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{opacity:.9;}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line-strong);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  .toc{
+    position:sticky;top:0;z-index:30;
+    background:rgba(247,245,240,.95);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    margin:0 -24px 34px;padding:9px 24px;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  }
+  .toc::-webkit-scrollbar{display:none;}
+  @media(max-width:560px){ .toc{margin:0 -18px 26px;padding:9px 18px;} }
+  .toc a{
+    flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:650;
+    color:var(--muted);padding:5px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .toc a:hover{color:var(--ink);background:var(--card);box-shadow:0 0 0 1px var(--line);}
+
+  section{margin:0 0 52px;scroll-margin-top:58px;}
+  .sec-label{
+    display:block;font-family:var(--mono);font-size:11.5px;font-weight:700;
+    letter-spacing:.1em;color:var(--accent);margin-bottom:7px;
+  }
+  h2{
+    font-family:var(--serif);font-size:clamp(21px,4.3vw,28px);line-height:1.34;
+    letter-spacing:-0.03em;color:var(--ink);margin:0 0 18px;font-weight:800;
+    text-wrap:balance;
+  }
+  h3{
+    font-size:17px;color:var(--ink);margin:28px 0 10px;font-weight:750;
+    letter-spacing:-0.018em;
+  }
+  p{margin:0 0 15px;}
+  strong{color:var(--ink);}
+
+  .pullquote{
+    margin:24px 0;padding:20px 24px;background:var(--card);
+    border-left:4px solid var(--accent);border-radius:0 14px 14px 0;
+    box-shadow:var(--shadow);
+    font-family:var(--serif);font-size:clamp(16.5px,3.5vw,19px);
+    line-height:1.68;color:var(--ink);letter-spacing:-0.02em;
+  }
+  .pullquote .orig{
+    display:block;margin-top:10px;font-family:var(--sans);font-size:13px;
+    font-style:italic;color:var(--muted);line-height:1.6;
+  }
+  .pullquote footer{
+    display:block;margin-top:10px;font-family:var(--sans);font-size:12.5px;
+    color:var(--muted-2);letter-spacing:0;
+  }
+
+  .callout{
+    background:var(--teal-soft);border-left:4px solid var(--teal);
+    border-radius:0 14px 14px 0;padding:17px 20px;margin:20px 0;
+    font-size:15.5px;
+  }
+  .callout.warn{background:var(--accent-soft);border-left-color:var(--accent);}
+  .callout.amber{background:var(--amber-soft);border-left-color:var(--amber);}
+  .callout p:last-child{margin-bottom:0;}
+  .callout .ct{display:block;font-size:14px;font-weight:750;color:var(--ink);margin-bottom:4px;}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0;}
+  @media(max-width:660px){ .grid-3{grid-template-columns:1fr;} }
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:18px 0;}
+  @media(max-width:660px){ .grid-2{grid-template-columns:1fr;} }
+  .icard{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:17px;box-shadow:var(--shadow);font-size:14.5px;line-height:1.66;
+  }
+  .icard .n{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--teal);letter-spacing:.06em;}
+  .icard h4{margin:6px 0 7px;font-size:15.5px;color:var(--ink);font-weight:750;line-height:1.4;}
+  .icard p{margin:0;color:var(--muted);font-size:14px;}
+
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;}
+  @media(max-width:620px){ .stat-strip{grid-template-columns:repeat(2,1fr);} }
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;}
+  .stat .v{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--ink);line-height:1.2;letter-spacing:-0.03em;}
+  .stat .v.a{color:var(--accent);}
+  .stat .v.t{color:var(--teal);}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;}
+
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0;}
+  @media(max-width:600px){ .vs{grid-template-columns:1fr;} }
+  .vs-box{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:17px 18px;box-shadow:var(--shadow);
+  }
+  .vs-box.bad{border-top:3px solid var(--accent);}
+  .vs-box.good{border-top:3px solid var(--teal);}
+  .vs-box h4{margin:0 0 9px;font-size:15px;color:var(--ink);}
+  .vs-box ul{margin:0;padding-left:17px;font-size:14.5px;line-height:1.7;}
+  .vs-box li{margin-bottom:6px;}
+
+  .tbl-wrap{
+    overflow-x:auto;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;margin:18px 0;box-shadow:var(--shadow);
+    -webkit-overflow-scrolling:touch;
+  }
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:540px;}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#F1EDE5;color:var(--ink);font-weight:750;font-size:12.5px;letter-spacing:0;}
+  tr:last-child td{border-bottom:none;}
+  td.tight{width:1%;white-space:nowrap;}
+  td.num{font-family:var(--mono);font-size:13px;white-space:nowrap;}
+  code{font-family:var(--mono);font-size:.86em;background:#F1EDE5;padding:1px 5px;border-radius:4px;color:#3A2E27;}
+  .appendix table{font-size:13px;min-width:0;}
+  .appendix th,.appendix td{padding:8px 11px;}
+
+  blockquote.q{
+    margin:14px 0;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;
+    font-family:var(--serif);font-size:16.5px;line-height:1.62;color:var(--ink);letter-spacing:-0.02em;
+  }
+  blockquote.q footer{font-family:var(--sans);font-size:12.5px;color:var(--muted-2);margin-top:8px;letter-spacing:0;}
+
+  .timeline{list-style:none;margin:16px 0;padding:0 0 0 20px;border-left:2px solid var(--line-strong);}
+  .timeline li{position:relative;padding:0 0 16px 14px;font-size:14.8px;line-height:1.7;}
+  .timeline li:last-child{padding-bottom:0;}
+  .timeline li::before{
+    content:"";position:absolute;left:-26px;top:9px;width:9px;height:9px;border-radius:50%;
+    background:var(--card);border:2px solid var(--accent);
+  }
+  .timeline .d{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);margin-right:7px;letter-spacing:.02em;}
+
+  .flow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0;box-shadow:var(--shadow);}
+  .flow svg{display:block;width:100%;height:auto;}
+  .flow figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6;}
+
+  .src-list{font-size:13.5px;line-height:1.8;padding-left:18px;margin:8px 0 0;}
+  .src-list li{margin-bottom:4px;}
+  .src-list a{color:var(--accent);word-break:break-all;}
+
+  .foot{
+    margin-top:56px;padding-top:24px;border-top:2px solid var(--ink);
+    font-size:13px;color:var(--muted);line-height:1.75;
+  }
+  .foot h3{font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;}
+  .foot p{margin:0 0 11px;}
+  .foot .back{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 0;}
+
+  @media print{
+    body{background:#fff;font-size:11pt;color:#000;}
+    .toc,.btn-row,.btn{display:none !important;}
+    .page{max-width:none;padding:0;}
+    section{break-inside:auto;margin-bottom:26px;}
+    .callout,.pullquote,.icard,.vs-box,.tbl-wrap,.stat,blockquote.q,.flow{box-shadow:none;break-inside:avoid;}
+    h1,h2,h3{break-after:avoid;}
+    a{color:#000;text-decoration:none;}
+  }
+</style>
+</head>
+<body id="top">
+<div class="page">
+
+  <div class="masthead">
+    <span>Insight Magazine · Japan Material File</span>
+    <span class="issue">유튜브 일본 글감 · オンライン作業部屋 24시간 라이브</span>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">YOUTUBE LIVE × CHAT BOT × STUDY WITH ME</span>
+    <h1>채팅에 「!in」 한 줄이면<br>화면 속 자리에 앉는다 —<br>일본 10.4만 구독자 24시간<br>‘온라인 자습실’의 구조</h1>
+    <p class="subhead">
+      일본 유튜브 채널 <b>オンライン作業部屋</b>(구독자 <b>10.4만</b>·누적 조회 <b>4,769,081</b>)이
+      2026년 9월 5일부터 이어 온 <b>24시간 라이브 자습실</b>. 앱도 카메라도 마이크도 없이,
+      라이브 채팅에 <code>!in</code>을 치면 화면 속 책상에 내 이름과 작업명이 붙는다.
+      2027-01-02 낮 12시 48분, 이 방에는 <b>139명</b>이 앉아 있었다.
+    </p>
+    <p class="lead">
+      화면은 인터넷 카페 좌석표를 닮은 아이소메트릭 방이다. 126번부터 137번까지 번호가 붙은 책상마다
+      ‘仕事’, ‘国試勉強’, ‘地学’, ‘プログラミング’ 같은 작업명과 핸들이 얹혀 있고, 좌석 색은 그 사람이 쌓아 온
+      작업 시간에 따라 달라진다. 오른쪽에는 포모도로 타이머가 <strong>‘休憩 10:32 · 次は作業 25分’</strong>을 가리키고,
+      화면 아래에는 <strong>‘137 人が着席中’</strong>이 떠 있다. 이 방의 문은 유튜브 라이브 채팅창이고,
+      출입증은 구독과 명령어 한 줄이다. 개인 개발자가 2020년 4월부터 혼자 만들어 지금은 오픈소스로 운영 중인
+      이 시스템을, 실제 라이브 화면·채팅·명령어 문서·개발기·저장소로 차례로 뜯어본다.
+    </p>
+    <ul class="meta-row">
+      <li>유튜브 <b>オンライン作業部屋</b> · 구독자 <b>10.4만</b> · 누적 조회 <b>4,769,081</b></li>
+      <li>라이브 <b>1nz2zRNDby8</b> · <b>2026. 9. 5.</b> 시작 · 약 <b>119일</b>째</li>
+      <li>2027-01-02 12:46~12:49 KST <b>비로그인</b> · 시청 <b>81~82명</b> · 좋아요 <b>1,974</b> · 착석 <b>137~139명</b></li>
+      <li>구분 <b>일본 글감</b> · #문화·라이프 #트렌드·밈 #AI·자동화 #실전사례</li>
+      <li>개발 <b>そららいど(カニさん)</b> · GitHub <b>kani3camp/youtube-study-space</b> (Go · 183★)</li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://youtu.be/1nz2zRNDby8" target="_blank" rel="noopener">▶ 유튜브 라이브 보기</a>
+      <a class="btn btn-ghost" href="https://kani3camp.github.io/youtube-study-space/ko/docs/essential" target="_blank" rel="noopener">명령어 가이드 (한국어)</a>
+      <a class="btn btn-ghost" href="https://github.com/kani3camp/youtube-study-space" target="_blank" rel="noopener">GitHub 저장소</a>
+      <a class="btn btn-ghost" href="#brief">30초 핵심 요약</a>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="기사 목차">
+    <a href="#brief">30초 핵심 요약</a>
+    <a href="#room">지금 이 방</a>
+    <a href="#commands">명령어 지도</a>
+    <a href="#rules">24시간 운영 규칙</a>
+    <a href="#system">만든 사람과 구조</a>
+    <a href="#updates">2026 업데이트</a>
+    <a href="#angles">일본 글감 포인트</a>
+    <a href="#limits">확인 한계</a>
+  </nav>
+
+  <!-- ───────────── 01. 30초 요약 ───────────── -->
+  <section id="brief">
+    <span class="sec-label">01 · 30-SECOND BRIEF</span>
+    <h2>30초 핵심 요약</h2>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="v a">10.4만</div><div class="k">채널 구독자 · 누적 조회 4,769,081 · 가입 2020-08-30</div></div>
+      <div class="stat"><div class="v">119일</div><div class="k">2026-09-05 시작한 라이브 한 편이 이어 온 날 (2027-01-02 기준)</div></div>
+      <div class="stat"><div class="v t">139명</div><div class="k">2027-01-02 12:48 KST ‘着席中’ · 같은 시각 시청 82명</div></div>
+      <div class="stat"><div class="v">360분</div><div class="k">자동 퇴장 최대 시간 · 기본 120분 · 휴식 15~30분</div></div>
+    </div>
+
+    <p>
+      <strong>① 한 문장으로: “채팅에 !in 한 줄, 화면 속 자리에 앉는다.”</strong>
+      일본 유튜브 채널 <strong>オンライン作業部屋</strong>의 라이브 <code>1nz2zRNDby8</code>은
+      앱·카메라·마이크가 필요 없는 24시간 온라인 작업실·자습실이다. 유튜브 라이브 채팅에
+      <code>!in</code> 또는 <code>!in 작업명</code>을 입력하면 봇이 빈 좌석을 배정해 화면 속 책상에
+      이름과 작업명을 띄우고, <code>!out</code>을 치면 나간다. 공부·업무·독서·창작·집안일 무엇이든,
+      언제 들어와도 언제 나가도 된다. 이 라이브는 2026년 9월 5일 시작해 2027년 1월 2일 기준 약 119일째
+      계속 켜져 있다.
+    </p>
+    <p>
+      <strong>② 화면은 ‘좌석표’다.</strong> 12시 48분에는 일반 룸(ルーム 7)의 126~137번 좌석이 보였고,
+      1분 뒤에는 멤버 전용 룸(ルーム13 メンバー限定)의 35~46번(빈 좌석은 <code>/35</code>처럼 슬래시)이
+      돌아 들어왔다. 좌석 카드에는 번호, 작업명, 핸들, 경과·잔여 시간, 주문 아이콘, 누적 작업 시간에 따른 색과
+      별(★×N)이 들어간다. 우측에는 포모도로 타이머(休憩 10:32 · 次は作業 25分), <code>!in</code> 입력 예시,
+      가상 메뉴판이 있고, 하단에는 ‘139 人が着席中’·‘作業トレンド 仕事 15人’·BGM 곡명이 흐른다.
+      영상에는 ‘AI로 생성된 콘텐츠’ 라벨이 붙어 있다.
+    </p>
+    <p>
+      <strong>③ 규칙은 자동 퇴장·좌석 회전·휴식·주문·멤버십이다.</strong> 스팸 방지를 위해 채팅은 구독자 전용이고,
+      자동 퇴장은 기본 120분·최대 360분, <code>!more</code>로 지금부터 360분까지 늘릴 수 있다.
+      같은 좌석에 오래 앉으면 자동으로 다른 좌석으로 옮겨지고, 휴식(<code>!break</code>)은 기본 15분·최대 30분이며
+      누적 작업 시간에서 빠진다. <code>!order</code>로 시키는 메뉴(바나나·카페라테·みかん·ハンバーガー 등)는
+      가상 주문이라 무료이고, 멤버십 가입자는 전용 좌석(<code>/in</code>·VIP석)과 주문 무제한을 쓴다.
+    </p>
+    <p>
+      <strong>④ 만든 사람은 개인 개발자 そららいど(カニさん)다.</strong> 대학 수험 시절 ‘study with me’ 영상을 보다가
+      2020년 4월 개발을 시작해, 2020년 8월 30일 채널을 열고 2021년 2월 21일 GitHub에 공개했다.
+      2022년 1월 개발기에는 구독자 6만·408번 좌석이, 같은 글의 2021년 12월 비용은 AWS 870엔+GCP 1,700엔이 적혀 있다.
+      지금은 <strong>10.4만 구독자</strong>·누적 조회 <strong>4,769,081</strong>이고, GitHub 저장소는
+      Go·Next.js·Firestore·AWS로 만든 24시간 자동 운영 시스템으로 183★·24포크를 받았다.
+      채널 설명란에는 “이 자습실 방송은 한 개인이 취미로 운영합니다”라고 적혀 있다.
+    </p>
+    <p>
+      <strong>⑤ 일본 글감으로서의 핵심은 ‘함께 있는 느낌’의 자동화다.</strong> 카메라를 켜지 않고도
+      같은 시간·공간에 있는 것처럼 보이도록 좌석표·포모도로·가상 메뉴·누적 시간 색을 씌웠고,
+      참여 문턱은 채팅 한 줄까지 낮췄다. 일본의 ‘勉強配信/study with me’ 문화가 24시간 상시 개방되는
+      <strong>공동 작업실 서비스</strong>로 진화한 사례이자, 개인이 서버리스 인프라로 굴리는 자동화 사례로 읽힌다.
+    </p>
+
+    <blockquote class="q">
+      “현실의 자습실이나 도서관에 가지 않아도, 다른 사람과 같은 시간·공간에서 공부하고 있다는 느낌을
+      받을 수 있습니다. 다른 사람의 작업 내용을 보고 ‘다들 이런 걸 공부하는구나’, ‘이 사람 나와 같은 걸 하고 있네’라고
+      느껴 의욕이 오르는 사람도 있습니다.”
+      <footer>— 채널 설명란 Q&amp;A 「この自習室を使う意味って何ですか？」 (원문 일본어 요약)</footer>
+    </blockquote>
+  </section>
+
+  <!-- ───────────── 02. 지금 이 방 ───────────── -->
+  <section id="room">
+    <span class="sec-label">02 · THE LIVE ROOM</span>
+    <h2>지금 이 순간의 방 — 2027-01-02 12:46~12:49 KST 라이브 화면 읽기</h2>
+
+    <ul class="meta-row">
+      <li>일본어 원제 <b>【24時間ライブ】オンライン自習室｜チャットで席に座れる作業部屋 #作業用 #勉強 #自習室 study with me</b></li>
+      <li>한국어 표시 제목 <b>24시간 온라인 스터디룸·자습실 | 채팅 “!in”으로 착석 | 포모도로 BGM | Study with Me</b> (한국어 접속 시 표시되는 번역 제목)</li>
+      <li>채널 <b>オンライン作業部屋</b> (@オンライン作業部屋) · 구독자 10.4만 · 누적 조회 4,769,081 · 가입 2020-08-30 · 동영상 8개 · 국가 일본</li>
+      <li>방송 시작 <b>2026-09-05</b> (일본어 페이지 표기) · 라이브 1편이 계속 이어지는 형태</li>
+      <li>관찰 시점 <b>2027-01-02 12:46~12:49 KST</b> 비로그인 · 시청 81~82명 · 좋아요 <b>1,974</b> (“1.9천”)</li>
+      <li>라벨 <b>AI로 생성된 콘텐츠</b> · 자동 자막 <b>없음</b>(플레이어 ‘자막 사용 불가’) · 음악 Uppbeat · 효과음 PIXTA · 이미지 Freepik</li>
+      <li>설명란 <b>使い方·주요 명령어·좌석 색·업데이트·채팅 규칙·Q&amp;A·익명 문의 폼·이용약관(moku.work/terms)</b></li>
+      <li>해시태그 <b>#作業用BGM #オンライン自習室 #ポモドーロタイマー #ポモドーロ</b></li>
+    </ul>
+
+    <p>
+      화면은 3D 아이소메트릭으로 그린 방 한 칸이다. 낮에는 창밖으로 눈 덮인 마을이 보이고, 책상·스탠드·소파·난로·
+      책장 같은 소품이 놓여 있다. 모든 책상 위에 <strong>좌석 카드</strong>가 뜬다. 12시 48분 스냅샷은 ‘ルーム 7’이라 적힌
+      일반 룸으로, 126~137번 좌석이 보였고 130번처럼 비어 있는 자리는 ‘!130’ 카드로 표시됐다. 1분 뒤 화면은
+      ‘ルーム13 メンバー限定’으로 넘어갔고, 35~46번 멤버 전용 좌석(빈 자리는 <code>/35</code>, <code>/39</code>처럼 슬래시)과
+      그 안에 앉은 사람들이 보였다. 룸은 일정 간격으로 돌아가며 보여 주는 구조다.
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>화면 요소</th><th>12:48~12:49에 읽힌 값</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td><b>좌석 번호</b></td><td>126~137 (ルーム 7) · /35~ /46 (ルーム13 メンバー限定)</td><td>번호로 자리를 지정해 입장(<code>!32</code>). 멤버 전용은 슬래시.</td></tr>
+          <tr><td><b>작업명</b></td><td>仕事 · 国試勉強 · 資格 · 地学 · 勉強 · プログラミング · 受験勉強 · お絵描き · お片付け</td><td><code>!in 작업명</code>으로 입장하거나 <code>!change</code>로 중간에 바꾼다.</td></tr>
+          <tr><td><b>핸들</b></td><td>채팅 표시 이름</td><td>2025-10-24 유튜브 핸들(@) 표기 변경을 화면에도 반영.</td></tr>
+          <tr><td><b>별 ★×N</b></td><td>★×19, ★×15 등</td><td>누적 작업 시간 1000시간마다 별 1개.</td></tr>
+          <tr><td><b>좌석 색</b></td><td>연보라·연두·분홍 등 + 범례 0·20·70·200·500·1000</td><td>누적 작업 시간 구간 색. 경쟁이 아니라 ‘내 쌓음’의 지표.</td></tr>
+          <tr><td><b>경과·잔여</b></td><td>“10h 25m · あと2h 45m”</td><td>입장 후 경과 시간 / 자동 퇴장까지 남은 시간.</td></tr>
+          <tr><td><b>주문 아이콘</b></td><td>좌석 옆 음료·과일 그림</td><td><code>!order</code> 아이템(가상 주문, 무료).</td></tr>
+          <tr><td><b>하단 상태줄</b></td><td>“139 人が着席中” · “ルーム 7” · “作業トレンド 仕事 15人” · BGM “A Careful Conversation / Cory Alstad” → “Nocturnal / Nicolas Kluzek”</td><td>현재 착석 수·룸 번호·작업 트렌드·배경음악 크레딧.</td></tr>
+          <tr><td><b>우측 패널</b></td><td>1月2日(土) 12:48 · 休憩 10:32 / 次は作業 25分 · <code>!in</code> 입력 예시 · 메뉴(ハンバーガー <code>!order 13</code>, アイスコーヒー <code>!order 14</code>, みかん <code>!order 27</code>, ジンジャークッキー <code>!order 28</code>)</td><td>포모도로 타이머(25분 작업·5분 휴식), 입장 안내, 메뉴판.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      멤버 전용 룸에는 누적 시간이 긴 이용자가 눈에 띄었다. 38번 좌석은 <strong>★×19</strong>에 ‘10h 25m · あと2h 45m’,
+      40번은 <strong>★×15</strong>에 ‘お絵描き’로 앉아 있었다. “1000시간마다 별 하나” 규칙대로면 각각 1만 9,000시간대·
+      1만 5,000시간대를 쌓은 좌석이라는 계산이 나온다. 반대로 일반 룸에는 ‘国試勉強’, ‘受験勉強’, ‘地学’처럼 시험을
+      준비하는 작업명이 많았다. 화면 오른쪽 아래 범례는 좌석 색이 <strong>0 → 20 → 70 → 200 → 500 → 1000시간</strong>
+      구간으로 진해진다고 알려 준다.
+    </p>
+
+    <div class="callout">
+      <span class="ct">첫 화면에서 확인되는 ‘일본식’ 디테일</span>
+      <p>
+        좌석마다 작업명이 붙은 좌석표, 포모도로(25분 작업·5분 휴식), 가상의 음료·간식 주문, 계절 배경과 잔잔한 BGM,
+        그리고 “누적 시간은 남과 비교하기 위한 것이 아니라 자기 노력의 지표로 써 달라”는 설명. 카메라 앞에 서는
+        ‘study with me’ 대신 <strong>책상 번호로 존재를 증명하는</strong> 공동 자습실이라는 점이 독특하다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────── 03. 명령어 지도 ───────────── -->
+  <section id="commands">
+    <span class="sec-label">03 · COMMAND MAP</span>
+    <h2>어떻게 앉나 — 채팅 명령어 지도</h2>
+
+    <p>
+      명령어는 <code>!</code>로 시작하고 대소문자를 구분하지 않는다(<code>!in</code>과 <code>!IN</code>은 같다).
+      옵션 이름(<code>work</code>·<code>min</code>·<code>order</code>)은 소문자다. 멤버 전용 룸만 예외적으로
+      <code>/</code>로 시작한다. <code>!</code>를 빠뜨리거나 <code>i</code>만 쳐서 <code>in</code>처럼 쓰면 봇이
+      올바른 입력법을 안내하는 경우가 있다.
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>명령어</th><th>하는 일</th><th>예시·메모</th></tr></thead>
+        <tbody>
+          <tr><td><code>!in</code></td><td>빈 좌석 자동 배정 후 입장</td><td>사람이 적을 때는 다른 사람과 번호가 가까운 좌석에 배정되기 쉽다.</td></tr>
+          <tr><td><code>!in 작업명</code><br><code>!work 작업명</code></td><td>작업명을 띄우고 입장</td><td><code>!in 国語</code>, <code>!in 英語 min 60 order 5</code>. 옵션 <code>work</code>·<code>min</code>·<code>order</code> 조합 가능.</td></tr>
+          <tr><td><code>!좌석번호</code></td><td>지정 좌석 입장·이동</td><td><code>!60</code>. 이미 입장 중이면 그 자리로 이동(작업명·주문·잔여 시간 유지, 입장 시간은 재계산).</td></tr>
+          <tr><td><code>!0</code></td><td>비어 있는 가장 낮은 번호 좌석</td><td>빠른 빈자리 잡기.</td></tr>
+          <tr><td><code>/in</code> <code>/0</code> <code>/3</code></td><td>멤버 전용 룸 입장·좌석 지정</td><td>YouTube 멤버만. 멤버 전용석은 슬래시로 표시된다.</td></tr>
+          <tr><td><code>!out</code></td><td>퇴장</td><td>기본적으로는 자동 퇴장을 기다리지 말고 <code>!out</code>으로 나간다.</td></tr>
+          <tr><td><code>!seat</code> <code>!seat d</code></td><td>좌석 번호·경과·작업 시간·잔여 확인</td><td>봇: “4番席で作業中です 現在316分入室中、作業時間は316分、自動退室まで残り190分です”. <code>d</code>를 붙이면 최근 1440분간 그 좌석에 앉은 시간까지.</td></tr>
+          <tr><td><code>!change</code> <code>!work</code></td><td>작업명·입장 시간 변경</td><td><code>!change 終わったので丸付け！</code>, <code>!change min 40</code>. 옵션 생략 가능.</td></tr>
+          <tr><td><code>!clear</code> (<code>!clr</code>)</td><td>작업명 지우기</td><td>작업명만 비운다.</td></tr>
+          <tr><td><code>!more</code> (<code>!okawari</code>)</td><td>자동 퇴장 시간 연장</td><td><code>!more 120</code>. ‘지금부터 120분 뒤’가 아니라 ‘예정 시간을 120분 연장’. 옵션을 생략하면 최대(지금부터 360분)까지.</td></tr>
+          <tr><td><code>!break</code> (<code>!rest</code>, <code>!chill</code>)<br><code>!resume</code></td><td>휴식 모드·작업 재개</td><td><code>!break 20</code>. 기본 15분·최대 30분. <code>!resume 영어</code>처럼 작업명을 바꾸며 복귀 가능.</td></tr>
+          <tr><td><code>!info</code> <code>!info d</code></td><td>누적 작업 시간·오늘 누적·연속 일수</td><td><code>d</code>를 붙이면 기본 작업 시간·즐겨찾기 색·등록일도. 연속 일수는 일본 시간 기준.</td></tr>
+          <tr><td><code>!order N</code> <code>!order -</code></td><td>가상 메뉴 주문·치우기</td><td>관찰된 예: 1 バナナ, 4 カフェラテ, 12 お茶, 13 ハンバーガー, 14 アイスコーヒー, 27 みかん, 28 ジンジャークッキー. 무료, 하루 횟수 제한(멤버 무제한).</td></tr>
+          <tr><td><code>!my min</code> <code>!my color</code></td><td>즐겨찾기 기본 작업 시간·색</td><td>색 이름은 목록 그대로 일본어로. 1000시간 이상부터 좌석 색에 반영.</td></tr>
+          <tr><td><code>!report</code></td><td>긴급 신고</td><td>관리자·모더레이터에게 전달. 질문·문의는 설명란의 익명 폼으로.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      실제 라이브 채팅에서는 봇(<strong>@作業bot</strong>)과 <strong>@nightbot</strong>이 번갈아 응답한다.
+      첫 방문자에게는 “누구나 바로 입장할 수 있습니다 👋 처음이신 분은 설명란의 【使い方】을 봐 주세요”라는
+      안내가 반복되고, 입장·이동·연장·주문마다 결과가 공개된다.
+    </p>
+
+    <blockquote class="q">
+      “!seat” → “@… さんは4番席で作業中です 💪 現在316分入室中、作業時間は316分、自動退室まで残り190分です 📊”<br>
+      “!more” → “延長できる最大の時間に設定します ⏱ 自動退室までの時間を331分延長しました 現在331分入室中、自動退室まで残り360分です”<br>
+      “!order 1” → “バナナの注文を受け付けました 🍽（本日1回目）”<br>
+      “!10” → “その番号の席は今は使えません。他の空いている席を選ぶか、「!in」で席を指定せずに入室してください”
+      <footer>— 2027-01-02 12:4x KST 라이브 채팅에서 관찰한 @作業bot 응답 (이용자 핸들 생략)</footer>
+    </blockquote>
+
+    <div class="callout warn">
+      <span class="ct">2026-12-17 업데이트 — 명령어가 조금 더 유연해졌다</span>
+      <p>
+        아무도 앉지 않은 방의 표시를 짧게 줄였고, <code>!IN</code>처럼 대문자 명령도 쓸 수 있게 했다.
+        또 <code>!54 work 英語</code>처럼 지금 앉은 좌석 번호를 붙이면 <strong>자리를 옮기지 않고</strong> 작업명·시간만
+        바꿀 수 있다. <code>!</code>를 잊었을 때 봇이 입력법을 안내하는 기능도 이때 들어왔다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────── 04. 24시간 운영 규칙 ───────────── -->
+  <section id="rules">
+    <span class="sec-label">04 · HOUSE RULES</span>
+    <h2>24시간 자동 운영의 규칙 — 좌석·시간·휴식·주문·멤버십</h2>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>규칙</th><th>값·동작</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td><b>자동 퇴장</b></td><td>기본 120분 · 지정 5~360분</td><td>퇴장을 잊거나 자리를 차지하는 일을 막는 장치.</td></tr>
+          <tr><td><b>연장</b></td><td><code>!more</code>로 지금부터 최대 360분까지</td><td>“현재 시간으로부터 ~분 뒤”가 아니라 예정 시간을 연장하는 방식.</td></tr>
+          <tr><td><b>휴식</b></td><td>기본 15분 · 최대 30분</td><td>입장 직후·휴식 종료 직후 몇 분간은 휴식 불가. 휴식 중에도 작업명은 그대로, 휴식 시간은 누적 작업 시간에서 제외.</td></tr>
+          <tr><td><b>좌석 회전</b></td><td>같은 좌석에 오래 앉으면 자동 이동, 원래 좌석은 한동안 사용 불가</td><td>한 좌석에 앉을 수 있는 시간 상한이 있어 “!more를 계속 써도 중간에 강제로 자리를 옮길 수 있다”고 설명란에 적혀 있다.</td></tr>
+          <tr><td><b>좌석 색·별</b></td><td>누적 작업 시간 구간 0·20·70·200·500·1000시간 / 1000시간마다 ★ 1개</td><td>랭크 포인트(RP)와 <code>!rank</code>·<code>!my rank</code>는 종료됨.</td></tr>
+          <tr><td><b>가변 좌석</b></td><td>모니터가 점유율·<code>min_vacancy_rate</code>·기본 룸 용량으로 희망 좌석 수를 계산 → API → 봇이 증감</td><td>좌석을 줄일 때는 상위 번호 좌석 이용자가 이동·퇴장될 수 있다. 빈 방이 생기면 임시 룸 레이아웃으로 늘리기도 한다.</td></tr>
+          <tr><td><b>멤버 전용</b></td><td><code>/in</code> 등 슬래시 명령 · VIP석 · ‘ルーム13 メンバー限定’</td><td>채팅에 ‘회원(1년)’·‘회원(2개월)’ 배지가 붙은 이용자 확인. 멤버는 주문 무제한.</td></tr>
+          <tr><td><b>가상 메뉴</b></td><td><code>!order N</code> · 무료 · 하루 횟수 제한</td><td>좌석 옆 아이콘으로 표시되고 휴식·퇴장까지 유지. 설명란 Q&amp;A: “주문은 어디까지나 가상이며, 이 작업실 자체가 가상이니 그 안에서 할 수 있는 일을 늘린 것”.</td></tr>
+          <tr><td><b>포모도로</b></td><td>화면 우측 25분 작업·5분 휴식 타이머</td><td>화면의 ‘休憩’ 표시는 <code>!break</code> 모드·누적 작업 시간과 무관하다고 문서는 밝힌다.</td></tr>
+          <tr><td><b>채팅</b></td><td>구독자 전용 모드</td><td>비로그인은 읽기만 가능. 스팸 방지 목적이며, 한국어 설명란에는 “화면과 봇 안내는 일본어지만 작업명은 어느 언어로든 쓸 수 있습니다”라고 적혀 있다.</td></tr>
+          <tr><td><b>금지 행위</b></td><td>개인 특정 정보 · 특정인에게 자리 양보 · 다중 계정으로 좌석 2개 이상 점유 · 불쾌 콘텐츠 · 멘션하기 어려운 채널명 등</td><td>작업명·채널명도 예외 아님. 위반 시 차단. <code>!report</code>는 긴급 시에만.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      설명란은 작업명의 자유도에 대해 솔직하게 적어 둔다. “이 온라인 작업실에서는 일부러 자유도가 높은 작업명 표현을
+      허용합니다. 그 때문에 공부와 관계없는 작업명이 눈에 들어올 수 있습니다.” 실제로 이날 화면에는 ‘国試勉強’,
+      ‘地学’ 같은 수험 키워드와 함께 ‘お絵描き’, ‘お片付け’처럼 취미·집안일 작업명이 섞여 있었고, 채팅에는
+      일본어 ‘国語’·‘勉強’과 한국어 ‘개인정비’가 오갔다. 무엇을 하든 환영한다는 문구가 말 그대로 운영되고 있는 셈이다.
+    </p>
+
+    <div class="pullquote">
+      “목적은 진지한 용도로만 쓰게 하려는 것이 아니라, 자유롭게 이용하도록 하는 것입니다.
+      누적 작업 시간에 따라 좌석 색이 바뀌는 기능은 다른 사람과 비교하기 위해서가 아니라
+      자신이 노력해 온 쌓음을 보는 지표로 활용해 주셨으면 합니다.”
+      <span class="orig">— 원문: 「真面目な用途に限らず自由に利用いただく形にしています。ちなみに、累積作業時間に応じて席の色が変わる機能は、他人と比較するためではなく、自分の努力の積み重ねの指標として活用してほしいです。」</span>
+      <footer>채널 설명란 Q&amp;A 「作業せず入るだけの人が出てくると思うのですが」 (한국어 정리)</footer>
+    </div>
+  </section>
+
+  <!-- ───────────── 05. 만든 사람과 구조 ───────────── -->
+  <section id="system">
+    <span class="sec-label">05 · THE MAKER &amp; THE SYSTEM</span>
+    <h2>만든 사람과 구조 — 대학 수험생의 착상에서 24시간 자동 시스템까지</h2>
+
+    <p>
+      개발자 <strong>そららいど(カニさん)</strong>는 2022년 1월 8일 Zenn에 개발기
+      「youtube配信型オンライン自習室を作った」를 올렸다. 대학 수험 공부를 하며 ‘study with me’ 영상을 보다가
+      “유튜브 위에서 다 같이 공부할 수 있는 공간”을 만들고 싶었고, 당시 카메라를 켜는 라이브는 화면에 몇 명밖에
+      나오지 못하고 진행자가 계속 관리해야 한다는 한계가 있어 <strong>많은 사람이 바로 들어오는 24시간 자동 자습실</strong>을
+      목표로 2020년 4월 개발을 시작했다고 적었다. 화면 속 좌석표 디자인은 인터넷 카페에 들어갈 때 좌석표를 보며
+      번호를 고르던 두근거림에서 나왔다고 한다.
+    </p>
+
+    <h3>숫자로 보는 프로젝트 (2027-01-02 조회)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>항목</th><th>값</th><th>출처·기준</th></tr></thead>
+        <tbody>
+          <tr><td>채널 개설</td><td class="num">2020-08-30</td><td>채널 정보 (国: 日本)</td></tr>
+          <tr><td>구독자</td><td class="num">10.4만</td><td>채널·영상 페이지 표시</td></tr>
+          <tr><td>누적 조회</td><td class="num">4,769,081</td><td>채널 정보</td></tr>
+          <tr><td>동영상 수</td><td class="num">8개</td><td>채널 정보 (현재 라이브 포함)</td></tr>
+          <tr><td>현재 라이브 시작</td><td class="num">2026-09-05</td><td>일본어 영상 페이지 ‘ライブ配信開始日’</td></tr>
+          <tr><td>좋아요</td><td class="num">1,974</td><td>2027-01-02 12:46~48 KST</td></tr>
+          <tr><td>GitHub 저장소</td><td class="num">kani3camp/youtube-study-space</td><td>2021-02-21 공개 · 183★ · 24포크 · 열린 이슈 46 · 최근 푸시 2027-01-01</td></tr>
+          <tr><td>주 언어</td><td class="num">Go</td><td>저장소 언어 표시 · 토픽 nextjs·firestore·lambda·youtube-live 등</td></tr>
+          <tr><td>라이선스</td><td>독자 이용조건</td><td>일반 오픈소스 라이선스가 아니라 프로젝트 자체 Terms of Use</td></tr>
+          <tr><td>2022년 개발기 당시</td><td class="num">구독자 6만 · 408번 좌석</td><td>Zenn 2022-01-08 · 2021년 12월 비용 AWS 870엔 + GCP 1,700엔 · 당시 수익화 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="flow">
+      <svg viewBox="0 0 760 300" role="img" aria-label="명령어가 좌석이 되기까지의 구조도">
+        <defs>
+          <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#3E4C7C"/>
+          </marker>
+          <marker id="arg" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#7A8699"/>
+          </marker>
+        </defs>
+        <g font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5" fill="#0E1720">
+          <rect x="12" y="30" width="112" height="54" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+          <text x="68" y="53" text-anchor="middle" font-weight="700">시청자</text>
+          <text x="68" y="70" text-anchor="middle" font-size="11" fill="#5F6B78">채팅으로 !in</text>
+
+          <rect x="156" y="30" width="130" height="54" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+          <text x="221" y="53" text-anchor="middle" font-weight="700">YouTube 라이브</text>
+          <text x="221" y="70" text-anchor="middle" font-size="11" fill="#5F6B78">실시간 채팅</text>
+
+          <rect x="318" y="30" width="122" height="54" rx="10" fill="#E8EAF2" stroke="#3E4C7C"/>
+          <text x="379" y="53" text-anchor="middle" font-weight="700">Go 봇</text>
+          <text x="379" y="70" text-anchor="middle" font-size="11" fill="#3E4C7C">명령 검증·응답</text>
+
+          <rect x="472" y="30" width="118" height="54" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+          <text x="531" y="53" text-anchor="middle" font-weight="700">Firestore</text>
+          <text x="531" y="70" text-anchor="middle" font-size="11" fill="#5F6B78">좌석·설정·로그</text>
+
+          <rect x="620" y="30" width="128" height="54" rx="10" fill="#E8EAF2" stroke="#3E4C7C"/>
+          <text x="684" y="53" text-anchor="middle" font-weight="700">Next.js 모니터</text>
+          <text x="684" y="70" text-anchor="middle" font-size="11" fill="#3E4C7C">방 화면 렌더링</text>
+
+          <rect x="472" y="152" width="276" height="52" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+          <text x="610" y="174" text-anchor="middle" font-weight="700">24시간 YouTube 라이브</text>
+          <text x="610" y="191" text-anchor="middle" font-size="11" fill="#5F6B78">OBS Studio · 한 개의 라이브 · 시청자 화면</text>
+
+          <rect x="156" y="152" width="270" height="52" rx="10" fill="#F8EEDF" stroke="#8A5A12"/>
+          <text x="291" y="174" text-anchor="middle" font-weight="700" fill="#8A5A12">원하는 좌석 수 루프</text>
+          <text x="291" y="191" text-anchor="middle" font-size="11" fill="#8A5A12">모니터가 desired_max_seats 계산 → API → 봇이 증감</text>
+
+          <rect x="12" y="152" width="112" height="52" rx="10" fill="#FFFFFF" stroke="#D9D1C0"/>
+          <text x="68" y="174" text-anchor="middle" font-weight="700">다시 시청자</text>
+          <text x="68" y="191" text-anchor="middle" font-size="11" fill="#5F6B78">좌석 카드 확인</text>
+
+          <path d="M124,57 H154" stroke="#3E4C7C" stroke-width="1.6" marker-end="url(#ar)"/>
+          <path d="M286,57 H316" stroke="#3E4C7C" stroke-width="1.6" marker-end="url(#ar)"/>
+          <path d="M440,57 H470" stroke="#3E4C7C" stroke-width="1.6" marker-end="url(#ar)"/>
+          <path d="M590,57 H618" stroke="#3E4C7C" stroke-width="1.6" marker-end="url(#ar)"/>
+          <path d="M684,84 V150" stroke="#3E4C7C" stroke-width="1.6" marker-end="url(#ar)"/>
+          <path d="M472,178 H428" stroke="#8A5A12" stroke-width="1.6" marker-end="url(#ar)"/>
+          <path d="M156,178 H126" stroke="#7A8699" stroke-width="1.6" marker-end="url(#arg)"/>
+          <path d="M291,152 V130 Q291,110 320,92" stroke="#8A5A12" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+          <path d="M620,152 V120 Q620,105 600,92" stroke="#7A8699" stroke-width="1.4" fill="none" stroke-dasharray="4 4" marker-end="url(#arg)"/>
+          <text x="291" y="232" text-anchor="middle" font-size="11" fill="#5F6B78">봇은 좌석이 부족하면 늘리고, 남으면 상위 번호 좌석을 정리한다</text>
+        </g>
+      </svg>
+      <figcaption>저장소 README·architecture.md·rooms-config.ts를 바탕으로 재구성한 흐름. 점선은 모니터가 좌석 상태를 읽고 원하는 좌석 수를 계산해 API로 보내는 경로.</figcaption>
+    </figure>
+
+    <p>
+      README가 밝히는 핵심은 <strong>“지금 구현에서 모니터는 보기 전용이 아니다”</strong>라는 점이다. Next.js 화면은
+      Firestore에서 방 정의와 이용 현황을 읽어 가상 작업실로 그리면서, 기본 룸·임시 룸 정의와 점유율,
+      최소 공석률(<code>min_vacancy_rate</code>)로 <strong>희망 좌석 수(desired_max_seats)</strong>를 계산해
+      <code>set_desired_max_seats</code> API로 보낸다. Go 봇은 현재 좌석 수를 그 목표에 맞춰 늘리거나 줄이고,
+      줄일 때는 새 상한을 넘는 번호의 좌석 이용자를 옮기거나 퇴장시킨다. 좌석 수를 바꾸는 레이아웃 편집이
+      단순한 그림 수정이 아니라 제어 로직에 영향을 주는 구조다.
+    </p>
+
+    <div class="grid-2">
+      <div class="icard">
+        <span class="n">STACK · BACKEND</span>
+        <h4>Go 봇 + Firestore + AWS</h4>
+        <p>채팅 명령을 파싱·검증해 Firestore 트랜잭션으로 좌석 상태를 갱신하고 채팅으로 응답한다. 정기 처리·집계에는
+          AWS Lambda·API Gateway·ECS Fargate·Step Functions·CDK와 BigQuery를 쓴다. 봇은 오류로 멈추지 않도록
+          예외·재시도 처리를 다듬었다고 2022년 개발기가 적었다.</p>
+      </div>
+      <div class="icard">
+        <span class="n">STACK · SCREEN</span>
+        <h4>Next.js 모니터 + OBS</h4>
+        <p>TypeScript·Next.js(Emotion)로 방 화면을 만들고, 집의 데스크톱 PC에서 OBS Studio로 24시간 송출한다.
+          저장소에는 <code>system/</code>(Go), <code>youtube-monitor/</code>, <code>docs-site/</code>(다국어 명령어 문서),
+          <code>aws-cdk/</code>, <code>firebase/</code>, <code>tools/</code>가 들어 있다.</p>
+      </div>
+      <div class="icard">
+        <span class="n">DOCS · COMMUNITY</span>
+        <h4>일·영·한국어·번체 문서</h4>
+        <p>명령어 가이드는 Docusaurus 사이트로 일본어·English·한국어·繁體中文을 제공한다. 공개 Notion 자료,
+          Discord 커뮤니티, 익명 문의 폼과 긴급 연락 폼, 이용약관(moku.work/terms)·개인정보처리방침이
+          설명란에 연결돼 있다.</p>
+      </div>
+      <div class="icard">
+        <span class="n">COST · LICENSE</span>
+        <h4>‘한 개인의 취미’로 공개 운영</h4>
+        <p>채널 설명란은 “이 자습실 방송은 한 개인이 취미로 운영합니다”라고 적고, GitHub 코드는 공개돼 있지만
+          일반 오픈소스 라이선스가 아닌 독자 이용조건을 따른다. 음악은 Uppbeat, 효과음은 PIXTA,
+          이미지는 Freepik 출처를 표기한다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 06. 2026 업데이트 ───────────── -->
+  <section id="updates">
+    <span class="sec-label">06 · CHANGELOG</span>
+    <h2>2026년 업데이트와 프로젝트 연표 — 설명란·저장소 기준</h2>
+
+    <ul class="timeline">
+      <li><span class="d">2020-04</span> 개발 시작. 대학 수험 시절 ‘study with me’ 영상에서 착상, 인터넷 카페 좌석표에서 화면 아이디어.</li>
+      <li><span class="d">2020-08-30</span> 유튜브 채널 <strong>オンライン作業部屋</strong> 개설.</li>
+      <li><span class="d">2021-02-21</span> GitHub 저장소 <code>kani3camp/youtube-study-space</code> 공개.</li>
+      <li><span class="d">2022-01-08</span> Zenn 개발기 공개. 당시 구독자 6만, 408번 좌석 예시, 2021년 12월 비용 AWS 870엔+GCP 1,700엔, 수익화 없음(라이브는 유튜브 시청 시간 집계 제외).</li>
+      <li><span class="d">2025-10-24</span> 유튜브 핸들(@) 표기 변경을 화면 좌석에도 반영.</li>
+      <li><span class="d">2026-03-19</span> 룸 추가, 화면·좌석 디자인 리뉴얼. <span class="d">2026-03-21</span> 좌석 사용자 이름 글꼴 가독성 개선.</li>
+      <li><span class="d">2026-09-05</span> 현재의 라이브 <code>1nz2zRNDby8</code> 시작. 2027-01-02 기준 약 119일째 계속 방송 중.</li>
+      <li><span class="d">2026-10-04</span> <code>!break</code> 중 휴식 내용을 지정하는 기능 폐지 — 휴식 중에도 그때까지의 작업명이 그대로 보인다.</li>
+      <li><span class="d">2026-12-17</span> 빈 방 표시 축약, 대문자 명령(<code>!IN</code>) 허용, 좌석 번호를 붙여 제자리에서 작업명·시간 변경(<code>!54 work 英語</code>), <code>!</code> 누락 시 안내.</li>
+      <li><span class="d">2027-01-01</span> GitHub 최근 푸시. 저장소 183★·24포크·열린 이슈 46.</li>
+      <li><span class="d">2027-01-02</span> 이 리포트 작성 시점. 라이브 채팅은 구독자 전용 모드, 화면 착석 137~139명, 시청 81~82명.</li>
+    </ul>
+
+    <div class="callout amber">
+      <span class="ct">설명란 Q&amp;A에서 확인되는 운영 원칙</span>
+      <p>
+        “24시간 365일 하고 있습니다. 다만 가끔 점검을 하거나 방송·시스템 장애로 일시적으로 볼 수 없게 될 수 있습니다.”
+        “유튜브 화면을 닫아도 괜찮습니다. 방송 시청을 그만두어도 퇴장당하지 않습니다.”
+        “한 사람이 한 좌석에 앉을 수 있는 시간에는 상한이 있습니다.”
+        “누적 작업 시간을 리셋하는 기능은 아직 없고, 주간·월간 누적을 세는 기능을 생각 중입니다.”
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────── 07. 일본 글감 포인트 ───────────── -->
+  <section id="angles">
+    <span class="sec-label">07 · JAPAN MATERIAL ANGLES</span>
+    <h2>일본 글감으로서의 포인트 — 왜 10.4만이 이 방에 머무는가</h2>
+
+    <div class="grid-2">
+      <div class="icard">
+        <span class="n">ANGLE 01</span>
+        <h4>‘study with me’가 상시 개방 공동 작업실로</h4>
+        <p>카메라를 켜고 내 공부를 보여 주는 방식이 아니라, 모두가 같은 화면의 서로 다른 책상에 앉아 있는 방식.
+          포모도로 25·5분, 로파이·재즈 BGM(“A Careful Conversation”, “Nocturnal”), 계절 배경이 함께 깔린다.
+          일본어 제목에 #作業用 #勉強 #自習室 study with me가 붙어 있다.</p>
+      </div>
+      <div class="icard">
+        <span class="n">ANGLE 02</span>
+        <h4>문턱은 채팅 한 줄, 질서는 구독자 전용</h4>
+        <p>앱도 계정도 필요 없고 유튜브만 있으면 <code>!in</code> 한 줄로 입장한다. 스팸 방지를 위해 채팅은 구독자만,
+          봇(@作業bot)의 응답은 모두에게 공개된다. 문제 행동은 <code>!report</code>와 모더레이터, 익명 문의 폼으로
+          관리한다.</p>
+      </div>
+      <div class="icard">
+        <span class="n">ANGLE 03</span>
+        <h4>‘쌓음’이 보이는 좌석표 — 게임화하되 순위는 없앴다</h4>
+        <p>좌석 번호·좌석 색(20·70·200·500·1000시간)·1000시간마다 붙는 ★·가상 메뉴(바나나, みかん, ハンバーガー)로
+          앉아 있는 재미를 붙였지만, 랭크·RP는 없앴다. 설명란은 “남과의 비교가 아니라 자기 노력의 지표”라고
+          못 박는다.</p>
+      </div>
+      <div class="icard">
+        <span class="n">ANGLE 04</span>
+        <h4>혼자 만든 24시간 인프라</h4>
+        <p>2020년 4월 시작해 6년째, 개인 개발자가 Go 봇·Next.js·Firestore·AWS·OBS로 24시간 방송을 자동 운영한다.
+          구독자 10.4만·누적 조회 4,769,081회와 멤버십 전용석·VIP석까지 생긴 지금도
+          “한 개인의 취미”라는 문구를 유지한다.</p>
+      </div>
+    </div>
+
+    <h3>콘텐츠로 쓸 때 바로 쓰는 훅 세 줄</h3>
+    <ul class="src-list">
+      <li>“일본 유튜브에는 <strong>채팅으로 자리에 앉는 24시간 자습실</strong>이 있다 — 지금 139명이 앉아 있다.”</li>
+      <li>“구독자 10.4만 채널이 <strong>카메라도 마이크도 없이 24시간 365일</strong> 켜 둔 방의 정체.”</li>
+      <li>“★×19 좌석의 의미 — 좌석 색이 바뀌는 <strong>누적 1000시간 단위 별</strong>, 그리고 가상의 바나나 주문.”</li>
+    </ul>
+
+    <blockquote class="q">
+      “채팅으로 화면 속 방에 입실하세요 (24시간 방송 중). 아래 링크의 ‘24시간 라이브’를 클릭!”
+      <footer>— 채널 소개문 「チャットで画面の中の部屋に入室しよう（24時間配信中）」</footer>
+    </blockquote>
+  </section>
+
+  <!-- ───────────── 08. 확인 한계 ───────────── -->
+  <section id="limits">
+    <span class="sec-label">08 · WHAT WE COULD NOT VERIFY</span>
+    <h2>확인 한계와 기준 시점</h2>
+
+    <ul class="src-list">
+      <li><b>자동 자막·음성 없음</b> — 라이브 스트림이라 플레이어에 ‘자막 사용 불가’로 표시되고 자막 파일도 없다.
+        음성 안내·해설·BGM의 실제 내용은 확인하지 못했고, 화면 텍스트·실시간 채팅·설명란·공식 문서·개발기·저장소를 근거로 정리했다.</li>
+      <li><b>수치는 1회 관찰값</b> — 시청 81~82명, 좋아요 1,974, 화면 착석 137~139명, 좋아요 표기 ‘1.9천’은
+        2027-01-02 12:46~12:49 KST 비로그인 페이지 기준이며 실시간으로 변한다.</li>
+      <li><b>방송 시작일 표기 차이</b> — 일본어 페이지는 <code>2026/09/05</code>, 한국어 페이지는 ‘2026. 9. 5.’,
+        브라우저 화면은 ‘2026. 9. 6.’으로 보였다. 일본어 원문 표기인 9월 5일을 기준으로 적었고, 시각대·표시 차이일 수 있다.</li>
+      <li><b>비공개 지표</b> — 실제 좌석 상한·룸 개수, 하루 주문 가능 횟수, 멤버십 요금·가입자 수, 수익·비용, 일별 참여자 수는
+        공개 화면에서 확인되지 않는다.</li>
+      <li><b>★×19·★×15는 규칙에 따른 해석</b> — ‘1000시간마다 ★ 1개’ 규칙에서 계산한 값이며, 개인의 정확한 누적 시간은
+        본인이 <code>!info</code>로만 확인할 수 있다.</li>
+      <li><b>과거 수치는 당시 기준</b> — 2022년 개발기의 구독자 6만·408번 좌석·2021년 12월 비용 AWS 870엔+GCP 1,700엔은
+        해당 시점 기록이다. GitHub 183★·24포크·이슈 46은 2027-01-02 조회값이다.</li>
+      <li><b>채팅 이용자</b> — 실시간 채팅에 보인 개별 핸들과 메시지는 공개 방송 화면이지만, 리포트에는 인용하지 않았다.</li>
+    </ul>
+
+    <div class="callout">
+      <span class="ct">주요 출처</span>
+      <p style="font-size:13.5px;line-height:1.75">
+        · 유튜브 라이브 <a href="https://youtu.be/1nz2zRNDby8" target="_blank" rel="noopener">youtu.be/1nz2zRNDby8</a> · 채널 オンライン作業部屋(소개·정보 탭) · 영상 설명란(일본어 원문)<br>
+        · 명령어 문서 <a href="https://kani3camp.github.io/youtube-study-space/ko/docs/essential" target="_blank" rel="noopener">필수</a> ·
+        <a href="https://kani3camp.github.io/youtube-study-space/ko/docs/basic" target="_blank" rel="noopener">기본</a> ·
+        <a href="https://kani3camp.github.io/youtube-study-space/ko/docs/advanced" target="_blank" rel="noopener">고급</a> (일본어·한국어)<br>
+        · GitHub <a href="https://github.com/kani3camp/youtube-study-space" target="_blank" rel="noopener">kani3camp/youtube-study-space</a> README ·
+        <code>docs/development/architecture.md</code> · <code>youtube-monitor/src/rooms/rooms-config.ts</code><br>
+        · Zenn 「youtube配信型オンライン自習室を作った [オンライン作業部屋]」 (2022-01-08) ·
+        공개 Notion 「オンライン作業部屋 公開資料」<br>
+        · 화면·채팅 관찰: 2027-01-02 12:46~12:49 KST, 비로그인
+      </p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <h3>About this file</h3>
+    <p>
+      콘텐츠 인사이트 아카이브 · 일본 글감 · 유튜브. 2027-01-02 작성. 이 문서는 공개된 유튜브 라이브와 공개 문서를 정리한
+      읽기용 리포트이며, 원문 인용(일본어)과 한국어 요약을 구분해 적었습니다.
+    </p>
+    <div class="back">
+      <a class="btn btn-primary" href="#top">↑ 맨 위로</a>
+      <a class="btn btn-ghost" href="https://youtu.be/1nz2zRNDby8" target="_blank" rel="noopener">▶ 유튜브 라이브</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
